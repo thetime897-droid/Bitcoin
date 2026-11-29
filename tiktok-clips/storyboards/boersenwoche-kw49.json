@@ -1,0 +1,275 @@
+{
+ "name": "boersenwoche-kw49",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDrain",
+   "duration": 8.0,
+   "script": "0:00 · Zu 99 Prozent erhöht die US-Notenbank bald die Zinsen. Und nächste Woche entscheidet sich, wie heftig. Dazu muss Jensen Huang vor den Kongress. Das musst du wissen.",
+   "params": {
+    "intro": {
+     "tag": "NÄCHSTE WOCHE · BÖRSE",
+     "text": "5 Tage, die *alles* entscheiden",
+     "sub": "30. November – 4. Dezember",
+     "dur": 2.4,
+     "size": 72,
+     "green": false
+    },
+    "brand": {
+     "name": "US-Notenbank Fed",
+     "glyph": "Fed",
+     "color": "#1c3d6e"
+    },
+    "name": "Fed",
+    "tag": "ACHTUNG",
+    "title": "Chance auf *Zinserhöhung*",
+    "titleSize": 56,
+    "value": "99 %",
+    "size": 200,
+    "at": 0.3,
+    "countDur": 1.1,
+    "barFrom": "heute: 3,75–4,00 %",
+    "barTo": "danach: 4,00–4,25 %",
+    "drainTo": 0.25,
+    "sub": "Fed-Sitzung am *9. Dezember*",
+    "stamp": "NICHT VERPASSEN",
+    "stampSize": 56,
+    "note": "📅"
+   }
+  },
+  {
+   "id": "02",
+   "type": "trList",
+   "duration": 5.0,
+   "script": "0:08 · Hier ist deine Woche – Tag für Tag.",
+   "params": {
+    "title": "Deine *Börsenwoche*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "*Inflation* Deutschland",
+      "mark": "Mo",
+      "markColor": "#8b9099",
+      "at": 0.6
+     },
+     {
+      "text": "*Euro-Inflation* · Huang-Befragung · EU-Quote",
+      "mark": "Di",
+      "markColor": "#2f6bff",
+      "at": 1.1
+     },
+     {
+      "text": "*Salesforce*-Zahlen",
+      "mark": "Mi",
+      "markColor": "#2f6bff",
+      "at": 1.6
+     },
+     {
+      "text": "Huang vor *Senat*? · *Tesla*-HV",
+      "mark": "Do",
+      "markColor": "#2f6bff",
+      "at": 2.1
+     },
+     {
+      "text": "*US-Arbeitsmarkt* 🔥",
+      "mark": "Fr",
+      "markColor": "#e5392f",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 6.8,
+   "script": "0:13 · Montag und Dienstag: Inflationszahlen aus Deutschland und der Eurozone. Und ab Dienstag gilt die neue EU-Quote für Hybrid-Autos aus China.",
+   "params": {
+    "title": "*Montag* & *Dienstag*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "*Inflation* 🇩🇪 + 🇪🇺",
+      "sub": "Eurozone: Di., 11:00 Uhr",
+      "mark": "📊",
+      "markColor": "#2f6bff",
+      "at": 1.4
+     },
+     {
+      "text": "*EU-Quote* für China-Hybride",
+      "sub": "ab 1. Dezember",
+      "mark": "🚗",
+      "markColor": "#e5392f",
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trWarn",
+   "duration": 8.6,
+   "script": "0:19 · Am Dienstag wird Jensen Huang hinter verschlossenen Türen befragt – und am Donnerstag soll er laut Berichten vor dem Senat aussagen. Thema: die China-Affäre. Für die Nvidia-Aktie kann das richtig Bewegung bringen.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Di. & Do.",
+    "tag": "Washington",
+    "live": true,
+    "text": "Huang vor dem *Kongress*",
+    "size": 70,
+    "sub": "Di.: Befragung · Do.: *Senat* (laut Berichten)",
+    "pills": [
+     "China-Affäre",
+     "Nvidia-Aktie"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 6.6,
+   "script": "0:28 · Mittwoch: Salesforce legt Zahlen vor. Erwartet werden rund 11,5 Milliarden Dollar Umsatz – Optionen preisen fast 10 Prozent Kursbewegung ein.",
+   "params": {
+    "title": "*Mittwoch*: Salesforce",
+    "accent": "#2f6bff",
+    "label": "erwarteter Quartalsumsatz",
+    "logos": [
+     {
+      "name": "Salesforce",
+      "glyph": "SF",
+      "color": "#00a1e0"
+     }
+    ],
+    "value": "11,5 Mrd. $",
+    "size": 150,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "erwartete Bewegung: ±10 %",
+     "size": 54,
+     "at": 3.4
+    },
+    "pills": [
+     "nach US-Börsenschluss"
+    ],
+    "pillsAt": 4.6
+   }
+  },
+  {
+   "id": "06",
+   "type": "trList",
+   "duration": 6.2,
+   "script": "0:35 · Donnerstag: Tesla-Hauptversammlung. Abgestimmt wird zwar nur über Formalien – aber Musk dürfte Neues zu Cybercab und Optimus zeigen.",
+   "params": {
+    "title": "*Donnerstag*: Tesla-HV",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Abstimmung: nur *Formalien*",
+      "sub": "Wahl, Vergütung, Prüfer",
+      "mark": "🗳️",
+      "markColor": "#8b9099",
+      "at": 1.4
+     },
+     {
+      "text": "Updates zu *Cybercab* & *Optimus*",
+      "sub": "Giga Texas · Livestream",
+      "mark": "🤖",
+      "markColor": "#2f6bff",
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.4,
+   "script": "0:41 · Aber der wichtigste Termin kommt ganz am Schluss.",
+   "params": {
+    "brand": false,
+    "text": "Der *wichtigste* Termin…",
+    "accent": "#e5392f",
+    "size": 90
+   }
+  },
+  {
+   "id": "08",
+   "type": "trCountdown",
+   "duration": 6.6,
+   "script": "0:44 · Freitag, 14:30 Uhr: der US-Arbeitsmarktbericht. Es ist der letzte große Datenpunkt vor der Fed-Sitzung am 9. Dezember.",
+   "params": {
+    "tag": "FREITAG · 14:30",
+    "brand": {
+     "name": "US-Notenbank Fed",
+     "glyph": "Fed",
+     "color": "#1c3d6e"
+    },
+    "name": "Fed",
+    "title": "*US-Arbeitsmarktbericht*",
+    "start": [
+     4,
+     18,
+     22,
+     41
+    ],
+    "from": "Jetzt",
+    "to": "Fr., 4.12. · 14:30",
+    "question": "Letzter Test vor der *Fed*",
+    "questionAt": 2.6,
+    "qSize": 50,
+    "stamp": "ENTSCHEIDET ALLES",
+    "stampRow": true,
+    "stampSize": 54,
+    "stampHalf": 230,
+    "stampAt": 4.2,
+    "dur": 6.6
+   }
+  },
+  {
+   "id": "09",
+   "type": "trRule",
+   "duration": 8.4,
+   "script": "0:51 · Zur Einordnung: Im Oktober kamen 165.000 neue Jobs dazu. Ist der Bericht wieder stark, könnte die Fed härter durchgreifen – manche fordern sogar 0,5 Prozentpunkte. Ist er schwach, atmet die Börse auf.",
+   "params": {
+    "title": "Zwei *Szenarien*",
+    "left": {
+     "label": "Schwacher Bericht",
+     "title": "Börse atmet auf",
+     "result": "+0,25 % reichen",
+     "good": true,
+     "at": 1.4
+    },
+    "right": {
+     "label": "Starker Bericht",
+     "title": "Fed härter?",
+     "result": "manche wollen +0,5 %",
+     "good": false,
+     "at": 3.6
+    }
+   }
+  },
+  {
+   "id": "10",
+   "type": "trPoll",
+   "duration": 5.4,
+   "script": "0:59 · Was wird diese Woche der größte Knaller? Schreib's in die Kommentare. Das ist keine Anlageberatung.",
+   "params": {
+    "question": "Größter *Knaller* der Woche?",
+    "options": [
+     "US-Arbeitsmarkt",
+     "Huang vor dem Senat",
+     "Salesforce / Tesla"
+    ],
+    "note": "Keine Anlageberatung · Termine ohne Gewähr · Stand: 29.11.2026"
+   }
+  }
+ ]
+}
