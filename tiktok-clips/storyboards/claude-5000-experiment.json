@@ -1,0 +1,351 @@
+{
+ "name": "claude-5000-experiment",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trPrompt",
+   "duration": 7.6,
+   "script": "0:00 · Ich gebe Claude wieder 5.000 Euro – mit nur einem Auftrag: Finde mir die Aktie mit dem größten Renditepotenzial bis Freitag. Welche es geworden ist, zeige ich dir gleich.",
+   "params": {
+    "brand": "ANT",
+    "name": "Claude",
+    "role": "KI-Experiment · 1 Woche",
+    "tag": "EXPERIMENT #2",
+    "prompt": "„Finde die Aktie mit dem *größten Renditepotenzial* bis *Freitag*.“",
+    "stake": "5.000 €",
+    "stakeLabel": "Einsatz",
+    "result": "🔒 ???",
+    "resultLabel": "Claudes Wahl",
+    "typeAt": 0.4,
+    "typeDur": 2.0,
+    "stakeAt": 2.8,
+    "spinAt": 3.9,
+    "landAt": 5.6,
+    "foot": "Auflösung am *Freitag*"
+   }
+  },
+  {
+   "id": "02",
+   "type": "trPost",
+   "duration": 6.8,
+   "script": "0:07 · Mein Prompt: Suche eine US-Aktie mit klarem Kurstreiber nächste Woche, starkem Abschlag zum Hoch und niedrigen Erwartungen.",
+   "params": {
+    "name": "Mein Prompt",
+    "role": "an Claude · zum Kopieren",
+    "avatar": {
+     "name": "Prompt",
+     "glyph": "›_",
+     "color": "#111317"
+    },
+    "quote": "„Suche eine liquide US-Aktie mit: *Kurstreiber nächste Woche*, *starkem Abschlag* zum Hoch und *niedrigen Erwartungen*. Begründe kurz, nenne Chancen & Risiken.“",
+    "quoteAt": 0.8,
+    "playAt": 0.4,
+    "videoLabel": "Prompt",
+    "meta": "Experiment · 30.11.–4.12.2026",
+    "sticker": {
+     "text": "PROMPT ZUM KOPIEREN",
+     "icon": "📋",
+     "color": "#2f6bff",
+     "at": 2.4,
+     "x": 700,
+     "y": 560,
+     "size": 36,
+     "rotate": -5
+    },
+    "accent": "#2f6bff"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:14 · Claude hat drei Dinge gecheckt: Gibt es nächste Woche einen echten Auslöser? Ist die Aktie stark gefallen? Und sind die Erwartungen niedrig?",
+   "params": {
+    "title": "Claudes *3 Checks*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Echter *Auslöser* nächste Woche?",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 1.2
+     },
+     {
+      "text": "Stark *gefallen*?",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 2.8
+     },
+     {
+      "text": "*Niedrige* Erwartungen?",
+      "mark": "3",
+      "markColor": "#2f6bff",
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trWarn",
+   "duration": 6.6,
+   "script": "0:21 · Bevor ich die Aktie verrate: Das ist ein Experiment mit meinem eigenen Geld – keine Anlageberatung. In einer Woche kann alles passieren.",
+   "params": {
+    "brand": {
+     "name": "Claude",
+     "glyph": "A",
+     "color": "#c96442"
+    },
+    "context": "Wichtig",
+    "tag": "Vorher",
+    "text": "*Experiment* –\nkeine Anlageberatung",
+    "size": 64,
+    "sub": "Mein eigenes Geld · *Totalverlust-Risiko* bei Einzelaktien",
+    "pills": [
+     "nicht nachmachen"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "05",
+   "type": "trDrain",
+   "duration": 6.4,
+   "script": "0:27 · Und Claudes Wahl ist: Salesforce. Genau dort landen meine 5.000 Euro.",
+   "params": {
+    "intro": {
+     "tag": "CLAUDES WAHL",
+     "text": "*Salesforce*",
+     "sub": "Ticker: CRM",
+     "dur": 2.2,
+     "size": 110,
+     "green": true
+    },
+    "up": true,
+    "brand": {
+     "name": "Salesforce",
+     "glyph": "SF",
+     "color": "#00a1e0"
+    },
+    "name": "Salesforce",
+    "tag": "INVESTIERT",
+    "title": "Mein *Einsatz*",
+    "titleSize": 58,
+    "value": "5.000 €",
+    "size": 190,
+    "at": 0.3,
+    "countDur": 1.0,
+    "barFrom": "Kurs: ~197 $",
+    "barTo": "bis Freitag",
+    "fillFrom": 0.0,
+    "sub": "Experiment bis *Freitag, 4.12.*",
+    "stamp": "REVEAL",
+    "stampSize": 72,
+    "bar": false
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMetric",
+   "duration": 7.2,
+   "script": "0:34 · Grund eins: Am Mittwoch kommen die Quartalszahlen. Laut Oppenheimer liegt die Latte so niedrig, dass Salesforce sie überspringen könnte.",
+   "params": {
+    "title": "Grund #1: *Zahlen am Mittwoch*",
+    "accent": "#0d7d4d",
+    "label": "erwarteter Quartalsumsatz",
+    "logos": [
+     {
+      "name": "Salesforce",
+      "glyph": "SF",
+      "color": "#00a1e0"
+     }
+    ],
+    "value": "~11,5 Mrd. $",
+    "size": 140,
+    "at": 1.4,
+    "countDur": 1.0,
+    "second": {
+     "value": "Oppenheimer: „Latte niedrig“ · ~11,5 Mrd. $ erwartet",
+     "size": 44,
+     "at": 4.0
+    },
+    "pills": [
+     "2.12. nach US-Börsenschluss"
+    ],
+    "pillsAt": 5.6
+   }
+  },
+  {
+   "id": "07",
+   "type": "trChart",
+   "duration": 7.2,
+   "script": "0:41 · Grund zwei: Die Aktie ist dieses Jahr rund 25 Prozent gefallen – und hat sich zuletzt schon um 9 Prozent von ihrem Tief erholt.",
+   "params": {
+    "ticker": {
+     "name": "Salesforce",
+     "glyph": "SF",
+     "color": "#00a1e0"
+    },
+    "name": "Salesforce · 2026",
+    "price": "~197 $",
+    "countPrice": false,
+    "priceFrom": 263,
+    "change": "+9 % vom Tief (20.11.)",
+    "range": "1J",
+    "ranges": [
+     "1M",
+     "3M",
+     "1J",
+     "Max"
+    ],
+    "data": [
+     263,
+     258,
+     261,
+     252,
+     247,
+     250,
+     241,
+     236,
+     239,
+     229,
+     224,
+     228,
+     219,
+     214,
+     217,
+     208,
+     203,
+     206,
+     198,
+     193,
+     196,
+     188,
+     184,
+     186,
+     180.6,
+     185,
+     191,
+     197.2
+    ],
+    "height": 400,
+    "drawAt": 0.3,
+    "drawDur": 2.8,
+    "threshold": {
+     "value": 180.6,
+     "label": "Tief 20.11.: ~180 $",
+     "at": 1.0
+    }
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMetric",
+   "duration": 6.2,
+   "script": "0:48 · Grund drei: das KI-Produkt Agentforce. Zuletzt über 1,5 Milliarden Dollar Jahresumsatz – plus 240 Prozent.",
+   "params": {
+    "title": "Grund #3: *Agentforce*",
+    "accent": "#0d7d4d",
+    "label": "Jahresumsatz (ARR) des KI-Agenten",
+    "logos": [
+     {
+      "name": "Salesforce",
+      "glyph": "SF",
+      "color": "#00a1e0"
+     }
+    ],
+    "value": "1,5 Mrd. $+",
+    "size": 150,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "+240 % zum Vorjahr",
+     "size": 58,
+     "at": 3.2
+    },
+    "pills": [
+     "Stand: letztes Quartal"
+    ],
+    "pillsAt": 4.4
+   }
+  },
+  {
+   "id": "09",
+   "type": "trWarn",
+   "duration": 6.6,
+   "script": "0:54 · Aber das Risiko ist echt: Nach Zahlen kann die Aktie rund 10 Prozent in beide Richtungen springen. Und Citi sagt nur Halten.",
+   "params": {
+    "brand": {
+     "name": "Salesforce",
+     "glyph": "SF",
+     "color": "#00a1e0"
+    },
+    "context": "Das Risiko",
+    "tag": "Achtung",
+    "live": true,
+    "text": "±10 % in *beide* Richtungen",
+    "size": 62,
+    "sub": "Citi: nur *Halten*",
+    "pills": [
+     "kann schiefgehen"
+    ],
+    "pillsAt": 4.2
+   }
+  },
+  {
+   "id": "10",
+   "type": "trBars",
+   "duration": 6.4,
+   "script": "1:01 · Das Ziel: über die Marke von rund 211 Dollar – das wären etwa 7 Prozent Plus, rund 350 Euro Gewinn.",
+   "params": {
+    "title": "Das *Ziel* bis Freitag",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Einsatz",
+      "value": 5000,
+      "label": "5.000 €",
+      "at": 1.2,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Ziel: Kurs > ~211 $ (+7 %)",
+      "brand": {
+       "name": "Salesforce",
+       "glyph": "SF",
+       "color": "#00a1e0"
+      },
+      "value": 5350,
+      "label": "~5.350 €",
+      "at": 2.8,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 5600,
+    "note": "vereinfacht, ohne Gebühren & Wechselkurs"
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 6.0,
+   "script": "1:07 · Was glaubst du: Gewinnt Claude diesmal – oder verbrenne ich 5.000 Euro? Am Freitag gibt's die Auflösung. Schreib's in die Kommentare.",
+   "params": {
+    "question": "Gewinnt *Claude* diesmal?",
+    "options": [
+     "Ja, Plus bis Freitag 📈",
+     "Nein, Minus 📉",
+     "Ungefähr null"
+    ],
+    "note": "Experiment · Keine Anlageberatung · Auflösung am 4.12.2026"
+   }
+  }
+ ]
+}
