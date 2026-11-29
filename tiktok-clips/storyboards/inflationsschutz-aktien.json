@@ -1,0 +1,271 @@
+{
+ "name": "inflationsschutz-aktien",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDrain",
+   "duration": 8.4,
+   "script": "0:00 · Die Inflation in den USA liegt bei 3,7 Prozent – Benzin ist dort sogar 37 Prozent teurer als vor einem Jahr. Dein Geld verliert jeden Tag an Wert. Aber drei Aktien verdienen genau daran.",
+   "params": {
+    "intro": {
+     "tag": "INFLATIONS-ALARM",
+     "text": "Dein Geld *schmilzt*",
+     "sub": "Benzin in den USA: +37 %",
+     "dur": 2.4,
+     "size": 84,
+     "green": false
+    },
+    "brand": "USD",
+    "name": "US-Inflation",
+    "tag": "KAUFKRAFT",
+    "title": "Inflationsrate *USA*",
+    "titleSize": 58,
+    "value": "3,7 %",
+    "size": 200,
+    "at": 0.3,
+    "countDur": 1.0,
+    "barFrom": "100 $ heute",
+    "barTo": "~96 $ Kaufkraft in 1 Jahr",
+    "drainTo": 0.963,
+    "sub": "aber *3 Aktien* profitieren",
+    "stamp": "ENTWERTUNG",
+    "stampSize": 64,
+    "note": "💸"
+   }
+  },
+  {
+   "id": "02",
+   "type": "trList",
+   "duration": 6.8,
+   "script": "0:08 · Im Oktober sind die Preise wieder stärker gestiegen als erwartet – plus 0,4 Prozent in einem Monat. Deshalb erhöht die Fed wohl bald die Zinsen.",
+   "params": {
+    "title": "Die Inflation ist *zurück*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Oktober: *+0,4 %* in einem Monat",
+      "sub": "erwartet: +0,3 %",
+      "value": "▲",
+      "ok": false,
+      "at": 1.4
+     },
+     {
+      "text": "Fed: *Zinserhöhung* fast sicher",
+      "sub": "Sitzung 8./9. Dezember",
+      "value": "!",
+      "ok": false,
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trHeadline",
+   "duration": 5.0,
+   "script": "0:15 · Börse Online nennt drei Aktien als Inflationsschutz. Und die erste kennt in Deutschland kaum jemand.",
+   "params": {
+    "brand": false,
+    "text": "*3 Aktien* gegen Inflation",
+    "accent": "#0d7d4d",
+    "size": 88,
+    "pills": [
+     "laut Börse Online",
+     "alle aus den USA"
+    ],
+    "pillsAt": 2.0
+   }
+  },
+  {
+   "id": "04",
+   "type": "trMetric",
+   "duration": 7.8,
+   "script": "0:20 · Nummer eins: Casey's – Tankstellen kombiniert mit Läden und eigenem Imbiss. Der Gewinn ist im letzten Geschäftsjahr um 31 Prozent gestiegen, auf über 714 Millionen Dollar.",
+   "params": {
+    "title": "#1: *Casey's*",
+    "accent": "#0d7d4d",
+    "label": "Nettogewinn Geschäftsjahr 2026",
+    "logos": [
+     {
+      "name": "Casey's",
+      "glyph": "C",
+      "color": "#d4202a"
+     }
+    ],
+    "value": "714 Mio. $",
+    "size": 160,
+    "at": 1.8,
+    "countDur": 1.0,
+    "second": {
+     "value": "+31 % zum Vorjahr",
+     "size": 60,
+     "at": 3.8
+    },
+    "pills": [
+     "Tanken · Shop · Pizza"
+    ],
+    "pillsAt": 5.2
+   }
+  },
+  {
+   "id": "05",
+   "type": "trStat",
+   "duration": 4.0,
+   "script": "0:28 · Inzwischen ist Casey's sogar im S&P 500.",
+   "params": {
+    "brand": {
+     "name": "Casey's",
+     "glyph": "C",
+     "color": "#d4202a"
+    },
+    "context": "Aufstieg",
+    "label": "jetzt Mitglied im",
+    "icon": "🏆",
+    "value": "S&P 500",
+    "countUp": false,
+    "size": 150,
+    "at": 0.8,
+    "sub": "Gewinn je Aktie: *19,16 $*"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.8,
+   "script": "0:32 · Nummer zwei profitiert sogar direkt davon, dass alle sparen.",
+   "params": {
+    "brand": false,
+    "text": "Profitiert vom *Sparen*",
+    "accent": "#0d7d4d",
+    "size": 88
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMetric",
+   "duration": 7.4,
+   "script": "0:35 · Ross Stores verkauft Markenware zum Schnäppchenpreis. Im letzten Quartal: Umsatz plus 12 Prozent, deutlich mehr Kunden – und die Prognose wurde angehoben.",
+   "params": {
+    "title": "#2: *Ross Stores*",
+    "accent": "#0d7d4d",
+    "label": "Umsatzwachstum Q3",
+    "logos": [
+     {
+      "name": "Ross Stores",
+      "glyph": "R",
+      "color": "#1d5aa8"
+     }
+    ],
+    "value": "+12 %",
+    "size": 180,
+    "at": 1.6,
+    "countDur": 0.9,
+    "second": {
+     "value": "Prognose angehoben",
+     "size": 60,
+     "at": 3.6
+    },
+    "pills": [
+     "Marken zum Schnäppchenpreis"
+    ],
+    "pillsAt": 5.0
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMetric",
+   "duration": 7.4,
+   "script": "0:43 · Nummer drei: Target – mitten im Umbau. Trotzdem: auf vergleichbarer Fläche plus 5,6 Prozent – das beste Wachstum seit über fünf Jahren.",
+   "params": {
+    "title": "#3: *Target*",
+    "accent": "#0d7d4d",
+    "label": "vergleichbarer Umsatz Q3",
+    "logos": [
+     {
+      "name": "Target",
+      "glyph": "◎",
+      "color": "#cc0000"
+     }
+    ],
+    "value": "+5,6 %",
+    "size": 180,
+    "at": 1.6,
+    "countDur": 0.9,
+    "second": {
+     "value": "bestes Wachstum seit 5+ Jahren",
+     "size": 52,
+     "at": 3.6
+    },
+    "pills": [
+     "mitten im Umbau"
+    ],
+    "pillsAt": 5.0
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:50 · Was alle drei gemeinsam haben: Sie verkaufen Dinge, die Menschen immer brauchen – und gewinnen Kunden, wenn das Geld knapp wird.",
+   "params": {
+    "title": "Das *Geheimnis*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Dinge, die man *immer* braucht",
+      "sub": "Tanken, Essen, Kleidung, Haushalt",
+      "mark": "🛒",
+      "markColor": "#0d7d4d",
+      "at": 1.4
+     },
+     {
+      "text": "Gewinnen Kunden, wenn *Geld knapp* ist",
+      "sub": "Preis-Leistung schlägt Luxus",
+      "mark": "📈",
+      "markColor": "#0d7d4d",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trWarn",
+   "duration": 7.6,
+   "script": "0:57 · Aber Achtung: Trotz starker Zahlen sind Ross und Target danach erst mal gefallen. Gute Zahlen heißen nicht automatisch steigende Kurse. Das ist keine Anlageberatung.",
+   "params": {
+    "brand": false,
+    "context": "Achtung",
+    "tag": "Realität",
+    "text": "Gute Zahlen ≠ *steigende Kurse*",
+    "size": 62,
+    "sub": "Ross & Target fielen *nach* ihren Zahlen.",
+    "pills": [
+     "Keine Anlageberatung"
+    ],
+    "pillsAt": 3.8
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.8,
+   "script": "1:04 · Welche der drei würdest du ins Depot legen? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Welche *Inflations-Aktie*?",
+    "options": [
+     "Casey's ⛽",
+     "Ross Stores 🛍️",
+     "Target 🎯"
+    ],
+    "note": "Keine Anlageberatung · Stand: 29.11.2026"
+   }
+  }
+ ]
+}

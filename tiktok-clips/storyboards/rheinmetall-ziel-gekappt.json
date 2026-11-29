@@ -1,0 +1,246 @@
+{
+ "name": "rheinmetall-ziel-gekappt",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trStrike",
+   "duration": 8.0,
+   "script": "0:00 · Rheinmetall streicht bis zu 17 Milliarden Euro aus seinem Umsatzziel – und die Aktie steigt. Klingt verrückt? Genau dieses Szenario haben wir dir vor dem Kapitalmarkttag erklärt.",
+   "params": {
+    "brand": "RHM",
+    "context": "Kapitalmarkttag Hamburg",
+    "title": "Ziel 2030 *gekappt*",
+    "accent": "#e5392f",
+    "old": "Umsatz 2030: ~50 Mrd. €",
+    "new": "Neu: *33–37 Mrd. €*",
+    "newTone": "red",
+    "newSize": 72,
+    "strikeAt": 1.6,
+    "newAt": 2.4,
+    "sub": "bis zu *17 Mrd. €* weniger",
+    "pills": [
+     "Aktie: bis +5 % 📈",
+     "PARADOX"
+    ],
+    "pillsAt": 4.4
+   }
+  },
+  {
+   "id": "02",
+   "type": "trBars",
+   "duration": 7.4,
+   "script": "0:08 · Das alte Ziel für 2030: rund 50 Milliarden Euro Umsatz. Das neue: nur noch 33 bis 37 Milliarden – bei rund 20 Prozent Marge.",
+   "params": {
+    "title": "Alt vs. *neu*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Altes Ziel 2030",
+      "brand": "RHM",
+      "value": 50,
+      "label": "~50 Mrd. €",
+      "at": 1.4,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Neues Ziel 2030 (obere Spanne)",
+      "brand": "RHM",
+      "value": 37,
+      "label": "33–37 Mrd. €",
+      "at": 3.0,
+      "color": "#e5392f",
+      "barColor": "#e5392f"
+     }
+    ],
+    "max": 55,
+    "note": "Marge neu: rund 20 % (vorher: über 20 %)"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMetric",
+   "duration": 6.6,
+   "script": "0:15 · Und trotzdem springt die Aktie zeitweise um bis zu 5 Prozent nach oben. Sie gehört damit zu den größten Gewinnern im DAX.",
+   "params": {
+    "title": "Und die Aktie *steigt*",
+    "accent": "#0d7d4d",
+    "label": "Rheinmetall am Kapitalmarkttag",
+    "logos": [
+     "RHM"
+    ],
+    "value": "bis +5 %",
+    "size": 170,
+    "at": 1.2,
+    "countDur": 0.8,
+    "second": {
+     "value": "unter den DAX-Gewinnern",
+     "size": 56,
+     "at": 3.4
+    }
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeadline",
+   "duration": 3.6,
+   "script": "0:22 · Warum? Weil die Börse noch Schlimmeres erwartet hatte.",
+   "params": {
+    "brand": false,
+    "text": "Die Börse erwartete *Schlimmeres*",
+    "accent": "#e5392f",
+    "size": 80
+   }
+  },
+  {
+   "id": "05",
+   "type": "trBars",
+   "duration": 8.6,
+   "script": "0:25 · Analysten hatten im Schnitt mit 36,8 Milliarden gerechnet – genau in der neuen Spanne. Und Barclays meinte sogar, die Aktie preist nur noch rund 30 Milliarden ein.",
+   "params": {
+    "title": "Erwartet vs. *geliefert*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Eingepreist (laut Barclays)",
+      "value": 30,
+      "label": "~30 Mrd. €",
+      "at": 1.4,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Analysten-Schnitt",
+      "value": 36.8,
+      "label": "36,8 Mrd. €",
+      "at": 3.0,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Neues Ziel",
+      "brand": "RHM",
+      "value": 37,
+      "label": "33–37 Mrd. €",
+      "at": 4.6,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 45,
+    "note": "Umsatz 2030 · Schätzungen vor dem Kapitalmarkttag"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trRule",
+   "duration": 6.8,
+   "script": "0:34 · Das ist der klassische Effekt: Die schlechte Nachricht war längst im Kurs. Jetzt herrscht endlich Klarheit – und genau die mögen Anleger.",
+   "params": {
+    "title": "Der *Effekt*",
+    "left": {
+     "label": "Vorher",
+     "title": "Unsicherheit",
+     "result": "Kurs −65 % vom Rekord",
+     "good": false,
+     "at": 1.2
+    },
+    "right": {
+     "label": "Jetzt",
+     "title": "Klarheit",
+     "result": "Erleichterung",
+     "good": true,
+     "at": 3.0
+    }
+   }
+  },
+  {
+   "id": "07",
+   "type": "trWarn",
+   "duration": 8.0,
+   "script": "0:41 · Aber: Es ist schon die zweite Zielsenkung seit März. Und die Aktie liegt immer noch rund 60 Prozent unter ihrem Rekord. Wer im Januar gekauft hat, sitzt also weiter auf dicken Verlusten.",
+   "params": {
+    "brand": "RHM",
+    "context": "Aber",
+    "tag": "Realität",
+    "live": true,
+    "text": "Noch *~60 %* unter Rekord",
+    "size": 68,
+    "sub": "*2. Zielsenkung* seit März",
+    "pills": [
+     "Januar-Käufer im Minus"
+    ],
+    "pillsAt": 4.0
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 9.6,
+   "script": "0:49 · Und ein Analyst warnt: Jede weitere Verzögerung trifft das 2030-Ziel direkt – und Rheinmetall muss Werke und Lager vorfinanzieren, bevor Kunden zahlen. Dazu können Friedensgespräche zur Ukraine die Stimmung jederzeit drehen.",
+   "params": {
+    "title": "Die *Risiken*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Jede *Verzögerung* trifft 2030",
+      "sub": "z. B. Boxer-Auftrag",
+      "value": "⏳",
+      "ok": false,
+      "at": 1.4
+     },
+     {
+      "text": "Werke & Lager *vorfinanzieren*",
+      "sub": "Geld fließt erst später",
+      "value": "💸",
+      "ok": false,
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trRule",
+   "duration": 6.0,
+   "script": "0:58 · Also: Ist das jetzt das Comeback der Rüstungsaktie – oder nur eine Atempause? Das ist keine Anlageberatung.",
+   "params": {
+    "title": "Comeback oder *Atempause*?",
+    "left": {
+     "label": "Comeback",
+     "title": "Klarheit da",
+     "result": "Ziel im Rahmen",
+     "good": true,
+     "at": 1.2
+    },
+    "right": {
+     "label": "Atempause",
+     "title": "Risiken bleiben",
+     "result": "−60 % vom Rekord",
+     "good": false,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "10",
+   "type": "trPoll",
+   "duration": 4.6,
+   "script": "1:04 · Steigst du jetzt bei Rheinmetall ein? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Rheinmetall *jetzt kaufen*?",
+    "options": [
+     "Ja, Comeback!",
+     "Nein, zu riskant",
+     "Schon investiert"
+    ],
+    "note": "Keine Anlageberatung · Stand: 29.11.2026"
+   }
+  }
+ ]
+}

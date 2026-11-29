@@ -1,0 +1,313 @@
+{
+ "name": "gold-wende",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDrain",
+   "duration": 8.0,
+   "script": "0:00 · Gold hat ein Drittel seines Werts verloren – vom Rekord bei 5.500 Dollar auf rund 3.650. Doch jetzt könnte ein Paukenschlag alles verändern.",
+   "params": {
+    "intro": {
+     "tag": "GOLD-CRASH",
+     "text": "*Ein Drittel* weg",
+     "sub": "vom Rekord bis heute",
+     "dur": 2.4,
+     "size": 86,
+     "green": false
+    },
+    "brand": "GOLD",
+    "name": "Gold",
+    "tag": "ABSTURZ",
+    "title": "Seit dem *Rekordhoch*",
+    "titleSize": 58,
+    "value": "−33 %",
+    "size": 200,
+    "at": 0.3,
+    "countDur": 1.1,
+    "barFrom": "Rekord: ~5.500 $",
+    "barTo": "jetzt: ~3.650 $",
+    "drainTo": 0.66,
+    "sub": "…und jetzt die *Wende*?",
+    "stamp": "PAUKENSCHLAG?",
+    "stampSize": 60,
+    "note": "🪙"
+   }
+  },
+  {
+   "id": "02",
+   "type": "trChart",
+   "duration": 7.4,
+   "script": "0:08 · Erst die Rekordjagd auf 5.500 Dollar. Dann der Absturz – bis auf ein 15-Monats-Tief. Allein im November ging es zeitweise bis auf rund 3.515 Dollar runter.",
+   "params": {
+    "ticker": "GOLD",
+    "name": "Gold · 2026 (USD/Unze)",
+    "price": "~3.653 $",
+    "countPrice": false,
+    "priceFrom": 5500,
+    "change": "-33 % vom Rekord",
+    "range": "1J",
+    "ranges": [
+     "1M",
+     "3M",
+     "1J",
+     "Max"
+    ],
+    "data": [
+     4300,
+     4550,
+     4800,
+     5100,
+     5350,
+     5500,
+     5380,
+     5200,
+     4950,
+     4800,
+     4650,
+     4500,
+     4380,
+     4250,
+     4100,
+     3980,
+     3850,
+     3720,
+     3600,
+     3540,
+     3566,
+     3653
+    ],
+    "height": 400,
+    "drawAt": 0.3,
+    "drawDur": 2.6,
+    "threshold": {
+     "value": 5500,
+     "label": "Rekord: ~5.500 $",
+     "at": 0.6
+    }
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 7.0,
+   "script": "0:15 · Der Grund: Die US-Notenbank wird die Zinsen wohl erhöhen. Und höhere Zinsen sind Gift für Gold – denn Gold bringt keine Zinsen. Dazu ein starker Dollar.",
+   "params": {
+    "title": "Warum Gold *fiel*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Fed: *Zinserhöhung* fast sicher",
+      "sub": "Sitzung 8./9. Dezember",
+      "value": "▲",
+      "ok": false,
+      "at": 1.4
+     },
+     {
+      "text": "Gold bringt *keine Zinsen*",
+      "sub": "Anleihen werden attraktiver",
+      "value": "!",
+      "ok": false,
+      "at": 3.4
+     },
+     {
+      "text": "Starker *Dollar*",
+      "sub": "bremst die Erholung",
+      "value": "$",
+      "ok": false,
+      "at": 5.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeadline",
+   "duration": 3.4,
+   "script": "0:22 · Aber am Freitag passiert etwas.",
+   "params": {
+    "brand": "GOLD",
+    "text": "Aber am *Freitag*…",
+    "accent": "#0d7d4d",
+    "size": 96
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 5.8,
+   "script": "0:25 · Gold springt an einem Tag um rund 2,4 Prozent – und stemmt sich gegen den Ausverkauf.",
+   "params": {
+    "title": "Gold *springt*",
+    "accent": "#0d7d4d",
+    "label": "Goldpreis am Freitag, 27.11.",
+    "logos": [
+     "GOLD"
+    ],
+    "value": "+2,4 %",
+    "size": 180,
+    "at": 1.2,
+    "countDur": 0.8,
+    "second": {
+     "value": "weg vom 15-Monats-Tief",
+     "size": 56,
+     "at": 3.2
+    }
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMetric",
+   "duration": 7.4,
+   "script": "0:31 · Laut wallstreet-online sind jetzt die Voraussetzungen für eine Trendwende da. Kurzfristig ist ein Anstieg auf 3.860 Dollar möglich – das wären rund 6 Prozent.",
+   "params": {
+    "title": "Nächstes *Ziel*",
+    "accent": "#0d7d4d",
+    "label": "kurzfristiges Chart-Ziel",
+    "logos": [
+     "GOLD"
+    ],
+    "value": "3.860 $",
+    "size": 170,
+    "at": 1.4,
+    "countDur": 1.0,
+    "second": {
+     "value": "≈ +6 % vom aktuellen Kurs",
+     "size": 54,
+     "at": 3.6
+    },
+    "pills": [
+     "laut wallstreet-online"
+    ],
+    "pillsAt": 4.8
+   }
+  },
+  {
+   "id": "07",
+   "type": "trStat",
+   "duration": 6.6,
+   "script": "0:39 · Und die größten Käufer machen einfach weiter: Zentralbanken haben im dritten Quartal 321 Tonnen Gold gekauft. Vor allem Indien und China kaufen den Dip.",
+   "params": {
+    "brand": "GOLD",
+    "context": "Die größten Käufer",
+    "label": "Goldkäufe der Zentralbanken (Q3)",
+    "icon": "🏦",
+    "value": "321 t",
+    "size": 180,
+    "at": 1.4,
+    "countDur": 1.0,
+    "sub": "*Indien* & *China* kaufen den Dip"
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 7.0,
+   "script": "0:45 · Goldman Sachs sieht Gold bis Ende 2027 sogar bei 4.650 Dollar – auch wenn die Bank ihre Prognosen zuletzt mehrfach gesenkt hat.",
+   "params": {
+    "title": "Goldman: *4.650 $*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Gold heute",
+      "brand": "GOLD",
+      "value": 3653,
+      "label": "~3.650 $",
+      "at": 1.2,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Chart-Ziel kurzfristig",
+      "brand": "GOLD",
+      "value": 3860,
+      "label": "3.860 $",
+      "at": 2.4,
+      "color": "#0d7d4d",
+      "barColor": "#9fd9b7"
+     },
+     {
+      "name": "Goldman Sachs (Ende 2027)",
+      "brand": {
+       "name": "Goldman Sachs",
+       "glyph": "GS",
+       "color": "#6f95c6"
+      },
+      "value": 4650,
+      "label": "4.650 $",
+      "at": 3.6,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 5000,
+    "note": "Prognosen sind keine Garantie · Goldman hat zuletzt mehrfach gesenkt"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trWarn",
+   "duration": 7.4,
+   "script": "0:52 · Aber Vorsicht: Die Erholung gilt als wackelig. Ein Teil kam von Short-Eindeckungen vor Thanksgiving. Und nächste Woche kommen Jobs-Daten und die Fed.",
+   "params": {
+    "brand": {
+     "name": "Fed",
+     "glyph": "Fed",
+     "color": "#1c3d6e"
+    },
+    "context": "Vorsicht",
+    "tag": "Wackelig",
+    "live": true,
+    "text": "Erholung auf *wackligen Beinen*",
+    "size": 60,
+    "sub": "Short-Eindeckungen · *Jobs-Daten* · *Fed*",
+    "pills": [
+     "noch keine bestätigte Wende"
+    ],
+    "pillsAt": 4.0
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 5.6,
+   "script": "1:00 · Also: Startet jetzt die Gold-Wende – oder war das nur ein Strohfeuer? Das ist keine Anlageberatung.",
+   "params": {
+    "title": "Wende oder *Strohfeuer*?",
+    "left": {
+     "label": "Wende",
+     "title": "Zentralbanken kaufen",
+     "result": "Ziel 3.860 $",
+     "good": true,
+     "at": 1.2
+    },
+    "right": {
+     "label": "Strohfeuer",
+     "title": "Fed erhöht Zinsen",
+     "result": "Short-Eindeckung",
+     "good": false,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.8,
+   "script": "1:05 · Kaufst du jetzt Gold – oder wartest du auf 3.500? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Gold *jetzt kaufen*?",
+    "options": [
+     "Ja, jetzt 🪙",
+     "Erst unter 3.500 $",
+     "Gar nicht"
+    ],
+    "note": "Keine Anlageberatung · Stand: 29.11.2026"
+   }
+  }
+ ]
+}
