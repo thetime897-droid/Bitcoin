@@ -1,0 +1,297 @@
+{
+ "name": "tesla-spacex-fusion-wsj",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trTakeover",
+   "duration": 7.6,
+   "script": "0:00 · Breaking: Tesla und SpaceX könnten fusionieren – zum größten Deal der Börsengeschichte. 3,4 Billionen Dollar. Und die Einigung könnte schon bis Jahresende stehen.",
+   "params": {
+    "tag": "BREAKING · MEGA-FUSION?",
+    "title": "Tesla + SpaceX = *eine Aktie*?",
+    "buyer": "SPACEX",
+    "target": "TSLA",
+    "buyerLabel": "~1,8 Bio. $",
+    "targetLabel": "~1,6 Bio. $",
+    "verb": "FUSION?",
+    "value": "3,4 Bio. $",
+    "valueSize": 150,
+    "pills": [
+     "reiner Aktientausch",
+     "Einigung bis Jahresende?"
+    ],
+    "stamp": "REKORD-DEAL",
+    "stampSize": 60,
+    "stampBottom": 330
+   }
+  },
+  {
+   "id": "02",
+   "type": "trList",
+   "duration": 7.2,
+   "script": "0:07 · Das berichtet das Wall Street Journal: Beide Firmen verhandeln über einen reinen Aktientausch. Kein Cent Bargeld – Tesla-Aktionäre würden SpaceX-Aktien bekommen.",
+   "params": {
+    "title": "Was *bekannt* ist",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Quelle: *Wall Street Journal*",
+      "sub": "Bericht vom 29. November",
+      "mark": "📰",
+      "markColor": "#2f6bff",
+      "at": 1.2
+     },
+     {
+      "text": "Reiner *Aktientausch*",
+      "sub": "kein Bargeld",
+      "mark": "⇄",
+      "markColor": "#2f6bff",
+      "at": 3.0
+     },
+     {
+      "text": "Tesla-Aktionäre → *SpaceX-Aktien*",
+      "sub": "laut Berichten",
+      "mark": "→",
+      "markColor": "#0d7d4d",
+      "at": 5.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trBars",
+   "duration": 6.8,
+   "script": "0:14 · SpaceX bringt rund 1,8 Billionen Dollar auf die Waage, Tesla rund 1,6 Billionen. Zusammen: Musks Imperium in einer einzigen Aktie.",
+   "params": {
+    "title": "Musks Imperium in *einer* Aktie",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "SpaceX",
+      "brand": "SPACEX",
+      "value": 1.8,
+      "label": "~1,8 Bio. $",
+      "at": 1.2,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Tesla",
+      "brand": "TSLA",
+      "value": 1.6,
+      "label": "~1,6 Bio. $",
+      "at": 2.4,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Zusammen",
+      "brand": {
+       "name": "Elon Musk",
+       "glyph": "EM",
+       "color": "#111317"
+      },
+      "value": 3.4,
+      "label": "~3,4 Bio. $",
+      "at": 3.8,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 3.6,
+    "note": "Börsenwerte laut Berichten · keine vereinbarte Deal-Bewertung"
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeadline",
+   "duration": 3.8,
+   "script": "0:21 · Aber jetzt kommt die Frage, um die gerade alle feilschen.",
+   "params": {
+    "brand": false,
+    "text": "Die *Milliarden-Frage*",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 8.2,
+   "script": "0:25 · Das Umtauschverhältnis. Investoren fordern für Tesla-Aktionäre einen Aufschlag von 20 Prozent oder mehr. Die Analysten von CLSA rechnen sogar mit vier SpaceX-Aktien pro Tesla-Aktie.",
+   "params": {
+    "title": "Das *Umtauschverhältnis*",
+    "accent": "#2f6bff",
+    "label": "CLSA-Szenario",
+    "logos": [
+     "TSLA",
+     "SPACEX"
+    ],
+    "value": "1 : 4",
+    "countUp": false,
+    "size": 190,
+    "at": 1.6,
+    "second": {
+     "value": "1 Tesla = 4 SpaceX-Aktien",
+     "size": 54,
+     "at": 3.6
+    },
+    "pills": [
+     "Investoren fordern ≥ 20 % Aufschlag"
+    ],
+    "pillsAt": 5.4
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMetric",
+   "duration": 6.2,
+   "script": "0:33 · In diesem Szenario sehen sie ein Kursziel von 520 Dollar für Tesla – rund 26 Prozent über dem aktuellen Kurs.",
+   "params": {
+    "title": "Kursziel laut *CLSA*",
+    "accent": "#0d7d4d",
+    "label": "Tesla im Fusions-Szenario",
+    "logos": [
+     {
+      "name": "CLSA",
+      "glyph": "CL",
+      "color": "#0b2545"
+     },
+     "TSLA"
+    ],
+    "value": "520 $",
+    "size": 180,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "≈ +26 % Potenzial",
+     "size": 58,
+     "at": 3.2
+    },
+    "pills": [
+     "Rekordhoch: 498,83 $"
+    ],
+    "pillsAt": 4.4
+   }
+  },
+  {
+   "id": "07",
+   "type": "trRule",
+   "duration": 6.4,
+   "script": "0:39 · Aber der Haken: Je mehr Tesla-Aktionäre bekommen, desto stärker werden die SpaceX-Aktionäre verwässert. Deshalb fiel die SpaceX-Aktie vorbörslich.",
+   "params": {
+    "title": "Der *Haken*",
+    "left": {
+     "label": "Tesla-Aktionäre",
+     "title": "wollen Aufschlag",
+     "result": "Aktie steigt",
+     "good": true,
+     "at": 1.4
+    },
+    "right": {
+     "label": "SpaceX-Aktionäre",
+     "title": "fürchten Verwässerung",
+     "result": "Aktie fällt vorbörslich",
+     "good": false,
+     "at": 3.4
+    }
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 8.6,
+   "script": "0:46 · Und Musk selbst? Er sitzt nicht mit am Tisch – wegen Interessenkonflikten verhandeln unabhängige Ausschüsse. Er hält rund ein Fünftel von Tesla, kontrolliert aber über 80 Prozent der Stimmen bei SpaceX.",
+   "params": {
+    "title": "Und *Musk*?",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Sitzt *nicht* am Verhandlungstisch",
+      "sub": "unabhängige Ausschüsse",
+      "mark": "🚫",
+      "markColor": "#e5392f",
+      "at": 1.4
+     },
+     {
+      "text": "Tesla: *~1/5* der Anteile",
+      "sub": "laut Berichten",
+      "mark": "🚗",
+      "markColor": "#2f6bff",
+      "at": 3.8
+     },
+     {
+      "text": "SpaceX: *80 %+* der Stimmen",
+      "sub": "laut WSJ",
+      "mark": "🚀",
+      "markColor": "#2f6bff",
+      "at": 6.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trWarn",
+   "duration": 7.4,
+   "script": "0:54 · Wichtig: Noch ist nichts unterschrieben. Mehr als die Hälfte der Tesla-Aktien muss zustimmen – und auch Behörden in der EU und in China könnten prüfen.",
+   "params": {
+    "brand": "TSLA",
+    "context": "Wichtig",
+    "tag": "Noch offen",
+    "live": true,
+    "text": "Noch *nichts* unterschrieben",
+    "size": 64,
+    "sub": "Zustimmung von *>50 %* der Tesla-Aktien · Prüfung in *EU* & *China*",
+    "pills": [
+     "nicht auf der HV am Do."
+    ],
+    "pillsAt": 4.2
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 5.0,
+   "script": "1:02 · Also: Mega-Chance oder Musk-Machtspiel? Das ist keine Anlageberatung.",
+   "params": {
+    "title": "Chance oder *Machtspiel*?",
+    "left": {
+     "label": "Chance",
+     "title": "Ziel 520 $",
+     "result": "Rekord-Fusion",
+     "good": true,
+     "at": 1.0
+    },
+    "right": {
+     "label": "Machtspiel",
+     "title": "Musk kontrolliert",
+     "result": "Verwässerung",
+     "good": false,
+     "at": 2.6
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.8,
+   "script": "1:07 · Würdest du lieber Tesla, SpaceX – oder die Fusion? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Tesla, SpaceX oder *die Fusion*?",
+    "options": [
+     "Tesla 🚗",
+     "SpaceX 🚀",
+     "Die Fusion 🤝"
+    ],
+    "note": "Keine Anlageberatung · Stand: 30.11.2026"
+   }
+  }
+ ]
+}
