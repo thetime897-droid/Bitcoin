@@ -28,7 +28,11 @@
     ],
     "stamp": "REKORD-DEAL",
     "stampSize": 60,
-    "stampBottom": 330
+    "stampBottom": 330,
+    "mergeName": "TESLA + SPACEX",
+    "mergeLabel": "~3,4 Bio. $",
+    "mergeSize": 38,
+    "mergeW": 420
    }
   },
   {

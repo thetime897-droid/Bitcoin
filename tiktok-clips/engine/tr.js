@@ -1266,8 +1266,9 @@
       const br = C.brand(b);
       const d = C.h('div', { style: { position: 'absolute', top: '10px', [left ? 'left' : 'right']: '0', width: '360px', height: '300px', borderRadius: '34px', background: '#fff', border: `6px solid ${br.color}`, boxShadow: '0 14px 30px rgba(0,0,0,.10)', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: '14px' } }, row);
       C.chip(b, 130, d);
-      C.h('div', { style: { fontSize: '44px', fontWeight: 900, color: INK, letterSpacing: '-1px' } }, d, br.name || '');
-      C.h('div', { style: { fontSize: '26px', fontWeight: 800, color: '#fff', background: br.color, padding: '6px 16px', borderRadius: '10px' } }, d, lab);
+      const nm = C.h('div', { style: { fontSize: '44px', fontWeight: 900, color: INK, letterSpacing: '-1px', whiteSpace: 'nowrap' } }, d, br.name || '');
+      const lb = C.h('div', { style: { fontSize: '26px', fontWeight: 800, color: '#fff', background: br.color, padding: '6px 16px', borderRadius: '10px' } }, d, lab);
+      d._nm = nm; d._lb = lb;
       return d;
     };
     const buyer = tile(p.buyer, true, p.buyerLabel || 'KÄUFER'), target = tile(p.target, false, p.targetLabel || 'ZIEL');
@@ -1296,6 +1297,7 @@
       arrow.style.opacity = t < eatAt + 0.2 ? C.k(t, arrowAt, 0.1) : Math.max(0, 1 - C.k(t, eatAt + 0.2, 0.25));
       arrow.style.transform = `translate(-50%,-50%) scale(${Math.max(0, ka)}) translateX(${Math.sin(t * 10) * 4 * (t > arrowAt && t < eatAt ? 1 : 0)}px)`;
       flash.style.opacity = Math.max(0, 0.85 - C.k(t, eatAt + 0.45, 0.35) * 0.85) * (t > eatAt + 0.45 ? 1 : 0);
+      if (p.mergeName) { const m = t > eatAt + 0.45; buyer._nm.textContent = m ? p.mergeName : (C.brand(p.buyer).name || ''); buyer._nm.style.fontSize = m ? (p.mergeSize || 36) + 'px' : '44px'; if (p.mergeLabel) buyer._lb.textContent = m ? p.mergeLabel : (p.buyerLabel || 'KÄUFER'); if (m) { buyer.style.width = (p.mergeW || 420) + 'px'; } }
       num.style.opacity = C.k(t, numAt, 0.1);
       num.textContent = C.count(p.value || '43,9 Mrd. $', C.k(t, numAt, 1.1, 'out'));
       num.style.transform = `scale(${1 + 0.05 * Math.max(0, Math.sin((t - numAt - 1.1) * 6)) * (t > numAt + 1.1 && t < numAt + 1.7 ? 1 : 0)})`;
