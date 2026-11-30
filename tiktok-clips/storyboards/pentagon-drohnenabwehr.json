@@ -1,0 +1,334 @@
+{
+ "name": "pentagon-drohnenabwehr",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDossier",
+   "duration": 7.6,
+   "script": "0:00 · Das Pentagon öffnet einen Milliarden-Topf – und zwei Rüstungsaktien könnten davon jetzt massiv profitieren. Welche das sind und warum, zeige ich dir gleich.",
+   "params": {
+    "tag": "PENTAGON-DEAL",
+    "brand": {
+     "name": "Pentagon",
+     "glyph": "DoD",
+     "color": "#1c3d6e"
+    },
+    "name": "Pentagon",
+    "title": "Der *Milliarden-Topf* fürs Militär",
+    "docTitle": "PENTAGON · AKTE JIATF-401",
+    "secret": "PENTAGON",
+    "rows": [
+     {
+      "l": "Programm: Drohnenabwehr",
+      "r": "✓"
+     },
+     {
+      "l": "Rahmen: bis zu 7 Mrd. $",
+      "r": "✓"
+     },
+     {
+      "l": "Käufer: USA + Verbündete",
+      "r": "✓"
+     },
+     {
+      "l": "Profiteur #1: ██████",
+      "r": "?",
+      "red": true
+     },
+     {
+      "l": "Profiteur #2: ██████",
+      "r": "?",
+      "red": true,
+      "hl": true
+     }
+    ],
+    "value": "7 Mrd. $",
+    "sub": "*2 Aktien* könnten profitieren",
+    "stamp": "GEHEIM?",
+    "stampBottom": 250,
+    "valueSize": 130
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.0,
+   "script": "0:07 · Worum geht's? Drohnen sind die Bedrohung Nummer eins auf modernen Schlachtfeldern. Billig, schnell, überall.",
+   "params": {
+    "brand": false,
+    "text": "Bedrohung Nr. 1:\n*Drohnen*",
+    "accent": "#e5392f",
+    "size": 90,
+    "pills": [
+     "billig",
+     "schnell",
+     "überall"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "03",
+   "type": "trRule",
+   "duration": 6.4,
+   "script": "0:12 · Und das US-Militär hat ein Problem: Neue Abwehrsysteme zu kaufen dauert oft Jahre. Die Drohnen entwickeln sich aber in Monaten weiter.",
+   "params": {
+    "title": "Das *Problem*",
+    "left": {
+     "label": "Drohnen",
+     "title": "neu in Monaten",
+     "result": "immer schneller",
+     "good": false,
+     "at": 1.6
+    },
+    "right": {
+     "label": "Beschaffung",
+     "title": "dauert Jahre",
+     "result": "viel zu langsam",
+     "good": false,
+     "at": 3.8
+    }
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.4,
+   "script": "0:19 · Deshalb hat das Pentagon eine eigene Einkaufsplattform gestartet – quasi ein Amazon für Drohnenabwehr. Bestellen statt jahrelang ausschreiben.",
+   "params": {
+    "title": "Die *Lösung*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Online-*Marktplatz* fürs Militär",
+      "sub": "gestartet im August 2026",
+      "mark": "🛒",
+      "markColor": "#2f6bff",
+      "at": 1.4
+     },
+     {
+      "text": "„*Amazon* für Drohnenabwehr“",
+      "sub": "vergleichen, bestellen, fertig",
+      "mark": "📦",
+      "markColor": "#2f6bff",
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 7.0,
+   "script": "0:25 · Dahinter steckt eine Taskforce namens JIATF-401. Sie hat Rahmenverträge über bis zu 7 Milliarden Dollar vergeben. Und jetzt dürfen sogar Verbündete dort einkaufen.",
+   "params": {
+    "title": "Taskforce *JIATF-401*",
+    "accent": "#0d7d4d",
+    "label": "Rahmenverträge (IDIQ) bis zu",
+    "logos": [
+     {
+      "name": "Pentagon",
+      "glyph": "DoD",
+      "color": "#1c3d6e"
+     }
+    ],
+    "value": "7 Mrd. $",
+    "size": 180,
+    "at": 1.6,
+    "countDur": 1.0,
+    "second": {
+     "value": "+ Verbündete dürfen mitkaufen",
+     "size": 54,
+     "at": 4.0
+    },
+    "pills": [
+     "10 Anbieter ausgewählt"
+    ],
+    "pillsAt": 5.4
+   }
+  },
+  {
+   "id": "06",
+   "type": "trBars",
+   "duration": 6.0,
+   "script": "0:32 · Der Markt für Drohnenabwehr soll laut Prognose bis 2031 von 2,5 auf über 8 Milliarden Dollar wachsen.",
+   "params": {
+    "title": "Markt *verdreifacht* sich",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Drohnenabwehr-Markt heute",
+      "value": 2.47,
+      "label": "~2,5 Mrd. $",
+      "at": 1.2,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Prognose 2031",
+      "value": 8.42,
+      "label": "~8,4 Mrd. $",
+      "at": 2.6,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 9,
+    "note": "laut Mordor Intelligence (via wallstreet-online)"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trWarn",
+   "duration": 5.0,
+   "script": "0:38 · Bevor ich die zwei Aktien verrate: Das ist keine Anlageberatung – nur eine Einordnung.",
+   "params": {
+    "brand": false,
+    "context": "Wichtig",
+    "tag": "Vorher",
+    "text": "*Keine* Anlageberatung",
+    "size": 72,
+    "sub": "nur eine *Einordnung* der Nachrichtenlage",
+    "pills": [
+     "Rüstung = hohes Risiko"
+    ],
+    "pillsAt": 2.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trDrain",
+   "duration": 7.0,
+   "script": "0:43 · Aktie Nummer eins: DroneShield aus Australien. Rahmenvertrag über bis zu 500 Millionen Dollar – und heute meldet sie neue Millionen-Bestellungen über die Pentagon-Plattform.",
+   "params": {
+    "intro": {
+     "tag": "AKTIE #1",
+     "text": "*DroneShield*",
+     "sub": "Australien · Drohnenabwehr",
+     "dur": 2.2,
+     "size": 104,
+     "green": true
+    },
+    "up": true,
+    "brand": {
+     "name": "DroneShield",
+     "glyph": "DS",
+     "color": "#0b2545"
+    },
+    "name": "DroneShield",
+    "tag": "PENTAGON",
+    "title": "Rahmenvertrag *bis zu*",
+    "titleSize": 58,
+    "value": "500 Mio. $",
+    "size": 170,
+    "at": 0.3,
+    "countDur": 1.0,
+    "bar": false,
+    "sub": "+ neue *Millionen-Bestellungen* über die Plattform",
+    "stamp": "PROFITEUR #1",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "09",
+   "type": "trDrain",
+   "duration": 7.0,
+   "script": "0:50 · Aktie Nummer zwei: Electro Optic Systems, kurz EOS. Die Australier bauen Laserwaffen gegen Drohnen – ein Auftrag aus der NATO brachte rund 71 Millionen Euro.",
+   "params": {
+    "intro": {
+     "tag": "AKTIE #2",
+     "text": "*EOS*",
+     "sub": "Electro Optic Systems · Laserwaffen",
+     "dur": 2.2,
+     "size": 120,
+     "green": true
+    },
+    "up": true,
+    "brand": {
+     "name": "EOS",
+     "glyph": "EOS",
+     "color": "#004b87"
+    },
+    "name": "Electro Optic Systems",
+    "tag": "LASER",
+    "title": "NATO-Auftrag *100-kW-Laser*",
+    "titleSize": 54,
+    "value": "71 Mio. €",
+    "size": 170,
+    "at": 0.3,
+    "countDur": 1.0,
+    "bar": false,
+    "sub": "Laser gegen Drohnen · *Lichtgeschwindigkeit*",
+    "stamp": "PROFITEUR #2",
+    "stampSize": 60,
+    "note": "⚡"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trWarn",
+   "duration": 7.6,
+   "script": "0:57 · Aber Vorsicht: DroneShield liegt rund 60 Prozent unter dem Rekordhoch, die meisten Analysten raten zum Verkauf. Und von den Milliarden ist erst ein Bruchteil wirklich ausgegeben.",
+   "params": {
+    "brand": {
+     "name": "DroneShield",
+     "glyph": "DS",
+     "color": "#0b2545"
+    },
+    "context": "Vorsicht",
+    "tag": "Risiken",
+    "live": true,
+    "text": "~60 % unter *Rekord*",
+    "size": 70,
+    "sub": "Analysten mehrheitlich *Verkaufen* · Budget erst zum *Bruchteil* ausgegeben",
+    "pills": [
+     "Rahmen ≠ Umsatz"
+    ],
+    "pillsAt": 4.4
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 5.6,
+   "script": "1:05 · Also: Milliarden-Chance oder Hype? Rahmenverträge sind noch kein Umsatz. Das ist keine Anlageberatung.",
+   "params": {
+    "title": "Chance oder *Hype*?",
+    "left": {
+     "label": "Chance",
+     "title": "Markt ×3 bis 2031",
+     "result": "Pentagon kauft schneller",
+     "good": true,
+     "at": 1.2
+    },
+    "right": {
+     "label": "Hype",
+     "title": "Rahmen ≠ Umsatz",
+     "result": "−60 % vom Rekord",
+     "good": false,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.6,
+   "script": "1:10 · Welche der beiden würdest du dir genauer anschauen? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Welche *Drohnenabwehr-Aktie*?",
+    "options": [
+     "DroneShield",
+     "EOS (Laser)",
+     "Keine von beiden"
+    ],
+    "note": "Keine Anlageberatung · Stand: 30.11.2026"
+   }
+  }
+ ]
+}
