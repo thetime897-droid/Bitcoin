@@ -1,0 +1,319 @@
+{
+ "name": "jahresendrallye-3-aktien",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trMystery",
+   "duration": 7.4,
+   "script": "0:00 · Diese drei Aktien werden jetzt extrem wichtig für die Jahresendrallye. Alle drei legen in den nächsten 48 Stunden ihre Zahlen vor – und eine davon ist richtig heikel.",
+   "params": {
+    "tag": "JAHRESENDRALLYE",
+    "right": "diese Woche",
+    "title": "Diese *3 Aktien* entscheiden jetzt alles",
+    "items": [
+     {
+      "brand": "MRVL",
+      "label": "Zahlen: <b>Di</b>",
+      "hint": "CHIPS"
+     },
+     {
+      "brand": "SNOW",
+      "label": "Zahlen: <b>Mi</b>",
+      "hint": "DATEN"
+     },
+     {
+      "brand": "CRM",
+      "label": "Zahlen: <b>Mi</b>",
+      "hint": "SOFTWARE"
+     }
+    ],
+    "popAt": 0.6,
+    "popStep": 0.4,
+    "sub": "Zahlen in den nächsten *48 Stunden*",
+    "subAt": 2.6,
+    "stamp": "WER IST ES?",
+    "stampAt": 3.8
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.4,
+   "script": "0:07 · Und das Timing ist brisant: Der KI-Trade wackelt – und genau diese drei Berichte sollen ihn jetzt retten.",
+   "params": {
+    "text": "Rettung für den *KI‑Trade*?",
+    "accent": "#e5392f",
+    "size": 84,
+    "pills": [
+     "3 Berichte",
+     "1 Woche",
+     "Jahresendrallye"
+    ],
+    "pillsAt": 1.8
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMystery",
+   "duration": 6.4,
+   "script": "0:12 · Aktie Nummer eins: Marvell. Der Chipspezialist baut maßgeschneiderte KI-Chips für die großen Cloud-Konzerne. Zahlen am Dienstagabend.",
+   "params": {
+    "tag": "AKTIE 1",
+    "right": "Dienstag",
+    "title": "Nummer 1: *Marvell*",
+    "accent": "#c8102e",
+    "items": [
+     {
+      "brand": "MRVL",
+      "label": "Zahlen: <b>Di</b>",
+      "hint": "CHIPS",
+      "revealAt": 0.9
+     },
+     {
+      "brand": "SNOW",
+      "label": "Zahlen: <b>Mi</b>",
+      "hint": "DATEN"
+     },
+     {
+      "brand": "CRM",
+      "label": "Zahlen: <b>Mi</b>",
+      "hint": "SOFTWARE"
+     }
+    ],
+    "popAt": 0.1,
+    "popStep": 0.12,
+    "sub": "Maßgeschneiderte *KI-Chips*",
+    "subAt": 2.4
+   }
+  },
+  {
+   "id": "04",
+   "type": "trMetric",
+   "duration": 6.6,
+   "script": "0:19 · Erwartet werden rund 3,15 Milliarden Dollar Umsatz – über 50 Prozent mehr als vor einem Jahr. Die Messlatte liegt also hoch.",
+   "params": {
+    "brand": "MRVL",
+    "title": "Marvell: *Umsatz-Erwartung*",
+    "accent": "#0d7d4d",
+    "label": "Quartalsumsatz (Konsens)",
+    "value": "3,15 Mrd. $",
+    "size": 150,
+    "at": 1.0,
+    "countDur": 1.0,
+    "second": {
+     "value": "rund +50 % zum Vorjahr",
+     "size": 56,
+     "at": 3.0
+    }
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMystery",
+   "duration": 6.8,
+   "script": "0:25 · Nummer zwei: Snowflake. Die Daten-Cloud soll um 36 Prozent auf 1,65 Milliarden Dollar wachsen. Zahlen am Mittwoch.",
+   "params": {
+    "tag": "AKTIE 2",
+    "right": "Mittwoch",
+    "title": "Nummer 2: *Snowflake*",
+    "accent": "#29b5e8",
+    "items": [
+     {
+      "brand": "MRVL",
+      "label": "Zahlen: <b>Di</b>",
+      "hint": "CHIPS",
+      "revealed": true
+     },
+     {
+      "brand": "SNOW",
+      "label": "Zahlen: <b>Mi</b>",
+      "hint": "DATEN",
+      "revealAt": 0.9
+     },
+     {
+      "brand": "CRM",
+      "label": "Zahlen: <b>Mi</b>",
+      "hint": "SOFTWARE"
+     }
+    ],
+    "popAt": 0.1,
+    "popStep": 0.12,
+    "sub": "*+36 %* Umsatz erwartet",
+    "subAccent": "#0d7d4d",
+    "subAt": 2.6
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMystery",
+   "duration": 7.0,
+   "script": "0:32 · Und Nummer drei ist die heikelste: Salesforce. Die Aktie liegt rund 16 Prozent unter dem Vorjahr – die Erwartungen sind gedämpft.",
+   "params": {
+    "tag": "AKTIE 3",
+    "right": "Mittwoch",
+    "title": "Nummer 3: *Salesforce*",
+    "accent": "#00a1e0",
+    "items": [
+     {
+      "brand": "MRVL",
+      "label": "Zahlen: <b>Di</b>",
+      "hint": "CHIPS",
+      "revealed": true
+     },
+     {
+      "brand": "SNOW",
+      "label": "Zahlen: <b>Mi</b>",
+      "hint": "DATEN",
+      "revealed": true
+     },
+     {
+      "brand": "CRM",
+      "label": "Zahlen: <b>Mi</b>",
+      "hint": "SOFTWARE",
+      "revealAt": 1.2
+     }
+    ],
+    "popAt": 0.1,
+    "popStep": 0.12,
+    "sub": "Aktie rund *−16 %* zum Vorjahr",
+    "subAccent": "#e5392f",
+    "subAt": 3.2
+   }
+  },
+  {
+   "id": "07",
+   "type": "trBars",
+   "duration": 7.6,
+   "script": "0:39 · Und jetzt wird's spannend: Der Optionsmarkt rechnet bei Snowflake mit fast 15 Prozent Kursbewegung, bei Salesforce mit über 10 – deutlich mehr als üblich.",
+   "params": {
+    "title": "Erwartete *Kursbewegung*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Salesforce · sonst im Schnitt",
+      "brand": "CRM",
+      "value": 6.8,
+      "label": "±6,8 %",
+      "at": 1.2,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Salesforce · jetzt eingepreist",
+      "brand": "CRM",
+      "value": 10.5,
+      "label": "±10,5 %",
+      "at": 2.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Snowflake · jetzt eingepreist",
+      "brand": "SNOW",
+      "value": 14.6,
+      "label": "±14,6 %",
+      "at": 4.0,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 16,
+    "note": "Options-implizierte Bewegung nach Zahlen · in beide Richtungen"
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.8,
+   "script": "0:47 · Worauf es ankommt: Bei Marvell die KI-Chip-Aufträge, bei Snowflake das Wachstum – und bei Salesforce die KI-Agenten von Agentforce.",
+   "params": {
+    "title": "Darauf *kommt's an*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Marvell: *KI-Chip-Aufträge*",
+      "sub": "Custom Chips für Cloud-Riesen",
+      "mark": "1",
+      "markColor": "#c8102e",
+      "at": 1.0
+     },
+     {
+      "text": "Snowflake: *Wachstumstempo*",
+      "sub": "Produktumsatz & Ausblick",
+      "mark": "2",
+      "markColor": "#29b5e8",
+      "at": 2.6
+     },
+     {
+      "text": "Salesforce: *Agentforce*",
+      "sub": "KI-Agenten als Wachstumstreiber",
+      "mark": "3",
+      "markColor": "#00a1e0",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trRule",
+   "duration": 7.0,
+   "script": "0:54 · Liefern alle drei, bekommt der KI-Trade neuen Schwung – Rückenwind für die Jahresendrallye. Enttäuschen sie, droht Gegenwind im Dezember.",
+   "params": {
+    "title": "Zwei *Szenarien*",
+    "left": {
+     "label": "Zahlen stark",
+     "title": "KI-Trade zieht an",
+     "result": "Rückenwind für die Rallye",
+     "good": true,
+     "at": 1.2
+    },
+    "right": {
+     "label": "Zahlen schwach",
+     "title": "KI-Trade kippt",
+     "result": "Gegenwind im Dezember",
+     "good": false,
+     "at": 3.4
+    }
+   }
+  },
+  {
+   "id": "10",
+   "type": "trWarn",
+   "duration": 5.6,
+   "script": "1:01 · Wichtig: Das ist keine Anlageberatung. Rund um Zahlen kann es in beide Richtungen heftig krachen – also nichts überstürzen.",
+   "params": {
+    "context": "Wichtig",
+    "tag": "Risiko",
+    "text": "Keine *Anlageberatung*",
+    "size": 66,
+    "sub": "Rund um Zahlen: heftige Ausschläge in *beide Richtungen*",
+    "pills": [
+     "selbst prüfen!"
+    ],
+    "pillsAt": 2.8
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.6,
+   "script": "1:06 · Welche der drei überrascht positiv? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Wer *überrascht* positiv?",
+    "options": [
+     "Marvell",
+     "Snowflake",
+     "Salesforce"
+    ],
+    "note": "Keine Anlageberatung · Konsensschätzungen · Stand: 1.12.2026"
+   }
+  }
+ ]
+}

@@ -174,6 +174,8 @@
     ATT: { name: 'AT&T', color: '#009fdb', glyph: 'AT&T' },
     TMUS: { name: 'T-MOBILE', color: '#e20074', glyph: 'T' },
     DTE: { name: 'TELEKOM', color: '#e20074', glyph: 'T' },
+    CRM: { name: 'SALESFORCE', color: '#00a1e0', glyph: 'SF', logo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2300a1e0'/><path d='M27 70 a14 14 0 0 1 -2 -28 a17 17 0 0 1 28 -12 a14 14 0 0 1 22 6 a13 13 0 0 1 2 34 Z' fill='white'/></svg>" },
+    SNOW: { name: 'SNOWFLAKE', color: '#29b5e8', glyph: '❄', logo: "data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%2329b5e8'/><g stroke='white' stroke-width='8' stroke-linecap='round' fill='none'><path d='M50 18 V82 M22 34 L78 66 M22 66 L78 34'/><path d='M42 22 L50 30 L58 22 M42 78 L50 70 L58 78'/></g></svg>" },
     MRVL: { name: 'MARVELL', color: '#c8102e', glyph: 'M' },
     MU: { name: 'MICRON', color: '#1d58a8', glyph: 'MU' },
     SHOP: { name: 'SHOPIFY', color: '#5e8e3e', glyph: 'S' },
