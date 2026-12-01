@@ -135,7 +135,7 @@
      {
       "text": "Freund eröffnet *Konto*",
       "sub": "über deinen Link",
-      "mark": "👤",
+      "mark": "2",
       "markColor": "#2f6bff",
       "at": 3.2
      }
@@ -175,11 +175,18 @@
      0,
      0
     ],
-    "speed": 340000,
     "from": "Konto eröffnet",
     "to": "Frist vorbei",
     "question": "Zu spät = *kein Bonus*",
-    "questionAt": 2.6
+    "questionAt": 3.4,
+    "fastTo": 0,
+    "fastAt": 0.7,
+    "fastDur": 2.6,
+    "stamp": "ABGELAUFEN",
+    "stampRow": true,
+    "stampHalf": 200,
+    "stampAt": 3.4,
+    "stampSize": 60
    }
   },
   {
@@ -245,7 +252,7 @@
     "right": {
      "label": "Schon Kunde",
      "title": "Freund einladen",
-     "result": "3 Investments · 100 € · 21 Tage",
+     "result": "Frist: 21 Tage",
      "good": true,
      "at": 2.8
     }

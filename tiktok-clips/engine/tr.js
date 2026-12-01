@@ -1346,23 +1346,34 @@
     const total0 = ((start[0] * 24 + start[1]) * 60 + start[2]) * 60 + start[3];
     const qAt = p.questionAt ?? 2.4, stampAt = p.stampAt ?? 3.6;
     ctx.cue('whoosh', 0, 0.8); ctx.cue('alert', 0.2, 0.45);
-    for (let s = 1; s < (p.dur || 6); s += 1 / speed) ctx.cue('tick', s, 0.55);
+    const fastTo = p.fastTo, fAt = p.fastAt ?? 0.6, fDur = p.fastDur ?? 3;
+    if (fastTo != null) { for (let s = fAt; s < fAt + fDur; s += 0.14) ctx.cue('tick', s, 0.4); ctx.cue('alert', fAt + fDur, 0.5); }
+    else for (let s = 1; s < (p.dur || 6); s += 1 / speed) ctx.cue('tick', s, 0.55);
     if (q) { ctx.cue('whoosh', qAt - 0.1, 0.4); ctx.cue('pop', qAt, 0.5); }
     ctx.cue('stamp', stampAt, 0.95); ctx.cue('downer', stampAt + 0.1, 0.35);
     const pad = (v) => String(Math.max(0, Math.floor(v))).padStart(2, '0');
     return (t) => {
       T.enter(card, t);
       const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
-      const left = total0 - Math.floor(Math.max(0, t - 0.3) * speed);
+      const left = fastTo != null ? Math.round(total0 - (total0 - fastTo) * C.k(t, fAt, fDur, 'inOut')) : total0 - Math.floor(Math.max(0, t - 0.3) * speed);
+      const over = fastTo != null && t >= fAt + fDur;
       const v = [Math.floor(left / 86400), Math.floor(left / 3600) % 24, Math.floor(left / 60) % 60, left % 60];
       tiles.forEach((o, i) => {
         o.n.textContent = pad(v[i]);
         o.d.style.transform = `scale(${Math.max(0, C.k(t, 0.25 + i * 0.1, 0.4, 'back'))})`;
       });
-      const fr = (t * speed) % 1, beat = fr < 0.15 ? 1 - fr / 0.15 : 0;
-      tiles[3].d.style.background = beat > 0 && t > 0.6 ? RD : INK;
-      tiles[3].n.style.transform = `scale(${1 + 0.08 * beat})`;
-      fill.style.width = `${100 - 22 * C.k(t, 0.4, 5, 'out')}%`;
+      const fr = (t * (fastTo != null ? 7 : speed)) % 1, beat = fr < 0.15 ? 1 - fr / 0.15 : 0;
+      if (fastTo != null) {
+        const blink = over && Math.floor(t * 4) % 2 === 0;
+        tiles.forEach((o) => { o.d.style.background = over ? (blink ? RD : INK) : INK; });
+        if (!over) { tiles[3].d.style.background = beat > 0 && t > fAt ? RD : INK; }
+        tiles[0].n.style.transform = `scale(${over ? 1 : 1 + 0.06 * beat})`;
+        fill.style.width = `${100 * (left / total0)}%`;
+      } else {
+        tiles[3].d.style.background = beat > 0 && t > 0.6 ? RD : INK;
+        tiles[3].n.style.transform = `scale(${1 + 0.08 * beat})`;
+        fill.style.width = `${100 - 22 * C.k(t, 0.4, 5, 'out')}%`;
+      }
       if (q) { q.style.opacity = C.k(t, qAt, 0.15); q.style.transform = `translateY(${(1 - C.k(t, qAt, 0.35, 'out')) * 30}px)`; }
       const kS = C.k(t, stampAt, 0.35, 'back');
       stamp.style.opacity = C.k(t, stampAt, 0.1);
@@ -1492,7 +1503,7 @@
     });
     const front = C.h('div', { style: { position: 'absolute', left: '60px', right: '60px', bottom: '24px', height: '230px', borderRadius: '18px', background: '#e8b84f', boxShadow: '0 -6px 16px rgba(0,0,0,.10)', transformOrigin: '50% 100%' } }, stage);
     const conf = C.h('div', { style: { position: 'absolute', left: '50%', top: '50%', transform: 'translate(-50%,-50%) rotate(-8deg)', padding: '8px 22px', border: `6px solid ${RD}`, borderRadius: '12px', color: RD, fontSize: '46px', fontWeight: 900, letterSpacing: '3px', whiteSpace: 'nowrap' } }, front, p.secret || 'VERTRAULICH');
-    const num = C.h('div', { style: { fontSize: (p.valueSize || 140) + 'px', fontWeight: 900, color: RD, letterSpacing: '-4px', lineHeight: 1.05, marginTop: '16px', whiteSpace: 'nowrap', opacity: 0 } }, card, '');
+    const num = C.h('div', { style: { fontSize: (p.valueSize || 140) + 'px', fontWeight: 900, color: p.valueColor ? C.color(p.valueColor) : RD, letterSpacing: '-4px', lineHeight: 1.05, marginTop: '16px', whiteSpace: 'nowrap', opacity: 0 } }, card, '');
     if (p.sub) { const s = C.h('div', { style: { fontSize: '34px', fontWeight: 800, color: '#4b5058', marginTop: '4px' } }, card); s.innerHTML = T.rich(p.sub, RD); }
     const stamp = stampEl(card, p.stamp || 'LEAK', RD, 0, 0, p.stampSize || 66);
     stamp.style.right = '44px'; stamp.style.left = 'auto'; stamp.style.bottom = (p.stampBottom ?? 60) + 'px'; stamp.style.top = 'auto';
