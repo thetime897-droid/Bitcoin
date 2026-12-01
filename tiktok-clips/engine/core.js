@@ -163,6 +163,7 @@
     GS: { name: 'GOLDMAN SACHS', color: '#5b8ccf', glyph: 'GS' },
     IDX: { name: 'IDX COMPOSITE', color: '#c8102e', glyph: 'IDX' },
     RHM: { name: 'RHEINMETALL', color: '#00447c', glyph: 'R' },
+    TR: { name: 'TRADE REPUBLIC', color: '#111317', glyph: 'TR', logo: "data:image/svg+xml;utf8,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%23111317'/%3E%3Cpath transform='translate(4 7) scale(0.8)' d='M2 7 C10 1 18 13 27 7 C31 4 35 4 38 6 L38 25 C35 23 31 23 27 26 C18 32 10 20 2 26 Z' fill='%23fff'/%3E%3C/svg%3E" },
     CRWD: { name: 'CROWDSTRIKE', color: '#e01f26', glyph: 'CS' },
     ZS: { name: 'ZSCALER', color: '#2160e0', glyph: 'Z' },
     PANW: { name: 'PALO ALTO', color: '#fa582d', glyph: 'PA' },

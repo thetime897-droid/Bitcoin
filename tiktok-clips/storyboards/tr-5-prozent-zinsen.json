@@ -1,0 +1,286 @@
+{
+ "name": "tr-5-prozent-zinsen",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trLaunch",
+   "duration": 7.6,
+   "script": "0:00 · Trade Republic zahlt ab sofort 5 Prozent Zinsen – auf dein ganz normales Guthaben. Rund zehnmal so viel wie im Schnitt bei Sparkassen. So kommst du dran.",
+   "params": {
+    "title": "Ab sofort *5 % Zinsen*",
+    "pills": [
+     "aufs Guthaben",
+     "bis 20.000 €",
+     "bis 1.2.2027"
+    ],
+    "onAt": 1.5,
+    "stamp": "SO GEHT'S",
+    "tag": "NEUE AKTION"
+   }
+  },
+  {
+   "id": "02",
+   "type": "trBars",
+   "duration": 6.8,
+   "script": "0:07 · Zum Vergleich: Täglich verfügbares Geld bringt im Schnitt nur rund 0,5 Prozent. Trade Republic zahlt sonst 2,5 – jetzt das Doppelte.",
+   "params": {
+    "title": "Zehnmal *mehr* Zinsen",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Banken & Sparkassen (Schnitt)",
+      "brand": {
+       "name": "Sparkassen-Schnitt",
+       "glyph": "S",
+       "color": "#ff0000"
+      },
+      "value": 0.5,
+      "label": "~0,5 %",
+      "at": 1.2,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Trade Republic (regulär)",
+      "brand": "TR",
+      "value": 2.5,
+      "label": "2,5 %",
+      "at": 2.6,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Trade Republic (Aktion)",
+      "brand": "TR",
+      "value": 5,
+      "label": "5,0 %",
+      "at": 4.0,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 5.5,
+    "note": "Zinsen p. a. auf täglich verfügbares Guthaben"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trHeadline",
+   "duration": 4.4,
+   "script": "0:14 · Aber: Es gibt zwei Wege – und nicht jeder bekommt die 5 Prozent automatisch.",
+   "params": {
+    "text": "*2 Wege* zu 5 %",
+    "accent": "#0d7d4d",
+    "size": 96,
+    "pills": [
+     "nicht automatisch!"
+    ],
+    "pillsAt": 1.8
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 7.0,
+   "script": "0:18 · Weg eins: Du bist Neukunde. Dann gibt's 5 Prozent bis zum 1. Februar 2027 – du musst sie aber in der App aktivieren.",
+   "params": {
+    "context": "Weg 1",
+    "title": "Du bist *Neukunde*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*5 %* bis 1. Februar 2027",
+      "sub": "auf bis zu 20.000 €",
+      "mark": "1",
+      "markColor": "#0d7d4d",
+      "at": 1.4
+     },
+     {
+      "text": "In der App *aktivieren*",
+      "sub": "sonst gibt's den Normalzins",
+      "mark": "!",
+      "markColor": "#e5392f",
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trList",
+   "duration": 7.0,
+   "script": "0:25 · Weg zwei: Du bist schon Kunde. Dann musst du Freunde einladen. Für jede erfolgreiche Empfehlung gibt's zwei Monate lang 5 Prozent.",
+   "params": {
+    "context": "Weg 2",
+    "title": "Du bist schon *Kunde*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*Freunde einladen*",
+      "sub": "über deinen Empfehlungs-Link",
+      "mark": "👥",
+      "markColor": "#2f6bff",
+      "at": 1.4
+     },
+     {
+      "text": "Pro Freund: *2 Monate 5 %*",
+      "sub": "bei erfolgreicher Empfehlung",
+      "mark": "2",
+      "markColor": "#0d7d4d",
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMetric",
+   "duration": 5.6,
+   "script": "0:32 · Und das lässt sich stapeln: Bis zu vier Freunde – also bis zu acht Monate 5 Prozent.",
+   "params": {
+    "title": "Bis zu *8 Monate* stapeln",
+    "accent": "#0d7d4d",
+    "label": "4 Freunde × 2 Monate",
+    "value": "8 Monate",
+    "size": 170,
+    "at": 1.2,
+    "countDur": 0.8,
+    "second": {
+     "value": "5 % auf bis zu 20.000 €",
+     "size": 56,
+     "at": 3.0
+    }
+   }
+  },
+  {
+   "id": "07",
+   "type": "trWarn",
+   "duration": 6.6,
+   "script": "0:38 · Wichtig: Dein Freund muss sich über deinen Link anmelden. Was genau als erfolgreich zählt, steht in den Aktionsbedingungen in der App.",
+   "params": {
+    "context": "Wichtig",
+    "tag": "Bedingungen",
+    "text": "Freund *über deinen Link*",
+    "size": 64,
+    "sub": "Was als *erfolgreich* zählt: Aktionsbedingungen in der App",
+    "pills": [
+     "vorher lesen!"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:45 · Die Haken: 5 Prozent gibt's nur bis 20.000 Euro, darüber die normalen 2,5. Und auf die Zinsen zahlst du Abgeltungssteuer.",
+   "params": {
+    "title": "Die *Haken*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Nur bis *20.000 €*",
+      "sub": "darüber 2,5 %",
+      "value": "!",
+      "ok": false,
+      "at": 1.2
+     },
+     {
+      "text": "*Abgeltungssteuer* auf Zinsen",
+      "sub": "wird automatisch abgezogen",
+      "value": "%",
+      "ok": false,
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trBars",
+   "duration": 7.4,
+   "script": "0:51 · Rechenbeispiel: 20.000 Euro bringen in zwei Monaten rund 167 Euro Zinsen vor Steuern. Bei durchschnittlich 0,5 Prozent wären es nur rund 17 Euro.",
+   "params": {
+    "title": "Rechenbeispiel: *20.000 €*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "0,5 % (Schnitt) · 2 Monate",
+      "brand": {
+       "name": "Sparkassen-Schnitt",
+       "glyph": "S",
+       "color": "#ff0000"
+      },
+      "value": 17,
+      "label": "~17 €",
+      "at": 1.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "2,5 % (TR regulär) · 2 Monate",
+      "brand": "TR",
+      "value": 83,
+      "label": "~83 €",
+      "at": 3.0,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "5 % (TR Aktion) · 2 Monate",
+      "brand": "TR",
+      "value": 167,
+      "label": "~167 €",
+      "at": 4.4,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 180,
+    "note": "vor Steuern · vereinfacht gerechnet"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 6.4,
+   "script": "0:59 · Also: Für geparktes Geld ist das ein richtig starkes Angebot. Langfristig ersetzt es aber keine Geldanlage. Das ist keine Anlageberatung.",
+   "params": {
+    "title": "Lohnt sich *das*?",
+    "left": {
+     "label": "Stark für",
+     "title": "geparktes Geld",
+     "result": "10× Sparkassen-Schnitt",
+     "good": true,
+     "at": 1.2
+    },
+    "right": {
+     "label": "Ersetzt nicht",
+     "title": "Langfrist-Anlage",
+     "result": "befristet bis 2027",
+     "good": false,
+     "at": 3.0
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.8,
+   "script": "1:05 · Nutzt du die 5 Prozent – und wen lädst du ein? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Nutzt du die *5 %*?",
+    "options": [
+     "Ja, als Neukunde",
+     "Ja, Freunde einladen",
+     "Nein, kein Interesse"
+    ],
+    "note": "Keine Anlageberatung · Bedingungen in der App prüfen · Stand: 1.12.2026"
+   }
+  }
+ ]
+}
