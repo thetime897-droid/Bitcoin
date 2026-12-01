@@ -1,0 +1,270 @@
+{
+ "name": "tr-5-prozent-bedingungen",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trLaunch",
+   "duration": 6.4,
+   "script": "0:00 · 5 Prozent Zinsen bei Trade Republic – aber nur, wenn du diese Bedingungen erfüllst. Das musst du jetzt wissen.",
+   "params": {
+    "tag": "AKTIONSBEDINGUNGEN",
+    "title": "*5 % Zinsen* – aber nur so",
+    "pills": [
+     "2 Wege",
+     "3 Schritte",
+     "21 Tage Frist"
+    ],
+    "onAt": 1.4,
+    "stamp": "DAS MUSST DU WISSEN",
+    "stampSize": 54
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 4.6,
+   "script": "0:06 · Es gibt genau zwei Wege an die 5 Prozent. Und am zweiten scheitern viele.",
+   "params": {
+    "text": "*2 Wege* zu 5 %",
+    "accent": "#0d7d4d",
+    "size": 100,
+    "pills": [
+     "Weg 2 hat Haken!"
+    ],
+    "pillsAt": 2.0
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 7.2,
+   "script": "0:11 · Weg eins: Du eröffnest neu ein Konto. Dann gibt's 5 Prozent bis zum 1. Februar 2027 auf bis zu 20.000 Euro – aber nur, wenn du sie in der App aktivierst.",
+   "params": {
+    "context": "Weg 1",
+    "title": "Du bist *Neukunde*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*5 %* bis 1. Februar 2027",
+      "sub": "auf bis zu 20.000 €",
+      "mark": "1",
+      "markColor": "#0d7d4d",
+      "at": 1.4
+     },
+     {
+      "text": "In der App *aktivieren*",
+      "sub": "sonst gibt's den Normalzins",
+      "mark": "!",
+      "markColor": "#e5392f",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trDossier",
+   "duration": 6.4,
+   "script": "0:18 · Weg zwei ist für alle, die schon Kunde sind: Freunde einladen. Und genau dafür stehen jetzt die Aktionsbedingungen in der App.",
+   "params": {
+    "tag": "IN DER APP",
+    "brand": "TR",
+    "name": "Trade Republic",
+    "title": "Die *Aktionsbedingungen*",
+    "docTitle": "FREUNDE EINLADEN · 5 % ZINSEN",
+    "secret": "BEDINGUNGEN",
+    "stageH": 500,
+    "rows": [
+     {
+      "l": "① Link teilen",
+      "r": "Konto eröffnen"
+     },
+     {
+      "l": "② 3 Investments",
+      "r": "+ 100 € einzahlen"
+     },
+     {
+      "l": "Frist",
+      "r": "21 Tage",
+      "red": true,
+      "hl": true
+     },
+     {
+      "l": "③ Bonus",
+      "r": "2 Monate 5 %"
+     },
+     {
+      "l": "Maximal",
+      "r": "4 Freunde"
+     }
+    ],
+    "value": "3 Schritte",
+    "valueSize": 110,
+    "valueColor": "#0d7d4d",
+    "stamp": "LESEN!",
+    "stampSize": 60,
+    "stampBottom": 40,
+    "openAt": 0.9,
+    "rowAt": 1.6,
+    "rowStep": 0.45
+   }
+  },
+  {
+   "id": "05",
+   "type": "trList",
+   "duration": 5.6,
+   "script": "0:24 · Schritt eins: Du teilst deinen Einladungslink. Dein Freund eröffnet darüber ein Konto bei Trade Republic.",
+   "params": {
+    "context": "Schritt 1",
+    "title": "*Link* teilen",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Einladungslink *teilen*",
+      "sub": "in der App unter „Freunde einladen“",
+      "mark": "1",
+      "markColor": "#0d7d4d",
+      "at": 1.2
+     },
+     {
+      "text": "Freund eröffnet *Konto*",
+      "sub": "über deinen Link",
+      "mark": "👤",
+      "markColor": "#2f6bff",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trWarn",
+   "duration": 7.0,
+   "script": "0:30 · Schritt zwei – und das ist der Knackpunkt: Dein Freund muss drei Investments machen und 100 Euro einzahlen. Innerhalb von 21 Tagen.",
+   "params": {
+    "context": "Schritt 2",
+    "tag": "Knackpunkt",
+    "text": "*3 Investments* + *100 €*",
+    "size": 66,
+    "sub": "Dein Freund muss beides schaffen – innerhalb von 21 Tagen",
+    "pills": [
+     "sonst kein Bonus!"
+    ],
+    "pillsAt": 4.4
+   }
+  },
+  {
+   "id": "07",
+   "type": "trCountdown",
+   "duration": 5.0,
+   "script": "0:37 · Läuft die Frist ab, bevor er das geschafft hat, gibt's für dich keinen Bonus.",
+   "params": {
+    "tag": "FRIST LÄUFT",
+    "brand": "TR",
+    "name": "Trade Republic",
+    "title": "Nur *21 Tage* Zeit",
+    "start": [
+     21,
+     0,
+     0,
+     0
+    ],
+    "speed": 340000,
+    "from": "Konto eröffnet",
+    "to": "Frist vorbei",
+    "question": "Zu spät = *kein Bonus*",
+    "questionAt": 2.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMetric",
+   "duration": 6.6,
+   "script": "0:42 · Schritt drei: Dann bekommst du zwei Monate lang 5 Prozent. Pro Freund – bis zu vier Freunde. Also bis zu acht Monate.",
+   "params": {
+    "title": "Schritt 3: *Bonus*",
+    "accent": "#0d7d4d",
+    "label": "pro Freund: 2 Monate 5 %",
+    "value": "8 Monate",
+    "size": 170,
+    "at": 1.6,
+    "countDur": 0.8,
+    "second": {
+     "value": "bei 4 Freunden · max.",
+     "size": 56,
+     "at": 3.6
+    }
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.8,
+   "script": "0:48 · Und dein Freund geht nicht leer aus: Er bekommt zusätzlich einen Onboarding-Bonus. Aber Achtung: 5 Prozent gibt's nur bis 20.000 Euro.",
+   "params": {
+    "title": "Gut zu *wissen*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Freund bekommt *Onboarding-Bonus*",
+      "sub": "laut App zusätzlich",
+      "value": "+",
+      "ok": true,
+      "at": 1.2
+     },
+     {
+      "text": "5 % nur bis *20.000 €*",
+      "sub": "darüber 2,5 % · Zinsen steuerpflichtig",
+      "value": "!",
+      "ok": false,
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 7.0,
+   "script": "0:55 · Kurz gesagt: Neukunde? Aktivieren. Schon Kunde? Freund einladen – drei Investments, 100 Euro, 21 Tage. Das ist keine Anlageberatung, Bedingungen bitte selbst prüfen.",
+   "params": {
+    "title": "Kurz *gesagt*",
+    "left": {
+     "label": "Neukunde",
+     "title": "in der App aktivieren",
+     "result": "5 % bis 1.2.2027",
+     "good": true,
+     "at": 1.0
+    },
+    "right": {
+     "label": "Schon Kunde",
+     "title": "Freund einladen",
+     "result": "3 Investments · 100 € · 21 Tage",
+     "good": true,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.8,
+   "script": "1:02 · Welchen Weg nimmst du? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Welchen *Weg* nimmst du?",
+    "options": [
+     "Weg 1: Neukunde",
+     "Weg 2: Freunde einladen",
+     "Gar keinen"
+    ],
+    "note": "Keine Anlageberatung · Bedingungen in der App prüfen · Stand: 1.12.2026"
+   }
+  }
+ ]
+}
