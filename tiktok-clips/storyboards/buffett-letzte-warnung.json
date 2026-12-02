@@ -1,0 +1,222 @@
+{
+ "name": "buffett-letzte-warnung",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trLetter",
+   "duration": 7.6,
+   "script": "0:00 · Warren Buffett ist tot. Die Börsenlegende ist mit 96 Jahren gestorben – und hinterlässt allen Anlegern eine letzte, unbequeme Warnung.",
+   "params": {
+    "tag": "EILMELDUNG",
+    "brand": "BRK",
+    "brandName": "Berkshire",
+    "name": "Warren Buffett",
+    "years": "1930 – 2026 · 96 Jahre",
+    "letterHead": "AN ALLE ANLEGER",
+    "quote": "„Die Börse ist eine Kirche – mit angeschlossenem *Casino*.“",
+    "sign": "Warren Buffett",
+    "envLabel": "SEINE LETZTE WARNUNG",
+    "openAt": 1.2,
+    "typeDur": 2.0,
+    "stampAt": 5.4,
+    "stamp": "LETZTE WARNUNG",
+    "stageH": 560,
+    "stampBottom": 40,
+    "quoteSize": 42
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 4.8,
+   "script": "0:07 · Und die klingt alles andere als beruhigend. Denn Buffett hielt den Markt zuletzt für ein Casino.",
+   "params": {
+    "brand": "BRK",
+    "context": "Buffetts Warnung",
+    "text": "Die Börse = ein *Casino*?",
+    "accent": "#e5392f",
+    "size": 90,
+    "pills": [
+     "Zocken",
+     "Optionen",
+     "Hype"
+    ],
+    "pillsAt": 1.8
+   }
+  },
+  {
+   "id": "03",
+   "type": "trPost",
+   "duration": 7.4,
+   "script": "0:12 · Im Mai sagte er: Die Börse ist wie eine Kirche mit angeschlossenem Casino. Und die Leute wechseln ständig zwischen beiden hin und her.",
+   "params": {
+    "name": "Warren Buffett",
+    "role": "Berkshire Hathaway",
+    "avatar": {
+     "name": "Warren Buffett",
+     "glyph": "WB",
+     "color": "#111317"
+    },
+    "quote": "„Ich habe den Markt mit einer *Kirche* verglichen, an die ein *Casino* angeschlossen ist. Und die Leute wechseln zwischen beiden hin und her.“",
+    "quoteAt": 0.8,
+    "playAt": 0.4,
+    "videoLabel": "Interview",
+    "meta": "CNBC · Mai 2026 · sinngemäß übersetzt",
+    "accent": "#e5392f"
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.2,
+   "script": "0:19 · Besonders kurzfristige Optionen hielt er für reines Glücksspiel – Zocken, das echtes Investieren verdrängt.",
+   "params": {
+    "title": "Was ihn *störte*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Kurzfristige *Optionen*",
+      "sub": "für ihn reines Glücksspiel",
+      "value": "🎰",
+      "ok": false,
+      "at": 1.0
+     },
+     {
+      "text": "Zocken statt *Investieren*",
+      "sub": "verdrängt echtes Anlegen",
+      "value": "!",
+      "ok": false,
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trStat",
+   "duration": 6.4,
+   "script": "0:25 · Und Buffett hat nicht nur gewarnt – er hat gehandelt. Berkshire sitzt laut Berichten auf rund 377 Milliarden Dollar Bargeld.",
+   "params": {
+    "brand": "BRK",
+    "context": "Cash-Reserve",
+    "label": "Bargeld & kurzfristige Anlagen",
+    "icon": "💵",
+    "value": "377 Mrd. $",
+    "size": 160,
+    "at": 1.4,
+    "countDur": 1.0,
+    "sub": "laut Berichten – *Rekordniveau*",
+    "subAccent": "#0d7d4d"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 4.8,
+   "script": "0:32 · Seine Logik, sinngemäß: Wenn ich nichts Günstiges finde, kaufe ich auch nichts.",
+   "params": {
+    "brand": "BRK",
+    "context": "Buffetts Regel",
+    "text": "Nichts günstig? *Nichts kaufen.*",
+    "accent": "#0d7d4d",
+    "size": 84
+   }
+  },
+  {
+   "id": "07",
+   "type": "trWarn",
+   "duration": 7.0,
+   "script": "0:37 · Dazu kommt Warnung Nummer zwei: Bekommt Amerika die Inflation nicht in den Griff, könnte der Dollar seinen Status als Weltreservewährung verlieren.",
+   "params": {
+    "context": "Warnung 2",
+    "tag": "Inflation",
+    "text": "Der *Dollar* in Gefahr",
+    "size": 70,
+    "sub": "Inflation könnte den Status als *Weltreservewährung* untergraben",
+    "pills": [
+     "Buffetts Sorge"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trRule",
+   "duration": 7.0,
+   "script": "0:44 · Seine Lehre war immer: Raus aus dem Casino, rein in die Kirche. Kaufe Unternehmen, die du verstehst – und halte sie lange.",
+   "params": {
+    "title": "Kirche oder *Casino*?",
+    "left": {
+     "label": "Kirche",
+     "title": "verstehen & halten",
+     "result": "Geduld zahlt sich aus",
+     "good": true,
+     "at": 1.2
+    },
+    "right": {
+     "label": "Casino",
+     "title": "zocken & hoffen",
+     "result": "Optionen, Hype, FOMO",
+     "good": false,
+     "at": 3.2
+    }
+   }
+  },
+  {
+   "id": "09",
+   "type": "trStat",
+   "duration": 6.6,
+   "script": "0:51 · Sein Erbe: Aus einer kleinen Textilfirma machte er einen der wertvollsten Konzerne der Welt. Seit Anfang 2026 führt Greg Abel Berkshire.",
+   "params": {
+    "brand": "BRK",
+    "context": "Sein Erbe",
+    "label": "Berkshire Hathaway",
+    "icon": "🏛",
+    "value": "seit 1965",
+    "size": 150,
+    "at": 1.0,
+    "countDur": 0.6,
+    "sub": "von der Textilfirma zum *Weltkonzern*",
+    "subAccent": "#0d7d4d"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trWarn",
+   "duration": 5.6,
+   "script": "0:57 · Das ist keine Anlageberatung – aber vielleicht die wichtigste Lektion eines der größten Investoren aller Zeiten.",
+   "params": {
+    "context": "Wichtig",
+    "tag": "Hinweis",
+    "text": "Keine *Anlageberatung*",
+    "size": 66,
+    "sub": "aber eine Lektion von einem der *größten Investoren*",
+    "pills": [
+     "Danke, Warren"
+    ],
+    "pillsAt": 2.6
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.4,
+   "script": "1:03 · Hörst du auf Buffetts letzte Warnung? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Hörst du auf *Buffett*?",
+    "options": [
+     "Ja, ich bleibe in der Kirche",
+     "Nein, ich zocke weiter",
+     "Ich halte mehr Cash"
+    ],
+    "note": "Keine Anlageberatung · Zitate sinngemäß übersetzt · Stand: 2.12.2026"
+   }
+  }
+ ]
+}

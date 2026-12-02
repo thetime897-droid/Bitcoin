@@ -1,0 +1,326 @@
+{
+ "name": "trump-media-bitcoin-falle",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trLoop",
+   "duration": 7.4,
+   "script": "0:00 · Trump Media steckt in einer Schuldenfalle: Die Firma verpfändet jetzt ihre Bitcoin – um Schulden zu tilgen, mit denen sie diese Bitcoin gekauft hat.",
+   "params": {
+    "tag": "SCHULDENFALLE",
+    "brand": "DJT",
+    "title": "Bitcoin *verpfändet*, um Bitcoin-Schulden zu tilgen",
+    "size": 56,
+    "nodes": [
+     {
+      "text": "*Schulden* machen",
+      "brand": null
+     },
+     {
+      "text": "Bitcoin kaufen",
+      "brand": "BTC"
+     },
+     {
+      "text": "Bitcoin *verpfänden*",
+      "brand": "BTC"
+     },
+     {
+      "text": "Schulden *tilgen*"
+     }
+    ],
+    "center": "883,5 Mio. $",
+    "loopAt": 1.8,
+    "stamp": "TEUFELSKREIS",
+    "stampAt": 4.8,
+    "stageH": 520,
+    "rx": 300,
+    "ry": 185,
+    "nodeSize": 26,
+    "centerSize": 40
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 4.2,
+   "script": "0:07 · Klingt absurd? Es wird noch verrückter. Spulen wir zurück.",
+   "params": {
+    "brand": "DJT",
+    "context": "Trump Media",
+    "text": "Klingt *absurd*?",
+    "accent": "#e5392f",
+    "size": 100,
+    "pills": [
+     "es wird noch verrückter"
+    ],
+    "pillsAt": 1.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 7.6,
+   "script": "0:11 · Mai 2025: Trump Media sammelt rund 2,5 Milliarden Dollar ein – eine Milliarde davon als Wandelanleihe – und kauft damit Bitcoin für rund 2 Milliarden.",
+   "params": {
+    "context": "Mai 2025",
+    "title": "Der *Bitcoin-Plan*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*2,5 Mrd. $* eingesammelt",
+      "sub": "davon 1 Mrd. $ Wandelanleihe",
+      "mark": "$",
+      "markColor": "#0d7d4d",
+      "at": 1.2
+     },
+     {
+      "text": "Bitcoin für *~2 Mrd. $*",
+      "sub": "als Firmen-Reserve",
+      "mark": "₿",
+      "markColor": "#f7931a",
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trWarn",
+   "duration": 7.4,
+   "script": "0:19 · Doch die Anleihe hatte eine Falle: Am 30. November durften die Gläubiger ihr Geld zurückverlangen. Und weil die Aktie abgestürzt ist, wollten sie Bargeld statt Aktien.",
+   "params": {
+    "context": "Die Falle",
+    "tag": "30. November",
+    "text": "Gläubiger wollen *Cash*",
+    "size": 70,
+    "sub": "Umtausch erst bei *34,72 $* je Aktie – die Aktie notiert weit darunter",
+    "pills": [
+     "Geld zurück!"
+    ],
+    "pillsAt": 4.0
+   }
+  },
+  {
+   "id": "05",
+   "type": "trChart",
+   "duration": 5.2,
+   "script": "0:26 · Die Aktie: seit Jahresbeginn über 60 Prozent im Minus, zuletzt um 4,60 Dollar.",
+   "params": {
+    "ticker": "DJT",
+    "name": "Trump Media",
+    "price": "4,64 $",
+    "countPrice": false,
+    "change": "-60 % seit Jahresbeginn",
+    "range": "1J",
+    "data": [
+     16.0,
+     15.6404125601731,
+     15.058936113900389,
+     15.139191662931987,
+     14.475445360098325,
+     14.411029199281533,
+     14.138423800373333,
+     13.501203747521282,
+     13.408477984063092,
+     12.780788660270908,
+     12.612847603345212,
+     12.057096667182124,
+     11.547209357345979,
+     11.386519905504025,
+     11.617466205230173,
+     11.158845428451428,
+     10.812645730499721,
+     10.84867156201522,
+     11.180155543428029,
+     11.169576328316367,
+     10.987711503263544,
+     11.35010473167703,
+     10.82754055090715,
+     11.076247197783864,
+     10.795096481820261,
+     10.387707698870356,
+     9.972327577686913,
+     9.735195151947654,
+     9.923773091198242,
+     9.58003088144483,
+     9.574627877298472,
+     9.615871973848327,
+     9.43945717816515,
+     9.406969205691489,
+     8.986826331499548,
+     8.583013170834032,
+     8.304120951598318,
+     8.369175416203495,
+     8.254897221478442,
+     8.062578831734209,
+     8.060746678405438,
+     7.968214723290724,
+     7.772835649953284,
+     7.90903326550902,
+     7.983493071679259,
+     7.749961556279865,
+     7.7408632205451005,
+     7.699385375010445,
+     7.887147877195936,
+     7.981816126957282,
+     7.778077955715063,
+     8.037203549721726,
+     7.716001461063412,
+     7.604431473833137,
+     7.713608136909108,
+     7.427577407239189,
+     7.364902495512986,
+     7.021201768885362,
+     7.068934340522301,
+     7.174887229910629,
+     4.64
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trDrain",
+   "duration": 6.4,
+   "script": "0:31 · Also muss Trump Media jetzt 883,5 Millionen Dollar zurückzahlen. Und so wird bezahlt:",
+   "params": {
+    "tag": "RÜCKZAHLUNG",
+    "brand": "DJT",
+    "name": "Trump Media",
+    "title": "Zurückzahlen:",
+    "value": "883,5 Mio. $",
+    "sub": "Wandelanleihe – Rückkauf",
+    "stamp": "FÄLLIG",
+    "stampAt": 3.4
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 6.8,
+   "script": "0:38 · Rund 450 Millionen Dollar Kredit – besichert mit den eigenen Bitcoin. Den Rest aus Bargeld und dem Verkauf von Bitcoin-Wertpapieren.",
+   "params": {
+    "title": "So wird *bezahlt*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*~450 Mio. $* Kredit",
+      "sub": "besichert mit eigenen Bitcoin",
+      "value": "₿",
+      "ok": false,
+      "at": 1.0
+     },
+     {
+      "text": "Rest: *Cash* + Verkäufe",
+      "sub": "Bitcoin-bezogene Wertpapiere",
+      "value": "$",
+      "ok": false,
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 6.4,
+   "script": "0:45 · Das Bittere: Für rund 2 Milliarden gekauft, sind die gut 15.600 Bitcoin heute nur noch rund 955 Millionen wert.",
+   "params": {
+    "title": "Bitcoin-Reserve: *halbiert*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Kaufpreis (2025)",
+      "brand": "BTC",
+      "value": 2000,
+      "label": "~2 Mrd. $",
+      "at": 1.2,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Wert heute · 15.649 BTC",
+      "brand": "BTC",
+      "value": 955,
+      "label": "~955 Mio. $",
+      "at": 2.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 2200,
+    "note": "laut Berichten · gerundet"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 7.0,
+   "script": "0:51 · Und der Großteil ist schon gebunden: Über 11.000 Bitcoin stecken als Sicherheit in einem Optionsgeschäft. Der neue Chef will freie Bitcoin zu Geld machen.",
+   "params": {
+    "title": "Bitcoin *gebunden*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*11.385 BTC* verpfändet",
+      "sub": "Sicherheit für Optionsgeschäft",
+      "value": "🔒",
+      "ok": false,
+      "at": 1.0
+     },
+     {
+      "text": "Freie Bitcoin *verkaufen*?",
+      "sub": "Interimschef Kevin McGurn",
+      "value": "!",
+      "ok": false,
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 6.4,
+   "script": "0:58 · Heißt: Wer Bitcoin auf Pump kauft, muss im schlechtesten Moment verkaufen. Das ist keine Anlageberatung.",
+   "params": {
+    "title": "Die *Lehre*",
+    "left": {
+     "label": "Mit eigenem Geld",
+     "title": "Crash aussitzen",
+     "result": "kein Zwang zu verkaufen",
+     "good": true,
+     "at": 1.0
+    },
+    "right": {
+     "label": "Auf Pump",
+     "title": "Schulden fällig",
+     "result": "Verkauf im Tief",
+     "good": false,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.6,
+   "script": "1:04 · Muss Trump Media am Ende alle Bitcoin verkaufen? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Muss Trump Media *verkaufen*?",
+    "options": [
+     "Ja, alles",
+     "Nur einen Teil",
+     "Nein, die halten"
+    ],
+    "note": "Keine Anlageberatung · laut Berichten · Stand: 2.12.2026"
+   }
+  }
+ ]
+}
