@@ -1,0 +1,275 @@
+{
+ "name": "ki-geldkreislauf",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trLoop",
+   "duration": 5.6,
+   "script": "0:00 · So funktioniert der KI-Hype an der Börse wirklich. Schau genau hin, wo das Geld landet.",
+   "params": {
+    "tag": "KI-GELDKREISLAUF",
+    "title": "So *verdienen* die KI-Riesen",
+    "size": 62,
+    "nodes": [
+     {
+      "text": "Nvidia",
+      "brand": "NVDA"
+     },
+     {
+      "text": "Anthropic",
+      "brand": "ANT"
+     },
+     {
+      "text": "CoreWeave",
+      "brand": "CRWV"
+     }
+    ],
+    "center": "$ → $ → $",
+    "ballIcon": "💵",
+    "loopAt": 1.2,
+    "speed": 0.45,
+    "accel": 0.2,
+    "stamp": "SCHAU HIN",
+    "stampAt": 3.8,
+    "stageH": 520,
+    "rx": 290,
+    "ry": 185,
+    "nodeSize": 30,
+    "centerSize": 44,
+    "dur": 5.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "trHeadline",
+   "duration": 4.4,
+   "script": "0:18 · Lustig? Das ist leider ziemlich nah an der Realität.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Kreislauf-Deals",
+    "text": "Das ist *echt* so",
+    "accent": "#e5392f",
+    "size": 100,
+    "pills": [
+     "Milliarden im Kreis"
+    ],
+    "pillsAt": 1.6
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:22 · Erstens: Nvidia investiert bis zu 10 Milliarden Dollar in Anthropic, die Firma hinter Claude.",
+   "params": {
+    "context": "Schritt 1",
+    "title": "Nvidia *investiert*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Bis zu *10 Mrd. $*",
+      "sub": "Nvidia → Anthropic (Nov. 2025)",
+      "mark": "1",
+      "markColor": "#76b900",
+      "at": 1.0
+     },
+     {
+      "text": "Microsoft: bis zu *5 Mrd. $*",
+      "sub": "im selben Deal",
+      "mark": "+",
+      "markColor": "#2f6bff",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:28 · Zweitens: Anthropic kauft im Gegenzug für 30 Milliarden Rechenleistung – bei Microsoft, auf Nvidia-Chips.",
+   "params": {
+    "context": "Schritt 2",
+    "title": "Das Geld *fließt zurück*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*30 Mrd. $* Rechenleistung",
+      "sub": "Anthropic → Microsoft-Cloud",
+      "mark": "2",
+      "markColor": "#cc785c",
+      "at": 1.0
+     },
+     {
+      "text": "Läuft auf *Nvidia-Chips*",
+      "sub": "bis zu 1 Gigawatt",
+      "mark": "↺",
+      "markColor": "#76b900",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trList",
+   "duration": 7.6,
+   "script": "0:34 · Drittens: Nvidia steckt Milliarden in CoreWeave – und CoreWeave kauft Nvidia-Chips. Nvidia garantiert sogar, ungenutzte Rechenleistung für bis zu 6,3 Milliarden abzunehmen.",
+   "params": {
+    "context": "Schritt 3",
+    "title": "CoreWeave: *der Kreis schließt sich*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*2 Mrd. $* Beteiligung",
+      "sub": "Nvidia → CoreWeave (Jan. 2026)",
+      "mark": "3",
+      "markColor": "#2741e7",
+      "at": 1.0
+     },
+     {
+      "text": "CoreWeave kauft *Nvidia-GPUs*",
+      "sub": "Hunderttausende Chips",
+      "mark": "↺",
+      "markColor": "#76b900",
+      "at": 2.8
+     },
+     {
+      "text": "Abnahme-Garantie *6,3 Mrd. $*",
+      "sub": "für ungenutzte Kapazität",
+      "mark": "!",
+      "markColor": "#e5392f",
+      "at": 4.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 5.0,
+   "script": "0:42 · Heißt: Ein Teil von Nvidias Umsatz ist Geld, das Nvidia vorher selbst verteilt hat.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Das Problem",
+    "text": "Nvidia bezahlt sich *selbst*?",
+    "accent": "#e5392f",
+    "size": 86,
+    "pills": [
+     "zum Teil"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:47 · Und das ist nur ein Kreis. Bei OpenAI geht's um noch größere Summen – mit Oracle, AMD und Nvidia.",
+   "params": {
+    "title": "Der *OpenAI*-Kreis",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Oracle: *~300 Mrd. $*",
+      "sub": "Cloud-Vertrag (laut Berichten)",
+      "mark": "O",
+      "markColor": "#c74634",
+      "at": 1.0
+     },
+     {
+      "text": "Nvidia: *~30 Mrd. $*",
+      "sub": "Beteiligung an OpenAI",
+      "mark": "N",
+      "markColor": "#76b900",
+      "at": 2.6
+     },
+     {
+      "text": "AMD: bis *160 Mio. Aktien*",
+      "sub": "Optionen für OpenAI – für 1 Cent",
+      "mark": "A",
+      "markColor": "#111317",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:53 · Wer profitiert wirklich? Vor allem die Schaufelverkäufer: Chiphersteller, Stromversorger und Rechenzentrums-Bauer.",
+   "params": {
+    "title": "Wer *wirklich* verdient",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*Chips*: Nvidia & Co.",
+      "sub": "verkaufen die Hardware",
+      "value": "✓",
+      "ok": true,
+      "at": 0.9
+     },
+     {
+      "text": "*Strom*: Versorger",
+      "sub": "Rechenzentren fressen Energie",
+      "value": "✓",
+      "ok": true,
+      "at": 2.4
+     },
+     {
+      "text": "*Bau*: Rechenzentren & Grund",
+      "sub": "Land mit Stromanschluss",
+      "value": "✓",
+      "ok": true,
+      "at": 3.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 7.2,
+   "script": "0:59 · Das Risiko: Solange alle glauben, läuft der Kreis. Bringen die Endkunden irgendwann nicht genug Geld rein, kann er brechen – Kritiker wie Michael Burry warnen genau davor.",
+   "params": {
+    "title": "Hält der *Kreis*?",
+    "left": {
+     "label": "Wenn's läuft",
+     "title": "KI zahlt sich aus",
+     "result": "Umsätze echt & wachsend",
+     "good": true,
+     "at": 1.2
+    },
+    "right": {
+     "label": "Wenn nicht",
+     "title": "Kreis bricht",
+     "result": "Burry warnt vor Blase",
+     "good": false,
+     "at": 3.4
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.8,
+   "script": "1:06 · Keine Anlageberatung. Aber sag mal: Blase oder genialer Kreislauf?",
+   "params": {
+    "question": "*Blase* oder genial?",
+    "options": [
+     "Blase – das platzt",
+     "Genialer Kreislauf",
+     "Mir egal, ich halte"
+    ],
+    "note": "Keine Anlageberatung · laut Berichten · Stand: 2.12.2026"
+   }
+  }
+ ]
+}

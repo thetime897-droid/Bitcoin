@@ -1794,6 +1794,7 @@
     const ring = C.s('ellipse', { cx, cy, rx: RX, ry: RY, fill: 'none', stroke: '#d5d8dd', 'stroke-width': 14, 'stroke-dasharray': '26 18' }, svg);
     const prog = C.s('path', { d: `M ${cx} ${cy - RY} A ${RX} ${RY} 0 1 1 ${cx} ${cy + RY} A ${RX} ${RY} 0 1 1 ${cx} ${cy - RY}`, fill: 'none', stroke: RD, 'stroke-width': 14, 'stroke-linecap': 'round', 'stroke-dasharray': '0 9999' }, svg);
     const ball = C.s('circle', { r: 18, fill: RD }, svg);
+    const bill = p.ballIcon ? C.h('div', { style: { position: 'absolute', left: 0, top: 0, fontSize: (p.ballSize || 64) + 'px', lineHeight: 1, zIndex: 5, filter: 'drop-shadow(0 6px 10px rgba(0,0,0,.25))' } }, stage, p.ballIcon) : null;
     const nodes = (p.nodes || []).map((n, i, a) => {
       const ang = -Math.PI / 2 + (i / a.length) * Math.PI * 2;
       const x = cx + RX * Math.cos(ang), y = cy + RY * Math.sin(ang);
@@ -1813,7 +1814,7 @@
     nodes.forEach((n) => ctx.cue('pop', n.at, 0.55));
     ctx.cue('whoosh', loopAt, 0.5); ctx.cue('downer', centerAt, 0.4);
     if (stamp) ctx.cue('stamp', stampAt, 0.9);
-    const pos = (tt) => { const u = Math.max(0, tt - loopAt); return 0.35 * u + 0.12 * u * u; };
+    const pos = (tt) => { const u = Math.max(0, tt - loopAt); return (p.speed ?? 0.35) * u + (p.accel ?? 0.12) * u * u; };
     let last = -1;
     for (let tt = loopAt; tt < (p.dur || 7); tt += 1 / 30) { const lap = Math.floor(pos(tt) * nodes.length); if (lap !== last && lap > 0) { ctx.cue('tick', tt, 0.5); last = lap; } else if (lap === 0) last = 0; }
     return (t) => {
@@ -1826,6 +1827,7 @@
       const a = -Math.PI / 2 + fr * Math.PI * 2;
       ball.setAttribute('cx', cx + RX * Math.cos(a)); ball.setAttribute('cy', cy + RY * Math.sin(a));
       ball.setAttribute('opacity', t > loopAt ? 1 : 0);
+      if (bill) { ball.setAttribute('opacity', 0); const bx = cx + RX * Math.cos(a), by = cy + RY * Math.sin(a); bill.style.opacity = t > loopAt ? 1 : 0; bill.style.transform = `translate(${bx}px, ${by}px) translate(-50%,-50%) rotate(${Math.sin(t * 9) * 18}deg)`; }
       nodes.forEach((n) => {
         const kIn = C.k(t, n.at, 0.4, 'back');
         const d = Math.abs(((fr - n.frac + 1.5) % 1) - 0.5);

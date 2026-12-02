@@ -1,0 +1,260 @@
+{
+ "name": "giessen-rechenzentrum",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDrain",
+   "duration": 7.0,
+   "script": "0:00 · Diese Stadt verkauft ein Grundstück für 3,4 Millionen Euro. Laut einem Gutachten ist es aber rund 15 Millionen wert.",
+   "params": {
+    "tag": "GIESSEN",
+    "brand": {
+     "name": "Stadt Gießen",
+     "glyph": "GI",
+     "color": "#1d58a8"
+    },
+    "name": "Stadt Gießen",
+    "title": "Grundstück *unter Wert* verkauft?",
+    "value": "11,6 Mio. €",
+    "sub": "Differenz: 3,4 Mio. Kaufpreis vs. 15 Mio. laut Gutachten",
+    "stamp": "VERSCHENKT?",
+    "stampAt": 4.0
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 4.8,
+   "script": "0:07 · Und der Käufer will darauf ein riesiges Rechenzentrum bauen – mitten im KI-Boom.",
+   "params": {
+    "brand": {
+     "name": "Stadt Gießen",
+     "glyph": "GI",
+     "color": "#1d58a8"
+    },
+    "context": "Katzenfeld",
+    "text": "Hier soll ein *Rechenzentrum* hin",
+    "accent": "#e5392f",
+    "size": 82,
+    "pills": [
+     "KI-Boom",
+     "bis 65 MW"
+    ],
+    "pillsAt": 2.0
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 7.0,
+   "script": "0:11 · Es geht um rund 7.300 Quadratmeter im Gießener Katzenfeld. Käufer ist der Projektentwickler Revikon – Preis: knapp 3,4 Millionen, also rund 460 Euro pro Quadratmeter.",
+   "params": {
+    "title": "Der *Deal*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*7.300 m²* im Katzenfeld",
+      "sub": "Teil eines 6-Hektar-Sondergebiets",
+      "mark": "📍",
+      "markColor": "#2f6bff",
+      "at": 1.0
+     },
+     {
+      "text": "Käufer: *Revikon*",
+      "sub": "Projektentwickler",
+      "mark": "🏗",
+      "markColor": "#8b9099",
+      "at": 2.8
+     },
+     {
+      "text": "*3,4 Mio. €* · ~460 €/m²",
+      "sub": "Angebot der Stadt",
+      "mark": "€",
+      "markColor": "#e5392f",
+      "at": 4.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trBars",
+   "duration": 7.0,
+   "script": "0:18 · Zum Vergleich: In Schöneck hat Amazon für ein Rechenzentrums-Grundstück 220 Millionen Euro gezahlt – rechnerisch fast 3.000 Euro pro Quadratmeter.",
+   "params": {
+    "title": "Preis *pro m²*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Gießen · Revikon",
+      "brand": {
+       "name": "Stadt Gießen",
+       "glyph": "GI",
+       "color": "#1d58a8"
+      },
+      "value": 460,
+      "label": "~460 €",
+      "at": 1.2,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Schöneck · Amazon (AWS)",
+      "brand": "AWS",
+      "value": 2970,
+      "label": "~2.970 €",
+      "at": 2.8,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 3200,
+    "note": "Schöneck: 220 Mio. € für 7,4 ha · gerundet"
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 7.4,
+   "script": "0:25 · Woher kommen die 15 Millionen? Die Beratungsfirma Kearney rechnet: Bei 55 Megawatt ist das ganze Gelände rund 125 Millionen wert. Der Anteil der Stadt: 12 Prozent.",
+   "params": {
+    "title": "Die *Rechnung*",
+    "accent": "#0d7d4d",
+    "label": "Gesamtwert bei 55 MW (Kearney)",
+    "value": "125 Mio. €",
+    "size": 150,
+    "at": 1.6,
+    "countDur": 1.0,
+    "second": {
+     "value": "12 % Stadt-Anteil ≈ 15 Mio. €",
+     "size": 52,
+     "at": 4.4
+    }
+   }
+  },
+  {
+   "id": "06",
+   "type": "trWarn",
+   "duration": 6.6,
+   "script": "0:33 · Dabei ist das Projekt gewaltig: Laut einer Anfrage würde das Rechenzentrum anderthalbmal so viel Strom verbrauchen wie ganz Gießen.",
+   "params": {
+    "context": "Strom",
+    "tag": "Riesig",
+    "text": "*1,5×* Gießens Strom",
+    "size": 72,
+    "sub": "Bedarf laut Anfrage: rund *480.000 MWh* pro Jahr",
+    "pills": [
+     "bei Maximalauslastung"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 6.8,
+   "script": "0:39 · Die Stadt hofft auf Gewerbesteuer, Abwärme fürs Fernwärmenetz und Jobs. Aber: Die Stadt spricht von bis zu 900 Jobs, ein Gutachten von nur 52.",
+   "params": {
+    "title": "Was die Stadt *hofft*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*Gewerbesteuer*",
+      "sub": "Höhe noch offen",
+      "value": "?",
+      "ok": true,
+      "at": 1.0
+     },
+     {
+      "text": "*Abwärme* fürs Fernwärmenetz",
+      "sub": "möglich, nicht fix",
+      "value": "♨",
+      "ok": true,
+      "at": 2.6
+     },
+     {
+      "text": "Jobs: *900* oder *52*?",
+      "sub": "Magistrat vs. Gutachten",
+      "value": "!",
+      "ok": false,
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trCountdown",
+   "duration": 6.0,
+   "script": "0:46 · Entschieden wird am 17. Dezember – im Stadtparlament, hinter verschlossenen Türen. Und kaufen will Revikon erst, wenn ein Betreiber gefunden ist.",
+   "params": {
+    "tag": "ENTSCHEIDUNG",
+    "brand": {
+     "name": "Stadt Gießen",
+     "glyph": "GI",
+     "color": "#1d58a8"
+    },
+    "name": "Stadt Gießen",
+    "title": "Abstimmung *nicht öffentlich*",
+    "start": [
+     14,
+     23,
+     59,
+     40
+    ],
+    "speed": 1,
+    "from": "heute",
+    "to": "17. Dezember",
+    "question": "Erst *Betreiber*, dann Kauf",
+    "questionAt": 3.0,
+    "stamp": "GEHEIM",
+    "stampRow": true,
+    "stampHalf": 120,
+    "stampAt": 4.2
+   }
+  },
+  {
+   "id": "09",
+   "type": "trRule",
+   "duration": 6.4,
+   "script": "0:52 · Heißt: Der KI-Boom macht Grundstücke mit Stromanschluss plötzlich zu Gold. Die Frage ist nur, wer den Gewinn einstreicht.",
+   "params": {
+    "title": "Wer *kassiert*?",
+    "left": {
+     "label": "Stadt",
+     "title": "3,4 Mio. € jetzt",
+     "result": "sicheres Geld",
+     "good": true,
+     "at": 1.0
+    },
+    "right": {
+     "label": "Investor",
+     "title": "Wertsteigerung",
+     "result": "bis zu 15 Mio. € Wert",
+     "good": false,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "10",
+   "type": "trPoll",
+   "duration": 5.2,
+   "script": "0:59 · Hat Gießen zu billig verkauft? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Zu *billig* verkauft?",
+    "options": [
+     "Ja, klar unter Wert",
+     "Nein, fairer Deal",
+     "Rechenzentrum? Lieber nicht"
+    ],
+    "note": "Keine Anlageberatung · laut Bericht · Stand: 2.12.2026"
+   }
+  }
+ ]
+}
