@@ -31,7 +31,7 @@
     "from": "3. Dezember",
     "to": "in 60 Sekunden",
     "stamp": "BRUTALER TAG",
-    "stampRow": true,
+    "stampRow": 160,
     "stampHalf": 190,
     "stampAt": 2.6
    }
