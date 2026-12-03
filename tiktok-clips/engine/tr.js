@@ -1986,6 +1986,69 @@
     };
   };
 
+  // ----------------------------------------------------------- trUpgrade ---
+  // Migration card: a progress bar that speeds up ("SCHNELLER"), then rows
+  // of systems flip one after another from a red open lock ("old") to a
+  // green shield ("new"). Sub line + stamp.
+  S.trUpgrade = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: p.tagColor ? C.color(p.tagColor) : RD, color: '#fff', fontSize: '30px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'UPDATE'}</span>`);
+    if (p.brand) { const b = C.h('div', { class: 'ctr', style: { gap: '12px' } }, head); C.chip(p.brand, 60, b); C.h('div', { style: { fontSize: '32px', fontWeight: 900, color: INK } }, b, p.brandName || C.brand(p.brand).name); }
+    const hl = C.h('div', { style: { fontSize: (p.size || 62) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '18px 0 22px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', G);
+    const barW = C.h('div', { style: { position: 'relative', height: '64px', borderRadius: '32px', background: '#e6e8eb', overflow: 'hidden' } }, card);
+    const fill = C.h('div', { style: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '0%', borderRadius: '32px', background: `repeating-linear-gradient(-45deg, ${CHK} 0 26px, #27a85a 26px 52px)` } }, barW);
+    const bt = C.h('div', { class: 'ctr', style: { position: 'absolute', inset: 0, justifyContent: 'space-between', padding: '0 26px', fontSize: '28px', fontWeight: 900, color: INK } }, barW);
+    const btL = C.h('span', {}, bt, p.barLabel || 'Umstieg'); const btR = C.h('span', {}, bt, '0 %');
+    const fast = C.h('div', { style: { alignSelf: 'flex-end', marginTop: '12px', padding: '8px 18px', borderRadius: '12px', background: INK, color: '#fff', fontSize: '28px', fontWeight: 900, opacity: 0, width: 'fit-content', marginLeft: 'auto' } }, card, p.fast || '⏩ SCHNELLER');
+    const list = C.h('div', { style: { display: 'flex', flexDirection: 'column', gap: '14px', marginTop: '14px' } }, card); list.dataset.own = 1;
+    const rowAt = p.rowAt ?? 1.6, step = p.step ?? 0.7;
+    const rows = (p.rows || []).map((r, i) => {
+      const d = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '14px', padding: '18px 22px', borderRadius: '22px', background: '#f2f3f5', border: '4px solid transparent' } }, list);
+      const l = C.h('div', { class: 'ctr', style: { gap: '16px', justifyContent: 'flex-start' } }, d);
+      C.h('div', { style: { fontSize: '46px' } }, l, r.icon || '🏛');
+      C.h('div', { style: { fontSize: '32px', fontWeight: 900, color: INK, whiteSpace: 'nowrap' } }, l, r.text || '');
+      const pill = C.h('div', { class: 'ctr', style: { gap: '10px', padding: '10px 18px', borderRadius: '14px', fontSize: '26px', fontWeight: 900, whiteSpace: 'nowrap', color: '#fff', background: RD } }, d);
+      const ic = C.h('span', {}, pill, '🔓'); const tx = C.h('span', {}, pill, p.old || 'angreifbar?');
+      const at = rowAt + i * step;
+      ctx.cue('pop', 0.4 + i * 0.12, 0.4); ctx.cue('success', at, 0.45); ctx.cue('tick', at, 0.5);
+      return { d, pill, ic, tx, at, i };
+    });
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 36) + 'px', fontWeight: 900, color: INK, marginTop: '22px', lineHeight: 1.2, opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, G); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 110) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, p.stampColor ? C.color(p.stampColor) : G, 0, 0, p.stampSize || 60) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const fastAt = p.fastAt ?? 1.0, last = rowAt + (rows.length - 1) * step, subAt = p.subAt ?? last + 0.6, stampAt = p.stampAt ?? subAt + 0.8;
+    ctx.cue('whoosh', 0, 0.8); ctx.cue('alert', 0.2, 0.4); ctx.cue('whoosh', fastAt, 0.6);
+    if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.9);
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      const slow = 0.12 * C.k(t, 0.3, 0.7, 'out'), quick = 0.88 * C.k(t, fastAt, last + 0.4 - fastAt, 'inOut');
+      const v = Math.min(1, slow + quick) * (p.barMax ?? 1);
+      fill.style.width = (v * 100) + '%'; fill.style.backgroundPosition = `${t * 120}px 0`;
+      btR.textContent = Math.round(v * 100) + ' %';
+      const kF = C.k(t, fastAt, 0.3, 'back');
+      fast.style.opacity = C.k(t, fastAt, 0.1); fast.style.transform = `scale(${Math.max(0, kF) * (1 + 0.05 * Math.sin(t * 10))})`;
+      rows.forEach((o) => {
+        const kIn = C.k(t, 0.4 + o.i * 0.12, 0.35, 'back');
+        const on = t >= o.at;
+        const pop = 1 + 0.08 * Math.sin(Math.PI * Math.min(1, C.k(t, o.at, 0.35)));
+        o.d.style.transform = `scale(${Math.max(0, kIn) * (on ? pop : 1)})`;
+        o.d.style.borderColor = on ? CHK : 'transparent'; o.d.style.background = on ? '#e9f8ef' : '#f2f3f5';
+        o.pill.style.background = on ? G : RD; o.ic.textContent = on ? '🛡' : '🔓'; o.tx.textContent = on ? (p.new || 'quantensicher') : (p.old || 'angreifbar?');
+      });
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      const sh = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
+      card.style.translate = `${sh}px 0`;
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.
