@@ -1,0 +1,401 @@
+{
+ "name": "bitcoin-quanten-crash",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trPanic",
+   "duration": 4.4,
+   "script": "0:00 · Bitcoin crasht in wenigen Stunden um über 10 Prozent. Und der Grund klingt wie Science-Fiction: Quantencomputer.",
+   "params": {
+    "tag": "BREAKING · PANIK",
+    "right": "⚛ Quanten-Angst",
+    "title": "*Bitcoin* crasht!",
+    "size": 76,
+    "from": 58900,
+    "to": 52200,
+    "crashAt": 0.35,
+    "crashDur": 1.6,
+    "badge": "−11 %",
+    "badgeAt": 0.8,
+    "stageH": 540,
+    "sub": "Grund: *Quantencomputer*?",
+    "subAt": 2.4,
+    "stamp": "PANIK",
+    "stampAt": 3.2,
+    "stampSize": 72
+   }
+  },
+  {
+   "id": "02",
+   "type": "trChart",
+   "duration": 5.8,
+   "script": "0:04 · Bitcoin fällt unter 53.000 Dollar, zeitweise auf rund 52.000. Damit liegt er sogar unter dem Zwei-Jahres-Tief vom letzten Monat.",
+   "params": {
+    "ticker": "BTC",
+    "name": "Bitcoin · heute",
+    "price": "52.200 $",
+    "countPrice": false,
+    "change": "-11 % in wenigen Stunden",
+    "range": "1T",
+    "data": [
+     58900,
+     58777,
+     58797,
+     58736,
+     58785,
+     58844,
+     58640,
+     58411,
+     58569,
+     58456,
+     58332,
+     58563,
+     58549,
+     58707,
+     58696,
+     58761,
+     58597,
+     58660,
+     58833,
+     58844,
+     58957,
+     59038,
+     58832,
+     58954,
+     58997,
+     58903,
+     58682,
+     58853,
+     58841,
+     58944,
+     59122,
+     59224,
+     59423,
+     59373,
+     59516,
+     59490,
+     59697,
+     59878,
+     59685,
+     59511,
+     59377,
+     58857,
+     58559,
+     58185,
+     57946,
+     57624,
+     57354,
+     57098,
+     56750,
+     56404,
+     55935,
+     55556,
+     55083,
+     54643,
+     54155,
+     53792,
+     53623,
+     53193,
+     52727,
+     52288,
+     51975,
+     51611,
+     51432,
+     51029,
+     50722,
+     50520,
+     50249,
+     50376,
+     50573,
+     50314,
+     50415,
+     50319,
+     50093,
+     49940,
+     52200
+    ],
+    "color": "#e5392f",
+    "threshold": {
+     "value": 53000,
+     "label": "unter 53.000 $",
+     "at": 3.0
+    }
+   }
+  },
+  {
+   "id": "03",
+   "type": "trDossier",
+   "duration": 7.0,
+   "script": "0:10 · Was ist passiert? Der US-Geheimdienst NSA sagt: KI-Firmen haben ihm vertraulich neue Erkenntnisse zu heutiger Verschlüsselung übergeben. Jetzt sollen Regierungsnetze schneller auf quantensichere Technik umsteigen. Was genau entdeckt wurde, ist geheim.",
+   "params": {
+    "tag": "AUSLÖSER",
+    "brand": {
+     "name": "NSA",
+     "glyph": "NSA",
+     "color": "#1c2b5a"
+    },
+    "name": "US-Geheimdienst",
+    "title": "Die *NSA-Warnung*",
+    "docTitle": "NSA · HINWEIS ZUR VERSCHLÜSSELUNG",
+    "secret": "VERTRAULICH",
+    "stageH": 480,
+    "rows": [
+     {
+      "l": "Quelle",
+      "r": "KI-Firmen"
+     },
+     {
+      "l": "Betrifft",
+      "r": "heutige Verschlüsselung",
+      "red": true
+     },
+     {
+      "l": "Maßnahme",
+      "r": "schneller quantensicher"
+     },
+     {
+      "l": "Was genau?",
+      "r": "██████ geheim",
+      "red": true,
+      "hl": true
+     }
+    ],
+    "value": "GEHEIM",
+    "valueSize": 90,
+    "stamp": "STRENG GEHEIM",
+    "stampSize": 42,
+    "stampBottom": 44,
+    "openAt": 0.8,
+    "rowAt": 1.5,
+    "rowStep": 0.7,
+    "hlAt": 4.6,
+    "valueAt": 5.2,
+    "stampAt": 5.8
+   }
+  },
+  {
+   "id": "04",
+   "type": "trPost",
+   "duration": 5.0,
+   "script": "0:17 · Cloudflare-Chef Matthew Prince sagt nur: ‚Ja, das ist eine große Sache.‘",
+   "params": {
+    "name": "Matthew Prince",
+    "role": "CEO, Cloudflare",
+    "avatar": {
+     "name": "Matthew Prince",
+     "glyph": "MP",
+     "color": "#f38020"
+    },
+    "quote": "„Ja, das ist eine *große Sache*.“",
+    "quoteAt": 0.6,
+    "playAt": 0.3,
+    "videoLabel": "Statement",
+    "meta": "laut CoinDesk · übersetzt · 3.12.2026",
+    "accent": "#e5392f",
+    "size": 64
+   }
+  },
+  {
+   "id": "05",
+   "type": "trWake",
+   "duration": 10.0,
+   "script": "0:22 · Dann passiert etwas Unheimliches. Vier Bitcoin-Wallets aus der Satoshi-Zeit, seit 2010 unberührt, wachen auf. Jede schiebt 50 Bitcoin auf neue Adressen, deren Schlüssel verborgen sind. Genau diese Schlüssel bräuchte ein Quanten-Angreifer.",
+   "params": {
+    "tag": "SATOSHI-ÄRA",
+    "right": "seit 2010 unberührt",
+    "title": "4 Geister-Wallets *wachen auf*",
+    "labels": [
+     "Wallet #1",
+     "Wallet #2",
+     "Wallet #3",
+     "Wallet #4"
+    ],
+    "amount": "₿ 50 BTC",
+    "wakeAt": 2.0,
+    "step": 0.9,
+    "fly": 0.8,
+    "sub": "Schlüssel verborgen – genau die bräuchte ein *Quanten-Angreifer*",
+    "subAt": 7.2,
+    "stamp": "AUFGEWACHT",
+    "stampAt": 8.4
+   }
+  },
+  {
+   "id": "06",
+   "type": "trDrain",
+   "duration": 5.0,
+   "script": "0:32 · Die Folge: Gehebelte Positionen über 1,4 Milliarden Dollar werden liquidiert. 90 Prozent davon waren Wetten auf steigende Kurse.",
+   "params": {
+    "tag": "LIQUIDATIONEN",
+    "brand": "BTC",
+    "name": "Krypto-Markt",
+    "title": "Gehebelt & *ausgelöscht*:",
+    "value": "1,4 Mrd. $",
+    "sub": "90 % davon Long-Wetten",
+    "stamp": "LIQUIDIERT",
+    "stampAt": 3.2
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMetric",
+   "duration": 3.8,
+   "script": "0:37 · Eine einzelne Bitcoin-Wette über 42 Millionen Dollar ist weg.",
+   "params": {
+    "brand": "BTC",
+    "title": "Eine *einzige* Wette:",
+    "accent": "#e5392f",
+    "tone": "red",
+    "label": "Bitcoin-Position liquidiert",
+    "value": "42 Mio. $",
+    "size": 170,
+    "at": 0.5,
+    "countDur": 0.8,
+    "second": {
+     "value": "komplett weg",
+     "size": 56,
+     "at": 2.2,
+     "tone": "red"
+    }
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 4.4,
+   "script": "0:41 · Solana fällt um 8 %, Ether um 6 %. Quantensichere Coins wie Algorand steigen dagegen um 17 %.",
+   "params": {
+    "title": "Verlierer & *Gewinner*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Solana",
+      "brand": "SOL",
+      "value": 8,
+      "label": "−8 %",
+      "at": 0.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Ether",
+      "brand": "ETH",
+      "value": 6,
+      "label": "−6 %",
+      "at": 1.4,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Algorand · „quantensicher“",
+      "brand": "ALGO",
+      "value": 17,
+      "label": "+17 %",
+      "at": 2.4,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 19,
+    "note": "Tagesbewegung laut Bericht"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.5,
+   "script": "0:45 · Aber: Die US-Behörden sagen selbst, es gebe keine unmittelbare Bedrohung. Blockstream-Chef Adam Back nennt die Panik einen ‚Fehler beim Textverständnis‘.",
+   "params": {
+    "context": "Die andere Seite",
+    "title": "Alles nur *Panik*?",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "US-Behörden: *keine akute Gefahr*",
+      "sub": "Bitcoin wird nicht erwähnt",
+      "value": "✓",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Adam Back: *„Lesefehler“*",
+      "sub": "Blockstream-Chef",
+      "value": "✓",
+      "ok": true,
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 6.5,
+   "script": "0:51 · Dazu kommt Druck von den Zinsen: US-Anleihen bringen über 5 %, und der Markt rechnet mit einer möglichen Zinserhöhung.",
+   "params": {
+    "context": "Der zweite Grund",
+    "title": "Druck von den *Zinsen*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "US-Anleihen: *über 5 %*",
+      "sub": "sichere Rendite lockt",
+      "value": "%",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Mögliche *Zinserhöhung*",
+      "sub": "Fed-Spekulation",
+      "value": "▲",
+      "ok": false,
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 5.0,
+   "script": "0:58 · Echte Quanten-Gefahr oder die größte Fehlinterpretation des Jahres?",
+   "params": {
+    "title": "Was *stimmt*?",
+    "left": {
+     "label": "Szenario 1",
+     "title": "Fehlinterpretation",
+     "result": "Panik übertrieben",
+     "good": true,
+     "at": 0.6
+    },
+    "right": {
+     "label": "Szenario 2",
+     "title": "Echte Quanten-Gefahr",
+     "result": "Bitcoin muss nachrüsten",
+     "good": false,
+     "at": 1.8
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 5.0,
+   "script": "1:03 · Schreib's in die Kommentare. Keine Anlageberatung, aber folg mir, ich bleib dran.",
+   "params": {
+    "question": "*Quanten-Gefahr* oder Panik?",
+    "options": [
+     "Echte Gefahr ⚛",
+     "Fehlinterpretation",
+     "Kaufgelegenheit?"
+    ],
+    "note": "Keine Anlageberatung · laut Berichten · Stand: 3.12.2026"
+   }
+  }
+ ]
+}

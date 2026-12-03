@@ -187,6 +187,7 @@
     COIN: { name: 'COINBASE', color: '#0052ff', glyph: 'C' },
     BLK: { name: 'BLACKROCK', color: '#111111', glyph: 'BR' },
     DJT: { name: 'TRUMP MEDIA', color: '#1c2b5a', glyph: 'T' },
+    ALGO: { name: 'ALGORAND', color: '#000000', glyph: 'A' },
     BTC: { name: 'BITCOIN', color: '#f7931a', glyph: '₿' },
     ETH: { name: 'ETHEREUM', color: '#627eea', glyph: 'Ξ' },
     SOL: { name: 'SOLANA', color: '#9945ff', glyph: '◎' },
