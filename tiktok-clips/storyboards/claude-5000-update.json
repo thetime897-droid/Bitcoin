@@ -1,0 +1,343 @@
+{
+ "name": "claude-5000-update",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDrain",
+   "duration": 6.6,
+   "script": "0:00 · Claude macht mich pleite. Ich habe einer KI 5.000 Euro gegeben – und jetzt ist ein Teil davon einfach weg. Wie viel, zeige ich dir am Ende.",
+   "params": {
+    "tag": "EXPERIMENT",
+    "brand": {
+     "name": "Claude",
+     "glyph": "✳",
+     "color": "#cc785c"
+    },
+    "name": "Claude",
+    "title": "Claude macht mich *pleite*?",
+    "titleSize": 62,
+    "value": "−??? €",
+    "size": 180,
+    "at": 0.6,
+    "countDur": 0.01,
+    "barFrom": "Einsatz: 5.000 €",
+    "barTo": "jetzt: ???",
+    "drainTo": 0.86,
+    "sub": "Auflösung *am Ende*",
+    "stamp": "VERZOCKT?",
+    "stampSize": 80
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.4,
+   "script": "0:06 · Kurz zur Erinnerung: Ich habe Claude gefragt, welche Aktie bis Freitag das größte Potenzial hat. Die Antwort: Salesforce.",
+   "params": {
+    "brand": "CRM",
+    "context": "Rückblick",
+    "text": "Claudes Wahl: *Salesforce*",
+    "accent": "#00a1e0",
+    "size": 86,
+    "pills": [
+     "5.000 €",
+     "bis Freitag",
+     "größtes Potenzial"
+    ],
+    "pillsAt": 2.4
+   }
+  },
+  {
+   "id": "03",
+   "type": "trBuy",
+   "duration": 5.6,
+   "script": "0:12 · Also habe ich am Montag zur Börseneröffnung gekauft: 5.000 Euro, Einstieg bei rund 195 Dollar pro Aktie.",
+   "params": {
+    "brand": "CRM",
+    "name": "Salesforce",
+    "badge": "Gekauft · Mo. 30.11. · Eröffnung",
+    "value": "195 $",
+    "countDur": 0.8,
+    "at": 1.0,
+    "size": 160,
+    "sub": "Einstieg *je Aktie*",
+    "tags": [
+     "5.000 € investiert",
+     "Kauf zur Eröffnung",
+     "Ziel: Freitag"
+    ],
+    "tagsAt": 2.8
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:17 · Claudes Plan: Die Zahlen am Mittwoch sollten der Kurstreiber sein. Niedrige Erwartungen, starke KI-Nachfrage – das klang logisch.",
+   "params": {
+    "brand": {
+     "name": "Claude",
+     "glyph": "✳",
+     "color": "#cc785c"
+    },
+    "context": "Claudes These",
+    "title": "Der *Plan*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Zahlen am *Mittwoch*",
+      "sub": "als Kurstreiber",
+      "mark": "1",
+      "markColor": "#cc785c",
+      "at": 1.0
+     },
+     {
+      "text": "*Niedrige* Erwartungen",
+      "sub": "Aktie stark abgestraft",
+      "mark": "2",
+      "markColor": "#cc785c",
+      "at": 2.6
+     },
+     {
+      "text": "KI-Nachfrage: *Agentforce*",
+      "sub": "Wachstumstreiber",
+      "mark": "3",
+      "markColor": "#cc785c",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trList",
+   "duration": 7.6,
+   "script": "0:23 · Und dann kommen die Zahlen. Und die sind richtig stark: 11,6 Milliarden Dollar Umsatz, Rekord, plus 13 Prozent. Gewinn je Aktie 4,14 Dollar – erwartet waren nur 3,45.",
+   "params": {
+    "brand": "CRM",
+    "context": "Zahlen · Mittwoch",
+    "title": "Die Zahlen: *stark*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Umsatz *11,6 Mrd. $*",
+      "sub": "Rekord · +13 %",
+      "value": "✓",
+      "ok": true,
+      "at": 1.4
+     },
+     {
+      "text": "Gewinn/Aktie *4,14 $*",
+      "sub": "erwartet: 3,45 $",
+      "value": "✓",
+      "ok": true,
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:31 · Also alles richtig gemacht? Denkste.",
+   "params": {
+    "brand": "CRM",
+    "context": "Aber …",
+    "text": "Alles richtig? *Denkste.*",
+    "accent": "#e5392f",
+    "size": 96
+   }
+  },
+  {
+   "id": "07",
+   "type": "trWarn",
+   "duration": 7.4,
+   "script": "0:34 · Der Ausblick enttäuscht: Fürs nächste Quartal erwartet Salesforce weniger Umsatz als die Analysten. Und das Vertragswachstum bremst ab – von 15 auf rund 10 Prozent.",
+   "params": {
+    "context": "Der Haken",
+    "tag": "Ausblick",
+    "text": "Ausblick *enttäuscht*",
+    "size": 74,
+    "sub": "Q4 unter Erwartung · Vertragswachstum (cRPO) *15 % → ~10 %*",
+    "pills": [
+     "Anleger verkaufen"
+    ],
+    "pillsAt": 4.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trChart",
+   "duration": 5.4,
+   "script": "0:41 · Die Aktie stürzt nachbörslich ab – und rutscht heute um rund 10 Prozent auf etwa 173 Dollar.",
+   "params": {
+    "ticker": "CRM",
+    "name": "Salesforce · seit Montag",
+    "price": "~173 $",
+    "countPrice": false,
+    "change": "-10 % nach den Zahlen",
+    "range": "1W",
+    "data": [
+     195.0,
+     195.29,
+     195.85,
+     196.55,
+     197.59,
+     198.16,
+     199.16,
+     198.04,
+     197.96,
+     199.01,
+     199.37,
+     200.33,
+     199.4,
+     199.32,
+     198.72,
+     198.82,
+     199.0,
+     197.83,
+     197.16,
+     196.64,
+     197.62,
+     198.25,
+     197.44,
+     198.15,
+     197.29,
+     197.57,
+     196.68,
+     195.5,
+     196.38,
+     195.69,
+     192.4,
+     187.63,
+     183.25,
+     180.37,
+     175.95,
+     172.6,
+     169.01,
+     168.38,
+     169.11,
+     169.38,
+     170.16,
+     170.82,
+     170.35,
+     170.01,
+     169.3,
+     168.55,
+     167.66,
+     167.21,
+     167.32,
+     173.0
+    ],
+    "color": "#e5392f",
+    "threshold": {
+     "value": 195.0,
+     "label": "mein Einstieg: 195 $",
+     "at": 3.0
+    }
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 5.0,
+   "script": "0:47 · Dazu senken reihenweise Analysten ihre Kursziele. Bernstein sogar auf 174 Dollar.",
+   "params": {
+    "title": "Kursziele *gesenkt*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "UBS: *222 $*",
+      "sub": "vorher 260 $",
+      "value": "▼",
+      "ok": false,
+      "at": 0.6
+     },
+     {
+      "text": "RBC: *200 $*",
+      "sub": "vorher 250 $",
+      "value": "▼",
+      "ok": false,
+      "at": 1.4
+     },
+     {
+      "text": "Bernstein: *174 $*",
+      "sub": "„Underperform“",
+      "value": "▼",
+      "ok": false,
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trDrain",
+   "duration": 7.0,
+   "script": "0:52 · Und jetzt der Moment der Wahrheit. Mein Depot: Aus 5.000 Euro sind gerade nur noch rund 4.440 Euro geworden. Minus 560 Euro.",
+   "params": {
+    "tag": "MOMENT DER WAHRHEIT",
+    "brand": "CRM",
+    "name": "Mein Depot",
+    "title": "Aus 5.000 € wurden:",
+    "titleSize": 60,
+    "value": "−564 €",
+    "size": 190,
+    "at": 2.4,
+    "countDur": 1.4,
+    "barFrom": "5.000 €",
+    "barTo": "≈ 4.436 €",
+    "drainTo": 0.887,
+    "sub": "rund *−11 %* · Stand jetzt",
+    "stamp": "AUTSCH",
+    "stampSize": 84,
+    "stampAt": 4.6
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 7.0,
+   "script": "0:59 · Claudes These war nicht falsch – die Zahlen waren stark. Aber an der Börse zählt der Ausblick. Und das ist keine Anlageberatung, sondern ein Experiment.",
+   "params": {
+    "title": "Was lernen *wir*?",
+    "left": {
+     "label": "Die Zahlen",
+     "title": "Claude lag richtig",
+     "result": "Rekord & Gewinn-Beat",
+     "good": true,
+     "at": 1.0
+    },
+    "right": {
+     "label": "Der Ausblick",
+     "title": "Markt straft ab",
+     "result": "−11 % im Depot",
+     "good": false,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.8,
+   "script": "1:06 · Morgen ist Freitag. Soll ich halten oder verkaufen? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Halten oder *verkaufen*?",
+    "options": [
+     "Halten – Claude kommt zurück",
+     "Verkaufen – Verlust begrenzen",
+     "Nachkaufen 😅"
+    ],
+    "note": "Experiment · Keine Anlageberatung · Stand: 3.12.2026 · vereinfacht ohne Wechselkurs/Gebühren"
+   }
+  }
+ ]
+}

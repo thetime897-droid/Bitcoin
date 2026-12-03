@@ -1,0 +1,291 @@
+{
+ "name": "boerse-heute-3-12",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trCountdown",
+   "duration": 4.4,
+   "script": "0:00 · Das ist heute an der Börse passiert – in 60 Sekunden. Und es war ein brutaler Tag.",
+   "params": {
+    "tag": "BÖRSE HEUTE",
+    "title": "Das ist *heute* passiert",
+    "start": [
+     0,
+     0,
+     1,
+     0
+    ],
+    "speed": 1,
+    "labels": [
+     "TAG",
+     "STD",
+     "MIN",
+     "SEK"
+    ],
+    "from": "3. Dezember",
+    "to": "in 60 Sekunden",
+    "stamp": "BRUTALER TAG",
+    "stampRow": true,
+    "stampHalf": 190,
+    "stampAt": 2.6
+   }
+  },
+  {
+   "id": "02",
+   "type": "trPanic",
+   "duration": 6.6,
+   "script": "0:04 · Nummer eins: Bitcoin crasht um bis zu 11 Prozent auf rund 52.000 Dollar. Auslöser: eine Warnung des US-Geheimdienstes NSA zu Quantencomputern.",
+   "params": {
+    "tag": "#1 · KRYPTO",
+    "right": "⚛ NSA-Warnung",
+    "title": "*Bitcoin* crasht",
+    "size": 76,
+    "from": 58900,
+    "to": 52200,
+    "crashAt": 0.4,
+    "crashDur": 1.6,
+    "badge": "−11 %",
+    "badgeAt": 0.9,
+    "stageH": 520,
+    "sub": "Auslöser: *Quanten-Warnung* der NSA",
+    "subAt": 3.0,
+    "stamp": "PANIK",
+    "stampAt": 4.4
+   }
+  },
+  {
+   "id": "03",
+   "type": "trDrain",
+   "duration": 3.8,
+   "script": "0:11 · Über 1,4 Milliarden Dollar an gehebelten Krypto-Wetten werden liquidiert.",
+   "params": {
+    "tag": "LIQUIDIERT",
+    "brand": "BTC",
+    "name": "Krypto-Markt",
+    "title": "Gehebelte Wetten *weg*:",
+    "value": "1,4 Mrd. $",
+    "sub": "in 24 Stunden",
+    "stamp": "WEG",
+    "stampAt": 2.4
+   }
+  },
+  {
+   "id": "04",
+   "type": "trChart",
+   "duration": 5.6,
+   "script": "0:14 · Nummer zwei: Salesforce. Rekordzahlen, aber ein schwacher Ausblick – die Aktie fällt um rund 10 Prozent.",
+   "params": {
+    "ticker": "CRM",
+    "name": "#2 · Salesforce",
+    "price": "~173 $",
+    "countPrice": false,
+    "change": "-10 % · schwacher Ausblick",
+    "range": "1T",
+    "data": [
+     192.4,
+     192.1,
+     191.8,
+     175.0,
+     172.5,
+     173.8,
+     172.2,
+     173.4,
+     172.8,
+     173.6,
+     173.0
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "05",
+   "type": "trBars",
+   "duration": 5.0,
+   "script": "0:20 · Snowflake dagegen springt nachbörslich um 7 Prozent – und dreht heute trotzdem ins Minus.",
+   "params": {
+    "title": "Snowflake: *Achterbahn*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "nachbörslich (Mi.)",
+      "brand": "SNOW",
+      "value": 7,
+      "label": "+7 %",
+      "at": 0.6,
+      "color": "#0d7d4d"
+     },
+     {
+      "name": "heute im Handel",
+      "brand": "SNOW",
+      "value": 5,
+      "label": "−5 %",
+      "at": 2.0,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 8,
+    "note": "laut Berichten · gerundet"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trPost",
+   "duration": 6.4,
+   "script": "0:25 · Nummer drei: Nvidia-Chef Jensen Huang muss vor dem US-Senat aussagen. Er räumt ein: Rechner mit Nvidia-Chips wurden nach China geschmuggelt.",
+   "params": {
+    "name": "Jensen Huang",
+    "role": "CEO, Nvidia · US-Senat",
+    "avatar": "NVDA",
+    "quote": "Rechner mit Nvidia-Chips wurden über Umwege *nach China geschmuggelt* – wissentlich habe Nvidia nichts umgeleitet.",
+    "quoteAt": 0.6,
+    "playAt": 0.3,
+    "videoLabel": "Anhörung",
+    "meta": "Senate Banking Committee · 3.12.2026 · sinngemäß",
+    "accent": "#e5392f"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trWarn",
+   "duration": 4.0,
+   "script": "0:31 · Senatorin Elizabeth Warren spricht sogar von möglichem kriminellem Verhalten.",
+   "params": {
+    "context": "#3 · Nvidia",
+    "tag": "Senat",
+    "text": "„*Kriminelles* Verhalten?“",
+    "size": 70,
+    "sub": "Elizabeth Warren will das prüfen lassen",
+    "pills": [
+     "Druck auf Nvidia"
+    ],
+    "pillsAt": 2.4
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:35 · Nummer vier: Zinsangst. Am Markt wird wieder über eine große Zinserhöhung der Fed diskutiert – sogar um einen halben Prozentpunkt.",
+   "params": {
+    "context": "#4 · Zinsen",
+    "title": "*Zinsangst* ist zurück",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Fed: *Zinserhöhung*?",
+      "sub": "sogar 0,5 Prozentpunkte im Gespräch",
+      "value": "▲",
+      "ok": false,
+      "at": 1.0
+     },
+     {
+      "text": "Anleihen: *über 5 %*",
+      "sub": "Konkurrenz für Aktien & Krypto",
+      "value": "%",
+      "ok": false,
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trBars",
+   "duration": 6.6,
+   "script": "0:41 · Und die Indizes? Dow Jones, S&P 500 und Nasdaq geben im Handelsverlauf nach – der Dow nach einer Rally von 6,5 Prozent in sieben Tagen.",
+   "params": {
+    "title": "Die *Indizes*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Dow Jones",
+      "brand": {
+       "name": "Dow Jones",
+       "glyph": "DJ",
+       "color": "#111317"
+      },
+      "value": 0.54,
+      "label": "−0,5 %",
+      "at": 0.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "S&P 500",
+      "brand": {
+       "name": "S&P 500",
+       "glyph": "500",
+       "color": "#b3282d"
+      },
+      "value": 0.43,
+      "label": "−0,4 %",
+      "at": 1.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Nasdaq",
+      "brand": {
+       "name": "Nasdaq",
+       "glyph": "N",
+       "color": "#0996c7"
+      },
+      "value": 0.35,
+      "label": "−0,4 %",
+      "at": 2.4,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 0.7,
+    "note": "im Handelsverlauf · Dow zuvor +6,5 % in 7 Tagen"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 5.2,
+   "script": "0:48 · Mein Fazit: Krypto in Panik, Tech unter Druck, Zinsen als Bremse. Das ist keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Krypto",
+     "title": "Panik",
+     "result": "−11 % Bitcoin",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Tech & Zinsen",
+     "title": "Druck",
+     "result": "Fed als Bremse",
+     "good": false,
+     "at": 2.2
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 5.0,
+   "script": "0:53 · Was war für dich die größte News heute? Schreib's in die Kommentare – und folg mir für das tägliche Börsen-Update.",
+   "params": {
+    "question": "Größte *News* heute?",
+    "options": [
+     "Bitcoin-Crash",
+     "Salesforce",
+     "Nvidia vor dem Senat",
+     "Zinsangst"
+    ],
+    "note": "Keine Anlageberatung · Kurse im Handelsverlauf · Stand: 3.12.2026"
+   }
+  }
+ ]
+}
