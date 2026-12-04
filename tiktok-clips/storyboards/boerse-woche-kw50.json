@@ -1,0 +1,505 @@
+{
+ "name": "boerse-woche-kw50",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trCountdown",
+   "duration": 7.0,
+   "script": "0:00 · Nächste Woche wird's brutal. Mittwochabend um 20 Uhr fällt eine Entscheidung, die dein Depot direkt trifft. Und das ist nur einer von vier Terminen, die du kennen musst.",
+   "params": {
+    "tag": "NÄCHSTE WOCHE",
+    "title": "Countdown zum *Zins-Hammer*",
+    "start": [
+     3,
+     8,
+     0,
+     0
+    ],
+    "speed": 1,
+    "labels": [
+     "TAGE",
+     "STD",
+     "MIN",
+     "SEK"
+    ],
+    "from": "Mittwoch, 20:00 Uhr",
+    "to": "Fed-Entscheid",
+    "stamp": "ACHTUNG",
+    "stampRow": 160,
+    "stampHalf": 190,
+    "stampAt": 3.0
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMystery",
+   "duration": 3.5,
+   "script": "0:07 · Diese vier Termine entscheiden, ob die Jahresendrallye lebt – oder stirbt.",
+   "params": {
+    "tag": "KW 50",
+    "right": "7.–11. Dez.",
+    "title": "Diese *4 Termine* bewegen alles",
+    "items": [
+     {
+      "brand": "NVDA",
+      "name": "Nvidia",
+      "label": "Frist läuft",
+      "hint": "TERMIN 1",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     },
+     {
+      "brand": "FED",
+      "name": "Fed",
+      "label": "Mi · 20:00",
+      "hint": "TERMIN 2",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     },
+     {
+      "brand": "AVGO",
+      "name": "Broadcom",
+      "label": "Mi · 22:15",
+      "hint": "TERMIN 3",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     },
+     {
+      "brand": "USD",
+      "name": "Inflation",
+      "label": "Do · 14:30",
+      "hint": "TERMIN 4",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     }
+    ],
+    "tileH": 330,
+    "popAt": 0.5,
+    "popStep": 0.3,
+    "sub": "Rallye *oder* Crash?",
+    "subAt": 2.2,
+    "stamp": "KENNST DU SIE?",
+    "stampAt": 3.0,
+    "stampSize": 52
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMystery",
+   "duration": 5.8,
+   "script": "0:10 · Termin eins: Nvidia. Der Quartalsbericht für die Börsenaufsicht ist laut Bericht überfällig. Mit Fristverlängerung bleibt Zeit bis etwa Mittwoch.",
+   "params": {
+    "tag": "TERMIN 1",
+    "right": "bis ca. Mittwoch",
+    "title": "#1: *Nvidia*-Frist",
+    "accent": "#76b900",
+    "items": [
+     {
+      "brand": "NVDA",
+      "name": "Nvidia",
+      "label": "Frist läuft",
+      "hint": "TERMIN 1",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealAt": 0.7
+     },
+     {
+      "brand": "FED",
+      "name": "Fed",
+      "label": "Mi · 20:00",
+      "hint": "TERMIN 2",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     },
+     {
+      "brand": "AVGO",
+      "name": "Broadcom",
+      "label": "Mi · 22:15",
+      "hint": "TERMIN 3",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     },
+     {
+      "brand": "USD",
+      "name": "Inflation",
+      "label": "Do · 14:30",
+      "hint": "TERMIN 4",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     }
+    ],
+    "tileH": 330,
+    "popAt": 0.05,
+    "popStep": 0.08,
+    "sub": "Quartalsbericht *überfällig*?",
+    "subAt": 3.0
+   }
+  },
+  {
+   "id": "04",
+   "type": "trWarn",
+   "duration": 3.8,
+   "script": "0:16 · Kommt er nicht, wird's für den größten KI-Wert der Welt richtig ungemütlich.",
+   "params": {
+    "context": "Termin 1 · Nvidia",
+    "tag": "Risiko",
+    "text": "Kommt der *Bericht*?",
+    "size": 76,
+    "sub": "Sonst droht *neuer Ausverkauf*",
+    "pills": [
+     "SEC-Frist",
+     "KI-Stimmung"
+    ],
+    "pillsAt": 1.8
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMystery",
+   "duration": 4.3,
+   "script": "0:20 · Termin zwei, der Hammer: Mittwoch, 20 Uhr. Die US-Notenbank Fed entscheidet über den Leitzins.",
+   "params": {
+    "tag": "TERMIN 2",
+    "right": "Mi · 20:00 Uhr",
+    "title": "#2: *Fed-Entscheid*",
+    "accent": "#1c3d6e",
+    "items": [
+     {
+      "brand": "NVDA",
+      "name": "Nvidia",
+      "label": "Frist läuft",
+      "hint": "TERMIN 1",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": "FED",
+      "name": "Fed",
+      "label": "Mi · 20:00",
+      "hint": "TERMIN 2",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealAt": 0.7
+     },
+     {
+      "brand": "AVGO",
+      "name": "Broadcom",
+      "label": "Mi · 22:15",
+      "hint": "TERMIN 3",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     },
+     {
+      "brand": "USD",
+      "name": "Inflation",
+      "label": "Do · 14:30",
+      "hint": "TERMIN 4",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     }
+    ],
+    "tileH": 330,
+    "popAt": 0.05,
+    "popStep": 0.08,
+    "sub": "Der *Zins-Hammer*",
+    "subAt": 2.8
+   }
+  },
+  {
+   "id": "06",
+   "type": "trBars",
+   "duration": 6.9,
+   "script": "0:24 · Der Markt rechnet zu 93 Prozent mit einer Zinserhöhung um 0,25 Prozentpunkte – zu 7 Prozent sogar mit 0,5. Eine Pause? Null Prozent.",
+   "params": {
+    "title": "Was der Markt *erwartet*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Erhöhung +0,25 %-Pkt.",
+      "brand": "FED",
+      "value": 92.6,
+      "label": "93 %",
+      "at": 0.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Erhöhung +0,50 %-Pkt.",
+      "brand": "FED",
+      "value": 7.4,
+      "label": "7 %",
+      "at": 2.4,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Pause",
+      "brand": {
+       "name": "Pause",
+       "glyph": "=",
+       "color": "#8b9099"
+      },
+      "value": 0.4,
+      "label": "0 %",
+      "at": 4.0,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     }
+    ],
+    "max": 100,
+    "note": "CME FedWatch · Stand 4.12.2026"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 5.5,
+   "script": "0:31 · Entscheidend ist aber, was Fed-Chef Kevin Warsh danach sagt. Deutet er weitere Erhöhungen an, wird's für Tech-Aktien eng.",
+   "params": {
+    "context": "Termin 2 · Fed",
+    "title": "Worauf es *ankommt*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Pressekonferenz *Warsh*",
+      "sub": "direkt nach dem Entscheid",
+      "mark": "1",
+      "markColor": "#1c3d6e",
+      "at": 0.8
+     },
+     {
+      "text": "Weitere *Erhöhungen*?",
+      "sub": "dann wird's eng für Tech",
+      "value": "▲",
+      "ok": false,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMystery",
+   "duration": 8.3,
+   "script": "0:36 · Termin drei: Nur zwei Stunden später kommen Broadcom und Adobe. Broadcom soll fast 35 Milliarden Dollar Umsatz liefern – nach dem OpenAI-Schock der große Test für den KI-Boom.",
+   "params": {
+    "tag": "TERMIN 3",
+    "right": "Mi · nach Börsenschluss",
+    "title": "#3: *Broadcom* & Adobe",
+    "accent": "#cc092f",
+    "items": [
+     {
+      "brand": "NVDA",
+      "name": "Nvidia",
+      "label": "Frist läuft",
+      "hint": "TERMIN 1",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": "FED",
+      "name": "Fed",
+      "label": "Mi · 20:00",
+      "hint": "TERMIN 2",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": "AVGO",
+      "name": "Broadcom",
+      "label": "Mi · 22:15",
+      "hint": "TERMIN 3",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealAt": 0.7
+     },
+     {
+      "brand": "USD",
+      "name": "Inflation",
+      "label": "Do · 14:30",
+      "hint": "TERMIN 4",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     }
+    ],
+    "tileH": 330,
+    "popAt": 0.05,
+    "popStep": 0.08,
+    "sub": "Erwartet: *≈ 35 Mrd. $* Umsatz",
+    "subAccent": "#0d7d4d",
+    "subAt": 3.4
+   }
+  },
+  {
+   "id": "09",
+   "type": "trMystery",
+   "duration": 6.0,
+   "script": "0:45 · Und Termin vier: Donnerstag, 14:30 Uhr – die US-Inflation. Ist sie zu heiß, kommt die Zinsangst mit voller Wucht zurück.",
+   "params": {
+    "tag": "TERMIN 4",
+    "right": "Do · 14:30 Uhr",
+    "title": "#4: *US-Inflation*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "brand": "NVDA",
+      "name": "Nvidia",
+      "label": "Frist läuft",
+      "hint": "TERMIN 1",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": "FED",
+      "name": "Fed",
+      "label": "Mi · 20:00",
+      "hint": "TERMIN 2",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": "AVGO",
+      "name": "Broadcom",
+      "label": "Mi · 22:15",
+      "hint": "TERMIN 3",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": "USD",
+      "name": "Inflation",
+      "label": "Do · 14:30",
+      "hint": "TERMIN 4",
+      "chipSize": 100,
+      "nameSize": 30,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealAt": 0.7
+     }
+    ],
+    "tileH": 330,
+    "popAt": 0.05,
+    "popStep": 0.08,
+    "sub": "Zu heiß = *Zinsangst*",
+    "subAt": 3.0
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 5.5,
+   "script": "0:51 · Bonus: Im US-Kongress steht die Abstimmung über das China-Auto-Verbot an. Und am Montag darauf legt Oracle Zahlen vor.",
+   "params": {
+    "context": "Bonus",
+    "title": "Außerdem *wichtig*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "US-Kongress: *China-Auto-Verbot*",
+      "sub": "Abstimmung im Repräsentantenhaus",
+      "mark": "+",
+      "markColor": "#2f6bff",
+      "at": 0.8,
+      "brand": "MBG"
+     },
+     {
+      "text": "*Oracle*-Zahlen",
+      "sub": "Montag, 14. Dezember",
+      "mark": "+",
+      "markColor": "#2f6bff",
+      "at": 2.8,
+      "brand": "ORCL"
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.3,
+   "script": "0:56 · Heißt: Der Mittwoch wird zum Super-Mittwoch. Wer jetzt nicht hinschaut, wird überrascht. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Mittwoch",
+     "title": "Super-Mittwoch",
+     "result": "Fed + Broadcom + Nvidia",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Donnerstag",
+     "title": "Inflation",
+     "result": "entscheidet die Zinsangst",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.4,
+   "script": "1:00 · Was glaubst du: Rally oder Crash nächste Woche? Schreib's in die Kommentare – und folg mir, damit du nichts verpasst.",
+   "params": {
+    "question": "Nächste Woche: *Rally oder Crash*?",
+    "options": [
+     "Rally 🚀",
+     "Crash 📉",
+     "Seitwärts 😴"
+    ],
+    "note": "Keine Anlageberatung · Termine vorläufig · Stand: 4.12.2026"
+   }
+  }
+ ]
+}

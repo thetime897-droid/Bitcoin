@@ -1,0 +1,327 @@
+{
+ "name": "boerse-heute-4-12",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDrain",
+   "duration": 6.2,
+   "script": "0:00 · 280 Milliarden Dollar – an einem einzigen Tag ausradiert. Bei nur einer Aktie. Das ist heute an der Börse passiert – in 60 Sekunden.",
+   "params": {
+    "tag": "BÖRSE IN 60 SEK",
+    "brand": "NVDA",
+    "name": "Nvidia",
+    "title": "An *einem* Tag weg:",
+    "titleSize": 62,
+    "value": "−280 Mrd. $",
+    "size": 150,
+    "at": 0.5,
+    "countDur": 1.3,
+    "barFrom": "Börsenwert gestern",
+    "barTo": "heute",
+    "drainTo": 0.92,
+    "sub": "Das ist *heute* passiert",
+    "stamp": "KI-BEBEN",
+    "stampSize": 80,
+    "stampAt": 3.4
+   }
+  },
+  {
+   "id": "02",
+   "type": "trChart",
+   "duration": 6.9,
+   "script": "0:06 · Nummer eins: Nvidia stürzt um bis zu 9 Prozent. Laut einem Bericht reicht der Konzern seinen Quartalsbericht bei der Börsenaufsicht nicht rechtzeitig ein.",
+   "params": {
+    "ticker": "NVDA",
+    "name": "#1 · Nvidia",
+    "price": "~139 $",
+    "countPrice": false,
+    "change": "-9 % · Bericht verspätet?",
+    "range": "1T",
+    "data": [
+     150.6,
+     149.8,
+     146.2,
+     142.5,
+     143.4,
+     140.1,
+     141.0,
+     139.2,
+     138.6,
+     139.4,
+     138.9
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trWarn",
+   "duration": 5.2,
+   "script": "0:13 · Dazu wächst der Druck auf Chef Jensen Huang – erst gestern musste er vor dem US-Senat aussagen.",
+   "params": {
+    "context": "#1 · Nvidia",
+    "tag": "Chefetage",
+    "text": "Druck auf *Jensen Huang*",
+    "size": 72,
+    "sub": "gestern noch vor dem *US-Senat*",
+    "pills": [
+     "Führungskrise?"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "04",
+   "type": "trMetric",
+   "duration": 8.3,
+   "script": "0:18 · Nummer zwei: OpenAI. Laut Wall Street Journal liegt der Jahresumsatz bei rund 50 Milliarden Dollar – fast 20 Prozent unter dem eigenen Ziel. Seit zwei Monaten kaum Wachstum.",
+   "params": {
+    "brand": "OPENAI",
+    "title": "#2 · OpenAI *verfehlt Ziel*",
+    "accent": "#e5392f",
+    "label": "Umsatz aufs Jahr gerechnet (Nov.)",
+    "value": "50 Mrd. $",
+    "size": 150,
+    "at": 1.0,
+    "countDur": 1.0,
+    "second": {
+     "value": "≈ 20 % unter internem Ziel",
+     "size": 52,
+     "at": 3.4,
+     "color": "#e5392f"
+    }
+   }
+  },
+  {
+   "id": "05",
+   "type": "trBars",
+   "duration": 4.6,
+   "script": "0:26 · Und die Partner bluten: Oracle und CoreWeave verlieren zeitweise bis zu 7 und 8 Prozent.",
+   "params": {
+    "title": "Die Partner *bluten*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Oracle",
+      "brand": "ORCL",
+      "value": 7,
+      "label": "bis −7 %",
+      "at": 0.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "CoreWeave",
+      "brand": "CRWV",
+      "value": 8,
+      "label": "bis −8 %",
+      "at": 1.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 9,
+    "note": "zeitweise · laut Berichten"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trBars",
+   "duration": 6.9,
+   "script": "0:31 · Der Nasdaq 100 rutscht 2,5 Prozent ab – unter die wichtige Marke von 27.000 Punkten. Nur der Dow hält sich knapp im Plus.",
+   "params": {
+    "title": "Die *Indizes*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Nasdaq 100",
+      "brand": "NDX",
+      "value": 2.5,
+      "label": "−2,5 %",
+      "at": 0.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "S&P 500",
+      "brand": "SPX",
+      "value": 1.2,
+      "label": "−1,2 %",
+      "at": 1.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Dow Jones",
+      "brand": {
+       "name": "Dow Jones",
+       "glyph": "DJ",
+       "color": "#111317"
+      },
+      "value": 0.2,
+      "label": "knapp +",
+      "at": 2.6,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 3,
+    "note": "im Handelsverlauf · Nasdaq 100 unter 27.000 Punkten"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.2,
+   "script": "0:38 · Und dann kommt der nächste Schock: der US-Arbeitsmarkt.",
+   "params": {
+    "brand": "USD",
+    "context": "14:30 Uhr",
+    "text": "Der nächste *Schock*",
+    "accent": "#e5392f",
+    "size": 96
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 6.6,
+   "script": "0:41 · Erwartet waren 90.000 neue Jobs. Stattdessen fallen 6.000 weg – erstmals seit Juli. Und die Vormonate werden um 78.000 nach unten korrigiert.",
+   "params": {
+    "title": "US-Jobs *November*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Erwartet",
+      "brand": {
+       "name": "Prognose",
+       "glyph": "?",
+       "color": "#8b9099"
+      },
+      "value": 90,
+      "label": "+90.000",
+      "at": 0.6,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Tatsächlich",
+      "brand": "USD",
+      "value": 6,
+      "label": "−6.000",
+      "at": 2.0,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Korrektur Sep./Okt.",
+      "brand": {
+       "name": "Revision",
+       "glyph": "↓",
+       "color": "#e5392f"
+      },
+      "value": 78,
+      "label": "−78.000",
+      "at": 4.0,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 95,
+    "note": "Stellen außerhalb der Landwirtschaft"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 7.4,
+   "script": "0:47 · Das Kuriose: Die Arbeitslosenquote sinkt trotzdem auf 4,0 Prozent – weil weniger Menschen Arbeit suchen. Und die Fed dürfte nächste Woche trotzdem die Zinsen erhöhen.",
+   "params": {
+    "context": "Und jetzt?",
+    "title": "Das *Kuriose*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Arbeitslosenquote: *4,0 %*",
+      "sub": "weil weniger Menschen Arbeit suchen",
+      "value": "▼",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Fed: *Zinserhöhung* trotzdem?",
+      "sub": "Markt: rund 93 % Wahrscheinlichkeit",
+      "value": "▲",
+      "ok": false,
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 4.3,
+   "script": "0:55 · Lichtblick des Tages: SentinelOne hebt die Prognose an – die Aktie springt nach oben.",
+   "params": {
+    "context": "Gewinner",
+    "title": "*Lichtblick* des Tages",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*SentinelOne*",
+      "sub": "Umsatzprognose angehoben",
+      "value": "▲",
+      "ok": true,
+      "at": 0.8,
+      "brand": "S1"
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 6.9,
+   "script": "0:59 · Mein Fazit: KI-Angst trifft auf Zinsangst – und nächste Woche wird es noch heftiger. Dazu kommt am Sonntag ein eigenes Video. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Tech",
+     "title": "KI-Angst",
+     "result": "Nvidia & OpenAI",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Makro",
+     "title": "Zinsangst",
+     "result": "Fed nächste Woche",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:06 · Kaufst du jetzt nach – oder wartest du ab? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Nachkaufen oder *abwarten*?",
+    "options": [
+     "Nachkaufen – Rabatt!",
+     "Abwarten bis zur Fed",
+     "Raus aus Tech"
+    ],
+    "note": "Keine Anlageberatung · Kurse im Handelsverlauf · Stand: 4.12.2026"
+   }
+  }
+ ]
+}
