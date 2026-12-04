@@ -2049,6 +2049,101 @@
     };
   };
 
+  // ----------------------------------------------------------- trBarrier ---
+  // Import-ban hook: cars with brand chips race in from the right, a steel
+  // gate with a flag plate slams down, the cars crash into it and bounce
+  // back, ⛔ badges pop on each chip, red flash, badge, sub and stamp row.
+  // Everything lives inside the stage (overflow hidden, cars rest inside).
+  S.trBarrier = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: RD, color: '#fff', fontSize: '32px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'BREAKING'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 66) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '20px 0 24px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', RD);
+    const SH = p.stageH || 540, RH = 130, roadTop = SH - RH;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'linear-gradient(180deg,#dfe8f5 0%,#eef2f8 70%)' } }, card);
+    stage.dataset.own = 1;
+    const road = C.h('div', { style: { position: 'absolute', left: 0, right: 0, bottom: 0, height: RH + 'px', background: 'linear-gradient(180deg,#3a3f48,#23272e)' } }, stage);
+    const lane = C.h('div', { style: { position: 'absolute', left: '-80px', right: '-80px', top: RH / 2 + 18 + 'px', height: '8px', backgroundImage: 'repeating-linear-gradient(90deg,#f5f6f8 0 50px,transparent 50px 90px)', opacity: 0.8 } }, road);
+    // gate: two posts + a falling shutter with a flag plate
+    const GX = 18, GW = p.gateW || 210, GT = 30;
+    const posts = [GX - 4, GX + GW - 10].map((x) => C.h('div', { style: { position: 'absolute', left: x + 'px', top: GT - 10 + 'px', width: '14px', height: roadTop - GT + 30 + 'px', borderRadius: '6px', background: 'linear-gradient(90deg,#7d838b,#d7dade,#6d737b)', zIndex: 3 } }, stage));
+    C.h('div', { style: { position: 'absolute', left: GX - 10 + 'px', top: GT - 22 + 'px', width: GW + 14 + 'px', height: '22px', borderRadius: '8px', background: 'linear-gradient(180deg,#9aa0a8,#5d636b)', zIndex: 4 } }, stage);
+    const gateWrap = C.h('div', { style: { position: 'absolute', left: GX + 6 + 'px', top: GT + 'px', width: GW - 18 + 'px', height: roadTop - GT + 14 + 'px', overflow: 'hidden', zIndex: 2 } }, stage);
+    const gate = C.h('div', { class: 'ctr', style: { position: 'absolute', inset: 0, flexDirection: 'column', gap: '14px', background: 'repeating-linear-gradient(180deg,#b9bec6 0 26px,#9aa0a9 26px 30px)', boxShadow: 'inset 0 -10px 0 #6d737b' } }, gateWrap);
+    const plate = C.h('div', { style: { padding: '8px', borderRadius: '10px', background: '#fff', boxShadow: '0 6px 14px rgba(0,0,0,.25)' } }, gate);
+    plate.innerHTML = p.flagSvg || `<svg viewBox="0 0 190 100" width="140" height="74"><rect width="190" height="100" fill="#b22234"/>${[1, 3, 5, 7, 9, 11].map((i) => `<rect y="${i * 100 / 13}" width="190" height="${100 / 13}" fill="#fff"/>`).join('')}<rect width="76" height="54" fill="#3c3b6e"/>${[...Array(20)].map((_, i) => `<circle cx="${8 + (i % 5) * 15}" cy="${8 + Math.floor(i / 5) * 13}" r="3" fill="#fff"/>`).join('')}</svg>`;
+    C.h('div', { style: { padding: '6px 12px', borderRadius: '10px', background: RD, color: '#fff', fontSize: '28px', fontWeight: 900, letterSpacing: '1px' } }, gate, p.gateLabel || 'GESPERRT');
+    const flash = C.h('div', { style: { position: 'absolute', inset: 0, background: 'radial-gradient(circle at 25% 70%, rgba(229,57,47,.5), rgba(229,57,47,0) 65%)', opacity: 0, zIndex: 5, pointerEvents: 'none' } }, stage);
+    // cars
+    const cars = (p.cars || [{ brand: 'BYD' }]).slice(0, 3);
+    const CW = p.carW || 196, CH = 104, gap = 14, x0 = GX + GW + 8;
+    const carEls = cars.map((c, i) => {
+      const b = C.brand(c.brand), col = c.color || b.color;
+      const w = C.h('div', { style: { position: 'absolute', left: x0 + i * (CW + gap) + 'px', top: roadTop + 34 - CH + 'px', width: CW + 'px', height: CH + 'px', zIndex: 4, transformOrigin: '20% 100%' } }, stage);
+      w.innerHTML = `<svg viewBox="0 0 196 104" width="${CW}" height="${CH}" style="overflow:visible">
+        <ellipse cx="98" cy="100" rx="88" ry="6" fill="rgba(0,0,0,.35)"/>
+        <path d="M8 70 Q6 52 24 48 L56 44 L80 20 Q88 14 100 14 L150 14 Q162 14 170 24 L186 46 Q194 50 192 70 L190 80 L10 80 Z" fill="${col}"/>
+        <path d="M64 44 L86 22 Q90 19 96 19 L120 19 L120 44 Z" fill="#cfe3f7"/><path d="M126 19 L150 19 Q158 19 164 26 L176 44 L126 44 Z" fill="#cfe3f7"/>
+        <rect x="8" y="58" width="14" height="8" rx="3" fill="#fff3b0"/><rect x="180" y="56" width="10" height="9" rx="3" fill="#e5392f"/>
+        <path d="M10 70 L190 70" stroke="rgba(0,0,0,.18)" stroke-width="3"/>
+        <g class="wh" data-cx="48"><circle cx="48" cy="80" r="19" fill="#15171b"/><circle cx="48" cy="80" r="9" fill="#9aa0a8"/><path d="M48 70 V90 M38 80 H58" stroke="#15171b" stroke-width="3"/></g>
+        <g class="wh" data-cx="150"><circle cx="150" cy="80" r="19" fill="#15171b"/><circle cx="150" cy="80" r="9" fill="#9aa0a8"/><path d="M150 70 V90 M140 80 H160" stroke="#15171b" stroke-width="3"/></g></svg>`;
+      const wh = [...w.querySelectorAll('.wh')];
+      wh.forEach((g) => { g.style.transformBox = 'fill-box'; g.style.transformOrigin = '50% 50%'; });
+      const chipW = C.h('div', { style: { position: 'absolute', left: '50%', top: -(p.chipSize || 76) - 12 + 'px', transform: 'translateX(-50%)' } }, w);
+      C.chip(c.brand, p.chipSize || 76, chipW);
+      const ban = C.h('div', { class: 'ctr', style: { position: 'absolute', right: '-26px', top: '-22px', fontSize: Math.round((p.chipSize || 76) * 0.62) + 'px', lineHeight: 1, opacity: 0, filter: 'drop-shadow(0 3px 6px rgba(0,0,0,.3))' } }, chipW, '⛔');
+      const boom = C.h('div', { style: { position: 'absolute', left: '-34px', top: '18px', fontSize: '64px', opacity: 0 } }, w, '💥');
+      return { w, wh, ban, boom, i };
+    });
+    const badge = p.badge ? C.h('div', { style: { position: 'absolute', right: '24px', top: '24px', padding: '10px 22px', borderRadius: '18px', background: RD, color: '#fff', fontSize: (p.badgeSize || 60) + 'px', fontWeight: 900, letterSpacing: '-1px', boxShadow: '0 10px 24px rgba(229,57,47,.4)', opacity: 0, zIndex: 6 } }, stage, p.badge) : null;
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 40) + 'px', fontWeight: 900, color: INK, marginTop: '24px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, RD); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 120) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, RD, 0, 0, p.stampSize || 66) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const driveAt = p.driveAt ?? 0.25, slamAt = p.slamAt ?? 1.15, hit0 = slamAt + 0.12, banAt = p.banAt ?? hit0 + 0.6, badgeAt = p.badgeAt ?? banAt + 0.7;
+    const subAt = p.subAt ?? badgeAt + 0.5, stampAt = p.stampAt ?? subAt + 0.6;
+    ctx.cue('whoosh', 0, 0.8); ctx.cue('alert', 0.15, 0.4); ctx.cue('whoosh', driveAt, 0.6);
+    ctx.cue('whoosh-down', slamAt - 0.3, 0.6); ctx.cue('impact', slamAt, 0.9); ctx.cue('impact', hit0 + 0.05, 0.5);
+    carEls.forEach((o) => ctx.cue('error', banAt + o.i * 0.25, 0.4));
+    if (badge) ctx.cue('pop', badgeAt, 0.6); if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      const kg = C.k(t, slamAt - 0.28, 0.28, 'in');
+      const gb = t > slamAt ? Math.exp(-(t - slamAt) * 9) * Math.sin((t - slamAt) * 30) * 10 : 0;
+      gate.style.transform = `translateY(${-(1 - kg) * (roadTop - GT + 20) - Math.abs(gb)}px)`;
+      flash.style.opacity = t > slamAt ? 0.9 * Math.exp(-(t - slamAt) * 3) + (t > banAt ? 0.25 + 0.2 * Math.max(0, Math.sin(t * 8)) : 0) : 0;
+      let moving = false;
+      carEls.forEach((o) => {
+        const hit = hit0 + o.i * 0.07, start = driveAt + o.i * 0.05;
+        let x, rot = 0;
+        if (t < hit) { const u = C.k(t, start, hit - start, 'in'); x = (1 - u) * 1000; moving = true; }
+        else { const d = t - hit; x = 46 * Math.exp(-d * 4) * Math.abs(Math.sin(d * 9)) * (1 - o.i * 0.25); rot = -5 * Math.exp(-d * 6) * Math.sin(d * 16); }
+        o.w.style.transform = `translateX(${x}px) rotate(${rot}deg)`;
+        const spin = t < hit ? C.k(t, start, hit - start, 'in') * 1400 : 1400;
+        o.wh.forEach((g) => (g.style.transform = `rotate(${spin}deg)`));
+        const kb = C.k(t, banAt + o.i * 0.25, 0.3, 'back');
+        o.ban.style.opacity = C.k(t, banAt + o.i * 0.25, 0.08);
+        o.ban.style.transform = `scale(${Math.max(0, kb) * (1 + 0.04 * Math.sin(t * 6 + o.i))})`;
+        o.w.style.filter = t > banAt + o.i * 0.25 ? `grayscale(${0.55 * C.k(t, banAt + o.i * 0.25, 0.4)})` : 'none';
+        o.boom.style.opacity = o.i === 0 && t > hit ? Math.max(0, 1 - (t - hit) / 0.6) : 0;
+        o.boom.style.transform = `scale(${0.6 + C.k(t, hit, 0.3, 'out') * 0.8})`;
+      });
+      lane.style.transform = `translateX(${moving ? -((t * 900) % 90) : 0}px)`;
+      if (badge) { const k = C.k(t, badgeAt, 0.35, 'back'); badge.style.opacity = C.k(t, badgeAt, 0.1); badge.style.transform = `scale(${Math.max(0, k)}) rotate(4deg)`; }
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      const shake = (t > slamAt && t < slamAt + 0.35 ? Math.sin(t * 90) * 10 * (slamAt + 0.35 - t) / 0.35 : 0) + (stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0);
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.

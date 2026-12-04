@@ -1,0 +1,469 @@
+{
+ "name": "usa-china-autos-verbot",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trBarrier",
+   "duration": 7.8,
+   "script": "0:00 · Amerika knallt die Tür zu: Ab 2027 soll kein neues China-Auto mehr in die USA – bis mindestens 2042. Und mittendrin steckt ein deutscher Autobauer.",
+   "params": {
+    "tag": "BREAKING",
+    "right": "🇺🇸 USA",
+    "title": "Tür zu für *China-Autos*",
+    "cars": [
+     {
+      "brand": "BYD"
+     },
+     {
+      "brand": "GEELY"
+     },
+     {
+      "brand": {
+       "name": "China",
+       "glyph": "★",
+       "color": "#de2910"
+      }
+     }
+    ],
+    "badge": "bis 2042",
+    "sub": "…und ein *deutscher* Autobauer steckt mittendrin",
+    "subSize": 36,
+    "stamp": "VERBOTEN",
+    "stampSize": 64,
+    "stampRow": 120
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.8,
+   "script": "0:07 · Was ist passiert? Republikaner und Demokraten haben sich diese Woche auf ein Gesetz geeinigt: den Connected Vehicle Security Act.",
+   "params": {
+    "brand": {
+     "name": "US-Kongress",
+     "glyph": "🏛",
+     "color": "#1c2b5a"
+    },
+    "context": "Was ist passiert?",
+    "text": "Einigung: *China-Auto-Verbot*",
+    "accent": "#e5392f",
+    "size": 82,
+    "pills": [
+     "Republikaner + Demokraten",
+     "Connected Vehicle Security Act"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 5.5,
+   "script": "0:13 · Verboten werden Import, Verkauf und die Produktion vernetzter Autos aus China – genauso aus Russland, Iran und Nordkorea.",
+   "params": {
+    "context": "Ab 2027 · bis mind. 2042",
+    "title": "Das wird *verboten*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*Import*",
+      "sub": "vernetzte Autos aus China",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "*Verkauf*",
+      "sub": "auch Weiterverkauf",
+      "ok": false,
+      "at": 1.6
+     },
+     {
+      "text": "*Produktion* in den USA",
+      "sub": "auch chinesisch kontrollierte Werke",
+      "ok": false,
+      "at": 2.4
+     },
+     {
+      "text": "+ Russland · Iran · Nordkorea",
+      "sub": "gleiche Regeln",
+      "ok": false,
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trWarn",
+   "duration": 4.9,
+   "script": "0:19 · Der Grund: deine Daten. Moderne Autos haben Kameras, Mikrofone und GPS. Washington fürchtet: Peking fährt mit.",
+   "params": {
+    "context": "Der Grund",
+    "tag": "Sicherheit",
+    "text": "*Spion* auf Rädern?",
+    "size": 80,
+    "sub": "Washington fürchtet: *Peking fährt mit*",
+    "pills": [
+     "📷 Kameras",
+     "🎙 Mikrofone",
+     "📍 GPS"
+    ],
+    "pillsAt": 1.6
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMystery",
+   "duration": 4.9,
+   "script": "0:24 · Und jetzt wird's spannend: Drei Namen könnte es richtig hart treffen. Einer davon ist ein DAX-Konzern.",
+   "params": {
+    "tag": "WER IST BETROFFEN?",
+    "right": "bis 2042",
+    "title": "Diese *3 Namen* trifft es hart",
+    "items": [
+     {
+      "brand": "BYD",
+      "name": "BYD",
+      "label": "komplett draußen",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 34,
+      "hint": "NAME 1"
+     },
+     {
+      "brand": "VOLVO",
+      "name": "Volvo/Polestar",
+      "label": "gehört Geely",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 30,
+      "hint": "NAME 2"
+     },
+     {
+      "brand": "MBG",
+      "name": "Mercedes",
+      "label": "≈ 20 % China",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 34,
+      "hint": "NAME 3"
+     }
+    ],
+    "popAt": 0.5,
+    "popStep": 0.35,
+    "sub": "Einer davon ist im *DAX*",
+    "subAt": 2.4,
+    "stamp": "WER?",
+    "stampAt": 3.4
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMystery",
+   "duration": 4.9,
+   "script": "0:28 · Nummer eins: BYD, der größte E-Auto-Bauer der Welt. Er bleibt komplett draußen – mindestens 15 Jahre.",
+   "params": {
+    "tag": "NAME 1",
+    "right": "China",
+    "title": "Nummer 1: *BYD*",
+    "accent": "#c8102e",
+    "items": [
+     {
+      "brand": "BYD",
+      "name": "BYD",
+      "label": "komplett draußen",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 34,
+      "revealAt": 0.8,
+      "hint": "NAME 1"
+     },
+     {
+      "brand": "VOLVO",
+      "name": "Volvo/Polestar",
+      "label": "gehört Geely",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 30,
+      "hint": "NAME 2"
+     },
+     {
+      "brand": "MBG",
+      "name": "Mercedes",
+      "label": "≈ 20 % China",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 34,
+      "hint": "NAME 3"
+     }
+    ],
+    "popAt": 0.05,
+    "popStep": 0.1,
+    "sub": "Größter *E-Auto-Bauer* der Welt – draußen",
+    "subAt": 2.4
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMystery",
+   "duration": 6.3,
+   "script": "0:33 · Nummer zwei: Volvo und Polestar. Beide gehören zum chinesischen Geely-Konzern. Polestar darf seine 2027er-Modelle schon jetzt nicht in den USA verkaufen.",
+   "params": {
+    "tag": "NAME 2",
+    "right": "Geely-Konzern",
+    "title": "Nummer 2: *Volvo & Polestar*",
+    "accent": "#1f3b63",
+    "items": [
+     {
+      "brand": "BYD",
+      "name": "BYD",
+      "label": "komplett draußen",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 34,
+      "revealed": true,
+      "hint": "NAME 1"
+     },
+     {
+      "brand": "VOLVO",
+      "name": "Volvo/Polestar",
+      "label": "gehört Geely",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 30,
+      "revealAt": 0.8,
+      "hint": "NAME 2"
+     },
+     {
+      "brand": "MBG",
+      "name": "Mercedes",
+      "label": "≈ 20 % China",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 34,
+      "hint": "NAME 3"
+     }
+    ],
+    "popAt": 0.05,
+    "popStep": 0.1,
+    "sub": "Polestar 2027er: *schon jetzt verboten*",
+    "subAt": 3.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMystery",
+   "duration": 3.5,
+   "script": "0:40 · Und Nummer drei: Mercedes-Benz. Chinesische Großaktionäre halten zusammen knapp 20 Prozent.",
+   "params": {
+    "tag": "NAME 3",
+    "right": "DAX",
+    "title": "Nummer 3: *Mercedes-Benz*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "brand": "BYD",
+      "name": "BYD",
+      "label": "komplett draußen",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 34,
+      "revealed": true,
+      "hint": "NAME 1"
+     },
+     {
+      "brand": "VOLVO",
+      "name": "Volvo/Polestar",
+      "label": "gehört Geely",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 30,
+      "revealed": true,
+      "hint": "NAME 2"
+     },
+     {
+      "brand": "MBG",
+      "name": "Mercedes",
+      "label": "≈ 20 % China",
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "nameSize": 34,
+      "revealAt": 0.8,
+      "hint": "NAME 3"
+     }
+    ],
+    "popAt": 0.05,
+    "popStep": 0.1,
+    "sub": "Chinesische Großaktionäre: *knapp 20 %*",
+    "subAt": 2.2,
+    "stamp": "DAX-KONZERN",
+    "stampAt": 3.4
+   }
+  },
+  {
+   "id": "09",
+   "type": "trBars",
+   "duration": 6.9,
+   "script": "0:43 · Bis 2029 liegt die Grenze bei 20 Prozent – ab 2030 schon bei 15. Dann läge Mercedes drüber, außer Washington macht eine Ausnahme.",
+   "params": {
+    "title": "Mercedes vs. *Grenze*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Grenze bis 2029",
+      "brand": {
+       "name": "Grenze",
+       "glyph": "§",
+       "color": "#111317"
+      },
+      "value": 20,
+      "label": "20 %",
+      "at": 0.6,
+      "color": "#111317",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Mercedes: China-Anteil",
+      "brand": "MBG",
+      "value": 19.7,
+      "label": "≈ 19,7 %",
+      "at": 1.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Grenze ab 2030",
+      "brand": {
+       "name": "Grenze",
+       "glyph": "§",
+       "color": "#111317"
+      },
+      "value": 15,
+      "label": "15 %",
+      "at": 3.2,
+      "color": "#111317",
+      "barColor": "#c5c9cf"
+     }
+    ],
+    "max": 22,
+    "note": "BAIC ≈ 10 % + Li Shufu ≈ 9,7 % · Ausnahmen möglich · laut Bericht"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trHeadline",
+   "duration": 2.7,
+   "script": "0:50 · Und der Clou: Mercedes unterstützt das Gesetz trotzdem.",
+   "params": {
+    "brand": "MBG",
+    "context": "Der Clou",
+    "text": "Mercedes ist *dafür*.",
+    "accent": "#0d7d4d",
+    "size": 96,
+    "pills": [
+     "unterstützt das Gesetz voll"
+    ],
+    "pillsAt": 1.4
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPost",
+   "duration": 5.2,
+   "script": "0:53 · Und Trump? Der hat chinesische Autobauer eingeladen, in den USA Fabriken zu bauen: „Let China come in.“",
+   "params": {
+    "name": "Donald Trump",
+    "role": "US-Präsident · Detroit Economic Club",
+    "avatar": {
+     "name": "Trump",
+     "glyph": "DT",
+     "color": "#1c2b5a"
+    },
+    "quote": "„*Let China come in*“ – wenn sie hier Werke bauen und Amerikaner einstellen.",
+    "quoteAt": 0.6,
+    "playAt": 0.3,
+    "videoLabel": "Rede",
+    "meta": "Januar 2026 · sinngemäß übersetzt",
+    "accent": "#e5392f"
+   }
+  },
+  {
+   "id": "12",
+   "type": "trList",
+   "duration": 5.2,
+   "script": "0:58 · Nächste Woche stimmt das Repräsentantenhaus ab. Nötig sind zwei Drittel – danach noch Senat und Trumps Unterschrift.",
+   "params": {
+    "context": "Wie geht's weiter?",
+    "title": "Noch *nicht* Gesetz",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Repräsentantenhaus: *⅔-Mehrheit*",
+      "sub": "Abstimmung nächste Woche",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "*Senat*",
+      "sub": "muss ebenfalls zustimmen",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 2.4
+     },
+     {
+      "text": "Trumps *Unterschrift*",
+      "sub": "der China-Werke eingeladen hat",
+      "mark": "3",
+      "markColor": "#2f6bff",
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "type": "trRule",
+   "duration": 4.1,
+   "script": "1:03 · Mein Fazit: Der Autokrieg eskaliert – und Europas Hersteller stehen mittendrin. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "USA vs. China",
+     "title": "Autokrieg",
+     "result": "Verbot bis 2042",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Europa",
+     "title": "mittendrin",
+     "result": "Mercedes & Volvo unter Druck",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "14",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:07 · Richtig so oder großer Fehler? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Richtig so oder *Fehler*?",
+    "options": [
+     "Richtig – Sicherheit geht vor",
+     "Fehler – Autos werden teurer",
+     "Egal, ich fahr Rad 🚲"
+    ],
+    "note": "Keine Anlageberatung · Gesetz noch nicht in Kraft · Stand: 4.12.2026"
+   }
+  }
+ ]
+}
