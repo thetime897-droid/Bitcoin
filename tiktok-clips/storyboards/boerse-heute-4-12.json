@@ -85,6 +85,7 @@
     "brand": "OPENAI",
     "title": "#2 · OpenAI *verfehlt Ziel*",
     "accent": "#e5392f",
+    "tone": "red",
     "label": "Umsatz aufs Jahr gerechnet (Nov.)",
     "value": "50 Mrd. $",
     "size": 150,
@@ -181,7 +182,11 @@
    "duration": 3.2,
    "script": "0:38 · Und dann kommt der nächste Schock: der US-Arbeitsmarkt.",
    "params": {
-    "brand": "USD",
+    "brand": {
+     "name": "US-Arbeitsmarkt",
+     "glyph": "US",
+     "color": "#1c3d6e"
+    },
     "context": "14:30 Uhr",
     "text": "Der nächste *Schock*",
     "accent": "#e5392f",

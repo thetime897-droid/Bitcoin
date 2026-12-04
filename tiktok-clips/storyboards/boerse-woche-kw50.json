@@ -14,7 +14,7 @@
    "script": "0:00 · Nächste Woche wird's brutal. Mittwochabend um 20 Uhr fällt eine Entscheidung, die dein Depot direkt trifft. Und das ist nur einer von vier Terminen, die du kennen musst.",
    "params": {
     "tag": "NÄCHSTE WOCHE",
-    "title": "Countdown zum *Zins-Hammer*",
+    "title": "Der *Zins-Hammer* kommt",
     "start": [
      3,
      8,
@@ -106,7 +106,7 @@
     "tag": "TERMIN 1",
     "right": "bis ca. Mittwoch",
     "title": "#1: *Nvidia*-Frist",
-    "accent": "#76b900",
+    "accent": "#e5392f",
     "items": [
      {
       "brand": "NVDA",
@@ -154,6 +154,7 @@
     "popAt": 0.05,
     "popStep": 0.08,
     "sub": "Quartalsbericht *überfällig*?",
+    "subAccent": "#e5392f",
     "subAt": 3.0
    }
   },
