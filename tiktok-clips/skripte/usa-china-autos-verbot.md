@@ -1,6 +1,6 @@
 # FACELESS SHORT: USA KNALLEN DIE TÜR ZU – CHINA-AUTOS VERBOTEN BIS 2042
 
-*Ca. 66–69 s gesprochen (ca. 220 Wörter). Die Clips werden nach deiner Aufnahme bei Bedarf auf die Länge angepasst.*
+*Ca. 66–69 s gesprochen (ca. 230 Wörter, zügig gesprochen). Die Clips werden nach deiner Aufnahme bei Bedarf auf die Länge angepasst.*
 
 **Hook-Text (On-Screen):** **USA VERBIETEN CHINA-AUTOS – BIS 2042 🚫🚗 (und ein DAX-Konzern steckt mittendrin)**
 
@@ -21,17 +21,17 @@
 |---|---|---|
 | 0:00 | `01-trBarrier` | Amerika knallt die Tür zu: Ab 2027 soll kein neues China-Auto mehr in die USA – bis mindestens 2042. Und mittendrin steckt ein deutscher Autobauer. |
 | 0:07 | `02-trHeadline` | Was ist passiert? Republikaner und Demokraten haben sich diese Woche auf ein Gesetz geeinigt: den Connected Vehicle Security Act. |
-| 0:13 | `03-trList` | Verboten werden Import, Verkauf und sogar die Produktion vernetzter Autos aus China – genauso aus Russland, Iran und Nordkorea. |
+| 0:13 | `03-trList` | Verboten werden Import, Verkauf und die Produktion vernetzter Autos aus China – genauso aus Russland, Iran und Nordkorea. |
 | 0:19 | `04-trWarn` | Der Grund: deine Daten. Moderne Autos haben Kameras, Mikrofone und GPS. Washington fürchtet: Peking fährt mit. |
 | 0:25 | `05-trMystery` | Und jetzt wird's spannend: Drei Namen könnte es richtig hart treffen. Einer davon ist ein DAX-Konzern. |
-| 0:30 | `06-trMystery` | Nummer eins: BYD, der größte E-Auto-Bauer der Welt. Er bleibt komplett draußen – für mindestens 15 Jahre. |
-| 0:36 | `07-trMystery` | Nummer zwei: Volvo und Polestar. Beide gehören zum chinesischen Geely-Konzern. Polestar darf seine neuen 2027er-Modelle schon jetzt nicht in den USA verkaufen. |
+| 0:30 | `06-trMystery` | Nummer eins: BYD, der größte E-Auto-Bauer der Welt. Er bleibt komplett draußen – mindestens 15 Jahre. |
+| 0:36 | `07-trMystery` | Nummer zwei: Volvo und Polestar. Beide gehören zum chinesischen Geely-Konzern. Polestar darf seine 2027er-Modelle schon jetzt nicht in den USA verkaufen. |
 | 0:43 | `08-trMystery` | Und Nummer drei: Mercedes-Benz. Chinesische Großaktionäre halten zusammen knapp 20 Prozent. |
 | 0:48 | `09-trBars` | Bis 2029 liegt die Grenze bei 20 Prozent – ab 2030 schon bei 15. Dann läge Mercedes drüber, außer Washington macht eine Ausnahme. |
 | 0:55 | `10-trHeadline` | Und der Clou: Mercedes unterstützt das Gesetz trotzdem. |
-| 0:58 | `11-trPost` | Und Trump? Der hat chinesische Autobauer sogar eingeladen, in den USA Fabriken zu bauen: „Let China come in.“ |
+| 0:58 | `11-trPost` | Und Trump? Der hat chinesische Autobauer eingeladen, in den USA Fabriken zu bauen: „Let China come in.“ |
 | 1:04 | `12-trList` | Nächste Woche stimmt das Repräsentantenhaus ab. Nötig sind zwei Drittel – danach noch Senat und Trumps Unterschrift. |
-| 1:10 | `13-trRule` | Mein Fazit: Der Autokrieg zwischen den USA und China eskaliert – und Europas Hersteller stehen mittendrin. Keine Anlageberatung. |
+| 1:10 | `13-trRule` | Mein Fazit: Der Autokrieg eskaliert – und Europas Hersteller stehen mittendrin. Keine Anlageberatung. |
 | 1:16 | `14-trPoll` | Richtig so oder großer Fehler? Schreib's in die Kommentare. |
 
 *Ist das zu lang? Am einfachsten kürzt du Karte 10 (Satz in 09 integrieren) oder den Länder-Halbsatz in 03.*
