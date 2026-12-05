@@ -2144,6 +2144,195 @@
     };
   };
 
+  // -------------------------------------------------------------- trJoin ---
+  // Index-entry hook: a night "hall" grid of member logos with one empty,
+  // glowing slot; a rocket carrying the new brand launches from below,
+  // flies into the slot, flash + sparks, members get shoved, the new tile
+  // glows with a NEU badge, then badge, sub and stamp row. All inside.
+  S.trJoin = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: RD, color: '#fff', fontSize: '32px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'NEU IM INDEX'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 66) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '20px 0 24px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', RD);
+    const SH = p.stageH || 560;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'radial-gradient(circle at 50% 30%,#22304a 0%,#0e1424 70%)' } }, card);
+    stage.dataset.own = 1;
+    [...Array(26)].forEach((_, i) => C.h('div', { style: { position: 'absolute', left: C.rand(i * 3 + 1) * 100 + '%', top: C.rand(i * 5 + 2) * 100 + '%', width: '3px', height: '3px', borderRadius: '50%', background: '#fff', opacity: 0.15 + C.rand(i) * 0.4 } }, stage));
+    C.h('div', { style: { position: 'absolute', left: '22px', top: '16px', fontSize: '24px', fontWeight: 900, letterSpacing: '3px', color: '#8fa3c7' } }, stage, p.indexLabel || 'NASDAQ 100');
+    const COLS = 4, TW = 180, TH = 140, GX = 24, GY = 18, X0 = Math.round((904 - (COLS * TW + (COLS - 1) * GX)) / 2), Y0 = 56;
+    const slot = p.slot ?? 5;
+    const members = (p.members || []).slice(0, 11);
+    const tiles = [];
+    let mi = 0;
+    for (let k = 0; k < 12; k++) {
+      const c = k % COLS, r = Math.floor(k / COLS), x = X0 + c * (TW + GX), y = Y0 + r * (TH + GY);
+      const el = C.h('div', { class: 'ctr', style: { position: 'absolute', left: x + 'px', top: y + 'px', width: TW + 'px', height: TH + 'px', flexDirection: 'column', gap: '8px', borderRadius: '22px', background: 'rgba(255,255,255,.08)', border: '2px solid rgba(255,255,255,.12)' } }, stage);
+      if (k === slot) {
+        el.style.border = '4px dashed rgba(255,170,90,.8)'; el.style.background = 'rgba(255,140,60,.08)';
+        const q = C.h('div', { style: { fontSize: '70px', fontWeight: 900, color: '#ffb36b' } }, el, '?');
+        tiles.push({ el, x, y, k, slot: true, q });
+      } else {
+        const b = members[mi++]; if (b) { C.chip(b, 70, el); C.h('div', { style: { fontSize: '20px', fontWeight: 800, color: '#c9d3e6', whiteSpace: 'nowrap' } }, el, C.brand(b).name.split(' ')[0]); }
+        el.style.opacity = 0.75;
+        tiles.push({ el, x, y, k });
+      }
+    }
+    const S0 = tiles[slot], cx = S0.x + TW / 2, cy = S0.y + TH / 2;
+    const front = C.h('div', { class: 'ctr', style: { position: 'absolute', left: S0.x + 'px', top: S0.y + 'px', width: TW + 'px', height: TH + 'px', flexDirection: 'column', gap: '6px', borderRadius: '22px', background: '#fff', border: '5px solid #ff8a3d', opacity: 0, zIndex: 4 } }, stage);
+    C.chip(p.brand, 74, front);
+    C.h('div', { style: { fontSize: '22px', fontWeight: 900, color: INK } }, front, p.brandName || C.brand(p.brand).name);
+    const neu = C.h('div', { style: { position: 'absolute', right: '-14px', top: '-16px', padding: '4px 12px', borderRadius: '10px', background: RD, color: '#fff', fontSize: '22px', fontWeight: 900, opacity: 0 } }, front, 'NEU');
+    const glow = C.h('div', { style: { position: 'absolute', left: cx - 160 + 'px', top: cy - 160 + 'px', width: '320px', height: '320px', borderRadius: '50%', background: 'radial-gradient(circle,rgba(255,170,90,.75),rgba(255,140,60,0) 65%)', opacity: 0, zIndex: 3 } }, stage);
+    // rocket
+    const rk = C.h('div', { style: { position: 'absolute', left: 0, top: 0, width: '120px', height: '230px', zIndex: 5 } }, stage);
+    rk.innerHTML = `<svg viewBox="0 0 120 230" width="120" height="230" style="position:absolute;left:0;top:0;overflow:visible">
+      <path class="fl" d="M38 186 Q60 280 82 186 Z" fill="#ffb02e"/><path class="fl2" d="M48 186 Q60 245 72 186 Z" fill="#fff3b0"/>
+      <path d="M60 4 Q100 50 96 150 L96 186 L24 186 L24 150 Q20 50 60 4 Z" fill="#f4f6f9"/>
+      <path d="M24 140 L2 190 L24 182 Z M96 140 L118 190 L96 182 Z" fill="#e5392f"/>
+      <path d="M60 4 Q80 24 88 48 L32 48 Q40 24 60 4 Z" fill="#e5392f"/></svg>`;
+    const chipW = C.h('div', { style: { position: 'absolute', left: '15px', top: '62px' } }, rk); C.chip(p.brand, 90, chipW);
+    const fl = rk.querySelector('.fl'), fl2 = rk.querySelector('.fl2');
+    const puffs = [...Array(12)].map((_, i) => C.h('div', { style: { position: 'absolute', width: '60px', height: '60px', borderRadius: '50%', background: 'rgba(220,226,236,.55)', opacity: 0, zIndex: 2 } }, stage));
+    const sp = [...Array(16)].map((_, i) => ({ el: C.h('div', { style: { position: 'absolute', left: cx + 'px', top: cy + 'px', fontSize: 26 + C.rand(i + 9) * 30 + 'px', color: i % 3 ? '#ffd84d' : '#fff', textShadow: '0 0 14px rgba(255,216,77,.9)', opacity: 0, zIndex: 6 } }, stage, i % 2 ? '✦' : '✧'), a: (i / 16) * Math.PI * 2 + C.rand(i) * 0.3, d: 120 + C.rand(i * 3) * 180 }));
+    const badge = p.badge ? C.h('div', { style: { position: 'absolute', right: '20px', top: '10px', padding: '8px 18px', borderRadius: '16px', background: RD, color: '#fff', fontSize: (p.badgeSize || 44) + 'px', fontWeight: 900, boxShadow: '0 10px 24px rgba(229,57,47,.45)', opacity: 0, zIndex: 7 } }, stage, p.badge) : null;
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 42) + 'px', fontWeight: 900, color: INK, marginTop: '24px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, RD); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 120) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, RD, 0, 0, p.stampSize || 64) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const launch = p.launchAt ?? 0.35, hit = p.hitAt ?? 1.45, badgeAt = p.badgeAt ?? hit + 0.7, subAt = p.subAt ?? badgeAt + 0.6, stampAt = p.stampAt ?? subAt + 0.7;
+    const sx = 452, sy = SH + 90;
+    ctx.cue('whoosh', 0, 0.7); ctx.cue('alert', 0.15, 0.35); ctx.cue('whoosh', launch, 0.8); ctx.cue('whoosh-down', hit - 0.4, 0.4);
+    ctx.cue('impact', hit, 0.9); ctx.cue('shine', hit + 0.05, 0.7); ctx.cue('success', hit + 0.3, 0.5);
+    if (badge) ctx.cue('pop', badgeAt, 0.6); if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    const pos = (u) => { const x = sx + (cx - sx) * u + Math.sin(u * Math.PI) * 120, y = sy + (cy - sy) * u; return [x, y]; };
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      const u = C.k(t, launch, hit - launch, 'inOut');
+      const [x, y] = pos(u), [x2, y2] = pos(Math.min(1, u + 0.02));
+      const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI + 90;
+      const sc = 1 - 0.45 * u;
+      rk.style.opacity = t < hit ? 1 : 0;
+      rk.style.transform = `translate(${x - 60}px, ${y - 115}px) rotate(${t < launch ? 0 : ang}deg) scale(${sc})`;
+      const f = 0.8 + 0.3 * Math.sin(t * 40); fl.setAttribute('transform', `translate(60 186) scale(1 ${f}) translate(-60 -186)`); fl2.setAttribute('transform', `translate(60 186) scale(1 ${f * 0.9}) translate(-60 -186)`);
+      puffs.forEach((o, i) => {
+        const tb = launch + (i / puffs.length) * (hit - launch), age = t - tb;
+        if (age < 0 || t < launch) { o.style.opacity = 0; return; }
+        const [px, py] = pos(C.k(tb, launch, hit - launch, 'inOut'));
+        o.style.opacity = Math.max(0, 0.7 - age * 0.6);
+        o.style.transform = `translate(${px - 30}px, ${py + 60}px) scale(${0.6 + age * 1.4})`;
+      });
+      const kh = t > hit ? 1 : 0;
+      tiles.forEach((o) => {
+        if (o.slot) { o.el.style.opacity = 1 - kh; o.q.style.transform = `scale(${1 + 0.12 * Math.sin(t * 6)})`; o.el.style.boxShadow = `0 0 ${20 + 16 * Math.sin(t * 5)}px rgba(255,150,70,.6)`; return; }
+        const dx = o.x + TW / 2 - cx, dy = o.y + TH / 2 - cy, d = Math.hypot(dx, dy) || 1;
+        const push = t > hit ? 34 * Math.exp(-(t - hit) * 4) * Math.abs(Math.sin((t - hit) * 10)) * (220 / Math.max(160, d)) : 0;
+        o.el.style.transform = `translate(${dx / d * push}px, ${dy / d * push}px)`;
+      });
+      const kf = C.k(t, hit, 0.35, 'back');
+      front.style.opacity = kh; front.style.transform = `scale(${t > hit ? Math.max(0, kf) * (1 + 0.04 * Math.sin(t * 5)) : 0})`;
+      front.style.boxShadow = `0 0 ${30 + 20 * Math.sin(t * 5)}px rgba(255,140,60,.8)`;
+      neu.style.opacity = C.k(t, hit + 0.3, 0.1); neu.style.transform = `scale(${Math.max(0, C.k(t, hit + 0.3, 0.3, 'back'))}) rotate(8deg)`;
+      glow.style.opacity = t > hit ? 0.4 + 0.6 * Math.exp(-(t - hit) * 2.5) : 0;
+      sp.forEach((o) => { const k = C.k(t, hit, 0.9, 'out'); o.el.style.opacity = t < hit ? 0 : 1 - C.k(t, hit + 0.6, 0.6); o.el.style.transform = `translate(-50%,-50%) translate(${Math.cos(o.a) * o.d * k}px, ${Math.sin(o.a) * o.d * 0.7 * k}px) rotate(${t * 120}deg)`; });
+      if (badge) { const k = C.k(t, badgeAt, 0.35, 'back'); badge.style.opacity = C.k(t, badgeAt, 0.1); badge.style.transform = `scale(${Math.max(0, k)}) rotate(4deg)`; }
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      const shake = (t > hit && t < hit + 0.35 ? Math.sin(t * 90) * 9 * (hit + 0.35 - t) / 0.35 : 0) + (stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0);
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
+  // --------------------------------------------------------- trBaustelle ---
+  // Crisis hook: dark stage, two rotating amber warning beacons, a big
+  // glowing chip with the brand logo; striped barriers with labels slam
+  // down one after another, the chip glow turns red and flickers, a %
+  // badge pops, then sub + stamp row. Everything stays inside the stage.
+  S.trBaustelle = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: RD, color: '#fff', fontSize: '32px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'ALARM'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 66) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '20px 0 24px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', RD);
+    const SH = p.stageH || 580;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'radial-gradient(circle at 50% 35%,#1d2430 0%,#0b0d12 75%)' } }, card);
+    stage.dataset.own = 1;
+    const tint = C.h('div', { style: { position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 35%, rgba(229,57,47,.45), rgba(229,57,47,0) 65%)', opacity: 0 } }, stage);
+    const lamps = [40, 864 - 40].map((x) => {
+      const w = C.h('div', { style: { position: 'absolute', left: x - 40 + 'px', top: '18px', width: '80px', height: '80px', zIndex: 3 } }, stage);
+      const beam = C.h('div', { style: { position: 'absolute', left: '-120px', top: '-120px', width: '320px', height: '320px', borderRadius: '50%', background: 'conic-gradient(from 0deg, rgba(255,176,46,.55) 0deg, rgba(255,176,46,0) 50deg, rgba(255,176,46,0) 180deg, rgba(255,176,46,.55) 180deg, rgba(255,176,46,0) 230deg, rgba(255,176,46,0) 360deg)' } }, w);
+      const bulb = C.h('div', { style: { position: 'absolute', left: '14px', top: '10px', width: '52px', height: '52px', borderRadius: '50% 50% 10px 10px', background: 'radial-gradient(circle at 40% 35%,#fff3b0,#ffb02e 60%,#c77700)' } }, w);
+      C.h('div', { style: { position: 'absolute', left: '8px', top: '58px', width: '64px', height: '14px', borderRadius: '4px', background: '#2b2f36' } }, w);
+      return { beam, bulb };
+    });
+    // chip
+    const CS = 250, chipX = 452 - CS / 2, chipY = 50;
+    const chip = C.h('div', { class: 'ctr', style: { position: 'absolute', left: chipX + 'px', top: chipY + 'px', width: CS + 'px', height: CS + 'px', borderRadius: '34px', background: 'linear-gradient(145deg,#2a2f38,#15181d)', border: '6px solid #76b900', zIndex: 2 } }, stage);
+    const pins = C.h('div', { style: { position: 'absolute', inset: '-30px', zIndex: -1 } }, chip);
+    pins.innerHTML = `<svg viewBox="0 0 310 310" width="310" height="310" style="position:absolute;left:0;top:0">${[...Array(6)].map((_, i) => { const o = 60 + i * 38; return `<rect x="${o}" y="0" width="14" height="34" rx="4" fill="#c9a227"/><rect x="${o}" y="276" width="14" height="34" rx="4" fill="#c9a227"/><rect x="0" y="${o}" width="34" height="14" rx="4" fill="#c9a227"/><rect x="276" y="${o}" width="34" height="14" rx="4" fill="#c9a227"/>`; }).join('')}</svg>`;
+    C.chip(p.brand || 'NVDA', 130, chip);
+    const crack = C.h('div', { style: { position: 'absolute', inset: 0, opacity: 0 } }, chip);
+    crack.innerHTML = `<svg viewBox="0 0 250 250" width="${CS - 12}" height="${CS - 12}"><path d="M120 0 L108 70 L140 110 L100 160 L130 250" stroke="#e5392f" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M140 110 L210 130 M108 70 L40 50" stroke="#e5392f" stroke-width="5" fill="none" stroke-linecap="round"/></svg>`;
+    // barriers
+    const labels = p.barriers || ['SKANDAL', 'BEHÖRDEN', 'KUNDEN'];
+    const BW = 270, BGap = Math.round((904 - 40 - labels.length * BW) / Math.max(1, labels.length - 1));
+    const bars = labels.map((lb, i) => {
+      const x = 20 + i * (BW + BGap);
+      const w = C.h('div', { style: { position: 'absolute', left: x + 'px', bottom: '22px', width: BW + 'px', height: '150px', zIndex: 4 } }, stage);
+      [22, BW - 36].forEach((lx) => C.h('div', { style: { position: 'absolute', left: lx + 'px', top: '60px', width: '14px', height: '90px', background: 'linear-gradient(90deg,#8a9099,#d7dade,#6d737b)', borderRadius: '4px' } }, w));
+      [6, BW - 52].forEach((lx) => C.h('div', { style: { position: 'absolute', left: lx + 'px', bottom: 0, width: '46px', height: '12px', background: '#2b2f36', borderRadius: '4px' } }, w));
+      const board = C.h('div', { class: 'ctr', style: { position: 'absolute', left: 0, top: 0, width: BW + 'px', height: '78px', borderRadius: '10px', background: 'repeating-linear-gradient(45deg,#e5392f 0 26px,#ffffff 26px 52px)', boxShadow: '0 8px 18px rgba(0,0,0,.45)' } }, w);
+      C.h('div', { style: { padding: '4px 14px', borderRadius: '8px', background: '#fff', color: INK, fontSize: '30px', fontWeight: 900, letterSpacing: '1px', boxShadow: '0 2px 6px rgba(0,0,0,.25)' } }, board, lb);
+      const dust = C.h('div', { style: { position: 'absolute', left: '-10px', right: '-10px', bottom: '-6px', height: '40px', borderRadius: '50%', background: 'radial-gradient(ellipse,rgba(200,200,210,.55),rgba(200,200,210,0) 70%)', opacity: 0 } }, w);
+      return { w, dust, at: (p.dropAt ?? 0.8) + i * (p.dropStep ?? 0.5) };
+    });
+    const badge = p.badge ? C.h('div', { style: { position: 'absolute', right: '22px', top: '120px', padding: '10px 22px', borderRadius: '18px', background: RD, color: '#fff', fontSize: (p.badgeSize || 60) + 'px', fontWeight: 900, letterSpacing: '-1px', boxShadow: '0 10px 24px rgba(229,57,47,.5)', opacity: 0, zIndex: 6 } }, stage, p.badge) : null;
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 42) + 'px', fontWeight: 900, color: INK, marginTop: '24px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, RD); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 120) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, RD, 0, 0, p.stampSize || 64) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const last = bars[bars.length - 1].at, redAt = last + 0.1, badgeAt = p.badgeAt ?? last + 0.5, subAt = p.subAt ?? badgeAt + 0.6, stampAt = p.stampAt ?? subAt + 0.7;
+    ctx.cue('alert', 0.1, 0.5); ctx.cue('whoosh', 0.2, 0.6);
+    bars.forEach((b) => { ctx.cue('whoosh-down', b.at - 0.25, 0.4); ctx.cue('impact', b.at, 0.75); });
+    ctx.cue('error', redAt, 0.5);
+    if (badge) { ctx.cue('downer', badgeAt, 0.5); ctx.cue('pop', badgeAt, 0.5); } if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      lamps.forEach((l, i) => { l.beam.style.transform = `rotate(${t * 260 + i * 90}deg)`; l.bulb.style.filter = `brightness(${0.8 + 0.5 * Math.max(0, Math.sin(t * 12 + i * 3))})`; });
+      const red = t > redAt;
+      const flick = red ? 0.6 + 0.4 * Math.max(0, Math.sin(t * 9)) * (Math.sin(t * 31) > -0.6 ? 1 : 0.3) : 0;
+      chip.style.borderColor = red ? RD : '#76b900';
+      chip.style.boxShadow = red ? `0 0 ${30 + 40 * flick}px rgba(229,57,47,${0.5 + 0.4 * flick})` : `0 0 ${40 + 14 * Math.sin(t * 4)}px rgba(118,185,0,.6)`;
+      chip.style.transform = `scale(${C.k(t, 0.15, 0.4, 'back') || 0.001}) rotate(${red ? Math.sin(t * 50) * 1.2 * Math.exp(-(t - redAt) * 3) : 0}deg)`;
+      crack.style.opacity = C.k(t, redAt, 0.2);
+      tint.style.opacity = red ? 0.5 * flick : 0;
+      bars.forEach((b) => {
+        const k = C.k(t, b.at - 0.25, 0.25, 'in');
+        const bounce = t > b.at ? Math.exp(-(t - b.at) * 9) * Math.abs(Math.sin((t - b.at) * 26)) * 16 : 0;
+        b.w.style.transform = `translateY(${-(1 - k) * (SH + 40) - bounce}px)`;
+        b.w.style.opacity = t < b.at - 0.25 ? 0 : 1;
+        b.dust.style.opacity = t > b.at ? Math.max(0, 0.9 - (t - b.at) * 1.5) : 0;
+        b.dust.style.transform = `scaleX(${1 + Math.max(0, t - b.at) * 0.8})`;
+      });
+      if (badge) { const k = C.k(t, badgeAt, 0.35, 'back'); badge.style.opacity = C.k(t, badgeAt, 0.1); badge.style.transform = `scale(${Math.max(0, k)}) rotate(4deg)`; }
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      let shake = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
+      bars.forEach((b) => { if (t > b.at && t < b.at + 0.25) shake += Math.sin(t * 90) * 8 * (b.at + 0.25 - t) / 0.25; });
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.
