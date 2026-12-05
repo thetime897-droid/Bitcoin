@@ -22,6 +22,8 @@
      "BEHÖRDEN",
      "KUNDEN"
     ],
+    "popVol": 5.5,
+    "popAt": 0.12,
     "badge": "−7,8 %",
     "sub": "*3 Baustellen* auf einmal",
     "stamp": "GESPERRT?",

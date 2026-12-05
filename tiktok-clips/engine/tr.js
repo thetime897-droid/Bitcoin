@@ -2302,6 +2302,7 @@
     if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
     const last = bars[bars.length - 1].at, redAt = last + 0.1, badgeAt = p.badgeAt ?? last + 0.5, subAt = p.subAt ?? badgeAt + 0.6, stampAt = p.stampAt ?? subAt + 0.7;
     ctx.cue('alert', 0.1, 0.5); ctx.cue('whoosh', 0.2, 0.6);
+    if (p.popVol) ctx.cue('pop-hell', p.popAt ?? 0.12, p.popVol);
     bars.forEach((b) => { ctx.cue('whoosh-down', b.at - 0.25, 0.4); ctx.cue('impact', b.at, 0.75); });
     ctx.cue('error', redAt, 0.5);
     if (badge) { ctx.cue('downer', badgeAt, 0.5); ctx.cue('pop', badgeAt, 0.5); } if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);

@@ -144,7 +144,7 @@ const SYNTH = {
   },
 };
 const GAIN = {
-  whoosh: 1.75, 'whoosh-down': 1.75, pop: 0.61, ping: 0.61, ding: 0.66, tick: 0.88, blip: 0.55,
+  whoosh: 1.75, 'whoosh-down': 1.75, pop: 0.61, 'pop-hell': 1.0, ping: 0.61, ding: 0.66, tick: 0.88, blip: 0.55,
   cash: 0.99, coins: 0.55, stamp: 0.88, impact: 0.83, riser: 0.5, downer: 0.61, error: 0.55,
   success: 0.61, alert: 0.5, crack: 0.5, lock: 0.61, shine: 0.55, marker: 0.44, paper: 0.39,
 };
@@ -156,6 +156,8 @@ const LIB = {
   whoosh: [EL + 'whoosh.mp3', EL + 'whoosh-alt1.mp3', EL + 'whoosh-alt2.mp3', EL + 'swoosh.mp3'],
   'whoosh-down': [EL + 'swoosh.mp3', EL + 'whoosh-alt2.mp3'],
   pop: [KI + 'drop_002.wav', KI + 'drop_003.wav', EL + 'pop.mp3', KI + 'pluck_002.wav'],
+  // Bright, punchy pop for card entrances: pitched-up pop layered with a high drop.
+  'pop-hell': [[{ f: EL + 'pop.mp3', gain: 1, rate: 1.35 }, { f: KI + 'drop_002.wav', gain: 0.7, rate: 1.5 }]],
   ping: [KI + 'glass_001.wav', KI + 'glass_004.wav', KI + 'confirmation_001.wav'],
   ding: [KI + 'confirmation_002.wav', KI + 'confirmation_004.wav'],
   tick: [KI + 'tick_001.wav', KI + 'tick_002.wav', KI + 'tick_004.wav'],
