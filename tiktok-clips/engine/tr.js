@@ -2216,7 +2216,7 @@
       const u = C.k(t, launch, hit - launch, 'inOut');
       const [x, y] = pos(u), [x2, y2] = pos(Math.min(1, u + 0.02));
       const ang = Math.atan2(y2 - y, x2 - x) * 180 / Math.PI + 90;
-      const sc = 1 - 0.45 * u;
+      const sc = 1.6 - 0.9 * u;
       rk.style.opacity = t < hit ? 1 : 0;
       rk.style.transform = `translate(${x - 60}px, ${y - 115}px) rotate(${t < launch ? 0 : ang}deg) scale(${sc})`;
       const f = 0.8 + 0.3 * Math.sin(t * 40); fl.setAttribute('transform', `translate(60 186) scale(1 ${f}) translate(-60 -186)`); fl2.setAttribute('transform', `translate(60 186) scale(1 ${f * 0.9}) translate(-60 -186)`);
