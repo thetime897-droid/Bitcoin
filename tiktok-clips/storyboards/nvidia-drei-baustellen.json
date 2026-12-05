@@ -1,0 +1,415 @@
+{
+ "name": "nvidia-drei-baustellen",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trBaustelle",
+   "duration": 7.6,
+   "script": "0:00 · Chef-Rücktritt nach einer Affäre, das US-Justizministerium klopft an – und jetzt fehlt auch noch der Quartalsbericht. Nvidia: fast minus 8 Prozent an einem Tag.",
+   "params": {
+    "tag": "ALARM",
+    "right": "Nasdaq · Freitag",
+    "title": "*Nvidia* im Ausnahmezustand",
+    "brand": "NVDA",
+    "barriers": [
+     "SKANDAL",
+     "BEHÖRDEN",
+     "KUNDEN"
+    ],
+    "badge": "−7,8 %",
+    "sub": "*3 Baustellen* auf einmal",
+    "stamp": "GESPERRT?",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trChart",
+   "duration": 6.0,
+   "script": "0:07 · Die Aktie schließt am Freitag bei knapp 139 Dollar – rund 37 Prozent unter dem Rekordhoch. Dahinter: drei große Baustellen.",
+   "params": {
+    "ticker": "NVDA",
+    "name": "Nvidia · Schlusskurs Freitag",
+    "price": "138,81 $",
+    "countPrice": false,
+    "change": "-7,8 % · −37 % vom Rekord",
+    "range": "1M",
+    "data": [
+     186,
+     182,
+     178,
+     170,
+     174,
+     165,
+     160,
+     163,
+     158,
+     152,
+     155,
+     148,
+     150.6,
+     138.8
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMystery",
+   "duration": 7.4,
+   "script": "0:13 · Baustelle eins: der Huang-Skandal. Im November tritt Jensen Huang zurück – nach einer Affäre mit einer Managerin, die laut Berichten im Visier von Spionage-Ermittlungen steht.",
+   "params": {
+    "tag": "BAUSTELLE 1",
+    "right": "November",
+    "title": "#1: Der *Huang-Skandal*",
+    "items": [
+     {
+      "brand": {
+       "name": "Skandal",
+       "glyph": "💔",
+       "color": "#e5392f"
+      },
+      "name": "Skandal",
+      "label": "Huang-Affäre",
+      "hint": "BAUSTELLE 1",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealAt": 0.7
+     },
+     {
+      "brand": {
+       "name": "Behörden",
+       "glyph": "⚖",
+       "color": "#1c3d6e"
+      },
+      "name": "Behörden",
+      "label": "DOJ · SEC · Senat",
+      "hint": "BAUSTELLE 2",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     },
+     {
+      "brand": "OPENAI",
+      "name": "Kunden",
+      "label": "OpenAI schwächelt",
+      "hint": "BAUSTELLE 3",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     }
+    ],
+    "tileH": 360,
+    "popAt": 0.05,
+    "popStep": 0.08,
+    "sub": "Rücktritt am *12. November*",
+    "subAt": 3.4
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.9,
+   "script": "0:21 · Elf Tage später holt ihn der Vorstand zurück. Aber die Untersuchung läuft weiter – und diese Woche musste er vor dem US-Senat aussagen.",
+   "params": {
+    "context": "Baustelle 1",
+    "title": "Comeback mit *Fragezeichen*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*12.11.* Rücktritt",
+      "sub": "Interims-Chefin: Colette Kress",
+      "mark": "1",
+      "markColor": "#e5392f",
+      "at": 0.6
+     },
+     {
+      "text": "*23.11.* zurück als CEO",
+      "sub": "Untersuchung läuft weiter",
+      "mark": "2",
+      "markColor": "#e5392f",
+      "at": 1.8
+     },
+     {
+      "text": "*3.12.* Anhörung im US-Senat",
+      "sub": "Chips nach China geschmuggelt",
+      "mark": "3",
+      "markColor": "#e5392f",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMystery",
+   "duration": 8.6,
+   "script": "0:27 · Baustelle zwei: die Behörden. Das Justizministerium schickt Vorladungen wegen Chip-Schmuggels nach China – Nvidia gilt als Zeuge. Und die SEC prüft laut Wall Street Journal, ob Anleger getäuscht wurden.",
+   "params": {
+    "tag": "BAUSTELLE 2",
+    "right": "Washington",
+    "title": "#2: Die *Behörden*",
+    "items": [
+     {
+      "brand": {
+       "name": "Skandal",
+       "glyph": "💔",
+       "color": "#e5392f"
+      },
+      "name": "Skandal",
+      "label": "Huang-Affäre",
+      "hint": "BAUSTELLE 1",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": {
+       "name": "Behörden",
+       "glyph": "⚖",
+       "color": "#1c3d6e"
+      },
+      "name": "Behörden",
+      "label": "DOJ · SEC · Senat",
+      "hint": "BAUSTELLE 2",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealAt": 0.7
+     },
+     {
+      "brand": "OPENAI",
+      "name": "Kunden",
+      "label": "OpenAI schwächelt",
+      "hint": "BAUSTELLE 3",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f"
+     }
+    ],
+    "tileH": 360,
+    "popAt": 0.05,
+    "popStep": 0.08,
+    "sub": "Justizministerium *und* SEC",
+    "subAt": 3.0
+   }
+  },
+  {
+   "id": "06",
+   "type": "trWarn",
+   "duration": 4.9,
+   "script": "0:36 · Dazu der Quartalsbericht: fällig am Freitag – laut Bericht kommt er zu spät. Grund: die Huang-Untersuchung.",
+   "params": {
+    "context": "Baustelle 2",
+    "tag": "Frist",
+    "text": "Bericht *überfällig*?",
+    "size": 80,
+    "sub": "Grund laut Bericht: die *Huang-Untersuchung*",
+    "pills": [
+     "10-Q · fällig 4.12."
+    ],
+    "pillsAt": 2.0
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMystery",
+   "duration": 7.2,
+   "script": "0:41 · Baustelle drei: die Kunden. Großkunde OpenAI verfehlt laut Wall Street Journal sein Umsatzziel um fast 20 Prozent. Und wer weniger verdient, kauft weniger Chips.",
+   "params": {
+    "tag": "BAUSTELLE 3",
+    "right": "KI-Nachfrage",
+    "title": "#3: Die *Kunden*",
+    "items": [
+     {
+      "brand": {
+       "name": "Skandal",
+       "glyph": "💔",
+       "color": "#e5392f"
+      },
+      "name": "Skandal",
+      "label": "Huang-Affäre",
+      "hint": "BAUSTELLE 1",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": {
+       "name": "Behörden",
+       "glyph": "⚖",
+       "color": "#1c3d6e"
+      },
+      "name": "Behörden",
+      "label": "DOJ · SEC · Senat",
+      "hint": "BAUSTELLE 2",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealed": true
+     },
+     {
+      "brand": "OPENAI",
+      "name": "Kunden",
+      "label": "OpenAI schwächelt",
+      "hint": "BAUSTELLE 3",
+      "chipSize": 110,
+      "nameSize": 32,
+      "labelColor": "#e5392f",
+      "color": "#e5392f",
+      "revealAt": 0.7
+     }
+    ],
+    "tileH": 360,
+    "popAt": 0.05,
+    "popStep": 0.08,
+    "sub": "OpenAI: *≈ 20 %* unter Ziel",
+    "subAt": 3.0
+   }
+  },
+  {
+   "id": "08",
+   "type": "trHeadline",
+   "duration": 3.2,
+   "script": "0:48 · Ist Nvidia jetzt also kaputt? Nicht so schnell.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Und jetzt?",
+    "text": "Nvidia *kaputt*? Nicht so schnell.",
+    "accent": "#0d7d4d",
+    "size": 80
+   }
+  },
+  {
+   "id": "09",
+   "type": "trBars",
+   "duration": 6.6,
+   "script": "0:51 · Analysten sehen im Schnitt ein Kursziel von rund 234 Dollar – fast 70 Prozent über dem aktuellen Kurs. Das niedrigste: 130 Dollar.",
+   "params": {
+    "title": "Was *Analysten* sagen",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Kurs jetzt",
+      "brand": "NVDA",
+      "value": 138.8,
+      "label": "≈ 139 $",
+      "at": 0.6,
+      "color": "#111317",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Ø Kursziel",
+      "brand": {
+       "name": "Analysten",
+       "glyph": "Ø",
+       "color": "#0d7d4d"
+      },
+      "value": 234,
+      "label": "≈ 234 $",
+      "at": 1.8,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     },
+     {
+      "name": "niedrigstes Ziel",
+      "brand": {
+       "name": "Analysten",
+       "glyph": "↓",
+       "color": "#e5392f"
+      },
+      "value": 130,
+      "label": "130 $",
+      "at": 3.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 250,
+    "note": "Analysten-Konsens laut Bericht · keine Garantie"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 4.6,
+   "script": "0:58 · Entscheidend wird nächste Woche: Kommt der Quartalsbericht – und was steht über die Untersuchung drin?",
+   "params": {
+    "context": "Nächste Woche",
+    "title": "Worauf es *ankommt*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Kommt der *Bericht*?",
+      "sub": "10-Q bei der SEC",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "Was steht zur *Untersuchung* drin?",
+      "sub": "Risiken für Anleger",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 3.8,
+   "script": "1:03 · Mein Fazit: Das Geschäft brummt, aber die Unsicherheit ist riesig. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Geschäft",
+     "title": "brummt",
+     "result": "KI-Chips gefragt",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Vertrauen",
+     "title": "angeknackst",
+     "result": "3 Baustellen offen",
+     "good": false,
+     "at": 2.2
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:06 · Nachkaufen oder Finger weg? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Nvidia: *nachkaufen* oder Finger weg?",
+    "options": [
+     "Nachkaufen – Rabatt!",
+     "Abwarten bis zum Bericht",
+     "Finger weg"
+    ],
+    "note": "Keine Anlageberatung · Stand: 5.12.2026"
+   }
+  }
+ ]
+}

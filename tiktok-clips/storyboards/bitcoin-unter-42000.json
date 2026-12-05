@@ -1,0 +1,278 @@
+{
+ "name": "bitcoin-unter-42000",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trPanic",
+   "duration": 7.0,
+   "script": "0:00 · Bitcoin im freien Fall: von 126.000 Dollar auf unter 42.000. Zwei Drittel des Werts – einfach weg. Und die große Frage ist: Wo ist der Boden?",
+   "params": {
+    "tag": "FREIER FALL",
+    "right": "vom Rekord",
+    "title": "*Bitcoin* stürzt ab",
+    "size": 76,
+    "from": 126198,
+    "to": 41700,
+    "crashAt": 0.4,
+    "crashDur": 2.0,
+    "badge": "−67 %",
+    "badgeAt": 1.0,
+    "stageH": 520,
+    "sub": "Wo ist der *Boden*?",
+    "subAt": 3.6,
+    "stamp": "PANIK",
+    "stampAt": 4.8
+   }
+  },
+  {
+   "id": "02",
+   "type": "trBars",
+   "duration": 6.6,
+   "script": "0:07 · Allein in dieser Woche verliert Bitcoin rund ein Viertel – nach einem November mit minus 23 Prozent, dem schlimmsten Monat seit 2022.",
+   "params": {
+    "title": "Die *Talfahrt*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "November",
+      "brand": "BTC",
+      "value": 23,
+      "label": "−23 %",
+      "at": 0.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "diese Woche",
+      "brand": "BTC",
+      "value": 25,
+      "label": "≈ −25 %",
+      "at": 2.0,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 28,
+    "note": "November: schlechtester Monat seit Juni 2022"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trDrain",
+   "duration": 5.5,
+   "script": "0:13 · Fast 4 Milliarden Dollar an gehebelten Wetten werden zwangsliquidiert – über 2 Milliarden davon in nur einer Stunde.",
+   "params": {
+    "tag": "LIQUIDIERT",
+    "brand": "BTC",
+    "name": "Krypto-Markt",
+    "title": "Gehebelte Wetten *weg*:",
+    "value": "3,9 Mrd. $",
+    "sub": "über *2 Mrd. $* in einer Stunde",
+    "stamp": "MARGIN CALL",
+    "stampSize": 64,
+    "stampAt": 3.0
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 7.7,
+   "script": "0:19 · Warum? Erstens: Quanten-Angst. Nach einer Warnung der NSA fürchten Anleger, dass Quantencomputer die Verschlüsselung knacken könnten. Zweitens: Der Ausverkauf bei Tech-Aktien zieht Krypto mit nach unten.",
+   "params": {
+    "context": "Die Gründe",
+    "title": "Warum *jetzt*?",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*Quanten-Angst*",
+      "sub": "NSA-Warnung zur Verschlüsselung",
+      "value": "⚛",
+      "ok": false,
+      "at": 1.0
+     },
+     {
+      "text": "*Tech-Ausverkauf*",
+      "sub": "Nvidia & OpenAI ziehen mit runter",
+      "value": "▼",
+      "ok": false,
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trBars",
+   "duration": 6.9,
+   "script": "0:26 · Drittens: Die großen Anleger flüchten. Bitcoin-ETFs verlieren allein am Donnerstag über 700 Millionen Dollar – im November sogar ein Rekordminus von 5,6 Milliarden.",
+   "params": {
+    "title": "ETF-*Flucht*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Abfluss Donnerstag",
+      "brand": "ISHARES",
+      "value": 0.72,
+      "label": "−716 Mio. $",
+      "at": 0.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Abfluss November (Rekord)",
+      "brand": "ISHARES",
+      "value": 5.65,
+      "label": "−5,65 Mrd. $",
+      "at": 2.4,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 6,
+    "note": "US-Bitcoin-ETFs netto · Farside Investors"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trWarn",
+   "duration": 8.3,
+   "script": "0:33 · Und jetzt wird's gefährlich für Firmen mit Bitcoin als Sicherheit: Trump Media muss laut Bericht bei einem 200-Millionen-Kredit nachschießen, und Metaplanet könnte rund 15 Prozent seiner Bitcoins verkaufen.",
+   "params": {
+    "context": "Dominoeffekt?",
+    "tag": "Nachschuss",
+    "text": "*Zwangsverkäufe* drohen",
+    "size": 76,
+    "sub": "Trump Media: Kredit *200 Mio. $* · Metaplanet: bis *15 %* der BTC",
+    "pills": [
+     "Margin Calls"
+    ],
+    "pillsAt": 3.0
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:42 · Und wie geht's jetzt weiter?",
+   "params": {
+    "brand": "BTC",
+    "context": "Prognose",
+    "text": "Wo ist der *Boden*?",
+    "accent": "#f7931a",
+    "size": 96
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:45 · Die wichtigsten Marken: Erste Unterstützung bei rund 41.600 Dollar. Fällt die, sehen Analysten 40.000 – und dann 37.000 bis 38.000.",
+   "params": {
+    "context": "Unterstützungen",
+    "title": "Die *Marken* nach unten",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*41.600 $*",
+      "sub": "Tief von Freitag",
+      "mark": "1",
+      "markColor": "#e5392f",
+      "at": 0.8
+     },
+     {
+      "text": "*40.000 $*",
+      "sub": "runde Marke",
+      "mark": "2",
+      "markColor": "#e5392f",
+      "at": 2.2
+     },
+     {
+      "text": "*37.000–38.000 $*",
+      "sub": "nächstes Ziel der Bären",
+      "mark": "3",
+      "markColor": "#e5392f",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 7.4,
+   "script": "0:51 · Das Positive: On-Chain-Analysten sehen zwischen 41.500 und 45.000 eine Kaufzone. Über 45.000 wäre ein erstes Stabilisierungssignal – darüber wartet der Widerstand bei 48.000 bis 50.000.",
+   "params": {
+    "context": "Der Hoffnungsschimmer",
+    "title": "Die *Marken* nach oben",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Kaufzone *41.500–45.000 $*",
+      "sub": "laut On-Chain-Analysten",
+      "value": "✓",
+      "ok": true,
+      "at": 1.0
+     },
+     {
+      "text": "Über *45.000 $*",
+      "sub": "erstes Stabilisierungssignal",
+      "value": "▲",
+      "ok": true,
+      "at": 3.2
+     },
+     {
+      "text": "Widerstand *48.000–50.000 $*",
+      "sub": "hier wird's schwer",
+      "value": "■",
+      "ok": false,
+      "at": 5.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 4.3,
+   "script": "0:58 · Mein Fazit: Solange Bitcoin unter 45.000 bleibt, haben die Bären das Sagen. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "unter 45.000 $",
+     "title": "Bären",
+     "result": "Gefahr Richtung 40.000",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "über 45.000 $",
+     "title": "Hoffnung",
+     "result": "erste Stabilisierung",
+     "good": true,
+     "at": 2.2
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:02 · Kaufst du bei 40.000 – oder wartest du auf 30.000? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Bitcoin: *jetzt kaufen*?",
+    "options": [
+     "Ja, bei 40.000",
+     "Warte auf 30.000",
+     "Nie wieder Krypto"
+    ],
+    "note": "Keine Anlageberatung · Marken laut Analysten · Stand: 5.12.2026"
+   }
+  }
+ ]
+}

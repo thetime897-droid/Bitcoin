@@ -1,0 +1,260 @@
+{
+ "name": "anthropic-nasdaq100",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trJoin",
+   "duration": 7.2,
+   "script": "0:00 · Diese Aktie ist gerade mal zwei Wochen an der Börse – und wird jetzt per Blitzaufnahme in den wichtigsten Tech-Index der Welt katapultiert. Und das zwingt Fonds, Milliarden reinzupumpen.",
+   "params": {
+    "tag": "BLITZ-AUFNAHME",
+    "right": "ab 21.12.",
+    "title": "Rein in den *Nasdaq 100*",
+    "brand": "ANT",
+    "members": [
+     "NVDA",
+     "AAPL",
+     "MSFT",
+     "AMZN",
+     "GOOGL",
+     "META",
+     "AVGO",
+     "TSLA",
+     "SPACEX",
+     "AMD",
+     "NFLX",
+     "COST"
+    ],
+    "badge": "nach 14 Tagen",
+    "sub": "Fonds *müssen* kaufen",
+    "stamp": "REKORD-TEMPO",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 6.0,
+   "script": "0:07 · Die Rede ist von Anthropic – dem KI-Konzern hinter Claude. Ab dem 21. Dezember ist die Aktie im Nasdaq 100.",
+   "params": {
+    "brand": "ANT",
+    "context": "Wer ist es?",
+    "text": "*Anthropic* kommt in den Nasdaq 100",
+    "accent": "#cc785c",
+    "size": 78,
+    "pills": [
+     "KI-Konzern hinter Claude",
+     "ab 21. Dezember"
+    ],
+    "pillsAt": 2.4
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 8.9,
+   "script": "0:13 · Möglich macht das eine Sonderregel: Fast Entry. Wer neu an die Börse kommt und sofort zu den 40 größten Werten im Index gehören würde, darf direkt rein – ohne Wartezeit.",
+   "params": {
+    "context": "Die Sonderregel",
+    "title": "*Fast Entry* – so geht's",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Neu an der *Börse*",
+      "sub": "Börsengang am 19. November",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "Sofort unter den *Top 40*",
+      "sub": "nach Börsenwert im Index",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 2.6
+     },
+     {
+      "text": "*Ohne* Wartezeit rein",
+      "sub": "statt monatelang warten",
+      "mark": "3",
+      "markColor": "#2f6bff",
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeadline",
+   "duration": 3.2,
+   "script": "0:22 · Geschafft hat das vorher nur ein Unternehmen: SpaceX.",
+   "params": {
+    "brand": "SPACEX",
+    "context": "Vorher nur einer",
+    "text": "Nur *SpaceX* war schneller drin",
+    "accent": "#2f6bff",
+    "size": 80
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 6.9,
+   "script": "0:25 · Und jetzt kommt der Hammer: JPMorgan schätzt, dass Indexfonds rund 12,7 Milliarden Dollar in Anthropic-Aktien stecken müssen – ob sie wollen oder nicht.",
+   "params": {
+    "brand": "JPM",
+    "title": "Pflichtkauf der *Indexfonds*",
+    "accent": "#0d7d4d",
+    "label": "Schätzung JPMorgan",
+    "value": "12,7 Mrd. $",
+    "size": 150,
+    "at": 1.2,
+    "countDur": 1.2,
+    "second": {
+     "value": "ob sie wollen oder nicht",
+     "size": 48,
+     "at": 3.6
+    }
+   }
+  },
+  {
+   "id": "06",
+   "type": "trChart",
+   "duration": 7.4,
+   "script": "0:32 · Die Aktie läuft schon: Ausgabepreis 83 Dollar, Rekordhoch bei rund 123 Dollar – fast 50 Prozent mehr in zwei Wochen. Börsenwert: rund 1,6 Billionen Dollar.",
+   "params": {
+    "ticker": "ANT",
+    "name": "Anthropic · seit Börsengang",
+    "price": "~123 $",
+    "countPrice": false,
+    "change": "+48 % seit IPO (83 $)",
+    "range": "1M",
+    "data": [
+     83,
+     111.5,
+     104,
+     97.2,
+     99,
+     95,
+     101,
+     106,
+     104,
+     112,
+     115,
+     118,
+     116,
+     122.2,
+     123.2,
+     119.5
+    ],
+    "color": "#0d7d4d",
+    "threshold": {
+     "value": 83,
+     "label": "Ausgabepreis: 83 $",
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:39 · Aber Vorsicht – hier kommt der Haken.",
+   "params": {
+    "brand": "ANT",
+    "context": "Aber …",
+    "text": "Hier kommt der *Haken*",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 7.4,
+   "script": "0:42 · Erstens: Viele kaufen genau diese Nachricht vorab – am Aufnahmetag gibt's oft Gewinnmitnahmen. Zweitens: Die KI-Stimmung kippt. Nach dem OpenAI-Bericht fiel auch Anthropic vom Rekord.",
+   "params": {
+    "context": "Die Risiken",
+    "title": "Die *Haken*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Index-Effekt oft *vorweggenommen*",
+      "sub": "am Aufnahmetag: Gewinnmitnahmen?",
+      "value": "!",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "KI-Stimmung *kippt*",
+      "sub": "nach OpenAI-Bericht: Anthropic rund −3 %",
+      "value": "▼",
+      "ok": false,
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trWarn",
+   "duration": 5.8,
+   "script": "0:50 · Drittens: Irgendwann laufen die Haltefristen für Mitarbeiter und Altinvestoren aus – dann kann viel Aktienangebot auf den Markt kommen.",
+   "params": {
+    "context": "Risiko 3",
+    "tag": "Lock-up",
+    "text": "Wenn die *Sperre* fällt",
+    "size": 76,
+    "sub": "Mitarbeiter & Altinvestoren dürfen *verkaufen*",
+    "pills": [
+     "mehr Angebot"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 4.9,
+   "script": "0:55 · Mein Fazit: Die Indexaufnahme bringt garantierte Nachfrage – aber keine Garantie für steigende Kurse. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Plus",
+     "title": "Pflichtkäufe",
+     "result": "≈ 12,7 Mrd. $ Nachfrage",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Minus",
+     "title": "kein Selbstläufer",
+     "result": "Gewinnmitnahmen & Lock-up",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:00 · Würdest du Anthropic jetzt kaufen – oder lieber abwarten? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Anthropic: *kaufen oder warten*?",
+    "options": [
+     "Kaufen vor dem 21.12.",
+     "Abwarten",
+     "Finger weg"
+    ],
+    "note": "Keine Anlageberatung · Hinweis: Skript mit Claude (Anthropic) erstellt · Stand: 5.12.2026"
+   }
+  }
+ ]
+}
