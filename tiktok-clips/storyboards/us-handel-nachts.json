@@ -1,0 +1,311 @@
+{
+ "name": "us-handel-nachts",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trNight",
+   "duration": 7.0,
+   "script": "0:00 · Feierabend an der Börse? Abgeschafft. Ab sofort kannst du US-Aktien um 3 Uhr morgens handeln – und genau das kann richtig teuer werden.",
+   "params": {
+    "tag": "NEU SEIT SONNTAG",
+    "right": "Nasdaq · NYSE Arca",
+    "title": "*Börse* um 3 Uhr nachts",
+    "clockFrom": "02:59",
+    "clockTo": "03:00",
+    "notif": "🔔 US-Börse geöffnet",
+    "notifSub": "NVDA · TSLA · AAPL jetzt handelbar",
+    "sub": "Feierabend *abgeschafft*",
+    "stamp": "KEIN FEIERABEND",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.8,
+   "script": "0:07 · Seit Sonntag gilt: Nasdaq und NYSE Arca handeln fast rund um die Uhr – 23 Stunden an fünf Tagen.",
+   "params": {
+    "brand": "NDX",
+    "context": "Was ist neu?",
+    "text": "US-Börse: *23 Stunden* am Tag",
+    "accent": "#2f6bff",
+    "size": 82,
+    "pills": [
+     "Nasdaq + NYSE Arca",
+     "Montag bis Freitag"
+    ],
+    "pillsAt": 2.0
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 8.3,
+   "script": "0:12 · Für dich in Deutschland heißt das: Hauptsitzung von 15:30 bis 22 Uhr. Dann nachbörslich, um 2 Uhr eine Stunde Pause – und ab 3 Uhr nachts geht's weiter.",
+   "params": {
+    "context": "Deutsche Zeit (MEZ)",
+    "title": "Dein neuer *Börsentag*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "*15:30–22:00* Hauptsitzung",
+      "sub": "Schlusskurse wie bisher um 22 Uhr",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "*22:00–02:00* nachbörslich",
+      "sub": "danach 1 Stunde Pause",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 2.4
+     },
+     {
+      "text": "*03:00–10:00* Nachtsitzung",
+      "sub": "NEU – dann vorbörslich bis 15:30",
+      "mark": "3",
+      "markColor": "#e5392f",
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:21 · Klingt super? Hier kommt der Haken.",
+   "params": {
+    "brand": "NDX",
+    "context": "Aber …",
+    "text": "Hier kommt der *Haken*",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "05",
+   "type": "trBars",
+   "duration": 4.3,
+   "script": "0:24 · Nachts wird kaum gehandelt: Weniger als ein Prozent des Tagesvolumens läuft in der Nachtsitzung.",
+   "params": {
+    "title": "Wer handelt *nachts*?",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Rest des Tages",
+      "brand": {
+       "name": "Tag",
+       "glyph": "☀",
+       "color": "#f7b500"
+      },
+      "value": 99,
+      "label": "> 99 %",
+      "at": 0.6,
+      "color": "#111317",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Nachtsitzung",
+      "brand": {
+       "name": "Nacht",
+       "glyph": "☾",
+       "color": "#1c3d6e"
+      },
+      "value": 1,
+      "label": "< 1 %",
+      "at": 2.0,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 100,
+    "note": "Anteil am täglichen Handelsvolumen · laut Berichten"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trBars",
+   "duration": 6.0,
+   "script": "0:28 · Die Folge: Der Abstand zwischen Kauf- und Verkaufskurs, der Spread, war laut BlackRock-Messungen nachts fast zehnmal so groß wie tagsüber.",
+   "params": {
+    "title": "Der *Spread* explodiert",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "tagsüber",
+      "brand": {
+       "name": "Tag",
+       "glyph": "☀",
+       "color": "#f7b500"
+      },
+      "value": 1,
+      "label": "1×",
+      "at": 0.6,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     },
+     {
+      "name": "nachts",
+      "brand": {
+       "name": "Nacht",
+       "glyph": "☾",
+       "color": "#1c3d6e"
+      },
+      "value": 10,
+      "label": "≈ 10×",
+      "at": 2.0,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 11,
+    "note": "BlackRock-Messung bei viel gehandelten ETFs · laut Bericht"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 5.2,
+   "script": "0:34 · Dazu: Nachts gibt's keine Market Orders, nur Limits. Und Stop-Loss-Orders greifen bei manchen Brokern erst am Morgen.",
+   "params": {
+    "context": "Die Regeln",
+    "title": "Nachts *anders*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*Keine* Market Orders",
+      "sub": "nur Limit-Orders",
+      "value": "✕",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Stop-Loss *schläft* mit",
+      "sub": "bei manchen Brokern erst ab 15:30",
+      "value": "!",
+      "ok": false,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trWarn",
+   "duration": 5.5,
+   "script": "0:39 · Und das größte Risiko: Eine Nachricht um 4 Uhr morgens – und die Aktie springt, während du schläfst.",
+   "params": {
+    "context": "Das größte Risiko",
+    "tag": "4:00 Uhr",
+    "text": "Crash *im Schlaf*?",
+    "size": 82,
+    "sub": "News nachts = *Kurssprung* ohne dich",
+    "pills": [
+     "😴 du schläfst",
+     "📉 Kurs springt"
+    ],
+    "pillsAt": 2.0
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:45 · Wer profitiert? Vor allem Anleger in Asien, die zu ihrer Tageszeit handeln – und die Börsen selbst, die mehr Gebühren kassieren.",
+   "params": {
+    "context": "Gewinner",
+    "title": "Wer *profitiert*?",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Anleger in *Asien*",
+      "sub": "handeln zur eigenen Tageszeit",
+      "value": "✓",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Die *Börsen*",
+      "sub": "mehr Handel = mehr Gebühren",
+      "value": "$",
+      "ok": true,
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 5.2,
+   "script": "0:51 · Und kannst du mitmachen? Nur, wenn dein Broker die Nachtsitzung anbietet – in Deutschland bisher nur wenige.",
+   "params": {
+    "context": "Und du?",
+    "title": "Kannst du *mitmachen*?",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Nur über deinen *Broker*",
+      "sub": "muss die Nachtsitzung anbieten",
+      "mark": "?",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "In Deutschland: *wenige* Anbieter",
+      "sub": "vorher Konditionen prüfen",
+      "mark": "!",
+      "markColor": "#2f6bff",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.6,
+   "script": "0:56 · Mein Fazit: Mehr Handelszeit heißt nicht mehr Chancen – sondern oft schlechtere Preise. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Plus",
+     "title": "flexibel",
+     "result": "handeln, wann du willst",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Minus",
+     "title": "teuer",
+     "result": "dünner Handel, große Spreads",
+     "good": false,
+     "at": 2.2
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:01 · Würdest du nachts um 3 Aktien handeln? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Handelst du *nachts um 3*?",
+    "options": [
+     "Klar, Wecker steht 😅",
+     "Nur mit Limit",
+     "Niemals – ich schlafe"
+    ],
+    "note": "Keine Anlageberatung · Zeiten in MEZ · Stand: 7.12.2026"
+   }
+  }
+ ]
+}

@@ -1,0 +1,325 @@
+{
+ "name": "strategy-bitcoin-bilanz",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trVault",
+   "duration": 7.6,
+   "script": "0:00 · Diese Firma hat 852.500 Bitcoin gekauft – für 64 Milliarden Dollar. Heute sind sie nur noch 38 Milliarden wert. Minus 26 Milliarden. Und das ist erst der Anfang.",
+   "params": {
+    "tag": "BILANZ-SCHOCK",
+    "right": "852.500 BTC",
+    "title": "Der *Bitcoin-Tresor* blutet",
+    "brand": "MSTR",
+    "buyLabel": "Eingekauft für",
+    "buy": "64 Mrd. $",
+    "nowLabel": "Heute wert",
+    "from": 64,
+    "to": 38,
+    "unit": " Mrd. $",
+    "badge": "−26 Mrd. $",
+    "sub": "…und das ist erst der *Anfang*",
+    "stamp": "PAPIERVERLUST",
+    "stampSize": 58
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 3.8,
+   "script": "0:07 · Die Rede ist von Strategy – der Firma von Bitcoin-Fan Michael Saylor.",
+   "params": {
+    "brand": "MSTR",
+    "context": "Wer ist es?",
+    "text": "*Strategy* – die Bitcoin-Firma",
+    "accent": "#f7931a",
+    "size": 82,
+    "pills": [
+     "Chef: Michael Saylor",
+     "größter Bitcoin-Halter an der Börse"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 7.4,
+   "script": "0:11 · Das Modell: Aktien und Anleihen ausgeben, damit Bitcoin kaufen. Das klappt, solange die Aktie mehr wert ist als die Bitcoins – dieser Aufschlag heißt mNAV.",
+   "params": {
+    "context": "Das Geschäftsmodell",
+    "title": "So funktioniert *Strategy*",
+    "accent": "#f7931a",
+    "items": [
+     {
+      "text": "*Aktien & Anleihen* ausgeben",
+      "sub": "frisches Geld einsammeln",
+      "mark": "1",
+      "markColor": "#f7931a",
+      "at": 0.8
+     },
+     {
+      "text": "*Bitcoin* kaufen",
+      "sub": "alles in den Tresor",
+      "mark": "2",
+      "markColor": "#f7931a",
+      "at": 2.4
+     },
+     {
+      "text": "Aktie > Bitcoin-Wert",
+      "sub": "der Aufschlag heißt *mNAV*",
+      "mark": "3",
+      "markColor": "#f7931a",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trBars",
+   "duration": 6.9,
+   "script": "0:18 · Das Problem: Der Aufschlag ist fast weg. Nur noch rund 1,1 – Kritiker sagen: unter 1. Lohnend wird's laut Strategy erst ab 1,22.",
+   "params": {
+    "title": "Der Aufschlag *schmilzt*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "nötig, damit es sich lohnt",
+      "brand": "MSTR",
+      "value": 1.22,
+      "label": "1,22",
+      "at": 0.6,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     },
+     {
+      "name": "aktuell (mNAV)",
+      "brand": "MSTR",
+      "value": 1.12,
+      "label": "≈ 1,1",
+      "at": 2.2,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Kritiker (z. B. Peter Schiff)",
+      "brand": {
+       "name": "Kritiker",
+       "glyph": "!",
+       "color": "#e5392f"
+      },
+      "value": 0.97,
+      "label": "< 1",
+      "at": 4.0,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 1.4,
+    "note": "mNAV = Börsenwert ÷ Wert der Bitcoins · laut Berichten"
+   }
+  },
+  {
+   "id": "05",
+   "type": "trChart",
+   "duration": 5.5,
+   "script": "0:25 · Die Aktie: minus 21 Prozent in einer Woche, Schluss bei 64 Dollar – tiefster Stand seit Februar 2024.",
+   "params": {
+    "ticker": "MSTR",
+    "name": "Strategy · eine Woche",
+    "price": "64,40 $",
+    "countPrice": false,
+    "change": "-21 % in einer Woche",
+    "range": "1W",
+    "data": [
+     81.5,
+     80.2,
+     77.9,
+     79.1,
+     74.6,
+     72.8,
+     70.3,
+     71.5,
+     67.2,
+     65.8,
+     64.4
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMetric",
+   "duration": 3.5,
+   "script": "0:31 · Und jeder Bitcoin-Rutsch um 1.000 Dollar kostet Strategy rund 850 Millionen.",
+   "params": {
+    "brand": "BTC",
+    "title": "Jeder *1.000-$-Rutsch* kostet",
+    "accent": "#e5392f",
+    "tone": "red",
+    "label": "Wertverlust für Strategy",
+    "value": "−850 Mio. $",
+    "size": 140,
+    "at": 1.0,
+    "countDur": 1.0
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:34 · Und jetzt wird es richtig gefährlich.",
+   "params": {
+    "brand": "MSTR",
+    "context": "Aber …",
+    "text": "Jetzt wird's *gefährlich*",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.9,
+   "script": "0:37 · Strategy muss Zinsen und Dividenden zahlen. Saylor sagt selbst: Notfalls wird ein Teil der Bitcoins verkauft. Die Reserven reichen rechnerisch rund 20 Monate.",
+   "params": {
+    "context": "Die Geldfrage",
+    "title": "Muss Strategy *verkaufen*?",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Zinsen & *Dividenden* zahlen",
+      "sub": "laufende Pflichten",
+      "value": "$",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Notfalls Bitcoin *verkaufen*",
+      "sub": "„kleiner Teil“ laut Saylor",
+      "value": "!",
+      "ok": false,
+      "at": 2.8
+     },
+     {
+      "text": "Reserve: ca. *20 Monate*",
+      "sub": "rechnerisch laut Bericht",
+      "value": "⏳",
+      "ok": false,
+      "at": 4.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:44 · Und Strategy ist nicht allein: Über 200 Firmen haben Krypto in der Bilanz. Metaplanet aus Japan könnte 15 Prozent seiner Bitcoins verkaufen.",
+   "params": {
+    "context": "Nicht nur Strategy",
+    "title": "Die *Bitcoin-Firmen* wackeln",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*200+* Firmen",
+      "sub": "mit Krypto in der Bilanz",
+      "value": "₿",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "*Metaplanet*: bis 15 % verkaufen",
+      "sub": "rund 6.600 Bitcoin",
+      "value": "▼",
+      "ok": false,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trLoop",
+   "duration": 4.9,
+   "script": "0:51 · Die Angst: Verkaufen mehrere gleichzeitig, fällt Bitcoin weiter, die Aktien fallen, der Aufschlag verschwindet. Ein Teufelskreis.",
+   "params": {
+    "tag": "TEUFELSKREIS?",
+    "brand": "BTC",
+    "title": "Die *Abwärtsspirale*",
+    "size": 60,
+    "nodes": [
+     {
+      "text": "Bitcoin *fällt*",
+      "brand": "BTC"
+     },
+     {
+      "text": "Aktien *fallen*",
+      "brand": "MSTR"
+     },
+     {
+      "text": "Aufschlag *weg*"
+     },
+     {
+      "text": "Verkaufs*druck*"
+     }
+    ],
+    "center": "−65 %",
+    "centerSub": "Bitcoin vom Rekord",
+    "loopAt": 1.6,
+    "stamp": "TEUFELSKREIS",
+    "stampAt": 4.6,
+    "stageH": 520,
+    "rx": 300,
+    "ry": 185,
+    "nodeSize": 26,
+    "centerSize": 44
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 6.0,
+   "script": "0:56 · Mein Fazit: Strategy ist eine gehebelte Bitcoin-Wette. Steigt Bitcoin, gewinnt sie doppelt – fällt er, verliert sie doppelt. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Bitcoin steigt",
+     "title": "doppelt gewinnen",
+     "result": "Hebel nach oben",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Bitcoin fällt",
+     "title": "doppelt verlieren",
+     "result": "Hebel nach unten",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:02 · Würdest du jetzt Strategy kaufen – oder lieber direkt Bitcoin? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Strategy *oder* Bitcoin?",
+    "options": [
+     "Strategy – Hebel!",
+     "Lieber direkt Bitcoin",
+     "Keins von beiden"
+    ],
+    "note": "Keine Anlageberatung · Zahlen gerundet, laut Berichten · Stand: 7.12.2026"
+   }
+  }
+ ]
+}
