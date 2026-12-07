@@ -37,7 +37,7 @@
    "params": {
     "brand": "MSTR",
     "context": "Wer ist es?",
-    "text": "*Strategy* – die Bitcoin-Firma",
+    "text": "Das ist *Strategy*",
     "accent": "#f7931a",
     "size": 82,
     "pills": [
@@ -73,7 +73,7 @@
      },
      {
       "text": "Aktie > Bitcoin-Wert",
-      "sub": "der Aufschlag heißt *mNAV*",
+      "sub": "der Aufschlag heißt mNAV",
       "mark": "3",
       "markColor": "#f7931a",
       "at": 4.2
@@ -197,21 +197,18 @@
      {
       "text": "Zinsen & *Dividenden* zahlen",
       "sub": "laufende Pflichten",
-      "value": "$",
       "ok": false,
       "at": 0.8
      },
      {
       "text": "Notfalls Bitcoin *verkaufen*",
       "sub": "„kleiner Teil“ laut Saylor",
-      "value": "!",
       "ok": false,
       "at": 2.8
      },
      {
       "text": "Reserve: ca. *20 Monate*",
       "sub": "rechnerisch laut Bericht",
-      "value": "⏳",
       "ok": false,
       "at": 4.8
      }
@@ -231,14 +228,12 @@
      {
       "text": "*200+* Firmen",
       "sub": "mit Krypto in der Bilanz",
-      "value": "₿",
       "ok": false,
       "at": 0.8
      },
      {
       "text": "*Metaplanet*: bis 15 % verkaufen",
       "sub": "rund 6.600 Bitcoin",
-      "value": "▼",
       "ok": false,
       "at": 2.8
      }

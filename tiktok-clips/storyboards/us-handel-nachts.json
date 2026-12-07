@@ -183,14 +183,12 @@
      {
       "text": "*Keine* Market Orders",
       "sub": "nur Limit-Orders",
-      "value": "✕",
       "ok": false,
       "at": 0.8
      },
      {
       "text": "Stop-Loss *schläft* mit",
       "sub": "bei manchen Brokern erst ab 15:30",
-      "value": "!",
       "ok": false,
       "at": 2.6
      }
@@ -203,6 +201,7 @@
    "duration": 5.5,
    "script": "0:39 · Und das größte Risiko: Eine Nachricht um 4 Uhr morgens – und die Aktie springt, während du schläfst.",
    "params": {
+    "brand": "NDX",
     "context": "Das größte Risiko",
     "tag": "4:00 Uhr",
     "text": "Crash *im Schlaf*?",
@@ -228,14 +227,12 @@
      {
       "text": "Anleger in *Asien*",
       "sub": "handeln zur eigenen Tageszeit",
-      "value": "✓",
       "ok": true,
       "at": 0.8
      },
      {
       "text": "Die *Börsen*",
       "sub": "mehr Handel = mehr Gebühren",
-      "value": "$",
       "ok": true,
       "at": 2.4
      }
