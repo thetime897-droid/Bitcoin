@@ -1,0 +1,291 @@
+{
+ "name": "tesla-spacex-geplatzt",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trSplit",
+   "duration": 7.0,
+   "script": "0:00 · 170 Milliarden Dollar – an einem einzigen Tag weg. Elon Musks Billionen-Deal ist geplatzt. Und es gibt einen klaren Gewinner.",
+   "params": {
+    "tag": "DEAL GEPLATZT",
+    "right": "Börsenwert an 1 Tag",
+    "title": "Musks *Mega-Fusion* ist tot",
+    "left": "TSLA",
+    "rightBrand": "SPACEX",
+    "badge": "−170 Mrd. $",
+    "winner": "GEWINNER?",
+    "sub": "…und *einer* profitiert davon",
+    "stamp": "GESCHEITERT",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.8,
+   "script": "0:07 · Am Montag kam die Meldung an die Börsenaufsicht: Tesla und SpaceX haben ihre Fusionsgespräche abgebrochen – nach monatelangen Verhandlungen.",
+   "params": {
+    "brand": "TSLA",
+    "context": "Was ist passiert?",
+    "text": "Tesla + SpaceX: *abgeblasen*",
+    "accent": "#e5392f",
+    "size": 80,
+    "pills": [
+     "Montag, 7. Dezember",
+     "Meldung an die SEC"
+    ],
+    "pillsAt": 2.0
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 6.9,
+   "script": "0:12 · Der Plan war gigantisch: Ein Zusammenschluss per Aktientausch – zusammen über drei Billionen Dollar wert. Musk selbst hielt sich aus den Verhandlungen raus.",
+   "params": {
+    "context": "Der Plan",
+    "title": "Der *Billionen-Deal*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Fusion per *Aktientausch*",
+      "sub": "SpaceX + Tesla",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "Zusammen *über 3 Billionen $*",
+      "sub": "laut Berichten",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 2.4
+     },
+     {
+      "text": "Sonderausschüsse verhandeln",
+      "sub": "Musk hielt sich raus",
+      "mark": "3",
+      "markColor": "#2f6bff",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:19 · Gescheitert ist es am Preis: Man konnte sich nicht auf die Bewertung einigen. Dazu kamen Teslas China-Geschäft und Fragen der nationalen Sicherheit.",
+   "params": {
+    "context": "Warum es platzte",
+    "title": "Woran es *scheiterte*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Streit um die *Bewertung*",
+      "sub": "wie viel ist Tesla wert?",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Teslas *China*-Geschäft",
+      "sub": "Problem für SpaceX",
+      "ok": false,
+      "at": 2.6
+     },
+     {
+      "text": "*Nationale Sicherheit*",
+      "sub": "SpaceX arbeitet fürs Militär",
+      "ok": false,
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trChart",
+   "duration": 6.0,
+   "script": "0:26 · Die Reaktion an der Börse ist brutal: Tesla bricht um gut 10 Prozent ein – von 410 auf 368 Dollar.",
+   "params": {
+    "ticker": "TSLA",
+    "name": "Tesla · Montag",
+    "price": "368,08 $",
+    "countPrice": false,
+    "change": "-10,4 % an einem Tag",
+    "range": "1T",
+    "data": [
+     410.6,
+     404,
+     396,
+     388,
+     384,
+     379,
+     374,
+     371,
+     369,
+     370,
+     368.1
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMetric",
+   "duration": 3.2,
+   "script": "0:32 · Das sind rund 170 Milliarden Dollar Börsenwert – einfach weg.",
+   "params": {
+    "brand": "TSLA",
+    "title": "Börsenwert *vernichtet*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "label": "Tesla an einem Tag",
+    "value": "−170 Mrd. $",
+    "size": 140,
+    "at": 0.8,
+    "countDur": 1.0
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:35 · Und wer ist jetzt der Gewinner?",
+   "params": {
+    "brand": "SPACEX",
+    "context": "Aber …",
+    "text": "Wer *gewinnt*?",
+    "accent": "#0d7d4d",
+    "size": 96
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:38 · Laut vielen Kommentatoren: SpaceX. Die Aktie bleibt fast stabil – und SpaceX muss weder Teslas schwache Margen noch das China-Risiko übernehmen.",
+   "params": {
+    "context": "Der Gewinner",
+    "title": "*SpaceX* bleibt sauber",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Aktie fast *stabil*",
+      "sub": "kleine Bewegung statt Absturz",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "*Kein* China-Risiko",
+      "sub": "Teslas Problem bleibt bei Tesla",
+      "ok": true,
+      "at": 2.4
+     },
+     {
+      "text": "*Keine* schwachen Auto-Margen",
+      "sub": "Fokus auf Raumfahrt & KI",
+      "ok": true,
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:44 · Und Tesla? Ohne die SpaceX-Fantasie ist es wieder vor allem ein Autobauer. Analysten senken ihre Kursziele um bis zu 21 Prozent.",
+   "params": {
+    "context": "Der Verlierer",
+    "title": "*Tesla* ohne Fantasie",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Wieder *„nur“ Autobauer*?",
+      "sub": "Raketen-Fantasie ist weg",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Kursziele *bis −21 %*",
+      "sub": "Analysten werden vorsichtig",
+      "ok": false,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 7.7,
+   "script": "0:51 · Aber Achtung: Die Fusion ist nur vorerst vom Tisch. Die Gremien sind aufgelöst – doch bei Elon Musk ist nichts endgültig. Ein Comeback ist jederzeit möglich.",
+   "params": {
+    "context": "Und jetzt?",
+    "title": "Nur *vorerst* vom Tisch",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Gremien *aufgelöst*",
+      "sub": "Gespräche offiziell beendet",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "Comeback *möglich*",
+      "sub": "bei Musk ist nichts endgültig",
+      "mark": "?",
+      "markColor": "#2f6bff",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.6,
+   "script": "0:58 · Mein Fazit: SpaceX geht gestärkt raus, Tesla muss jetzt wieder mit Autos überzeugen. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "SpaceX",
+     "title": "gestärkt",
+     "result": "keine Altlasten",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Tesla",
+     "title": "unter Druck",
+     "result": "muss mit Autos liefern",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:03 · Kaufst du Tesla jetzt günstiger – oder lieber SpaceX? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Tesla *oder* SpaceX?",
+    "options": [
+     "Tesla – jetzt billiger",
+     "SpaceX – der Gewinner",
+     "Keins von beiden"
+    ],
+    "note": "Keine Anlageberatung · Zahlen gerundet, laut Berichten · Stand: 8.12.2026"
+   }
+  }
+ ]
+}

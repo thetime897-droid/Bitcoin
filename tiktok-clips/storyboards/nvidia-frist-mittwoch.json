@@ -1,0 +1,257 @@
+{
+ "name": "nvidia-frist-mittwoch",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trFuse",
+   "duration": 7.2,
+   "script": "0:00 · Mittwoch läuft die Frist ab – und für Nvidia-Aktionäre könnte der Albtraum dann eine neue Dimension erreichen. Die Aktie hat schon 13 Prozent verloren.",
+   "params": {
+    "tag": "COUNTDOWN",
+    "right": "NVDA",
+    "title": "Die *Nvidia-Bombe* tickt",
+    "brand": "NVDA",
+    "day": "MITTWOCH",
+    "date": "9. DEZ",
+    "timerFrom": 48,
+    "badge": "−13 % in 2 Tagen",
+    "sub": "Was passiert am *Mittwoch*?",
+    "stamp": "FRIST LÄUFT",
+    "stampSize": 58
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 4.3,
+   "script": "0:07 · Was ist passiert? Nvidia hat seinen Quartalsbericht verschoben – den 10-Q für die Börsenaufsicht.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Was ist passiert?",
+    "text": "Quartalsbericht *verschoben*",
+    "accent": "#e5392f",
+    "size": 82,
+    "pills": [
+     "Formular 10-Q",
+     "US-Börsenaufsicht SEC"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 5.8,
+   "script": "0:11 · Und Nvidia gibt zu: schwere Mängel bei den internen Finanzkontrollen. Die Ursache liegt laut Mitteilung bei der Führung selbst.",
+   "params": {
+    "context": "Das Eingeständnis",
+    "title": "Nvidia *gibt zu*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*Schwere Mängel*",
+      "sub": "bei internen Finanzkontrollen",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Ursache: die *Führung*",
+      "sub": "„tone at the top“ laut Mitteilung",
+      "ok": false,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trChart",
+   "duration": 5.8,
+   "script": "0:17 · Die Aktie fällt am Freitag fast 8 Prozent, am Montag noch mal knapp 6 – auf rund 131 Dollar.",
+   "params": {
+    "ticker": "NVDA",
+    "name": "Nvidia · Do bis Mo",
+    "price": "130,87 $",
+    "countPrice": false,
+    "change": "-13 % in zwei Tagen",
+    "range": "1W",
+    "data": [
+     150.6,
+     149.2,
+     146.5,
+     141.3,
+     139.6,
+     138.8,
+     137.5,
+     135.2,
+     132.9,
+     131.6,
+     130.9
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 3.5,
+   "script": "0:23 · Das sind fast 500 Milliarden Dollar Börsenwert in nur zwei Tagen.",
+   "params": {
+    "brand": "NVDA",
+    "title": "*Zwei Tage*, die wehtun",
+    "accent": "#e5392f",
+    "tone": "red",
+    "label": "Börsenwert verloren (gerechnet)",
+    "value": "≈ −480 Mrd. $",
+    "size": 124,
+    "at": 0.8,
+    "countDur": 1.0
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:26 · Und genau deshalb wird Mittwoch so wichtig.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Aber …",
+    "text": "Alles hängt am *Mittwoch*",
+    "accent": "#e5392f",
+    "size": 88
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 7.2,
+   "script": "0:29 · Bis Mittwoch muss der Bericht kommen. Die Börsenaufsicht und alle Anleger schauen dann genau hin: Sind die Zahlen sauber – oder kommt noch mehr?",
+   "params": {
+    "context": "Die Frist",
+    "title": "Was am Mittwoch *passiert*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*Bericht* muss kommen",
+      "sub": "Frist: Mittwoch, 9. Dezember",
+      "mark": "1",
+      "markColor": "#e5392f",
+      "at": 0.8
+     },
+     {
+      "text": "Sind die *Zahlen sauber*?",
+      "sub": "oder tauchen neue Probleme auf?",
+      "mark": "2",
+      "markColor": "#e5392f",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 7.2,
+   "script": "0:36 · Die gute Nachricht: Bisher sagt Nvidia, die alten Zahlen seien nicht falsch. Die schlechte: Auf die bisherigen Kontrollberichte kann man sich nicht mehr verlassen.",
+   "params": {
+    "context": "Gut & schlecht",
+    "title": "Licht und *Schatten*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Alte Zahlen *nicht falsch*",
+      "sub": "laut Nvidia keine Korrektur",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Kontrollberichte *wertlos*",
+      "sub": "nicht mehr verlässlich",
+      "ok": false,
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trWarn",
+   "duration": 5.5,
+   "script": "0:44 · Und Jensen Huang steht selbst unter Druck: Eine interne Untersuchung läuft seit November, dazu kamen Anhörungen im US-Kongress.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Der Chef",
+    "tag": "Jensen Huang",
+    "text": "Der Chef unter *Druck*",
+    "size": 80,
+    "sub": "interne *Untersuchung* seit November",
+    "pills": [
+     "🏛️ Anhörungen im Kongress",
+     "🔍 Prüfung läuft"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 7.2,
+   "script": "0:49 · Zwei Szenarien: Kommt am Mittwoch ein sauberer Bericht, kann die Erleichterung groß sein. Kommt er nicht oder mit neuen Problemen, droht der nächste Absturz.",
+   "params": {
+    "title": "Zwei *Szenarien*",
+    "left": {
+     "label": "Bericht sauber",
+     "title": "Erleichterung",
+     "result": "Erholung möglich",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "neue Probleme",
+     "title": "nächster Absturz",
+     "result": "Vertrauen weg",
+     "good": false,
+     "at": 3.2
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trHeadline",
+   "duration": 4.9,
+   "script": "0:56 · Mein Fazit: Bei Nvidia geht es gerade nicht um Chips – sondern um Vertrauen. Keine Anlageberatung.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Mein Fazit",
+    "text": "Es geht um *Vertrauen*",
+    "accent": "#e5392f",
+    "size": 86,
+    "pills": [
+     "Keine Anlageberatung"
+    ],
+    "pillsAt": 2.4
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:01 · Kaufst du Nvidia vor Mittwoch – oder wartest du ab? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Nvidia *vor* Mittwoch?",
+    "options": [
+     "Jetzt kaufen – Chance!",
+     "Abwarten bis Mittwoch",
+     "Finger weg"
+    ],
+    "note": "Keine Anlageberatung · Kurse gerundet, laut Berichten · Stand: 8.12.2026"
+   }
+  }
+ ]
+}
