@@ -8,7 +8,7 @@
 - Die TikTok-Videos sind **Faceless-Content**: der Nutzer ist nie zu sehen
   (kein Greenscreen, keine Facecam). Jeder Satz bekommt eine vollflächige Animation.
 - Aktueller Standard-Stil: Broker-App-Karten (`theme: tr`), Export `--tiktok` + `--alpha`, immer mit „Keine Anlageberatung“.
-- **Intro-Pop (Standard):** Jeder erste Clip bekommt automatisch den lauten Ballon-Pop „POP 7“ (`pop-intro` = `sfx/lib/crafter-elements/pop.mp3`, in `render.cjs`). Abschalten per Storyboard `"introPop": false`, Lautstärke per Zahl.
+- **Intro-Pop (Standard):** *Jeder* Clip bekommt automatisch beim Einblenden den lauten Ballon-Pop „POP 7“ (`pop-intro` = `sfx/lib/crafter-elements/pop.mp3`, Gain 10,35 in `render.cjs`). Abschalten per Storyboard `"introPop": false`, nur Clip 01 per `"introPopFirstOnly": true`, Lautstärke per Zahl.
 - **Skript-Dramaturgie (Standard):** Immer die *stärkste* Hook zuerst – das spannendste
   Detail (z. B. Manipulation, Insiderkauf, Riesenzahl) sofort zeigen, aber nicht alles
   spoilern. Danach Stück für Stück aufdecken (Wer? Wo? Wie? Folgen?) mit Re-Hooks,

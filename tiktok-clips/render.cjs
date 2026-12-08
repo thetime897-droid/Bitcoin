@@ -91,9 +91,11 @@ const scenes = sb.scenes.map((s, i) => ({ s, i })).filter(({ s }) => !only.lengt
     if (!flag('nosfx')) {
       const own = s.sfxDefault === false || s.sfx === false ? [] : await page.evaluate(() => window.Clip.cues());
       let cues = own.concat(Array.isArray(s.sfx) ? s.sfx : []);
-      // Intro pop (balloon pop = "POP 7"): loud pop on the first clip's
-      // entrance. Storyboard "introPop": false disables it, a number sets the gain.
-      if (i === 0 && s.sfx !== false && sb.introPop !== false) cues.push({ name: 'pop-intro', at: sb.introPopAt ?? 0.12, gain: typeof sb.introPop === 'number' ? sb.introPop : 9 });
+      // Intro pop (balloon pop = "POP 7"): loud pop on EVERY clip's entrance.
+      // Storyboard "introPop": false disables it (a number sets the gain),
+      // "introPopFirstOnly": true keeps it on clip 01 only; per scene
+      // "introPop": false / "introPopAt" override.
+      if (s.sfx !== false && sb.introPop !== false && s.introPop !== false && (i === 0 || sb.introPopFirstOnly !== true)) cues.push({ name: 'pop-intro', at: s.introPopAt ?? sb.introPopAt ?? 0.12, gain: typeof sb.introPop === 'number' ? sb.introPop : 10.35 });
       // "sfxOnly": ["whoosh", "cash"] keeps just those effects; "sfxGap"
       // thins out whooshes so they never stack up within that many seconds.
       if (Array.isArray(sb.sfxOnly)) cues = cues.filter((c) => sb.sfxOnly.some((n) => c.name === n || c.name.startsWith(n + '-')));
