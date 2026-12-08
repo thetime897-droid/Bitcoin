@@ -2675,6 +2675,85 @@
     };
   };
 
+  // --------------------------------------------------------------- trDuo ---
+  // Joint-account hook: the old bank rate gets struck through in red, two
+  // broker cards ("DU" / "PARTNER") fly in and dock onto one shared account,
+  // a green rate counts up, coins rain, sub + stamp. Everything in-stage.
+  S.trDuo = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: G, color: '#fff', fontSize: '32px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'NEU'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 70) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '20px 0 24px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', G);
+    const SH = p.stageH || 560, W = 904;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'radial-gradient(circle at 50% 70%,#123a2a 0%,#0a1210 75%)' } }, card);
+    stage.dataset.own = 1;
+    const glow = C.h('div', { style: { position: 'absolute', left: W / 2 - 300 + 'px', top: SH - 420 + 'px', width: '600px', height: '420px', borderRadius: '50%', background: 'radial-gradient(ellipse,rgba(13,159,92,.7),rgba(13,159,92,0) 65%)', opacity: 0 } }, stage);
+    // old bank tile
+    const old = C.h('div', { style: { position: 'absolute', left: '30px', top: '30px', width: '300px', padding: '18px 22px', boxSizing: 'border-box', borderRadius: '22px', background: '#fff', zIndex: 3 } }, stage);
+    C.h('div', { style: { fontSize: '28px', fontWeight: 800, color: GR } }, old, '🏦 ' + (p.oldLabel || 'Ø Bank'));
+    const oldV = C.h('div', { style: { fontSize: '84px', fontWeight: 900, color: INK, letterSpacing: '-2px', lineHeight: 1.05 } }, old, p.old || '0,5 %');
+    const strike = C.h('div', { style: { position: 'absolute', left: '14px', right: '14px', top: '50%', height: '10px', borderRadius: '5px', background: RD, transformOrigin: '0 50%', transform: 'rotate(-12deg) scaleX(0)' } }, old);
+    // new rate
+    const rate = C.h('div', { style: { position: 'absolute', right: '30px', top: '18px', textAlign: 'right', zIndex: 3 } }, stage);
+    C.h('div', { style: { fontSize: '28px', fontWeight: 800, color: '#9fe3c0' } }, rate, 'Zinsen p. a.');
+    const rateV = C.h('div', { style: { fontSize: '150px', fontWeight: 900, color: '#2fd17f', letterSpacing: '-4px', lineHeight: 1, whiteSpace: 'nowrap', textShadow: '0 0 30px rgba(47,209,127,.5)' } }, rate, '');
+    // shared account
+    const acc = C.h('div', { style: { position: 'absolute', left: W / 2 - 210 + 'px', top: SH - 200 + 'px', width: '420px', height: '170px', borderRadius: '26px', background: '#fff', boxShadow: '0 16px 40px rgba(0,0,0,.5)', padding: '70px 24px 0', boxSizing: 'border-box', textAlign: 'center', zIndex: 2 } }, stage);
+    C.h('div', { style: { fontSize: '34px', fontWeight: 900, color: INK } }, acc, 'Gemeinsames Konto');
+    C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: GR, marginTop: '4px', letterSpacing: '1px' } }, acc, '1 IBAN · DE•• •••• ••••');
+    const mkCard = (name, side) => {
+      const c = C.h('div', { style: { position: 'absolute', left: 0, top: 0, width: '250px', height: '158px', borderRadius: '18px', background: 'linear-gradient(135deg,#2a2d33,#0d0e11)', border: '2px solid #4a4f57', boxShadow: '0 14px 30px rgba(0,0,0,.6)', zIndex: 4 } }, stage);
+      const lg = C.h('div', { style: { position: 'absolute', left: '16px', top: '14px' } }, c); C.chip(p.brand || 'TR', 44, lg);
+      C.h('div', { style: { position: 'absolute', left: '18px', top: '72px', width: '46px', height: '34px', borderRadius: '7px', background: 'linear-gradient(135deg,#f4d58d,#b8902f)' } }, c);
+      C.h('div', { style: { position: 'absolute', right: '18px', bottom: '14px', fontSize: '28px', fontWeight: 900, color: '#fff', letterSpacing: '2px' } }, c, name);
+      return { c, side };
+    };
+    const A = mkCard(p.nameA || 'DU', -1), Bc = mkCard(p.nameB || 'PARTNER', 1);
+    const coins = [...Array(14)].map((_, i) => ({ e: C.h('div', { class: 'ctr', style: { position: 'absolute', left: 30 + C.rand(i * 5 + 1) * (W - 90) + 'px', top: 0, width: '46px', height: '46px', borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%,#fff1b8,#f2c230 55%,#b98a10)', color: '#7a5a00', fontSize: '28px', fontWeight: 900, opacity: 0, zIndex: 1 } }, stage, '€'), off: C.rand(i * 9) * 1.4, sp: 0.8 + C.rand(i * 3) * 0.6 }));
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 42) + 'px', fontWeight: 900, color: INK, marginTop: '24px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, RD); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 120) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, G, 0, 0, p.stampSize || 64) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const oldAt = 0.2, strikeAt = p.strikeAt ?? 0.9, cardAt = p.cardAt ?? 1.2, dockAt = cardAt + 0.55, rateAt = p.rateAt ?? dockAt + 0.15, rd = 0.9;
+    const subAt = p.subAt ?? rateAt + rd + 0.8, stampAt = p.stampAt ?? subAt + 0.7;
+    const target = parseFloat(String(p.rate || '2,5 %').replace(',', '.')) || 2.5;
+    ctx.cue('whoosh', 0, 0.7); ctx.cue('pop', oldAt + 0.1, 0.4); ctx.cue('marker', strikeAt, 0.7); ctx.cue('error', strikeAt + 0.05, 0.4);
+    ctx.cue('whoosh', cardAt, 0.6); ctx.cue('lock', dockAt, 0.6); ctx.cue('shine', dockAt + 0.05, 0.5);
+    for (let i = 0; i < 5; i++) ctx.cue('tick', rateAt + i * rd / 5, 0.4);
+    ctx.cue('success', rateAt + rd, 0.6); ctx.cue('coins', rateAt + rd, 0.5);
+    if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      old.style.transform = `scale(${Math.max(0.001, C.k(t, oldAt, 0.35, 'back'))}) rotate(${t > strikeAt && t < strikeAt + 0.4 ? Math.sin(t * 70) * 3 : 0}deg)`;
+      strike.style.transform = `rotate(-12deg) scaleX(${C.k(t, strikeAt, 0.25, 'out')})`;
+      oldV.style.color = t > strikeAt ? RD : INK; old.style.opacity = t > strikeAt + 0.6 ? 0.75 : 1;
+      [A, Bc].forEach((o) => {
+        const k = C.k(t, cardAt, 0.55, 'expo');
+        const x0 = o.side < 0 ? -300 : W + 50, x1 = o.side < 0 ? W / 2 - 262 : W / 2 + 12;
+        const y = SH - 322 + (t > dockAt ? -Math.abs(Math.sin((t - dockAt) * 3)) * 6 * Math.exp(-(t - dockAt) * 1.5) : 0);
+        o.c.style.transform = `translate(${x0 + (x1 - x0) * k}px, ${y}px) rotate(${o.side * (8 + (1 - k) * 20)}deg)`;
+      });
+      acc.style.transform = `translateY(${(1 - C.k(t, cardAt - 0.2, 0.5, 'back')) * 260}px)`;
+      acc.style.boxShadow = t > dockAt ? `0 16px 40px rgba(0,0,0,.5), 0 0 ${30 + 14 * Math.sin(t * 5)}px rgba(47,209,127,.7)` : '0 16px 40px rgba(0,0,0,.5)';
+      glow.style.opacity = C.k(t, dockAt, 0.4) * (0.7 + 0.3 * Math.sin(t * 4));
+      const kr = C.k(t, rateAt, rd, 'out');
+      rateV.textContent = t < rateAt ? '' : (target * kr).toFixed(1).replace('.', ',') + ' %';
+      rateV.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * C.k(t, rateAt + rd - 0.05, 0.35))})`;
+      coins.forEach((c) => { const tt = t - rateAt - rd - c.off; if (tt < 0) { c.e.style.opacity = 0; return; } const u = (tt * c.sp) % 1.6 / 1.6; const y = 190 + u * (SH - 170); c.e.style.opacity = y > SH - 90 ? Math.max(0, (SH - 40 - y) / 50) : Math.min(0.95, (y - 190) / 40); c.e.style.transform = `translateY(${y}px) rotate(${u * 360}deg)`; });
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      let shake = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
+      if (t > dockAt && t < dockAt + 0.25) shake += Math.sin(t * 90) * 6 * (dockAt + 0.25 - t) / 0.25;
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.
