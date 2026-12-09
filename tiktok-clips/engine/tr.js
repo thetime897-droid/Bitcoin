@@ -2890,6 +2890,137 @@
     };
   };
 
+  // ----------------------------------------------------------- card skins --
+  // Stylised debit-card visuals (own artwork, not a photo): 'mirror' chrome,
+  // 'classic' frosted white, 'virtual' dark. Returns { el, sheen }.
+  const cardSkin = (parent, kind, w, brand) => {
+    const h = Math.round(w * 0.63), r = Math.round(w * 0.06);
+    const bg = kind === 'mirror' ? 'linear-gradient(125deg,#f7f9fb 0%,#b9c0c8 22%,#eef1f4 42%,#8e959e 62%,#e3e7eb 82%,#a9b0b8 100%)'
+      : kind === 'classic' ? 'linear-gradient(135deg,rgba(255,255,255,.97),rgba(214,220,227,.92))'
+      : 'linear-gradient(135deg,#2a2e35,#0c0d10)';
+    const dark = kind === 'virtual';
+    const el = C.h('div', { style: { position: 'relative', width: w + 'px', height: h + 'px', borderRadius: r + 'px', background: bg, overflow: 'hidden', border: dark ? '2px solid #3d424a' : '2px solid rgba(255,255,255,.7)', boxShadow: '0 18px 40px rgba(0,0,0,.45)', boxSizing: 'border-box' } }, parent);
+    const lg = C.h('div', { style: { position: 'absolute', left: w * 0.07 + 'px', top: w * 0.07 + 'px' } }, el); C.chip(brand || 'TR', Math.round(w * 0.16), lg);
+    C.h('div', { style: { position: 'absolute', left: w * 0.08 + 'px', top: h * 0.44 + 'px', width: w * 0.16 + 'px', height: w * 0.12 + 'px', borderRadius: w * 0.025 + 'px', background: 'linear-gradient(135deg,#f6dc95,#c19a3a 55%,#e8c770)', boxShadow: 'inset 0 0 0 1px rgba(0,0,0,.15)' } }, el);
+    const nfc = C.h('div', { style: { position: 'absolute', left: w * 0.27 + 'px', top: h * 0.45 + 'px', fontSize: w * 0.08 + 'px', color: dark ? '#9aa0a8' : '#5b616a', transform: 'rotate(90deg)' } }, el, ')))');
+    C.h('div', { style: { position: 'absolute', right: w * 0.07 + 'px', bottom: w * 0.05 + 'px', fontSize: w * 0.13 + 'px', fontWeight: 900, fontStyle: 'italic', letterSpacing: '-1px', color: dark ? '#fff' : '#1a1f71' } }, el, 'VISA');
+    C.h('div', { style: { position: 'absolute', right: w * 0.07 + 'px', top: w * 0.08 + 'px', fontSize: w * 0.05 + 'px', fontWeight: 800, letterSpacing: '2px', color: dark ? '#9aa0a8' : '#4b5058' } }, el, 'DEBIT');
+    const sheen = C.h('div', { style: { position: 'absolute', top: '-30%', bottom: '-30%', width: '35%', background: 'linear-gradient(90deg,transparent,rgba(255,255,255,.75),transparent)', transform: 'skewX(-20deg)', left: '-60%' } }, el);
+    return { el, sheen, nfc };
+  };
+
+  // ---------------------------------------------------------- trCardHook ---
+  // Card hook: a debit card spins in (3D), a light sheen sweeps over it, coins
+  // burst out ("1 % zurück"), counters run to "pro Monat" and "pro Jahr",
+  // sub + stamp. Everything is clipped by the stage.
+  S.trCardHook = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: G, color: '#fff', fontSize: '32px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'CASHBACK'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 70) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '20px 0 24px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', G);
+    const SH = p.stageH || 600, W = 904, CW = 500;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'radial-gradient(circle at 50% 35%,#1d3a2d 0%,#0a0f0d 72%)', perspective: '1200px' } }, card);
+    stage.dataset.own = 1;
+    const glow = C.h('div', { style: { position: 'absolute', left: W / 2 - 330 + 'px', top: '-60px', width: '660px', height: '520px', borderRadius: '50%', background: 'radial-gradient(ellipse,rgba(47,209,127,.55),rgba(47,209,127,0) 65%)', opacity: 0 } }, stage);
+    const coinsL = C.h('div', { style: { position: 'absolute', inset: 0, zIndex: 1 } }, stage);
+    const coins = [...Array(22)].map((_, i) => ({ e: C.h('div', { class: 'ctr', style: { position: 'absolute', left: W / 2 - 22 + 'px', top: '180px', width: '44px', height: '44px', borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%,#fff1b8,#f2c230 55%,#b98a10)', color: '#7a5a00', fontSize: '26px', fontWeight: 900, opacity: 0 } }, coinsL, '€'), a: -Math.PI * (0.08 + 0.84 * (i / 21)) + (C.rand(i) - 0.5) * 0.3, v: 380 + C.rand(i * 7) * 260, sp: (C.rand(i * 3) - 0.5) * 900 }));
+    const holder = C.h('div', { style: { position: 'absolute', left: W / 2 - CW / 2 + 'px', top: '34px', width: CW + 'px', zIndex: 2, transformStyle: 'preserve-3d' } }, stage);
+    const sk = cardSkin(holder, p.skin || 'mirror', CW, p.brand);
+    const pct = C.h('div', { style: { position: 'absolute', right: W / 2 - CW / 2 - 30 + 'px', top: '270px', padding: '10px 24px', borderRadius: '18px', background: '#2fd17f', color: '#06331d', fontSize: '50px', fontWeight: 900, whiteSpace: 'nowrap', boxShadow: '0 0 30px rgba(47,209,127,.7)', opacity: 0, zIndex: 3 } }, stage, (p.pct || '1 %') + ' zurück');
+    const box = (x, label) => {
+      const b = C.h('div', { style: { position: 'absolute', left: x + 'px', top: SH - 190 + 'px', width: '400px', height: '160px', borderRadius: '24px', background: '#fff', textAlign: 'center', padding: '20px 0 0', boxSizing: 'border-box', zIndex: 3, opacity: 0 } }, stage);
+      C.h('div', { style: { fontSize: '28px', fontWeight: 800, color: GR } }, b, label);
+      const v = C.h('div', { style: { fontSize: '84px', fontWeight: 900, color: G, letterSpacing: '-2px', lineHeight: 1.05 } }, b, '');
+      return { b, v };
+    };
+    const bm = box(36, 'bis zu pro Monat'), by = box(W - 436, 'bis zu pro Jahr');
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 42) + 'px', fontWeight: 900, color: INK, marginTop: '24px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, RD); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 120) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, G, 0, 0, p.stampSize || 60) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const inAt = 0.1, landAt = 1.0, burstAt = 1.1, pctAt = 1.3, mAt = 1.7, yAt = 2.8, subAt = p.subAt ?? 4.1, stampAt = p.stampAt ?? 4.8;
+    const num = (s) => parseFloat(String(s).replace(/[^\d,.]/g, '').replace(',', '.')) || 0;
+    const mV = num(p.month || '15 €'), yV = num(p.year || '180 €');
+    ctx.cue('whoosh', inAt, 0.9); ctx.cue('riser', inAt + 0.1, 0.35); ctx.cue('impact', landAt, 0.6); ctx.cue('shine', landAt + 0.05, 0.6);
+    ctx.cue('coins', burstAt, 0.7); ctx.cue('cash', burstAt + 0.15, 0.5); ctx.cue('pop', pctAt, 0.5);
+    for (let i = 0; i < 5; i++) ctx.cue('tick', mAt + i * 0.14, 0.4);
+    ctx.cue('ding', mAt + 0.75, 0.5);
+    for (let i = 0; i < 6; i++) ctx.cue('tick', yAt + i * 0.12, 0.4);
+    ctx.cue('success', yAt + 0.8, 0.6); ctx.cue('cash', yAt + 0.8, 0.5);
+    if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      const k = C.k(t, inAt, landAt - inAt, 'expo');
+      const floatY = t > landAt ? Math.sin((t - landAt) * 2.2) * 6 : 0;
+      holder.style.transform = `translateY(${(1 - k) * -520 + floatY}px) rotateY(${(1 - k) * 540 + (t > landAt ? Math.sin(t * 1.4) * 8 : 0)}deg) rotateX(${(1 - k) * 25 + 6}deg) scale(${0.6 + 0.4 * k})`;
+      holder.style.opacity = t < inAt ? 0 : 1;
+      sk.sheen.style.left = `${-60 + (((t - landAt + 0.2) * 0.55) % 1.4) * 140}%`;
+      glow.style.opacity = C.k(t, landAt, 0.4) * (0.75 + 0.25 * Math.sin(t * 3));
+      coins.forEach((c) => { const tt = t - burstAt; if (tt < 0) { c.e.style.opacity = 0; return; } const u = tt % 1.6; const x = Math.cos(c.a) * c.v * u, y = Math.sin(c.a) * c.v * u + 0.5 * 900 * u * u; c.e.style.opacity = y > SH - 330 ? Math.max(0, 1 - (y - SH + 330) / 60) : (tt > 1.6 ? 0.8 : 1); c.e.style.transform = `translate(${x}px, ${y}px) rotate(${c.sp * u}deg)`; });
+      pct.style.opacity = C.k(t, pctAt, 0.12); pct.style.transform = `scale(${Math.max(0, C.k(t, pctAt, 0.35, 'back')) * (1 + 0.04 * Math.sin(t * 6))}) rotate(-4deg)`;
+      [[bm, mAt, mV, ' €'], [by, yAt, yV, ' €']].forEach(([o, at, v, u]) => { o.b.style.opacity = C.k(t, at - 0.1, 0.15); o.b.style.transform = `translateY(${(1 - C.k(t, at - 0.1, 0.4, 'back')) * 60}px)`; o.v.textContent = Math.round(v * C.k(t, at, 0.75, 'out')) + u; });
+      by.b.style.boxShadow = t > yAt + 0.8 ? `0 0 ${24 + 12 * Math.sin(t * 5)}px rgba(47,209,127,.8)` : 'none';
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      let shake = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
+      if (t > landAt && t < landAt + 0.25) shake += Math.sin(t * 90) * 7 * (landAt + 0.25 - t) / 0.25;
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
+  // ---------------------------------------------------------- trVariants ---
+  // Three card variants side by side: virtual (card inside a phone), classic,
+  // mirror – each flips in with name, price pill and note.
+  S.trVariants = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const hl = C.h('div', { style: { fontSize: (p.size || 64) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '0 0 24px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', p.accent ? C.color(p.accent) : G);
+    const SH = p.stageH || 560;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'radial-gradient(circle at 50% 40%,#22262e 0%,#0c0d10 75%)', display: 'grid', gridTemplateColumns: 'repeat(3,1fr)' } }, card);
+    stage.dataset.own = 1;
+    const cols = (p.items || []).map((it, i) => {
+      const col = C.h('div', { style: { position: 'relative', display: 'flex', flexDirection: 'column', alignItems: 'center', paddingTop: '30px', perspective: '900px' } }, stage);
+      const vis = C.h('div', { class: 'ctr', style: { height: '320px', width: '100%' } }, col);
+      let sk;
+      if (it.skin === 'virtual') {
+        const ph = C.h('div', { style: { position: 'relative', width: '180px', height: '310px', borderRadius: '30px', background: '#0b0c0f', border: '7px solid #3a3f47', boxSizing: 'border-box', overflow: 'hidden', boxShadow: '0 16px 36px rgba(0,0,0,.5)' } }, vis);
+        C.h('div', { style: { position: 'absolute', left: '50%', top: '8px', width: '56px', height: '14px', borderRadius: '8px', background: '#000', transform: 'translateX(-50%)' } }, ph);
+        C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: '36px', textAlign: 'center', fontSize: '18px', fontWeight: 800, color: '#9aa0a8' } }, ph, 'Wallet');
+        const cw = C.h('div', { style: { position: 'absolute', left: '10px', top: '72px' } }, ph);
+        sk = cardSkin(cw, 'virtual', 146, p.brand);
+        C.h('div', { style: { position: 'absolute', left: 0, right: 0, bottom: '30px', textAlign: 'center', fontSize: '17px', fontWeight: 800, color: '#2fd17f' } }, ph, 'Apple / Google Pay');
+        sk.wrap = ph;
+      } else {
+        const cw = C.h('div', {}, vis);
+        sk = cardSkin(cw, it.skin, 250, p.brand); sk.wrap = cw; sk.tilt = -8;
+      }
+      C.h('div', { style: { fontSize: '40px', fontWeight: 900, color: '#fff', marginTop: '14px' } }, col, it.name);
+      const free = /^0\s?€/.test(it.price || '');
+      const pr = C.h('div', { style: { marginTop: '10px', padding: '8px 22px', borderRadius: '14px', background: free ? '#2fd17f' : '#fff', color: free ? '#06331d' : INK, fontSize: '44px', fontWeight: 900, whiteSpace: 'nowrap' } }, col, it.price);
+      C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: '#9aa0a8', marginTop: '10px', textAlign: 'center' } }, col, it.sub || '');
+      ctx.cue('whoosh', (it.at ?? 0.8 + i * 1.4) - 0.1, 0.45); ctx.cue('pop', it.at ?? 0.8 + i * 1.4, 0.55);
+      if (it.skin === 'mirror') ctx.cue('shine', (it.at ?? 4) + 0.3, 0.55);
+      return { col, sk, pr, at: it.at ?? 0.8 + i * 1.4 };
+    });
+    ctx.cue('whoosh', 0, 0.7);
+    return (t) => {
+      T.enter(card, t);
+      cols.forEach((o, i) => {
+        const k = C.k(t, o.at, 0.6, 'back');
+        o.col.style.opacity = C.k(t, o.at - 0.05, 0.15);
+        o.sk.wrap.style.transform = `rotateY(${(1 - Math.min(1, k)) * 180}deg) scale(${Math.max(0.001, k)}) translateY(${t > o.at + 0.6 ? Math.sin(t * 2 + i) * 5 : 0}px) rotate(${o.sk.tilt || 0}deg)`;
+        o.sk.sheen.style.left = `${-60 + (((t - o.at) * 0.5 + i * 0.3) % 1.4) * 140}%`;
+        o.pr.style.transform = `scale(${Math.max(0, C.k(t, o.at + 0.35, 0.35, 'back'))})`;
+      });
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.

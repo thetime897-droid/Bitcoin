@@ -34,7 +34,7 @@
    "params": {
     "brand": "TR",
     "context": "Welche Karte?",
-    "text": "Die *Trade-Republic*-Karte",
+    "text": "Die Karte von *Trade Republic*",
     "accent": "#0d7d4d",
     "size": 80,
     "pills": [
@@ -167,7 +167,7 @@
      },
      {
       "text": "Sparplan pausiert?",
-      "sub": "*kein* Saveback in dem Monat",
+      "sub": "kein Saveback in dem Monat",
       "ok": false,
       "at": 2.8
      }
