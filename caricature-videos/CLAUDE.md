@@ -234,3 +234,17 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   Werten, Ken-Burns im Bild, Kalender blättert um und wird rot eingekreist, Folgen-Knopf mit Tipp-Welle, `sticker`
   (3D-Emoji fliegt mit Drehung an die Kartenecke, schwebt), `burst` (Konfetti + Funken), Markierung hinter dem
   Schlüsselwort, `punch_words` (kurzer Punch-Zoom der Karte auf ein Wort). Sticker nie über Karten-Text.
+
+## News-Studio v5 (allgemeine News, Nutzer-Brief „Phasen A–G“) – in Arbeit
+- **Hell bleibt Grundlook** (Nutzer hat dunkel/Neon/Filmlook nach v4 abgelehnt), Tiefe kommt aus Kontrast im Set:
+  Set `newsstudio` (scene3d): Eichen-Lamellenwand hinter der Bühne, anthrazit Decke mit leuchtenden Lichtfeldern,
+  Spiegelboden (`reflect` 0,13, weich `reflect_blur`), anthrazit Möbel, schwarze Stühle, dunkle Wand-Bildschirme.
+  Zonen: A Bühne (x=0, Bildschirm `main`, Türme `tower_l/r`, Moderationstisch), B Chart-Wand (x 20–34, `wall`),
+  C Sitzungssaal (x≈−30, `board`), D Detail-Tisch (x=9, z=6, liegender Screen `desk`).
+- **Bildschirme nie leer:** `screens` im Config (global) + pro Abschnitt (szenenspezifisch, `at_word`), Arten in
+  `gwstyle.screen_tex`: `standby` (Marke atmet, Lichtstreifen, LIVE, Laufband), `tower`, `headline` (Tag + *Keyword*),
+  `chart` (zeichnet sich, `marks` mit Callouts), `number`, `logo`, `picture`. Wechsel mit hellem Wisch (0,45 s).
+- **Stimmungslicht ohne Farbschleier:** LED-Leisten im Set (`mood_strips`) nehmen die Stimmung an (neutral blau, `up`
+  grün, `down` rot), weich über 0,8 s. Kein `wash`, kein Filmlook.
+- Untertitel `cap_style: lower` weichen dem Panda aus (in die freie Bildhälfte, sonst unter die Füße), `cap_chars`.
+- Testclip Phase A: `examples/news_v5_phaseA.json` → `demo/news_v5_phaseA_set_licht.mp4`.

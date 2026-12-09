@@ -1,0 +1,319 @@
+{
+ "_doc": "Phase A test (set + light): general news studio 'newsstudio' (bright, oak feature wall, glossy floor, dark wall screens that are never empty, LED strips in the mood colour). Facts from the user's reference (check before publishing). No price data shown.",
+ "set": "newsstudio",
+ "set_args": [],
+ "prompt": "Nvidia, Börse, Gründer, Panda, Prozent, Untersuchung",
+ "voice": null,
+ "fps": 60,
+ "tail": 0.4,
+ "tts_length_scale": 0.86,
+ "look": {
+  "theme": "light",
+  "atmos": false,
+  "beams": false,
+  "film": null,
+  "shot_cams": true,
+  "cap_style": "lower",
+  "cap_y": 1470,
+  "cap_size": 58,
+  "min_head": 560,
+  "disclaimer": "Keine Anlageberatung",
+  "disclaimer_y": 1858,
+  "panda_light": {
+   "key_side": 1,
+   "ambient": [
+    214,
+    220,
+    236
+   ],
+   "ambient_mix": 0.06,
+   "rim": [
+    190,
+    220,
+    255
+   ],
+   "rim_strength": 0.55
+  },
+  "cap_chars": 16
+ },
+ "screens": {
+  "main": {
+   "kind": "standby",
+   "brand": "PANDA NEWS"
+  },
+  "tower_l": {
+   "kind": "tower",
+   "brand": "PANDA"
+  },
+  "tower_r": {
+   "kind": "tower",
+   "brand": "NEWS"
+  },
+  "wall": {
+   "kind": "standby",
+   "brand": "MÄRKTE LIVE",
+   "sub": "AKTIEN · INDIZES · ROHSTOFFE"
+  },
+  "board": {
+   "kind": "standby",
+   "brand": "ANALYSE"
+  },
+  "desk": {
+   "kind": "standby",
+   "brand": "PANDA"
+  }
+ },
+ "sound": {
+  "bpm": 100,
+  "music_rel_db": -22,
+  "duck_db": -9,
+  "sfx_rel_db": -8,
+  "fx_room": 0.14,
+  "lufs": -14.0,
+  "true_peak": -1.8
+ },
+ "sections": [
+  {
+   "text": "Eilmeldung aus der Börsenwelt: Nvidia holt seinen Gründer zurück.",
+   "mood": "neutral",
+   "camera": [
+    {
+     "t": 0.0,
+     "pos": [
+      0,
+      5.0,
+      -8
+     ],
+     "target": [
+      0,
+      3.6,
+      18
+     ],
+     "fov": 46
+    },
+    {
+     "t": -0.1,
+     "pos": [
+      -0.6,
+      2.2,
+      0.5
+     ],
+     "target": [
+      -0.2,
+      3.6,
+      18
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "panda": {
+    "pose": "mikrofon",
+    "world": [
+     -1.6,
+     12.0,
+     2.3
+    ],
+    "gesture": "nod",
+    "gesture_at": 0.6
+   },
+   "screens": {
+    "main": {
+     "kind": "headline",
+     "tag": "EILMELDUNG",
+     "text": "Nvidia holt den *Gründer* zurück",
+     "sub": "Jensen Huang wieder an der Spitze",
+     "color": "gold",
+     "at_word": "Nvidia"
+    }
+   },
+   "cues": [
+    {
+     "t": 0.0,
+     "cue": "sub_drop"
+    },
+    {
+     "at_word": "Nvidia",
+     "cue": "alert_card_whoosh"
+    }
+   ]
+  },
+  {
+   "text": "Ich bin Panda, und ich zeige dir, was dahintersteckt.",
+   "mood": "neutral",
+   "camera": [
+    {
+     "t": 0.0,
+     "pos": [
+      -0.6,
+      2.2,
+      0.5
+     ],
+     "target": [
+      -0.2,
+      3.6,
+      18
+     ],
+     "fov": 46
+    },
+    {
+     "t": -0.1,
+     "pos": [
+      1.8,
+      2.0,
+      3.6
+     ],
+     "target": [
+      -1.2,
+      3.2,
+      18
+     ],
+     "fov": 46,
+     "ease": "inout"
+    }
+   ],
+   "panda": {
+    "pose": "zeigen",
+    "world": [
+     -1.6,
+     12.0,
+     2.3
+    ],
+    "gesture": "hop",
+    "gesture_at": 0.2
+   },
+   "screens": {
+    "main": {
+     "kind": "logo",
+     "logo": "nvidia",
+     "text": "NVDA",
+     "color": "green"
+    }
+   }
+  },
+  {
+   "text": "Die Aktie springt um fast dreißig Prozent.",
+   "mood": "up",
+   "trans": "cut",
+   "camera": [
+    {
+     "t": 0.0,
+     "pos": [
+      23.0,
+      3.6,
+      9.6
+     ],
+     "target": [
+      23.0,
+      4.0,
+      21
+     ],
+     "fov": 44
+    },
+    {
+     "t": -0.1,
+     "pos": [
+      30.8,
+      3.6,
+      9.6
+     ],
+     "target": [
+      30.8,
+      4.0,
+      21
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "screens": {
+    "wall": {
+     "kind": "chart",
+     "color": "green",
+     "draw": 1.9,
+     "label": "NVIDIA · HEUTE",
+     "points": [
+      0.42,
+      0.36,
+      0.4,
+      0.33,
+      0.38,
+      0.5,
+      0.72,
+      0.86,
+      0.9
+     ],
+     "marks": [
+      {
+       "i": 8,
+       "text": "+30 %",
+       "color": "gold"
+      }
+     ]
+    }
+   },
+   "cues": [
+    {
+     "at_word": "springt",
+     "cue": "riser_up"
+    },
+    {
+     "at_word": "Prozent",
+     "cue": "impact_hit"
+    }
+   ]
+  },
+  {
+   "text": "Aber: Die Untersuchung läuft weiter.",
+   "mood": "down",
+   "trans": "cut",
+   "camera": [
+    {
+     "t": 0.0,
+     "pos": [
+      -26.0,
+      4.6,
+      -1.0
+     ],
+     "target": [
+      -30.2,
+      3.2,
+      20
+     ],
+     "fov": 46
+    },
+    {
+     "t": -0.1,
+     "pos": [
+      -29.0,
+      4.3,
+      2.2
+     ],
+     "target": [
+      -30.0,
+      3.4,
+      20
+     ],
+     "fov": 44,
+     "ease": "inout"
+    }
+   ],
+   "screens": {
+    "board": {
+     "kind": "headline",
+     "tag": "RISIKO",
+     "text": "Untersuchung *läuft weiter*",
+     "sub": "Behörden prüfen weiter",
+     "color": "red",
+     "at": 0.1
+    }
+   },
+   "cues": [
+    {
+     "at_word": "Aber",
+     "cue": "warning_ping_x2"
+    }
+   ]
+  }
+ ]
+}

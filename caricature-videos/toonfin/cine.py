@@ -444,9 +444,18 @@ def build(cfg, work):
         shot = dict(start=st, end=en, set=cfg.get("set", "newsroom"), set_args=cfg.get("set_args", []),
                     trans=s.get("trans", "cut"), mood=s.get("mood"), cards=cards, props=s.get("props", []),
                     blur=s.get("blur", 0.0))
-        for key in ("dutch", "match_at", "mood_keys"):
+        for key in ("dutch", "match_at", "mood_keys", "dof"):
             if key in s:
                 shot[key] = s[key]
+        # wall screens of the set: global stand-by/topic content, overridden per section (scene-specific)
+        scr = {k: dict(v) for k, v in cfg.get("screens", {}).items()}
+        for name, v in s.get("screens", {}).items():
+            v = dict(v)
+            if "at_word" in v:
+                v["at"] = round(max(0.0, rel(v.pop("at_word")) - 0.1), 3)
+            scr[name] = v
+        if scr:
+            shot["screens"] = scr
         if panda:
             shot["panda"] = panda
         shots.append(shot)
@@ -480,6 +489,7 @@ def build(cfg, work):
         shots.append(dict(start=round(st, 3), end=round(dur, 3), set=cfg.get("set", "newsroom"),
                           set_args=cfg.get("set_args", []), trans=lp.get("trans", "match"), match_at=[540, 960],
                           mood=first.get("mood"), props=lp.get("props", first.get("props", [])), blur=0.0,
+                          **({"screens": shots[0]["screens"]} if shots[0].get("screens") else {}),
                           cards=[dict(c) for c in shots[0]["cards"] if c.get("screen") and c.get("at", 0) <= 0],
                           **({"panda": {k: v for k, v in shots[0]["panda"].items() if k not in ("gesture", "gesture_at")}}
                              if shots[0].get("panda") else {})))
@@ -511,7 +521,7 @@ def build(cfg, work):
                 cap_y=look.get("cap_y", 1470), cap_size=look.get("cap_size", 54), cap_bg=look.get("cap_bg", False), min_head=look.get("min_head", 900),
                 cues=cues, sound=snd, mix="cine", shake=0.0, fps=cfg.get("fps", 60),
                 shot_cams=look.get("shot_cams", False), bg_soft=look.get("bg_soft"),
-                **{k: look[k] for k in ("cap_fill", "cap_stroke", "cap_font", "cap_sw", "cap_case", "disclaimer",
+                **{k: look[k] for k in ("cap_fill", "cap_stroke", "cap_font", "cap_sw", "cap_case", "disclaimer", "cap_chars",
                                         "disclaimer_y") if k in look})
     return spec
 

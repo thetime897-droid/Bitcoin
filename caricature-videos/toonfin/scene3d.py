@@ -41,6 +41,7 @@ class Scene:
         self.reflect = 0.0          # glossy floor: share of the mirrored scene seen in the floor
         self.edge = 0.93            # outline darkness of box edges (lower = more line-art)
         self.ambient = 0.82         # brightness of faces turned away from the key light
+        self.reflect_blur = 3.0     # softness of the floor reflection (px at ss=1)
         self._mirror = None
         self.faces = []      # (pts[4x3], colour, kind, texture)
         self.bg, self.floor, self.fog = bg, floor, fog
@@ -230,7 +231,7 @@ class Scene:
             mask = (a[..., 0] == FLOOR_KEY[0]) & (a[..., 1] == FLOOR_KEY[1]) & (a[..., 2] == FLOOR_KEY[2])
             if mask.any():
                 mi = self.mirror_scene().render(cam, W, H, ss=ss * 0.5)
-                mi = mi.resize((Wp, Hp), Image.BILINEAR).filter(ImageFilter.GaussianBlur(3 * ss))
+                mi = mi.resize((Wp, Hp), Image.BILINEAR).filter(ImageFilter.GaussianBlur(self.reflect_blur * ss))
                 mf = np.asarray(mi, float)
                 fl = np.array(self.floor, float)
                 # reflections fade with distance from the camera (lower screen = closer = stronger)
@@ -1293,7 +1294,106 @@ def brightstudio_set():
     return s
 
 
-SETS = {"newsroom": newsroom_set, "brightstudio": brightstudio_set, "darkstudio": darkstudio_set, "vicecity": vicecity_set, "reichstag": reichstag_set, "ministry": ministry_set, "trading": trading_set, "hq": hq_set, "avenue": avenue_set, "boardroom": boardroom_set, "office": office_set, "studio": studio_set}
+def _strip(s, p, key="all"):
+    """Register an LED strip (4 corner points) whose colour follows the mood (drawn per frame by the studio)."""
+    s.mood_strips.append((np.array(p, float), key))
+
+
+def newsstudio_set(brand="PANDA NEWS"):
+    """General news studio, one continuous set (bright, but with depth and contrast): glossy light floor with
+    reflections, white walls, anthracite furniture, black chairs, dark wall screens that are never empty
+    (``s.screens``: named screen corners TL,TR,BR,BL, filled per frame by the studio) and LED strips whose colour
+    follows the mood (``s.mood_strips``). Zones along x:
+      A main stage (x=0): big video wall 'main', side towers 'tower_l'/'tower_r', anchor desk, guest chairs
+      B chart wall (x 18..44): long glass LED wall 'wall' for slider moves
+      C boardroom (x -36..-24): table + black chairs, screen 'board'
+      D detail table (x=9, z=6): horizontal touch screen 'desk'."""
+    s = Scene(bg=(244, 245, 248), floor=(214, 216, 223), fog=140,
+              sky=[(232, 234, 240), (242, 243, 247), (247, 247, 250)])
+    s.reflect, s.edge, s.ambient, s.reflect_blur = 0.13, 0.84, 0.86, 8.0
+    s.screens, s.mood_strips = {}, []
+    s.quad([[-90, 0, -40], [90, 0, -40], [90, 0, 70], [-90, 0, 70]], s.floor, bias=10000.0)
+    s.faces[-1]["floor"] = True
+    WALL, DARK, ANTH = (246, 246, 249), (28, 30, 36), (46, 49, 58)
+    # back wall with vertical panel seams, ceiling with soft light panels
+    s.box(-60, 60, 0, 10, 22, 22.6, col=WALL, shadow=False, mull=3.0, band_col=(232, 233, 238))
+    s.quad([[-90, 10, -40], [90, 10, -40], [90, 10, 22.6], [-90, 10, 22.6]], (92, 96, 108), bias=9000.0)
+    for x in range(-48, 49, 8):                                                      # light panels (emit)
+        for z in (-2, 6, 14):
+            s.faces.append(dict(p=np.array([[x - 2.6, 9.98, z - 1.0], [x + 2.6, 9.98, z - 1.0], [x + 2.6, 9.98, z + 1.0],
+                                            [x - 2.6, 9.98, z + 1.0]], float), col=(250, 250, 255), emit=True,
+                                double=True, bias=8000.0))
+    # feature wall behind the main stage: light oak slats (warm contrast to the white room)
+    s.box(-11.8, 11.8, 0, 10, 21.6, 21.95, col=(214, 190, 156), shadow=False)
+    for k in range(48):
+        x = -11.6 + k * 0.49
+        s.quad([[x - 0.03, 9.9, 21.58], [x + 0.03, 9.9, 21.58], [x + 0.03, 0.2, 21.58], [x - 0.03, 0.2, 21.58]],
+               (176, 150, 116), bias=-0.25)
+    s._box(-60, 60, 0, 0.12, 21.9, 22.0, col=DARK)                                   # skirting
+    _strip(s, [[-60, 0.13, 21.88], [60, 0.13, 21.88], [60, 0.2, 21.88], [-60, 0.2, 21.88]])
+
+    def screen(name, x0, x1, y0, y1, z=21.4, bezel=0.16):
+        s._box(x0 - bezel, x1 + bezel, y0 - bezel, y1 + bezel, z + 0.02, z + 0.22, col=DARK)
+        s.screens[name] = [[x0, y1, z], [x1, y1, z], [x1, y0, z], [x0, y0, z]]
+
+    # --- zone A: main stage ---------------------------------------------------------------------
+    screen("main", -6.2, 6.2, 1.7, 7.5)
+    s.box(-8.5, 8.5, 0, 0.32, 15.2, 21.9, col=(250, 250, 252), shadow=False)        # stage
+    s._box(-8.5, 8.5, 0.24, 0.33, 15.14, 15.2, col=DARK)
+    _strip(s, [[-8.5, 0.12, 15.12], [8.5, 0.12, 15.12], [8.5, 0.22, 15.12], [-8.5, 0.22, 15.12]])
+    for side in (-1, 1):
+        x0, x1 = sorted((side * 8.4, side * 11.0))
+        screen("tower_r" if side > 0 else "tower_l", x0, x1, 1.4, 7.6)
+        px = side * 12.6                                                             # pillars with LED strips
+        s.box(px - 0.5, px + 0.5, 0, 10, 20.6, 21.6, col=(36, 38, 46), shadow=False)
+        _strip(s, [[px - 0.06, 0.3, 20.58], [px + 0.06, 0.3, 20.58], [px + 0.06, 9.7, 20.58], [px - 0.06, 9.7, 20.58]])
+        _plant(s, side * 7.6, 19.6, 2.4)
+    for x in (-5.6, -4.1):                                                           # guest chairs on stage
+        _chair(s, x, 18.0, face=-1, col=(24, 25, 30))
+    s.faces = s.faces  # (chairs sit on the floor; the stage is low enough to read as a platform behind them)
+    # anchor desk: white front, anthracite top, mood strip along the front
+    s.box(1.0, 5.2, 0, 1.02, 11.2, 12.3, col=(250, 250, 252))
+    s._box(0.95, 5.25, 1.02, 1.1, 11.15, 12.35, col=ANTH)
+    _strip(s, [[1.0, 0.16, 11.18], [5.2, 0.16, 11.18], [5.2, 0.26, 11.18], [1.0, 0.26, 11.18]])
+    s._box(3.6, 4.6, 1.1, 1.14, 11.5, 12.0, col=(60, 64, 76))                         # laptop
+    s._box(3.6, 4.6, 1.14, 1.7, 11.95, 12.0, col=(60, 64, 76))
+    # --- zone B: chart wall -------------------------------------------------------------------
+    screen("wall", 20.0, 34.0, 1.6, 7.0)
+    _strip(s, [[19.8, 0.02, 20.9], [34.2, 0.02, 20.9], [34.2, 0.02, 21.1], [19.8, 0.02, 21.1]])
+    for x in (17.5, 36.5):
+        s.box(x - 0.4, x + 0.4, 0, 10, 20.8, 21.6, col=(240, 241, 245), shadow=False)
+    for k in range(3):                                                               # high tables
+        x = 22 + k * 5.0
+        s._box(x - 0.05, x + 0.05, 0, 1.05, 13.95, 14.05, col=(150, 154, 164))
+        s._box(x - 0.7, x + 0.7, 1.05, 1.11, 13.3, 14.7, col=ANTH)
+        s.ground_shadow(x - 0.7, x + 0.7, 13.3, 14.7, 1.1)
+    # --- zone C: boardroom ------------------------------------------------------------------------
+    screen("board", -36.0, -24.0, 2.0, 7.0)
+    s.box(-32.0, -28.0, 0.74, 0.8, 11.0, 18.0, col=(250, 250, 252), shadow=False)
+    s._box(-32.05, -27.95, 0.68, 0.74, 10.95, 18.05, col=ANTH)
+    s.ground_shadow(-32.0, -28.0, 11.0, 18.0, 1.0)
+    _strip(s, [[-32.0, 0.66, 10.93], [-28.0, 0.66, 10.93], [-28.0, 0.7, 10.93], [-32.0, 0.7, 10.93]])
+    for z in np.arange(11.8, 17.6, 1.5):
+        _chair(s, -32.9, z, face=1, col=(24, 25, 30))
+        _chair(s, -27.1, z, face=1, col=(24, 25, 30))
+    for x in (-19.0, -41.0):                                                         # glass partitions
+        s._box(x - 0.04, x + 0.04, 0, 8, 6, 21.6, col=(226, 234, 242))
+        s._box(x - 0.08, x + 0.08, 7.9, 8.1, 6, 21.6, col=DARK)
+    _plant(s, -21.5, 20.0, 2.2)
+    # --- zone D: detail table ---------------------------------------------------------------------
+    s.box(7.6, 10.4, 0, 0.94, 5.0, 7.0, col=(250, 250, 252))
+    s._box(7.55, 10.45, 0.94, 0.98, 4.95, 7.05, col=DARK)
+    s.screens["desk"] = [[7.75, 0.99, 6.85], [10.25, 0.99, 6.85], [10.25, 0.99, 5.15], [7.75, 0.99, 5.15]]
+    _strip(s, [[7.6, 0.1, 4.98], [10.4, 0.1, 4.98], [10.4, 0.18, 4.98], [7.6, 0.18, 4.98]])
+    # lounge corner front left (black chairs) + plants for depth
+    for x, z in ((-9.0, 8.0), (-7.6, 6.6)):
+        _chair(s, x, z, face=1, col=(24, 25, 30))
+    _plant(s, -11.5, 9.5, 2.0)
+    _plant(s, 14.5, 9.0, 2.1)
+    return s
+
+
+SETS = {"newsstudio": newsstudio_set, "newsroom": newsroom_set, "brightstudio": brightstudio_set, "darkstudio": darkstudio_set, "vicecity": vicecity_set, "reichstag": reichstag_set, "ministry": ministry_set, "trading": trading_set, "hq": hq_set, "avenue": avenue_set, "boardroom": boardroom_set, "office": office_set, "studio": studio_set}
 
 
 @lru_cache(maxsize=16)

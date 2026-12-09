@@ -588,3 +588,215 @@ def draw(img, c, ct):
     el = {"widget": widget, "photo": photo, "cal": cal, "profile": profile}[ty](c, ct)
     el = shadowed(el, blur=c.get("sh_blur", 30), alpha=c.get("sh_alpha", 70), dy=20)
     place(img, el, x, y, ct, c)
+
+
+# -- content for the dark wall screens of the 3D set (never empty) ------------------------------------------------
+SCR_BG0, SCR_BG1 = (9, 14, 28), (18, 30, 58)
+SCR_GRID = (30, 46, 82)
+SCR_INFO = (56, 170, 248)
+
+
+@lru_cache(maxsize=16)
+def _scr_base(w, h):
+    g = np.linspace(0, 1, h)[:, None, None]
+    xx = np.linspace(-1, 1, w)[None, :, None]
+    arr = np.array(SCR_BG1, float) * (1 - g) + np.array(SCR_BG0, float) * g
+    arr = arr * (1 - 0.25 * xx ** 2)
+    im = Image.fromarray(np.repeat(arr, w, 1).astype(np.uint8) if arr.shape[1] == 1 else arr.astype(np.uint8))
+    d = ImageDraw.Draw(im)
+    step = max(24, h // 9)
+    for x in range(0, w, step):
+        d.line([(x, 0), (x, h)], fill=SCR_GRID, width=1)
+    for y in range(0, h, step):
+        d.line([(0, y), (w, y)], fill=SCR_GRID, width=1)
+    return im.convert("RGBA")
+
+
+def _live(d, x, y, s, t):
+    on = 0.55 + 0.45 * math.sin(t * 5.0)
+    d.ellipse([x, y - s * 0.32, x + s * 0.64, y + s * 0.32], fill=(255, 64, 64, int(255 * on)))
+    d.text((x + s * 0.9, y), "LIVE", font=font("interx", s), fill=(255, 255, 255, 235), anchor="lm")
+
+
+def _tape(im, items, t, y, h, speed=90):
+    """Scrolling news tape along the bottom of a screen. items: strings or [text, colour]."""
+    d = ImageDraw.Draw(im)
+    d.rectangle([0, y, im.width, y + h], fill=(6, 10, 20, 235))
+    d.line([(0, y), (im.width, y)], fill=SCR_INFO + (255,), width=max(2, h // 18))
+    f = font("inters", int(h * 0.48))
+    parts = [(it, (230, 236, 248)) if isinstance(it, str) else (it[0], _c(it[1])) for it in items] or [("NEWS", (230, 236, 248))]
+    seg_w = sum(f.getlength(p) + h * 1.6 for p, _ in parts)
+    x = -((t * speed) % seg_w)
+    while x < im.width:
+        for p, col in parts:
+            d.text((x, y + h / 2), p, font=f, fill=col + (255,), anchor="lm")
+            x += f.getlength(p) + h * 0.8
+            d.ellipse([x - 5, y + h / 2 - 5, x + 5, y + h / 2 + 5], fill=SCR_INFO + (200,))
+            x += h * 0.8
+
+
+def _keyline(d, x, y, text, f, col, anchor="mm", ink=(255, 255, 255)):
+    """Text with *starred* words in the accent colour (centred)."""
+    words = []
+    for i, part in enumerate(text.split("*")):
+        for w in part.split(" "):
+            if w:
+                words.append((w, i % 2 == 1))
+    sp = f.getlength(" ")
+    total = sum(f.getlength(w) for w, _ in words) + sp * (len(words) - 1)
+    xx = x - total / 2 if anchor == "mm" else x
+    for w, kw in words:
+        d.text((xx, y), w, font=f, fill=(col if kw else ink) + (255,), anchor="lm")
+        xx += f.getlength(w) + sp
+
+
+def screen_tex(spec, t, w, h, mood=0.0):
+    """One frame of a wall screen. spec kinds:
+      standby  brand wordmark that breathes, light sweep over the grid, LIVE dot, scrolling tape
+      tower    portrait screen: brand, LIVE, animated data bars (no numbers), tape
+      headline topic text (``text`` with *keyword*, ``sub``, ``color``) + tape
+      chart    line drawing itself (``points``, placeholder shapes must be marked in the config), end tag
+      number   big value counting up (``value``, ``prefix``, ``suffix``, ``dec``, ``color``), ``label``
+      logo     company logo/name in a glowing ring (``logo`` file in toonfin/logos or text fallback)
+      picture  one of gwstyle.picture() keys (Ken-Burns)
+    ``t`` is seconds since this content appeared (for reveals); the tape uses it too."""
+    kind = spec.get("kind", "standby")
+    im = _scr_base(w, h).copy()
+    d = ImageDraw.Draw(im)
+    acc = _c(spec.get("color", "blue")) if spec.get("color") else (SCR_INFO if abs(mood) < 0.3 else
+                                                                   (COL["green"] if mood > 0 else COL["red"]))
+    tape_h = int(h * 0.13) if kind != "tower" else int(w * 0.11)
+    body_h = h - (tape_h if spec.get("tape", True) else 0)
+    # moving light sweep across the grid (keeps every screen alive)
+    sx = ((t * 0.18 + spec.get("phase", 0.0)) % 1.6 - 0.3) * w
+    sweep = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    ImageDraw.Draw(sweep).polygon([(sx, 0), (sx + w * 0.12, 0), (sx - w * 0.05, h), (sx - w * 0.17, h)],
+                                  fill=(120, 170, 255, 22))
+    im.alpha_composite(sweep)
+    if kind == "standby":
+        size = int(min(body_h * 0.34, w * 0.09))
+        f = font("interx", size)
+        br = spec.get("brand", "PANDA NEWS")
+        glow = 0.75 + 0.25 * math.sin(t * 1.6)
+        g = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(g).text((w / 2, body_h * 0.46), br, font=f, fill=acc + (int(160 * glow),), anchor="mm")
+        im.alpha_composite(g.filter(ImageFilter.GaussianBlur(size * 0.18)))
+        d.text((w / 2, body_h * 0.46), br, font=f, fill=(255, 255, 255, 250), anchor="mm")
+        sub = spec.get("sub", "BÖRSE · WIRTSCHAFT · MÄRKTE")
+        d.text((w / 2, body_h * 0.46 + size * 0.85), sub, font=font("inters", size * 0.32), fill=(170, 190, 225, 255),
+               anchor="mm")
+        _live(d, w * 0.04, body_h * 0.12, int(size * 0.3), t)
+    elif kind == "tower":
+        f = font("interx", int(w * 0.16))
+        d.text((w / 2, h * 0.09), spec.get("brand", "PANDA"), font=f, fill=(255, 255, 255, 250), anchor="mm")
+        _live(d, w * 0.28, h * 0.16, int(w * 0.09), t)
+        n = 7
+        for k in range(n):
+            y0 = h * 0.24 + k * (h * 0.56 / n)
+            v = 0.35 + 0.6 * abs(math.sin(t * (0.7 + 0.13 * k) + k * 1.3 + spec.get("phase", 0.0)))
+            d.rounded_rectangle([w * 0.12, y0, w * 0.12 + w * 0.76 * v, y0 + h * 0.035], 6,
+                                fill=(acc if k % 3 == 0 else (88, 110, 160)) + (255,))
+            d.rounded_rectangle([w * 0.12, y0 + h * 0.045, w * 0.12 + w * 0.4, y0 + h * 0.055], 3, fill=(52, 66, 100, 255))
+    elif kind == "headline":
+        size = int(min(body_h * 0.26, w * 0.075 * 12 / max(12, len(spec.get("text", "")) * 0.6)))
+        f = font("interx", size)
+        k = smooth(seg(t, 0.0, 0.5))
+        lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        _keyline(ImageDraw.Draw(lay), w / 2, body_h * 0.44, spec.get("text", ""), f, acc)
+        im.alpha_composite(fade(lay, k), (0, int(30 * (1 - k))))
+        if spec.get("sub"):
+            k2 = smooth(seg(t, 0.25, 0.75))
+            d.text((w / 2, body_h * 0.44 + size * 0.95), spec["sub"], font=font("inters", size * 0.42),
+                   fill=(175, 195, 230, int(255 * k2)), anchor="mm")
+        d.rectangle([w / 2 - w * 0.12 * k, body_h * 0.14, w / 2 + w * 0.12 * k, body_h * 0.14 + 6], fill=acc + (255,))
+        if spec.get("tag"):
+            tf = font("interx", size * 0.36)
+            tw = tf.getlength(spec["tag"]) + size * 0.6
+            d.rounded_rectangle([w * 0.04, body_h * 0.08, w * 0.04 + tw, body_h * 0.08 + size * 0.6], size * 0.12,
+                                fill=_c(spec.get("tag_color", "red")) + (255,))
+            d.text((w * 0.04 + tw / 2, body_h * 0.08 + size * 0.3), spec["tag"], font=tf, fill=(255, 255, 255, 255),
+                   anchor="mm")
+    elif kind == "chart":
+        pts = spec.get("points", [0.3, 0.35, 0.32, 0.5, 0.45, 0.7, 0.66, 0.9])
+        dur = spec.get("draw", 1.6)
+        k = smooth(seg(t, 0.1, 0.1 + dur))
+        x0, x1, y0, y1 = w * 0.06, w * 0.94, body_h * 0.18, body_h * 0.9
+        n = len(pts) - 1
+        xy = [(x0 + (x1 - x0) * i / n, y1 - (y1 - y0) * v) for i, v in enumerate(pts)]
+        m = k * n
+        i = int(min(n - 1, m))
+        fr = m - i
+        vis = xy[:i + 1] + [(xy[i][0] + (xy[i + 1][0] - xy[i][0]) * fr, xy[i][1] + (xy[i + 1][1] - xy[i][1]) * fr)]
+        if len(vis) > 1:
+            area = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(area).polygon(vis + [(vis[-1][0], y1), (vis[0][0], y1)], fill=acc + (60,))
+            im.alpha_composite(area)
+            g = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+            ImageDraw.Draw(g).line(vis, fill=acc + (255,), width=max(6, int(h * 0.03)), joint="curve")
+            im.alpha_composite(g.filter(ImageFilter.GaussianBlur(h * 0.02)))
+            d.line(vis, fill=acc + (255,), width=max(3, int(h * 0.012)), joint="curve")
+            hx, hy = vis[-1]
+            r = h * 0.018 * (1 + 0.3 * math.sin(t * 6))
+            d.ellipse([hx - r, hy - r, hx + r, hy + r], fill=(255, 255, 255, 255))
+        for mk in spec.get("marks", []):                          # {i, text, color}: call-out at a point
+            if mk["i"] <= m:
+                px, py = xy[mk["i"]]
+                kk = smooth(seg(t, 0.1 + dur * mk["i"] / n, 0.4 + dur * mk["i"] / n))
+                mf = font("interx", int(body_h * 0.11))
+                col = _c(mk.get("color", "gold"))
+                tw = mf.getlength(mk["text"]) + body_h * 0.08
+                by = py - body_h * 0.16 if mk.get("up", True) else py + body_h * 0.06
+                d.rounded_rectangle([px - tw / 2, by, px + tw / 2, by + body_h * 0.11], body_h * 0.03,
+                                    fill=col + (int(255 * kk),))
+                d.text((px, by + body_h * 0.055), mk["text"], font=mf, fill=(255, 255, 255, int(255 * kk)), anchor="mm")
+                d.ellipse([px - 9, py - 9, px + 9, py + 9], outline=col + (int(255 * kk),), width=4)
+        if spec.get("label"):
+            d.text((w * 0.06, body_h * 0.1), spec["label"], font=font("interx", body_h * 0.08), fill=(255, 255, 255, 235),
+                   anchor="lm")
+    elif kind == "number":
+        k = 1 - (1 - seg(t, 0.1, 1.3)) ** 3
+        v = spec.get("value", 0) * k
+        txt = f'{spec.get("prefix", "")}{de(v, spec.get("dec", 0))}{spec.get("suffix", "")}'
+        size = int(min(body_h * 0.42, w * 0.16))
+        pk = 1 + 0.1 * math.exp(-max(0, t - 1.3) * 9) * (t > 1.3)
+        f = font("interx", int(size * pk))
+        g = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        ImageDraw.Draw(g).text((w / 2, body_h * 0.5), txt, font=f, fill=acc + (200,), anchor="mm")
+        im.alpha_composite(g.filter(ImageFilter.GaussianBlur(size * 0.12)))
+        d.text((w / 2, body_h * 0.5), txt, font=f, fill=(255, 255, 255, 255), anchor="mm")
+        if spec.get("label"):
+            d.text((w / 2, body_h * 0.5 + size * 0.75), spec["label"], font=font("inters", size * 0.24),
+                   fill=(175, 195, 230, 255), anchor="mm")
+    elif kind == "logo":
+        r = min(body_h, w) * 0.3
+        cx, cy = w / 2, body_h * 0.48
+        k = spring(seg(t, 0, 0.7))
+        ring = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+        rd = ImageDraw.Draw(ring)
+        rd.ellipse([cx - r, cy - r, cx + r, cy + r], outline=acc + (230,), width=max(4, int(r * 0.06)))
+        im.alpha_composite(ring.filter(ImageFilter.GaussianBlur(r * 0.08)))
+        im.alpha_composite(ring)
+        lg = None
+        if spec.get("logo"):
+            try:
+                lg = logo_dot(spec["logo"], int(r * 1.3 * max(0.2, k)), "dark")
+            except Exception:
+                lg = None
+        if lg is not None:
+            im.alpha_composite(lg, (int(cx - lg.width / 2), int(cy - lg.height / 2)))
+        else:
+            f = font("interx", r * 0.7 * max(0.2, k))
+            d.text((cx, cy), spec.get("text", "?")[:4], font=f, fill=(255, 255, 255, 255), anchor="mm")
+    elif kind == "picture":
+        pic = picture(spec.get("key", "studio"), int(w * 0.6), int(body_h * 0.86))
+        z = 1.0 + 0.04 * min(t, 6) / 6
+        pw, ph = int(pic.width * z), int(pic.height * z)
+        pic = pic.resize((pw, ph))
+        im.alpha_composite(pic.convert("RGBA"), (int(w / 2 - pw / 2), int(body_h / 2 - ph / 2)))
+    if spec.get("tape", True):
+        if kind == "tower":
+            _tape(im, spec.get("items", ["PANDA NEWS", "BÖRSE", "MÄRKTE"]), t, h - tape_h, tape_h, speed=60)
+        else:
+            _tape(im, spec.get("items", ["PANDA NEWS", "BÖRSE", "WIRTSCHAFT", "MÄRKTE", "KEINE ANLAGEBERATUNG"]), t,
+                  h - tape_h, tape_h)
+    return im

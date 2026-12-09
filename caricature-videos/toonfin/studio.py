@@ -1412,7 +1412,7 @@ class Studio:
         v = audio.load(spec["audio"])
         self.n = int(math.ceil(spec["duration"] * FPS))
         self.mouth = pandaface.mouth_track(v, audio.SR, self.n, FPS)
-        self.chunks = _chunks(self.words)
+        self.chunks = _chunks(self.words, spec.get("cap_chars", 24))
 
     def shot_at(self, t):
         for i, s in enumerate(self.shots):
@@ -1573,10 +1573,14 @@ class Studio:
                     extra += scene3d.gpu_faces(tuple(pr["pos"]), pt, pr.get("explode_at", 0.3), pr.get("dur", 1.4),
                                                pr.get("yaw", -28.0), pr.get("glow", True))
             st = st.with_extra(extra)
+        live = self.live_faces(st, i, t, cam)
+        if live:
+            st = st.with_extra(live)
         bg = st.render(cam, W, H, ss=1.25, blur=blur)
-        if self.spec.get("bg_soft"):
-            # reference look: the room stays as a soft, airy backdrop so the graphics read first
-            rad, wmix = self.spec["bg_soft"]
+        soft = s.get("dof", self.spec.get("bg_soft"))
+        if soft:
+            # depth of field / soft backdrop: the room stays behind, panda and graphics read first
+            rad, wmix = soft
             bg = bg.filter(ImageFilter.GaussianBlur(rad))
             if wmix:
                 bg = Image.blend(bg.convert("RGB"), Image.new("RGB", bg.size, (246, 246, 248)), wmix)
@@ -1593,7 +1597,8 @@ class Studio:
                 continue
             if c.get("screen"):
                 # placed ON a surface of the 3D set (e.g. the wall screen): moves with the camera
-                pts = [scene3d.project(cam, W, H, q) for q in c["screen"]]
+                corners = st.screens[c["screen"]] if isinstance(c["screen"], str) else c["screen"]
+                pts = [scene3d.project(cam, W, H, q) for q in corners]
                 if all(pts):
                     lay = Image.new("RGBA", (W, H), (0, 0, 0, 0))
                     sw, sh_ = c.get("w", 900), c.get("h", 560)
@@ -1656,6 +1661,70 @@ class Studio:
             comp(img, sp2, cx - sp2.width / 2, cy - sp2.height / 2)
             img = keep_off(out, img, pbox)
         return img, top
+
+    MOOD_COL = {"neutral": (56, 140, 255), "up": (34, 197, 94), "down": (239, 68, 68)}
+
+    def mood_colour(self, m):
+        a = np.array(self.MOOD_COL["neutral"], float)
+        b = np.array(self.MOOD_COL["up" if m > 0 else "down"], float)
+        return tuple(int(v) for v in a + (b - a) * min(1.0, abs(m)))
+
+    def screen_spec(self, i, name):
+        return (self.shots[i].get("screens") or {}).get(name)
+
+    def live_faces(self, st, i, t, cam):
+        """Per-frame set faces: LED strips in the mood colour, wall screens with their (never empty) content.
+        A screen changes content with a bright wipe at the start of a shot."""
+        out = []
+        strips = getattr(st, "mood_strips", None)
+        if strips:
+            m = self.mood_at(i, t)
+            col = self.mood_colour(m)
+            out += [dict(p=p, col=col, emit=True, double=True, bias=-0.4) for p, _ in strips]
+        scr = getattr(st, "screens", None)
+        if not scr:
+            return out
+        s = self.shots[i]
+        lt = t - s["start"]
+        busy = {c["screen"] for c in s.get("cards", []) if isinstance(c.get("screen"), str)
+                and lt >= c.get("at", 0) and (c.get("until") is None or lt <= c["until"] + 0.3)}
+        m = self.mood_at(i, t)
+        for name, pts in scr.items():
+            if name in busy:
+                continue
+            pr = [scene3d.project(cam, W, H, q) for q in pts]
+            if not all(pr):
+                continue
+            xs, ys = [q[0] for q in pr], [q[1] for q in pr]
+            if max(xs) < 0 or min(xs) > W or max(ys) < 0 or min(ys) > H or max(xs) - min(xs) < 12:
+                continue
+            spec = self.screen_spec(i, name) or {"kind": "tower" if name.startswith("tower") else "standby"}
+            w_ = float(np.linalg.norm(np.subtract(pts[1], pts[0])))
+            h_ = float(np.linalg.norm(np.subtract(pts[3], pts[0])))
+            tw = 1200 if w_ / h_ < 4 else 1800
+            th = int(tw * h_ / w_)
+            if th > 1100:
+                th, tw = 1100, int(1100 * w_ / h_)
+            ph = hash(name) % 7 * 0.37
+            since = spec.get("_since", None)
+            ct = lt - spec.get("at", 0.0)
+            tex = gwstyle.screen_tex(dict(spec, phase=ph), max(ct, 0.0) if spec.get("kind") not in (None, "standby", "tower")
+                                     else t, tw, th, m)
+            prev = self.screen_spec(i - 1, name) if i > 0 else None
+            if lt < spec.get("at", 0.0) or (prev != spec and lt < spec.get("at", 0.0) + 0.45):
+                # wipe from the previous content (or stand-by) to the new one, with a glowing edge
+                old = gwstyle.screen_tex(dict(prev or {"kind": "tower" if name.startswith("tower") else "standby"},
+                                              phase=ph), t, tw, th, m)
+                k = smooth(seg(lt, spec.get("at", 0.0), spec.get("at", 0.0) + 0.45))
+                xw = int(tw * k)
+                comb = old.copy()
+                if xw > 0:
+                    comb.paste(tex.crop((0, 0, xw, th)), (0, 0))
+                if 0 < k < 1:
+                    ImageDraw.Draw(comb).rectangle([xw - 6, 0, xw + 6, th], fill=(220, 240, 255, 255))
+                tex = comb
+            out.append(dict(p=np.array(pts, float), tex=tex.convert("RGBA"), double=True, bias=-0.5, col=(0, 0, 0)))
+        return out
 
     def word_colour(self, w):
         kw = TOK.get("keywords", {})
@@ -1765,12 +1834,28 @@ class Studio:
             sp = size * 0.28
             total = sum(widths) + sp * (len(widths) - 1)
         y = self.spec.get("cap_y", 1470)
-        x = 540 - total / 2
+        cx = 540
+        pb = getattr(self, "_pbox", None)
+        if pb and pb[1] < y + size * 0.8 and pb[3] > y - size * 0.9:
+            # never over the panda: centre the phrase in the larger free side, shrink it to fit there
+            left, right = max(0, pb[0]), max(0, W - pb[2])
+            a, b = (36, pb[0] - 18) if left >= right else (pb[2] + 18, W - 36)
+            room = b - a
+            if room >= 300:
+                if total > room:
+                    size *= room / total
+                    widths = [ink.text_w(x, size, "mont") for x in texts]
+                    sp = size * 0.28
+                    total = sum(widths) + sp * (len(widths) - 1)
+                cx = (a + b) / 2
+            else:
+                y = min(1530, pb[3] + size * 0.9)              # no room beside: just under the feet
+        x = cx - total / 2
         lay = Image.new("RGBA", img.size, (0, 0, 0, 0))
         li = Ink(lay, affine(0, 0, 0, 1), 0, 1)
         if self.spec.get("cap_bg"):
             kb = smooth(seg(t, s_, s_ + 0.15))
-            ImageDraw.Draw(lay).rounded_rectangle([540 - total / 2 - 28, y - size * 0.82, 540 + total / 2 + 28,
+            ImageDraw.Draw(lay).rounded_rectangle([cx - total / 2 - 28, y - size * 0.82, cx + total / 2 + 28,
                                                    y + size * 0.78], radius=size * 0.8, fill=(14, 18, 28, int(175 * kb)))
         for w, wd, tx in zip(ws, widths, texts):
             if t < w["s"] - 0.02:
