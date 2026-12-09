@@ -903,3 +903,123 @@ def battery(ink, t, e):
 
 
 KINDS.update({"gavel": gavel, "battery": battery})
+
+
+# -- caricatures & sketches for general news ------------------------------------------------------------------
+SKIN = (244, 208, 172)
+LEATHER = (36, 36, 42)
+
+
+def caricature(ink, t, e):
+    """Editorial caricature bust: big head, swept silver hair, black leather jacket, wide grin. Pops in,
+    bobs and blinks; optional name plate (``name``) and speech bubble (``say`` from ``say_at``)."""
+    bob = math.sin(t * 2.6) * 6
+    tilt = math.sin(t * 1.7) * 3
+    # jacket + shoulders
+    ink.shape([(-290, 330), (-270, 170), (-200, 105), (-90, 70), (90, 70), (200, 105), (270, 170), (290, 330)],
+              fill=LEATHER, outline=DARK, w=LW, wob=0.3, smooth=True)
+    ink.shape([(-70, 72), (0, 150), (70, 72)], fill=(24, 24, 28), outline=DARK, w=6, wob=0.2)       # black tee
+    for sd in (-1, 1):                                                                         # lapels
+        ink.shape([(sd * 72, 70), (sd * 150, 120), (sd * 108, 230), (sd * 20, 160)], fill=(52, 52, 60), outline=DARK,
+                  w=6, wob=0.3)
+        ink.line([(sd * 230, 150), (sd * 250, 300)], (90, 90, 100), 5, wob=0.6)                   # leather shine
+        ink.line([(sd * 180, 140), (sd * 196, 240)], (80, 80, 92), 4, wob=0.6)
+    ink.line([(8, 160), (14, 330)], (150, 150, 160), 4, wob=0.2)                                  # zipper
+    ink.rect(-46, 20, 46, 90, fill=SKIN, outline=DARK, w=6, wob=0.2)                               # neck
+    with ink.at(0, bob, tilt):
+        ink.ellipse(-148, -110, 26, 40, fill=SKIN, outline=DARK, w=6, wob=0.3)                      # ears
+        ink.ellipse(148, -110, 26, 40, fill=SKIN, outline=DARK, w=6, wob=0.3)
+        ink.ellipse(0, -110, 150, 168, fill=SKIN, outline=DARK, w=LW, wob=0.3)                      # head
+        # hair: silver, swept back with dark strands
+        ink.shape([(-152, -120), (-150, -210), (-110, -268), (-30, -296), (60, -292), (128, -256), (156, -190),
+                   (152, -120), (122, -196), (60, -226), (-20, -222), (-96, -200), (-130, -160)],
+                  fill=(206, 208, 214), outline=DARK, w=LW, wob=0.3, smooth=True)
+        for k in range(6):
+            x0 = -110 + k * 42
+            ink.line([(x0, -222 + abs(k - 2.5) * 6), (x0 + 30, -270 + abs(k - 2.5) * 8)], (120, 122, 132), 4, wob=0.8)
+        # brows, eyes (blink), nose, grin
+        for sd in (-1, 1):
+            ink.line([(sd * 30, -150), (sd * 90, -158)], DARK, 9, wob=0.4)
+            if (t + 0.4) % 3.2 < 0.12:
+                ink.line([(sd * 40, -118), (sd * 82, -118)], DARK, 6, wob=0.2)
+            else:
+                ink.arc(sd * 60, -110, 22, 16, 200, 340, DARK, 7, wob=0.2)
+            ink.circle(sd * 92, -54, 22, fill=(250, 170, 160), outline=None, wob=0)
+        ink.line([(-4, -96), (-16, -40), (8, -36)], DARK, 6, wob=0.3, smooth=True)
+        ink.shape([(-78, -14), (78, -14), (52, 36), (0, 50), (-52, 36)], fill=WHITE, outline=DARK, w=7, wob=0.3,
+                  smooth=True)
+        ink.line([(-70, -2), (70, -2)], (210, 210, 214), 3, wob=0.2)
+    if e.get("name"):
+        k = ease_out_back(seg(t, e.get("name_at", 0.35), e.get("name_at", 0.35) + 0.45), 1.6)
+        if k > 0.02:
+            with ink.at(0, 300, -2, k):
+                w = ink.text_w(e["name"], 46, "mont") + 70
+                ink.rect(-w / 2, -42, w / 2, 42, fill=tuple(e.get("plate", (118, 185, 0))), outline=DARK, w=6, wob=0.2, r=14)
+                T(ink, 0, 2, e["name"], 46, WHITE)
+    if e.get("say"):
+        k = ease_out_back(seg(t, e.get("say_at", 0.8), e.get("say_at", 0.8) + 0.4), 1.7)
+        if k > 0.02:
+            with ink.at(220, -300, 4, k):
+                w = ink.text_w(e["say"], 50, "mont") + 70
+                ink.shape([(-w / 2 + 40, 50), (-w / 2 + 10, 100), (-w / 2 + 90, 50)], fill=WHITE, outline=DARK, w=6, wob=0.2)
+                ink.rect(-w / 2, -55, w / 2, 55, fill=WHITE, outline=DARK, w=7, wob=0.3, r=30)
+                T(ink, 0, 2, e["say"], 50, DARK)
+
+
+def chip(ink, t, e):
+    """Sketched AI chip: board, pins, die with a pulsing green core; ``explode_at`` pushes the layers apart."""
+    ex = smooth(seg(t, e.get("explode_at", 99), e.get("explode_at", 99) + 0.8)) * 70
+    acc = tuple(e.get("color", (118, 185, 0)))
+    with ink.at(0, 2 * ex, -3):
+        ink.rect(-300, -230, 300, 230, fill=(34, 110, 70), outline=DARK, w=LW, wob=0.3, r=22)
+        for k in range(9):
+            y = -180 + k * 45
+            ink.line([(-290, y), (-210, y), (-190, y + 12)], (220, 196, 120), 5, wob=0.4)
+            ink.line([(290, y), (210, y), (190, y - 12)], (220, 196, 120), 5, wob=0.4)
+    with ink.at(0, -ex, -3):
+        ink.rect(-170, -170, 170, 170, fill=(60, 64, 76), outline=DARK, w=LW, wob=0.3, r=16)
+        for k in range(8):
+            x = -140 + k * 40
+            for yy in (-190, 190):
+                ink.rect(x - 8, yy - 14, x + 8, yy + 14, fill=(220, 196, 120), outline=DARK, w=3, wob=0)
+    with ink.at(0, -2.2 * ex, -3):
+        pulse = 0.5 + 0.5 * math.sin(t * 5)
+        ink.rect(-110, -110, 110, 110, fill=mix(acc, WHITE, 0.15 * pulse), outline=DARK, w=7, wob=0.3, r=10)
+        for k in range(3):
+            ink.rect(-80 + k * 10, -80 + k * 10, 80 - k * 10, 80 - k * 10, fill=None,
+                     outline=mix(acc, WHITE, 0.4 + 0.2 * k), w=3, wob=0.2, r=8)
+        T(ink, 0, 4, e.get("label", "GPU"), 70, WHITE)
+    if ex > 1:
+        for sd in (-1, 1):
+            ink.line([(sd * 330, -60), (sd * 330, 60)], GREY, 4, wob=0.3)
+
+
+def capitol(ink, t, e):
+    """Sketched Capitol building (government / hearing); flag waves, a gavel taps at ``tap_at``."""
+    ink.rect(-330, 230, 330, 270, fill=(232, 234, 240), outline=DARK, w=6, wob=0.2)
+    ink.rect(-300, 190, 300, 232, fill=WHITE, outline=DARK, w=6, wob=0.2)
+    ink.rect(-280, 0, 280, 190, fill=WHITE, outline=DARK, w=LW, wob=0.3)
+    for k in range(9):
+        x = -240 + k * 60
+        ink.rect(x - 10, 20, x + 10, 186, fill=(236, 238, 244), outline=DARK, w=4, wob=0.2)
+    ink.shape([(-300, 0), (0, -70), (300, 0)], fill=WHITE, outline=DARK, w=LW, wob=0.3)
+    ink.rect(-120, -150, 120, -60, fill=WHITE, outline=DARK, w=6, wob=0.2)
+    for k in range(7):
+        ink.line([(-100 + k * 33, -146), (-100 + k * 33, -64)], DARK, 3, wob=0.2)
+    ink.arc(0, -150, 120, 120, 180, 360, DARK, LW, wob=0.3)
+    ink.pie(0, -150, 116, 180, 360, fill=(240, 242, 246), outline=None)
+    for k in range(5):
+        ink.arc(0, -150, 120 - k * 22, 120, 200, 340, GREY, 3, wob=0.3)
+    ink.line([(0, -270), (0, -360)], DARK, 6, wob=0)
+    wv = math.sin(t * 6) * 8
+    ink.shape([(0, -360), (90, -350 + wv), (90, -310 + wv), (0, -318)], fill=tuple(e.get("flag", (52, 120, 246))), outline=DARK,
+              w=5, wob=0.3)
+    if e.get("tag"):
+        k = ease_out_back(seg(t, 0.4, 0.85), 1.6)
+        with ink.at(0, 330, -2, max(0.05, k)):
+            w = ink.text_w(e["tag"], 46, "mont") + 60
+            ink.rect(-w / 2, -40, w / 2, 40, fill=tuple(e.get("tag_col", (226, 58, 64))), outline=DARK, w=6, wob=0.2, r=12)
+            T(ink, 0, 2, e["tag"], 46, WHITE)
+
+
+KINDS.update({"caricature": caricature, "chip": chip, "capitol": capitol})

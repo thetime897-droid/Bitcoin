@@ -1,0 +1,329 @@
+{
+ "_doc": "White news video, no panda: fixed news-category bar on top (flips when the type of news changes), big retention clips per news (breaking, logo, caricature, rocket, bars, Capitol sketch, calendar, chip sketch). Facts from the user's reference video (check before publishing). Caricature is an editorial drawing, logo from toonfin/logos (simple-icons).",
+ "brand": "NVIDIA · NEUESTE NEWS",
+ "prompt": "Nvidia, Jensen Huang, Verwaltungsrat, Börsenwert, Billionen, Kongress, Dezember, KI-Chips",
+ "tts_length_scale": 0.76,
+ "cap_y": 1480,
+ "cap_size": 70,
+ "layout": {
+  "clip_top": 540
+ },
+ "sections": [
+  {
+   "text": "Eilmeldung: Jensen Huang ist zurück an der Spitze von Nvidia.",
+   "category": [
+    "EILMELDUNG",
+    [
+     226,
+     58,
+     64
+    ],
+    "bell",
+    "NVIDIA · GERADE EBEN"
+   ],
+   "elements": [
+    {
+     "type": "breaking",
+     "at": 0,
+     "until_word": "Huang",
+     "y": 900,
+     "title": "EILMELDUNG",
+     "sub": "+++ NVIDIA +++"
+    },
+    {
+     "type": "headline",
+     "at_word": "Huang",
+     "y": 330,
+     "text": [
+      "HUANG IST",
+      "ZURÜCK"
+     ],
+     "tone": "good"
+    },
+    {
+     "type": "logo",
+     "at_word": "Huang",
+     "y": 920,
+     "logo": "nvidia",
+     "name": "NVIDIA",
+     "sub": "NASDAQ: NVDA"
+    }
+   ]
+  },
+  {
+   "text": "Der Verwaltungsrat hat ihn einstimmig zurückgeholt.",
+   "category": [
+    "PERSONALIE",
+    [
+     52,
+     120,
+     246
+    ],
+    "users",
+    "VERWALTUNGSRAT · ENTSCHEIDUNG"
+   ],
+   "elements": [
+    {
+     "type": "headline",
+     "at": 0,
+     "y": 330,
+     "text": [
+      "VERWALTUNGSRAT",
+      "EINSTIMMIG"
+     ],
+     "tone": "blue"
+    },
+    {
+     "type": "illus",
+     "kind": "caricature",
+     "at": 0.05,
+     "x": 540,
+     "y": 960,
+     "s": 1.0,
+     "name": "JENSEN HUANG",
+     "name_at": 0.3
+    },
+    {
+     "type": "stamp",
+     "at_word": "einstimmig",
+     "x": 830,
+     "y": 650,
+     "text": "100 %",
+     "tone": "good",
+     "rot": 10
+    }
+   ]
+  },
+  {
+   "text": "Die Aktie springt um rund dreißig Prozent.",
+   "category": [
+    "BÖRSE",
+    [
+     46,
+     178,
+     84
+    ],
+    "trending-up",
+    "NVDA · KURSSPRUNG"
+   ],
+   "elements": [
+    {
+     "type": "headline",
+     "at": 0,
+     "y": 330,
+     "text": [
+      "AKTIE SPRINGT",
+      "+30 %"
+     ],
+     "tone": "good"
+    },
+    {
+     "type": "illus",
+     "kind": "rocket",
+     "at": 0.05,
+     "x": 540,
+     "y": 1000,
+     "s": 0.95,
+     "label": "NVDA",
+     "tag": "+30 %",
+     "lift_at_word": "dreißig"
+    }
+   ],
+   "sfx": [
+    [
+     0.9,
+     "riser",
+     0.5
+    ]
+   ]
+  },
+  {
+   "text": "Der Börsenwert steigt von drei auf fast vier Billionen Dollar.",
+   "category": [
+    "BÖRSE",
+    [
+     46,
+     178,
+     84
+    ],
+    "trending-up",
+    "NVDA · BÖRSENWERT"
+   ],
+   "elements": [
+    {
+     "type": "headline",
+     "at": 0,
+     "y": 330,
+     "text": [
+      "BÖRSENWERT",
+      "FAST 4 BIO. $"
+     ],
+     "tone": "good"
+    },
+    {
+     "type": "bars",
+     "at": 0.1,
+     "x": 540,
+     "y": 960,
+     "w": 760,
+     "h": 660,
+     "title": "BÖRSENWERT (BIO. $)",
+     "items": [
+      [
+       "VORHER",
+       "3,03",
+       "dark"
+      ],
+      [
+       "JETZT",
+       "3,95",
+       "good"
+      ]
+     ],
+     "bar_at_word": [
+      "drei",
+      "vier"
+     ],
+     "badge": "+920 MRD. $",
+     "badge_at_word": "Dollar"
+    }
+   ]
+  },
+  {
+   "text": "Aber: Die Untersuchung in den USA läuft weiter.",
+   "category": [
+    "POLITIK",
+    [
+     128,
+     72,
+     220
+    ],
+    "landmark",
+    "USA · ERMITTLUNGEN"
+   ],
+   "elements": [
+    {
+     "type": "headline",
+     "at": 0,
+     "y": 330,
+     "text": [
+      "ABER:",
+      "ERMITTLUNGEN LAUFEN"
+     ],
+     "tone": "bad"
+    },
+    {
+     "type": "illus",
+     "kind": "capitol",
+     "at": 0.05,
+     "x": 540,
+     "y": 1010,
+     "s": 0.95,
+     "tag": "UNTERSUCHUNG",
+     "flag": [
+      52,
+      120,
+      246
+     ]
+    }
+   ]
+  },
+  {
+   "text": "Am ersten Dezember muss Huang vor dem Kongress aussagen.",
+   "category": [
+    "TERMIN",
+    [
+     232,
+     160,
+     0
+    ],
+    "calendar-clock",
+    "US-KONGRESS · ANHÖRUNG"
+   ],
+   "elements": [
+    {
+     "type": "headline",
+     "at": 0,
+     "y": 330,
+     "text": [
+      "1. DEZEMBER",
+      "ANHÖRUNG"
+     ],
+     "tone": "gold"
+    },
+    {
+     "type": "illus",
+     "kind": "calendar",
+     "at": 0.05,
+     "x": 540,
+     "y": 990,
+     "s": 0.95,
+     "month": "DEZEMBER",
+     "big": "1",
+     "circle_at_word": "Dezember"
+    }
+   ]
+  },
+  {
+   "text": "Nvidia bleibt der König der KI-Chips. Folg mir für mehr News.",
+   "category": [
+    "FAZIT",
+    [
+     20,
+     22,
+     28
+    ],
+    "zap",
+    "FOLGEN FÜR MEHR NEWS"
+   ],
+   "elements": [
+    {
+     "type": "headline",
+     "at": 0,
+     "y": 330,
+     "text": [
+      "KÖNIG DER",
+      "KI-CHIPS"
+     ],
+     "tone": "good",
+     "until_word": "Folg"
+    },
+    {
+     "type": "illus",
+     "kind": "chip",
+     "at": 0.05,
+     "x": 540,
+     "y": 960,
+     "s": 1.0,
+     "label": "KI",
+     "explode_at": 0.5,
+     "until_word": "Folg"
+    },
+    {
+     "type": "headline",
+     "at_word": "Folg",
+     "y": 330,
+     "text": [
+      "FOLG MIR",
+      "FÜR MEHR NEWS"
+     ],
+     "tone": "dark"
+    },
+    {
+     "type": "logo",
+     "at_word": "Folg",
+     "y": 930,
+     "name": "JETZT FOLGEN",
+     "color": [
+      52,
+      120,
+      246
+     ],
+     "icon": "bell",
+     "sub": "KEINE ANLAGEBERATUNG"
+    }
+   ]
+  }
+ ],
+ "tail": 0.5
+}

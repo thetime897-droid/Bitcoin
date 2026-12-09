@@ -738,7 +738,43 @@ def el_breaking(ink, t, e):
                               (x + math.cos(aa) * 92, y - 230 + math.sin(aa) * 92)], RED, 7, wob=0)
 
 
+def el_logo(ink, t, e):
+    """Company logo clip: logo pops in on a big round badge, pulse rings, name + ticker pill below."""
+    c = fly(ink, e.get("x", LAYOUT["W"] / 2), e.get("y", 900), t, e["at"], e.get("from", "pop"), 0.5, 300,
+            until=e.get("until"))
+    if not c:
+        return
+    lt = t - max(0, e["at"])
+    col = tuple(e.get("color", (118, 185, 0)))
+    with c:
+        for i in range(3):
+            k = (lt * 0.9 + i / 3) % 1
+            ink.circle(0, 0, 250 + 190 * k, fill=None, outline=mix(col, WHITE, 0.5 + 0.5 * k), w=10 * (1 - k) + 1, wob=0)
+        kb = ease_out_back(seg(lt, 0.0, 0.5), 1.7) if e["at"] > 0 else 1.0
+        with ink.at(0, 0, 0, max(0.05, kb)):
+            ink.circle(8, 14, 240, fill=SHADOW, outline=None, wob=0)
+            ink.circle(0, 0, 240, fill=col, outline=DARK, w=8, wob=0.2)
+            try:
+                px = max(8, int(300 * ink.scale()))
+                if e.get("icon"):
+                    im = lucide(e["icon"], int(px * 0.8), (255, 255, 255))
+                else:
+                    from .studio import logo_img
+                    im = logo_img(e.get("logo", "nvidia"), px, "#FFFFFF")
+                X, Y = ink.P(0, -6)
+                ink.img.alpha_composite(im, (int(X - im.width / 2), int(Y - im.height / 2)))
+            except Exception:
+                T(ink, 0, 0, e.get("name", "?")[:3], 150, WHITE)
+        kn = smooth(seg(lt, 0.35, 0.8)) if e["at"] > 0 else 1.0
+        if kn > 0.01 and e.get("name"):
+            with ink.at(0, 330 + 30 * (1 - kn), 0, lerp(0.85, 1, kn)):
+                T(ink, 0, 0, e["name"], 84, DARK)
+                if e.get("sub"):
+                    pill(ink, 0, 92, e["sub"], 40, DARK)
+
+
 ELEMENTS = {
+    "logo": (el_logo, lambda e: []),
     "headline": (el_headline, cues_headline), "live": (el_live, lambda e: []),
     "kpi": (el_kpi, cues_kpi), "bars": (el_bars, cues_bars), "hbars": (el_hbars, cues_hbars),
     "line": (el_line, cues_line), "minichart": (el_minichart, cues_minichart), "stamp": (el_stamp, cues_stamp),
@@ -871,9 +907,63 @@ class Renderer:
                 prev, cur, since = cur, ps, t - st
         return cur, prev, since
 
+    def draw_newsbar(self, img, t, i):
+        """Fixed bar at the top: which kind of news is on now (category pill flips when it changes),
+        brand line, LIVE dot, and a thin progress line (retention)."""
+        nb = self.plan.get("newsbar")
+        if not nb:
+            return
+        ss = self.ss
+        ink = Ink(img, affine(0, 0, 0, ss), 0, ss)
+        items = nb["items"]
+        cur = 0
+        for j, it in enumerate(items):
+            if t >= it[0]:
+                cur = j
+        tc, label, col = items[cur][0], items[cur][1], tuple(items[cur][2])
+        ico = items[cur][3] if len(items[cur]) > 3 else None
+        sub = items[cur][4] if len(items[cur]) > 4 else nb.get("brand", "")
+        y, W_ = nb.get("y", 178), self.W
+        k_in = smooth(seg(t, 0.0, 0.4))
+        with ink.at(0, -160 * (1 - k_in)):
+            ink.rect(34 + 6, y - 48 + 10, W_ - 34 + 6, y + 48 + 10, fill=SHADOW, outline=None, wob=0, r=30)
+            ink.rect(34, y - 48, W_ - 34, y + 48, fill=WHITE, outline=LINE, w=3, wob=0, r=30)
+            # category pill: flips over (scale y) when the news type changes, then a light sweep
+            u = t - tc
+            fl = 1.0 if cur == 0 and tc <= 0 else abs(math.cos(math.pi * min(1.0, u / 0.36))) if u < 0.36 else 1.0
+            show = items[cur - 1] if (cur > 0 and u < 0.18) else items[cur]
+            sc = tuple(show[2])
+            pw = ink.text_w(show[1], 44, "mont") + (130 if len(show) > 3 and show[3] else 70)
+            with ink.at(40 + pw / 2 + 8, y, 0, 1.0, max(0.04, fl)):
+                ink.rect(-pw / 2, -36, pw / 2, 36, fill=sc, outline=None, wob=0, r=22)
+                if len(show) > 3 and show[3]:
+                    px = max(8, int(46 * ink.scale()))
+                    im = lucide(show[3], px, (255, 255, 255))
+                    X, Y = ink.P(-pw / 2 + 44, 0)
+                    ink.img.alpha_composite(im, (int(X - px / 2), int(Y - px / 2)))
+                    T(ink, 28, 2, show[1], 44, WHITE)
+                else:
+                    T(ink, 0, 2, show[1], 44, WHITE)
+            if 0 < u < 0.7 and cur > 0:
+                kx = smooth(seg(u, 0.2, 0.7))
+                xs = 40 + pw * kx
+                ink.rect(xs - 10, y - 36, xs + 10, y + 36, fill=mix(sc, WHITE, 0.6), outline=None, wob=0, r=6)
+            # brand / latest-news line
+            x0 = 40 + pw + 36
+            sub_k = smooth(seg(u, 0.25, 0.6)) if cur > 0 else 1.0
+            sz = fit_size(ink, sub, 36, W_ - 110 - x0)
+            T(ink, x0, y + 2 + 16 * (1 - sub_k), sub, sz, mix(WHITE, DARK, sub_k), anchor="lm")
+            on = (t * 1.3) % 1 < 0.65
+            ink.circle(W_ - 76, y, 11, fill=RED if on else mix(RED, WHITE, 0.6), outline=None, wob=0)
+            # progress line
+            prog = clamp(t / max(0.1, self.plan["duration"]))
+            ink.rect(60, y + 44, 60 + (W_ - 120) * prog, y + 49, fill=col, outline=None, wob=0, r=3)
+
     def draw_panda(self, img, t):
         """Panda stays on its spot across picture changes; a new pose comes in with a quick squash
         and a small hop, in between it breathes very slightly."""
+        if self.plan.get("no_panda"):
+            return
         ss = self.ss
         pos = self.plan.get("panda_pos", {})
         x, y, h = pos.get("x", 225) * ss, pos.get("y", 1440) * ss, pos.get("h", 600) * ss
@@ -958,6 +1048,7 @@ class Renderer:
                     img = img.resize((Wp, Hp), Image.BICUBIC, box=(l, t_, l + Wp / ze, t_ + Hp / ze))
             img.alpha_composite(self.draw_panel(idx, lt, i, only_heads=True))
         self.draw_panda(img, t)
+        self.draw_newsbar(img, t, i)
         self._captions(img, t, i)
         img = img.convert("RGB")
         if self.ss != 1:

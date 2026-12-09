@@ -248,3 +248,15 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   grün, `down` rot), weich über 0,8 s. Kein `wash`, kein Filmlook.
 - Untertitel `cap_style: lower` weichen dem Panda aus (in die freie Bildhälfte, sonst unter die Füße), `cap_chars`.
 - Testclip Phase A: `examples/news_v5_phaseA.json` → `demo/news_v5_phaseA_set_licht.mp4`.
+
+## Weiße News ohne Panda (Nutzerwunsch: nur News im Vordergrund, Retention-Clips, News-Art immer sichtbar)
+- Config `examples/nvidia_news_white.json` → `python3 tools/news_white.py cfg.json out.mp4` (`--stills 1,5`).
+  Baut aus Abschnitten (Text + `category` + Elemente mit `at_word`/`until_word`/`<key>_word`) einen `pandanews`-Plan
+  mit `no_panda: true` (Engine `pandanews.py`, weißer Hintergrund, Seiten schieben sich mit Bewegungsunschärfe rein).
+- **Feste News-Leiste oben** (`newsbar`, y≈178): farbige Kategorie-Pille mit Icon (EILMELDUNG rot, PERSONALIE blau,
+  BÖRSE grün, POLITIK lila, TERMIN gold, FAZIT schwarz), kippt beim Wechsel der News-Art um + Lichtwisch, rechts die
+  Unterzeile, LIVE-Punkt, dünne Fortschrittslinie (Retention).
+- Clips: `breaking`, `logo` (Logo aus `toonfin/logos/` oder Lucide-`icon` auf großer Scheibe mit Pulsringen),
+  `illus` neu: `caricature` (Karikatur: großer Kopf, Lederjacke, Namensschild), `chip` (Chip-Skizze, zerlegt sich),
+  `capitol` (Kapitol-Skizze, Fahne, Tag); dazu alle bisherigen (`rocket`, `calendar`, `bars`, `stamp` …).
+  Headline y=330, Illustrationen unter y=540 (`layout.clip_top`), Untertitel y=1480.
