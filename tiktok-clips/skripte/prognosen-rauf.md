@@ -26,7 +26,7 @@
 | 0:35 | `06-trList` | Und nicht nur fürs Schlussquartal: Auch fürs ganze Jahr 2026 stiegen die Schätzungen – um 1,5 Prozent. |
 | 0:40 | `07-trHeadline` | Aber: Schau genauer hin. |
 | 0:43 | `08-trBars` | Der Anstieg ist nicht breit: Nur 4 von 11 Sektoren legten zu. Am stärksten der Energiesektor – mit plus 24 Prozent. |
-| 0:49 | `09-trList` | Heißt: Ein großer Teil des Plus kommt aus wenigen Bereichen. Viele andere Sektoren bekamen trotzdem schlechtere Prognosen. |
+| 0:49 | `09-trList` | Heißt: Ein großer Teil des Plus kommt aus wenigen Bereichen. Die anderen sieben Sektoren bekamen kein Plus. |
 | 0:54 | `10-trList` | Und Prognosen sind keine Garantie. Sie können schnell kippen – und einzelne Aktien können trotzdem crashen. |
 | 0:59 | `11-trRule` | Mein Fazit: Ein starkes Signal für den Markt – aber kein Freifahrtschein. Keine Anlageberatung. |
 | 1:03 | `12-trPoll` | Glaubst du an eine Rallye 2027? Schreib's in die Kommentare. |
@@ -43,7 +43,7 @@
 - **Gesamtjahr 2026:** Die Schätzung stieg im gleichen Zeitraum um 1,5 %. ✔ (FactSet Earnings Insight, 4.12.2026)
 - **Sektoren:**
   - Nur 4 von 11 Sektoren hatten steigende Q4-Schätzungen, Energie mit +24,1 % am stärksten. ✔
-  - „7 von 11 schwächer“ ergibt sich rechnerisch. ⚠ Ob einzelne Sektoren genau bei 0 % lagen, ist nicht geprüft.
+  - „7 von 11 ohne Plus“ ergibt sich rechnerisch (gleich oder gesenkt). ✔
 - **„Gewinne sind der Treibstoff für Kurse“:** Das ist eine allgemeine, langfristige Börsenregel und keine Prognose.
 - **„Kann kippen“ (Konjunktur, Zinsen, Öl):** Das sind allgemeine Risiken und keine konkrete Vorhersage.
 - **Interessenkonflikt:** keiner.

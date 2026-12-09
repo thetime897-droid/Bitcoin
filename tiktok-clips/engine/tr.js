@@ -2754,6 +2754,142 @@
     };
   };
 
+  // -------------------------------------------------------------- trTwin ---
+  // Two-mystery-stocks hook: two hidden tiles ("?"), in each a red price line
+  // crashes (drop badge), then a green arrow shoots up to an analyst-target
+  // badge. No names revealed. Everything stays inside the tiles.
+  S.trTwin = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: INK, color: '#fff', fontSize: '32px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || '2 AKTIEN'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 64) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '20px 0 24px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', G);
+    const TH = p.tileH || 580;
+    const grid = C.h('div', { style: { display: 'grid', gridTemplateColumns: '1fr 1fr', gap: '24px' } }, card); grid.dataset.own = 1;
+    const RED = 'M14 34 L62 52 L104 42 L150 96 L196 84 L246 146 L292 132 L346 196';
+    const tiles = (p.items || [{}, {}]).map((it, i) => {
+      const w = C.h('div', { style: { position: 'relative', height: TH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'linear-gradient(160deg,#23262d,#0b0c0f)', boxShadow: '0 12px 28px rgba(0,0,0,.3)' } }, grid);
+      const sheen = C.h('div', { style: { position: 'absolute', top: '-20%', bottom: '-20%', width: '40%', background: 'linear-gradient(90deg,transparent,rgba(255,255,255,.13),transparent)', transform: 'skewX(-18deg)' } }, w);
+      const q = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: '22px', textAlign: 'center', fontSize: '150px', fontWeight: 900, color: '#fff', lineHeight: 1, textShadow: '0 0 30px rgba(255,255,255,.35)' } }, w, '?');
+      C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: '178px', textAlign: 'center', fontSize: '26px', fontWeight: 900, color: '#9aa0a8', letterSpacing: '3px' } }, w, it.hint || `AKTIE ${i + 1}`);
+      const ch = C.h('div', { style: { position: 'absolute', left: '20px', right: '20px', top: '236px', height: '230px' } }, w);
+      ch.innerHTML = `<svg viewBox="0 0 380 230" width="100%" height="230" preserveAspectRatio="none"><path class="r" d="${RED}" fill="none" stroke="${RD}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><path class="g" d="M346 196 C 360 150, 330 80, 356 22" fill="none" stroke="#2fd17f" stroke-width="9" stroke-linecap="round" stroke-dasharray="14 10"/><path class="h" d="M338 40 L356 14 L372 42" fill="none" stroke="#2fd17f" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+      const red = ch.querySelector('.r'), grn = ch.querySelector('.g'), hd = ch.querySelector('.h');
+      const RL = red.getTotalLength(), GL = grn.getTotalLength();
+      red.setAttribute('stroke-dasharray', `${RL} ${RL}`);
+      const drop = C.h('div', { style: { position: 'absolute', left: '22px', bottom: '22px', padding: '8px 18px', borderRadius: '14px', background: RD, color: '#fff', fontSize: '46px', fontWeight: 900, whiteSpace: 'nowrap', opacity: 0 } }, w, it.drop || '−40 %');
+      const upB = C.h('div', { style: { position: 'absolute', right: '62px', top: '236px', padding: '6px 16px', borderRadius: '14px', background: '#2fd17f', color: '#06331d', fontSize: '42px', fontWeight: 900, whiteSpace: 'nowrap', opacity: 0, boxShadow: '0 0 24px rgba(47,209,127,.6)' } }, w, it.up || '+50 %?');
+      const upL = p.upLabel ? C.h('div', { style: { position: 'absolute', right: '20px', bottom: '30px', fontSize: '20px', fontWeight: 800, color: '#9fe3c0', textAlign: 'right', opacity: 0, maxWidth: '170px', lineHeight: 1.2 } }, w, p.upLabel) : null;
+      const d = i * 0.25;
+      return { w, sheen, q, red, grn, hd, RL, GL, drop, upB, upL, popAt: 0.1 + d, redAt: 0.6 + d, upAt: 2.2 + d * 1.4 };
+    });
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 42) + 'px', fontWeight: 900, color: INK, marginTop: '24px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, G); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 120) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, RD, 0, 0, p.stampSize || 60) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const last = tiles[tiles.length - 1], subAt = p.subAt ?? last.upAt + 1.0, stampAt = p.stampAt ?? subAt + 0.7;
+    ctx.cue('whoosh', 0, 0.8); ctx.cue('alert', 0.25, 0.4);
+    tiles.forEach((o) => { ctx.cue('whoosh-down', o.redAt, 0.45); ctx.cue('downer', o.redAt + 0.9, 0.45); ctx.cue('riser', o.upAt - 0.1, 0.4); ctx.cue('ding', o.upAt + 0.6, 0.5); });
+    if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      tiles.forEach((o, i) => {
+        o.w.style.transform = `scale(${Math.max(0.001, C.k(t, o.popAt, 0.4, 'back'))}) rotate(${Math.sin(t * 5 + i * 2) * 1.2}deg)`;
+        o.sheen.style.left = `${-50 + ((t * 0.45 + i * 0.3) % 1) * 200}%`;
+        o.q.style.transform = `scale(${1 + 0.05 * Math.sin(t * 4 + i)})`;
+        const kr = C.k(t, o.redAt, 0.9, 'inOut');
+        o.red.setAttribute('stroke-dashoffset', o.RL * (1 - kr));
+        o.drop.style.opacity = C.k(t, o.redAt + 0.8, 0.12); o.drop.style.transform = `scale(${Math.max(0, C.k(t, o.redAt + 0.8, 0.35, 'back'))}) rotate(-4deg)`;
+        const kg = C.k(t, o.upAt, 0.6, 'out');
+        o.grn.style.opacity = t > o.upAt ? 1 : 0;
+        o.grn.setAttribute('stroke-dashoffset', 0);
+        o.grn.style.clipPath = `inset(${(1 - kg) * 100}% 0 0 0)`;
+        o.hd.style.opacity = C.k(t, o.upAt + 0.5, 0.1);
+        o.upB.style.opacity = C.k(t, o.upAt + 0.55, 0.12); o.upB.style.transform = `scale(${Math.max(0, C.k(t, o.upAt + 0.55, 0.35, 'back')) * (1 + 0.04 * Math.sin(t * 6))})`;
+        if (o.upL) o.upL.style.opacity = C.k(t, o.upAt + 0.8, 0.3);
+        o.w.style.boxShadow = t > o.upAt + 0.55 ? `0 12px 28px rgba(0,0,0,.3), 0 0 0 4px rgba(47,209,127,${0.4 + 0.3 * Math.sin(t * 5)})` : '0 12px 28px rgba(0,0,0,.3)';
+      });
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      const shake = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
+  // -------------------------------------------------------------- trFlip ---
+  // Trend-reversal hook: a big red arrow points down ("Normal −2,0 %"),
+  // trembles, then flips 180° to green with a spark burst ("Jetzt +1,6 %"),
+  // streak dots light up ("3× in Folge"), sub + stamp. All in-stage.
+  S.trFlip = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: G, color: '#fff', fontSize: '32px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'SIGNAL'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 66) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '20px 0 24px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', G);
+    const SH = p.stageH || 580, W = 904;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'radial-gradient(circle at 50% 55%,#1b2333 0%,#0a0c11 75%)' } }, card);
+    stage.dataset.own = 1;
+    const tintR = C.h('div', { style: { position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 55%,rgba(229,57,47,.45),rgba(229,57,47,0) 60%)' } }, stage);
+    const tintG = C.h('div', { style: { position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 55%,rgba(47,209,127,.5),rgba(47,209,127,0) 60%)', opacity: 0 } }, stage);
+    const panel = (x, label, val, col) => {
+      const b = C.h('div', { style: { position: 'absolute', left: x + 'px', top: '26px', width: '270px', padding: '14px 20px', boxSizing: 'border-box', borderRadius: '20px', background: '#fff', textAlign: 'center', zIndex: 3, opacity: 0 } }, stage);
+      C.h('div', { style: { fontSize: '26px', fontWeight: 800, color: GR } }, b, label);
+      C.h('div', { style: { fontSize: '68px', fontWeight: 900, color: col, letterSpacing: '-2px', lineHeight: 1.05 } }, b, val);
+      return b;
+    };
+    const pOld = panel(26, p.oldLabel || 'Normal', p.old || '−2,0 %', RD), pNew = panel(W - 296, p.newLabel || 'Jetzt', p.new || '+1,6 %', G);
+    const chipW = C.h('div', { style: { position: 'absolute', left: W / 2 - 36 + 'px', top: '40px', zIndex: 3 } }, stage); C.chip(p.brand || 'SPX', 72, chipW);
+    const arrow = C.h('div', { style: { position: 'absolute', left: W / 2 - 120 + 'px', top: '150px', width: '240px', height: '290px', zIndex: 2 } }, stage);
+    arrow.innerHTML = `<svg viewBox="0 0 240 290" width="240" height="290"><path d="M120 8 L232 132 L162 132 L162 282 L78 282 L78 132 L8 132 Z" stroke-linejoin="round" stroke-width="10"/></svg>`;
+    const ap = arrow.querySelector('path');
+    const sparks = [...Array(18)].map((_, i) => ({ e: C.h('div', { style: { position: 'absolute', left: W / 2 + 'px', top: '295px', fontSize: 22 + C.rand(i + 2) * 26 + 'px', color: i % 3 ? '#ffd84d' : '#2fd17f', opacity: 0, zIndex: 4 } }, stage, i % 2 ? '✦' : '✧'), a: (i / 18) * Math.PI * 2, d: 150 + C.rand(i * 3) * 170 }));
+    const N = p.streak || 3;
+    const row = C.h('div', { class: 'ctr', style: { position: 'absolute', left: 0, right: 0, bottom: '26px', gap: '18px', zIndex: 3 } }, stage);
+    const dots = [...Array(N)].map(() => C.h('div', { class: 'ctr', style: { width: '58px', height: '58px', borderRadius: '50%', background: '#2b303a', color: '#fff', fontSize: '34px', fontWeight: 900 } }, row, '✓'));
+    const sl = C.h('div', { style: { fontSize: '34px', fontWeight: 900, color: '#fff', marginLeft: '8px', opacity: 0 } }, row, p.streakLabel || `${N}× in Folge`);
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 42) + 'px', fontWeight: 900, color: INK, marginTop: '24px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, G); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 120) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, G, 0, 0, p.stampSize || 60) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const oldAt = 0.35, flipAt = p.flipAt ?? 1.7, newAt = flipAt + 0.35, dotAt = flipAt + 0.7, step = 0.3, subAt = p.subAt ?? dotAt + N * step + 0.6, stampAt = p.stampAt ?? subAt + 0.7;
+    ctx.cue('whoosh', 0, 0.8); ctx.cue('downer', oldAt, 0.5); ctx.cue('pop', oldAt, 0.4);
+    ctx.cue('riser', flipAt - 0.6, 0.45); ctx.cue('whoosh', flipAt, 0.7); ctx.cue('impact', flipAt + 0.3, 0.7); ctx.cue('shine', flipAt + 0.3, 0.6); ctx.cue('success', newAt, 0.5);
+    for (let i = 0; i < N; i++) ctx.cue('ping', dotAt + i * step, 0.5);
+    if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.6) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      const kf = C.k(t, flipAt, 0.6, 'back');
+      const flipped = t > flipAt + 0.25;
+      const tremble = t < flipAt ? Math.sin(t * 50) * 4 * C.k(t, flipAt - 0.7, 0.6) : 0;
+      arrow.style.transform = `scale(${Math.max(0.001, C.k(t, 0.1, 0.45, 'back')) * (1 + (flipped ? 0.04 * Math.sin(t * 5) : 0))}) rotate(${180 + 180 * kf + tremble}deg)`;
+      const col = flipped ? '#2fd17f' : RD;
+      ap.setAttribute('fill', col); ap.setAttribute('stroke', flipped ? '#bff5da' : '#ffb3ad');
+      arrow.style.filter = `drop-shadow(0 0 ${24 + 10 * Math.sin(t * 6)}px ${flipped ? 'rgba(47,209,127,.8)' : 'rgba(229,57,47,.7)'})`;
+      tintR.style.opacity = flipped ? 0 : 0.6 + 0.3 * Math.sin(t * 6);
+      tintG.style.opacity = flipped ? 0.7 + 0.3 * Math.sin(t * 4) : 0;
+      pOld.style.opacity = C.k(t, oldAt, 0.15) * (flipped ? 0.55 : 1); pOld.style.transform = `scale(${Math.max(0, C.k(t, oldAt, 0.35, 'back'))})`;
+      pNew.style.opacity = C.k(t, newAt, 0.15); pNew.style.transform = `scale(${Math.max(0, C.k(t, newAt, 0.35, 'back'))})`;
+      sparks.forEach((s) => { const u = C.k(t, flipAt + 0.3, 0.9, 'out'); s.e.style.opacity = t < flipAt + 0.3 ? 0 : 1 - C.k(t, flipAt + 0.9, 0.5); s.e.style.transform = `translate(-50%,-50%) translate(${Math.cos(s.a) * s.d * u}px, ${Math.sin(s.a) * s.d * 0.6 * u}px) rotate(${t * 120}deg)`; });
+      dots.forEach((d, i) => { const on = t > dotAt + i * step; d.style.background = on ? G : '#2b303a'; d.style.transform = `scale(${on ? Math.max(0, C.k(t, dotAt + i * step, 0.3, 'back')) : 1})`; d.style.boxShadow = on ? '0 0 18px rgba(47,209,127,.7)' : 'none'; });
+      sl.style.opacity = C.k(t, dotAt + (N - 1) * step + 0.2, 0.2);
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      let shake = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
+      if (t > flipAt + 0.3 && t < flipAt + 0.6) shake += Math.sin(t * 90) * 8 * (flipAt + 0.6 - t) / 0.3;
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.

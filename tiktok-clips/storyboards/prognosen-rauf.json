@@ -208,7 +208,7 @@
    "id": "09",
    "type": "trList",
    "duration": 5.2,
-   "script": "0:49 · Heißt: Ein großer Teil des Plus kommt aus wenigen Bereichen. Viele andere Sektoren bekamen trotzdem schlechtere Prognosen.",
+   "script": "0:49 · Heißt: Ein großer Teil des Plus kommt aus wenigen Bereichen. Die anderen sieben Sektoren bekamen kein Plus.",
    "params": {
     "context": "Der Haken",
     "title": "Das Plus ist *schmal*",
@@ -221,8 +221,8 @@
       "at": 0.8
      },
      {
-      "text": "*7 von 11* Sektoren schwächer",
-      "sub": "Schätzungen gesenkt",
+      "text": "*7 von 11* ohne Plus",
+      "sub": "Schätzung gleich oder gesenkt",
       "ok": false,
       "at": 2.8
      }
