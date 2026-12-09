@@ -169,6 +169,8 @@
     PANW: { name: 'PALO ALTO', color: '#fa582d', glyph: 'PA' },
     WIZ: { name: 'WIZ', color: '#3c5bff', glyph: 'W' },
     SPACEX: { name: 'SPACEX', color: '#111317', glyph: 'X' },
+    NFLX: { name: 'NETFLIX', color: '#e50914', glyph: 'N' },
+    NOW: { name: 'SERVICENOW', color: '#1f8a5b', glyph: 'now' },
     STARLINK: { name: 'STARLINK', color: '#111317', glyph: '✦' },
     VZ: { name: 'VERIZON', color: '#cd040b', glyph: '✓' },
     ATT: { name: 'AT&T', color: '#009fdb', glyph: 'AT&T' },

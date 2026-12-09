@@ -1,0 +1,296 @@
+{
+ "name": "prognosen-rauf",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trFlip",
+   "duration": 7.2,
+   "script": "0:00 · Normalerweise senken Analysten ihre Gewinnprognosen jedes Quartal. Diesmal passiert genau das Gegenteil – schon zum dritten Mal in Folge. Ein seltenes Signal für US-Aktien.",
+   "params": {
+    "tag": "SELTENES SIGNAL",
+    "right": "S&P 500",
+    "title": "Prognosen *rauf* statt runter",
+    "brand": "SPX",
+    "oldLabel": "Normal",
+    "old": "−2,0 %",
+    "newLabel": "Jetzt",
+    "new": "+1,6 %",
+    "streak": 3,
+    "streakLabel": "3× in Folge",
+    "sub": "Was bedeutet das für *dich*?",
+    "stamp": "UNGEWÖHNLICH",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.8,
+   "script": "0:07 · Das zeigen neue Daten von FactSet: Analysten haben ihre Gewinnschätzungen für das vierte Quartal im Oktober und November angehoben.",
+   "params": {
+    "brand": {
+     "name": "FactSet",
+     "glyph": "F",
+     "color": "#0a4a8a"
+    },
+    "context": "Die Daten",
+    "text": "Schätzungen *angehoben*",
+    "accent": "#0d7d4d",
+    "size": 84,
+    "pills": [
+     "Datenanbieter FactSet",
+     "Q4 · Okt. + Nov."
+    ],
+    "pillsAt": 2.4
+   }
+  },
+  {
+   "id": "03",
+   "type": "trBars",
+   "duration": 9.7,
+   "script": "0:13 · Normalerweise werden die Schätzungen in den ersten zwei Monaten eines Quartals um rund 2 Prozent gesenkt. Diesmal stiegen sie um 1,6 Prozent. Erst große Versprechen, dann Enttäuschung – das war bisher die Regel.",
+   "params": {
+    "title": "Normal vs. *jetzt*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Ø 10 Jahre",
+      "brand": {
+       "name": "FactSet",
+       "glyph": "F",
+       "color": "#0a4a8a"
+      },
+      "value": 2.0,
+      "label": "−2,0 %",
+      "at": 0.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Q4 2026",
+      "brand": "SPX",
+      "value": 1.6,
+      "label": "+1,6 %",
+      "at": 2.6,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 2.4,
+    "note": "Veränderung der Gewinnschätzung in den ersten 2 Quartalsmonaten · FactSet"
+   }
+  },
+  {
+   "id": "04",
+   "type": "trMetric",
+   "duration": 4.3,
+   "script": "0:22 · Die Gewinnschätzung je Aktie für den S&P 500 liegt jetzt bei gut 95 Dollar.",
+   "params": {
+    "brand": "SPX",
+    "title": "Gewinn je Aktie *Q4*",
+    "accent": "#0d7d4d",
+    "tone": "green",
+    "label": "Schätzung S&P 500 (vorher 93,52 $)",
+    "value": "95,05 $",
+    "size": 140,
+    "at": 0.8,
+    "countDur": 1.0
+   }
+  },
+  {
+   "id": "05",
+   "type": "trList",
+   "duration": 8.0,
+   "script": "0:27 · Warum das wichtig ist: Gewinne sind der Treibstoff für Aktienkurse. Steigende Prognosen heißen: Die Firmen verdienen mehr als gedacht. Und an der Börse zählen vor allem Erwartungen.",
+   "params": {
+    "context": "Warum wichtig?",
+    "title": "Gewinne = *Treibstoff*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Kurse folgen *Gewinnen*",
+      "sub": "langfristig",
+      "mark": "1",
+      "markColor": "#0d7d4d",
+      "at": 0.8
+     },
+     {
+      "text": "Firmen verdienen *mehr*",
+      "sub": "als Analysten dachten",
+      "mark": "2",
+      "markColor": "#0d7d4d",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trList",
+   "duration": 5.2,
+   "script": "0:35 · Und nicht nur fürs Schlussquartal: Auch fürs ganze Jahr 2026 stiegen die Schätzungen – um 1,5 Prozent.",
+   "params": {
+    "context": "Gesamtjahr",
+    "title": "Auch *2026* nach oben",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Q4: *+1,6 %*",
+      "sub": "Gewinnschätzung S&P 500",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Gesamtjahr 2026: *+1,5 %*",
+      "sub": "gleicher Zeitraum",
+      "ok": true,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:40 · Aber: Schau genauer hin.",
+   "params": {
+    "brand": "SPX",
+    "context": "Aber …",
+    "text": "Schau *genauer* hin",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 6.3,
+   "script": "0:43 · Der Anstieg ist nicht breit: Nur 4 von 11 Sektoren legten zu. Am stärksten der Energiesektor – mit plus 24 Prozent.",
+   "params": {
+    "title": "Nur *4 von 11* Sektoren",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Energie",
+      "brand": {
+       "name": "Energie",
+       "glyph": "⚡",
+       "color": "#f59e0b"
+      },
+      "value": 24.1,
+      "label": "+24,1 %",
+      "at": 0.8,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     },
+     {
+      "name": "Sektoren mit Plus",
+      "brand": "SPX",
+      "value": 4,
+      "label": "4 von 11",
+      "at": 2.6,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 28,
+    "note": "Q4-Schätzungen 30.9.–30.11.2026 · FactSet"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 5.2,
+   "script": "0:49 · Heißt: Ein großer Teil des Plus kommt aus wenigen Bereichen. Viele andere Sektoren bekamen trotzdem schlechtere Prognosen.",
+   "params": {
+    "context": "Der Haken",
+    "title": "Das Plus ist *schmal*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Plus aus *wenigen* Sektoren",
+      "sub": "vor allem Energie",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "*7 von 11* Sektoren schwächer",
+      "sub": "Schätzungen gesenkt",
+      "ok": false,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 4.9,
+   "script": "0:54 · Und Prognosen sind keine Garantie. Sie können schnell kippen – und einzelne Aktien können trotzdem crashen.",
+   "params": {
+    "context": "Wichtig",
+    "title": "Keine *Garantie*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Prognosen können *kippen*",
+      "sub": "Konjunktur, Zinsen, Öl",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Einzelaktien *trotzdem* riskant",
+      "sub": "Index ≠ jede Aktie",
+      "ok": false,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.3,
+   "script": "0:59 · Mein Fazit: Ein starkes Signal für den Markt – aber kein Freifahrtschein. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Plus",
+     "title": "Gewinne steigen",
+     "result": "3× in Folge",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Minus",
+     "title": "schmal",
+     "result": "nur 4 von 11 Sektoren",
+     "good": false,
+     "at": 2.2
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:03 · Glaubst du an eine Rallye 2027? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Rallye *2027*?",
+    "options": [
+     "Ja, Gewinne steigen!",
+     "Nur bei Energie",
+     "Nein, Crash kommt"
+    ],
+    "note": "Keine Anlageberatung · Daten: FactSet · Stand: 9.12.2026"
+   }
+  }
+ ]
+}

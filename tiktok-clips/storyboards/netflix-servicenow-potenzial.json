@@ -1,0 +1,332 @@
+{
+ "name": "netflix-servicenow-potenzial",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trTwin",
+   "duration": 7.4,
+   "script": "0:00 · Zwei Aktien – beide dieses Jahr um rund 40 Prozent abgestürzt. Doch Analysten sehen jetzt bis zu 77 Prozent Potenzial. Welche das sind? Zeig ich dir jetzt.",
+   "params": {
+    "tag": "2 AKTIEN",
+    "right": "Potenzial bis 2030?",
+    "title": "Abgestürzt – aber *unterschätzt*?",
+    "items": [
+     {
+      "hint": "AKTIE 1",
+      "drop": "−37 %",
+      "up": "+43 %?"
+     },
+     {
+      "hint": "AKTIE 2",
+      "drop": "−44 %",
+      "up": "+77 %?"
+     }
+    ],
+    "upLabel": "Ø-Kursziel Analysten",
+    "sub": "Welche sind es? *Gleich* …",
+    "stamp": "UNTERSCHÄTZT?",
+    "stampSize": 58
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMystery",
+   "duration": 4.9,
+   "script": "0:07 · Aktie Nummer eins: Netflix. Seit Jahresbeginn minus 37 Prozent – von rund 94 auf 59 Dollar.",
+   "params": {
+    "tag": "AKTIE 1",
+    "right": "Streaming",
+    "title": "Nummer 1: *Netflix*",
+    "accent": "#e50914",
+    "popAt": 0.2,
+    "items": [
+     {
+      "brand": "NFLX",
+      "name": "Netflix",
+      "label": "−37 % seit Januar",
+      "labelColor": "#e5392f",
+      "color": "#e50914",
+      "nameSize": 36,
+      "hint": "AKTIE 1",
+      "revealAt": 0.8
+     },
+     {
+      "brand": "NOW",
+      "name": "ServiceNow",
+      "label": "−44 % seit Januar",
+      "labelColor": "#e5392f",
+      "color": "#1f8a5b",
+      "nameSize": 34,
+      "hint": "AKTIE 2"
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 5.8,
+   "script": "0:12 · Dabei läuft das Geschäft: Im dritten Quartal plus 12 Prozent Umsatz – der operative Gewinn sogar plus 37 Prozent.",
+   "params": {
+    "context": "Das Geschäft",
+    "title": "Netflix *liefert*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Umsatz *+12 %*",
+      "sub": "3. Quartal 2026",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Operativer Gewinn *+37 %*",
+      "sub": "4,46 Mrd. $ im Quartal",
+      "ok": true,
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 8.0,
+   "script": "0:18 · Und es gibt neue Wachstumsmotoren: Werbung wächst dieses Jahr um rund 80 Prozent, dazu Live-Sport wie NFL und Boxen – und 2027 Werbung in 15 neuen Ländern.",
+   "params": {
+    "context": "Die Motoren",
+    "title": "Wachstum *2027+*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*Werbung* ≈ +80 %",
+      "sub": "Werbe-Abo 2027 in 15 neuen Ländern",
+      "mark": "1",
+      "markColor": "#0d7d4d",
+      "at": 0.8
+     },
+     {
+      "text": "*Live-Sport*",
+      "sub": "NFL an Weihnachten, Boxen",
+      "mark": "2",
+      "markColor": "#0d7d4d",
+      "at": 2.8
+     },
+     {
+      "text": "*Preiserhöhungen*",
+      "sub": "Preissetzungsmacht",
+      "mark": "3",
+      "markColor": "#0d7d4d",
+      "at": 4.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trBars",
+   "duration": 8.0,
+   "script": "0:26 · Warum dann der Absturz? Netflix hat die Werbeprognose gesenkt. Analysten sehen das Kursziel trotzdem im Schnitt bei rund 85 Dollar – über 40 Prozent über dem Kurs.",
+   "params": {
+    "title": "Netflix: Kurs vs. *Kursziel*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Kurs aktuell",
+      "brand": "NFLX",
+      "value": 59.5,
+      "label": "≈ 59 $",
+      "at": 0.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Ø-Kursziel Analysten",
+      "brand": "NFLX",
+      "value": 84.6,
+      "label": "≈ 85 $",
+      "at": 2.6,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 95,
+    "note": "Kurs 8.12.2026 · Kursziel laut Berichten · keine Garantie"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:34 · Aber Aktie Nummer zwei ist noch extremer.",
+   "params": {
+    "brand": "NOW",
+    "context": "Aber …",
+    "text": "Nummer 2 ist noch *extremer*",
+    "accent": "#e5392f",
+    "size": 84
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMystery",
+   "duration": 4.6,
+   "script": "0:37 · ServiceNow – die Software, mit der Konzerne ihre Abläufe automatisieren. Minus 44 Prozent seit Jahresbeginn.",
+   "params": {
+    "tag": "AKTIE 2",
+    "right": "Software & KI",
+    "title": "Nummer 2: *ServiceNow*",
+    "accent": "#1f8a5b",
+    "popAt": 0.2,
+    "items": [
+     {
+      "brand": "NFLX",
+      "name": "Netflix",
+      "label": "−37 % seit Januar",
+      "labelColor": "#e5392f",
+      "color": "#e50914",
+      "nameSize": 36,
+      "hint": "AKTIE 1",
+      "revealed": true
+     },
+     {
+      "brand": "NOW",
+      "name": "ServiceNow",
+      "label": "−44 % seit Januar",
+      "labelColor": "#e5392f",
+      "color": "#1f8a5b",
+      "nameSize": 34,
+      "hint": "AKTIE 2",
+      "revealAt": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 5.8,
+   "script": "0:41 · Auch hier läuft das Geschäft: Abo-Umsatz plus 21 Prozent. Das KI-Umsatzziel wurde von 1 auf 1,7 Milliarden Dollar angehoben.",
+   "params": {
+    "context": "Das Geschäft",
+    "title": "ServiceNow *wächst*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Abo-Umsatz *+21 %*",
+      "sub": "3. Quartal 2026",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "KI-Ziel *1,7 Mrd. $*",
+      "sub": "vorher 1 Mrd. $",
+      "ok": true,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:47 · Die Angst: KI-Agenten könnten Software-Lizenzen pro Mitarbeiter überflüssig machen. Dadurch ist die Aktie so günstig wie seit 13 Jahren nicht mehr.",
+   "params": {
+    "context": "Warum der Absturz?",
+    "title": "Die *KI-Angst*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "KI-Agenten ersetzen *Nutzer*?",
+      "sub": "weniger Lizenzen pro Kopf",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Bewertung: *13-Jahres-Tief*",
+      "sub": "ca. 6-facher Umsatz",
+      "value": "!",
+      "ok": true,
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trBars",
+   "duration": 4.9,
+   "script": "0:53 · Das Ø-Kursziel der Analysten liegt bei rund 153 Dollar – das wären über 75 Prozent mehr.",
+   "params": {
+    "title": "ServiceNow: Kurs vs. *Kursziel*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Kurs aktuell",
+      "brand": "NOW",
+      "value": 86.2,
+      "label": "≈ 86 $",
+      "at": 0.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Ø-Kursziel Analysten",
+      "brand": "NOW",
+      "value": 152.8,
+      "label": "≈ 153 $",
+      "at": 2.4,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 170,
+    "note": "Kurs 8.12.2026 · Kursziel laut Berichten · UBS z. B. nur 100 $"
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 5.5,
+   "script": "0:58 · Mein Fazit: Beide wachsen, beide sind abgestraft. Chance oder Falle entscheidet sich an Werbung und KI. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Netflix",
+     "title": "Werbung & Sport",
+     "result": "muss Werbung liefern",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "ServiceNow",
+     "title": "KI-Gewinner?",
+     "result": "oder KI-Opfer",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:04 · Welche würdest du eher kaufen – Netflix oder ServiceNow? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Netflix *oder* ServiceNow?",
+    "options": [
+     "Netflix 🎬",
+     "ServiceNow 🤖",
+     "Keine von beiden"
+    ],
+    "note": "Keine Anlageberatung · Kursziele sind keine Garantie · Stand: 9.12.2026"
+   }
+  }
+ ]
+}
