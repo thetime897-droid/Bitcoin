@@ -3212,6 +3212,137 @@
     };
   };
 
+  // ------------------------------------------------------------ trStairs ---
+  // Rate staircase: solid steps (past / now) and dashed ghost steps (future,
+  // pulsing "?"). A brand chip hops up step by step; a red pill and a stamp
+  // close it. Everything stays inside the dark stage.
+  S.trStairs = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: RD, color: '#fff', fontSize: '30px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'ZINS-ALARM'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 62) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '18px 0 18px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', RD);
+    const SH = p.stageH || 540, W = 904;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'radial-gradient(circle at 80% 20%, #3a1714, #16181d 60%)' } }, card); stage.dataset.own = 1;
+    for (let i = 1; i < 6; i++) C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: i * SH / 6 + 'px', height: '2px', background: 'rgba(255,255,255,.05)' } }, stage);
+    const steps = p.steps || [{ rate: '3,75–4 %', cap: 'vorher' }, { rate: '4–4,25 %', cap: 'JETZT', hot: true }, { rate: '+0,25 ?', cap: '2027', ghost: true }, { rate: '+0,25 ?', cap: '2027', ghost: true }];
+    const N = steps.length, gap = 16, SW = (W - 40 - gap * (N - 1)) / N, H0 = p.h0 || 110, DH = p.dh || 82;
+    const st2 = steps.map((s, i) => {
+      const h = H0 + i * DH, x = 20 + i * (SW + gap), at = s.at ?? (s.ghost ? 1.7 + (i - 2) * 0.35 : 0.3 + i * 0.3);
+      const el = C.h('div', { style: { position: 'absolute', left: x + 'px', bottom: 0, width: SW + 'px', height: h + 'px', borderRadius: '18px 18px 0 0', boxSizing: 'border-box', background: s.ghost ? 'rgba(229,57,47,.08)' : s.hot ? 'linear-gradient(180deg,#ff5a4f,#b3261e)' : 'linear-gradient(180deg,#5b616b,#373b42)', border: s.ghost ? '4px dashed rgba(255,110,100,.75)' : 'none', borderBottom: 'none', transformOrigin: '50% 100%', textAlign: 'center', paddingTop: '16px' } }, stage);
+      const rt = C.h('div', { style: { fontSize: (p.rateSize || 32) + 'px', fontWeight: 900, color: s.ghost ? '#ff8a80' : '#fff', whiteSpace: 'nowrap', letterSpacing: '-0.5px' } }, el, s.rate);
+      C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: s.ghost ? 'rgba(255,138,128,.8)' : s.hot ? '#ffe1de' : '#c9ccd2', marginTop: '4px', letterSpacing: '1px' } }, el, s.cap);
+      ctx.cue(s.ghost ? 'blip' : 'pop', at, s.ghost ? 0.45 : 0.5);
+      return { el, rt, h, x, at, s };
+    });
+    const CH = p.chipSize || 84;
+    const chip = C.chip(p.brand || 'FED', CH, stage);
+    chip.style.position = 'absolute'; chip.style.zIndex = 4; chip.style.left = 0; chip.style.top = 0;
+    const hops = p.hops || [st2[0].at + 0.35, 1.2, 2.6, 3.1].slice(0, N);
+    hops.forEach((h, i) => { if (i) { ctx.cue('whoosh', h - 0.05, 0.4); ctx.cue(st2[i].s.ghost ? 'alert' : 'impact', h + 0.35, st2[i].s.ghost ? 0.35 : 0.55); } });
+    const pos = (i) => [st2[i].x + SW / 2 - CH / 2, SH - st2[i].h - CH - 4];
+    const pill = p.pill ? C.h('div', { style: { position: 'absolute', left: '26px', top: '26px', padding: '10px 22px', borderRadius: '16px', background: RD, color: '#fff', fontSize: '34px', fontWeight: 900, whiteSpace: 'nowrap', opacity: 0, zIndex: 3, boxShadow: '0 10px 30px rgba(229,57,47,.5)' } }, stage, p.pill) : null;
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 40) + 'px', fontWeight: 900, color: INK, marginTop: '20px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, RD); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 110) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, RD, 0, 0, p.stampSize || 64) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const pillAt = p.pillAt ?? hops[hops.length - 1] + 0.6, subAt = p.subAt ?? pillAt + 0.5, stampAt = p.stampAt ?? subAt + 0.55;
+    if (pill) ctx.cue('downer', pillAt, 0.5); if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.8) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
+      st2.forEach((o) => {
+        const k = C.k(t, o.at, 0.4, 'back');
+        o.el.style.opacity = C.k(t, o.at, 0.1);
+        o.el.style.transform = `scaleY(${Math.max(0.001, k)})`;
+        if (o.s.ghost) o.rt.style.transform = `scale(${1 + 0.08 * Math.sin(t * 6 + o.x)})`;
+        if (o.s.hot) o.el.style.boxShadow = `0 0 ${20 + 14 * Math.sin(t * 5)}px rgba(255,90,79,.6)`;
+      });
+      // chip: find current segment
+      let i = 0; while (i < hops.length - 1 && t >= hops[i + 1]) i++;
+      const [x0, y0] = pos(i);
+      let x = x0, y = y0;
+      if (i < hops.length - 1) {
+        const k = C.k(t, hops[i + 1], 0.4, 'inOut');
+        if (k > 0) { const [x1, y1] = pos(i + 1); x = x0 + (x1 - x0) * k; y = y0 + (y1 - y0) * k - Math.sin(Math.PI * k) * 70; }
+      }
+      const kA = C.k(t, hops[0], 0.35, 'back');
+      chip.style.opacity = C.k(t, hops[0], 0.1);
+      chip.style.transform = `translate(${x}px, ${y + Math.sin(t * 3) * 3}px) scale(${Math.max(0, kA)})`;
+      if (pill) { const kP = C.k(t, pillAt, 0.3, 'back'); pill.style.opacity = C.k(t, pillAt, 0.1); pill.style.transform = `scale(${Math.max(0, kP) * (1 + 0.03 * Math.sin(t * 6))}) rotate(-2deg)`; }
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      const shake = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
+  // -------------------------------------------------------------- trWeek ---
+  // Week-in-review hook: 2x2 dark tiles (day, brand chip, name, big value)
+  // flip in one after another and glow in their tone; a red news ticker
+  // scrolls along the bottom of the stage. Sub line + stamp.
+  S.trWeek = (st, p, ctx) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: INK, color: '#fff', fontSize: '30px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: RD } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'WOCHENRÜCKBLICK'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 64) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '18px 0 18px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', RD);
+    const TH = p.tileH || 196, TK = 64, W = 904, gap = 18, SH = 20 + TH * 2 + gap + 20 + TK;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: '#16181d', perspective: '900px' } }, card); stage.dataset.own = 1;
+    const TW = (W - 40 - gap) / 2;
+    const items = p.items || [];
+    const tiles = items.map((it, i) => {
+      const x = 20 + (i % 2) * (TW + gap), y = 20 + Math.floor(i / 2) * (TH + gap);
+      const col = it.tone === 'green' ? '#2fd17f' : it.tone === 'gold' ? '#f2c230' : '#ff5a4f';
+      const el = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: TW + 'px', height: TH + 'px', borderRadius: '22px', background: '#23262d', borderLeft: `8px solid ${col}`, boxSizing: 'border-box', padding: '16px 22px', opacity: 0, transformOrigin: '50% 0' } }, stage);
+      C.h('div', { style: { fontSize: '22px', fontWeight: 900, color: '#9aa0a8', letterSpacing: '2px' } }, el, it.day);
+      const row = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '12px', marginTop: '8px' } }, el);
+      C.chip(it.brand, 50, row);
+      C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap' } }, row, it.name);
+      const v = C.h('div', { style: { fontSize: (it.size || 58) + 'px', fontWeight: 900, color: col, letterSpacing: '-1.5px', whiteSpace: 'nowrap', marginTop: '6px' } }, el, it.value);
+      const at = it.at ?? 0.5 + i * 0.75;
+      ctx.cue('whoosh', at - 0.08, 0.4); ctx.cue(it.tone === 'green' ? 'ding' : 'impact', at + 0.25, 0.5);
+      return { el, v, at, col };
+    });
+    const tk = C.h('div', { style: { position: 'absolute', left: 0, right: 0, bottom: 0, height: TK + 'px', background: RD, overflow: 'hidden', opacity: 0 } }, stage);
+    const txt = (p.ticker || ['BREAKING']).map((s) => '+++ ' + s + ' ').join('') + '+++ ';
+    const run = C.h('div', { style: { position: 'absolute', left: 0, top: 0, height: TK + 'px', lineHeight: TK + 'px', whiteSpace: 'nowrap', fontSize: '30px', fontWeight: 900, color: '#fff', letterSpacing: '1px' } }, tk, txt + txt + txt);
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 40) + 'px', fontWeight: 900, color: INK, marginTop: '20px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, RD); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 110) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, RD, 0, 0, p.stampSize || 64) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const tkAt = p.tickerAt ?? 0.2, last = tiles.length ? tiles[tiles.length - 1].at : 1, subAt = p.subAt ?? last + 0.8, stampAt = p.stampAt ?? subAt + 0.55;
+    ctx.cue('alert', tkAt, 0.4); if (sub) ctx.cue('pop', subAt, 0.5); if (stamp) ctx.cue('stamp', stampAt, 0.95);
+    let runW = 0;
+    return (t) => {
+      T.enter(card, t);
+      const ph = (t * 1.8) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(229,57,47,${0.6 * (1 - ph)})`;
+      tiles.forEach((o) => {
+        const k = C.k(t, o.at, 0.45, 'back');
+        o.el.style.opacity = C.k(t, o.at, 0.1);
+        o.el.style.transform = `rotateX(${(1 - Math.min(1, Math.max(0, k))) * -90}deg) scale(${0.92 + 0.08 * Math.max(0, Math.min(1.1, k))})`;
+        o.el.style.boxShadow = t > o.at + 0.4 ? `0 0 ${16 + 10 * Math.sin(t * 4 + o.at * 3)}px ${o.col}55` : 'none';
+        o.v.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * C.k(t, o.at + 0.25, 0.3))})`;
+        o.v.style.transformOrigin = '0 50%';
+      });
+      tk.style.opacity = C.k(t, tkAt, 0.2);
+      if (!runW) runW = run.scrollWidth / 3 || 1;
+      run.style.transform = `translateX(${-((t * (p.tickerSpeed || 170)) % runW)}px)`;
+      if (sub) { sub.style.opacity = C.k(t, subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      const shake = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
+      card.style.translate = `${shake}px 0`;
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.

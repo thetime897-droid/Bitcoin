@@ -1,0 +1,279 @@
+{
+ "name": "zinserhoehung-2027",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trStairs",
+   "duration": 7.4,
+   "script": "0:00 · Die US-Notenbank hat gerade die Zinsen erhöht – und kündigt schon die nächsten Erhöhungen an. Für US-Aktien könnte 2027 ein richtig übles Jahr werden.",
+   "params": {
+    "tag": "ZINS-ALARM",
+    "right": "US-Notenbank Fed",
+    "title": "Zinsen *rauf* – und es geht weiter",
+    "brand": "FED",
+    "pill": "US-Aktien 2027?",
+    "sub": "Die *Treppe* ist noch nicht zu Ende",
+    "stamp": "ZINS-HAMMER",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 7.2,
+   "script": "0:07 · Am Mittwoch hat die Fed unter ihrem neuen Chef Kevin Warsh den Leitzins erneut angehoben – um 0,25 Punkte auf 4 bis 4,25 Prozent.",
+   "params": {
+    "brand": "FED",
+    "context": "Mittwoch",
+    "text": "Leitzins: *4–4,25 %*",
+    "accent": "#e5392f",
+    "size": 86,
+    "pills": [
+     "+0,25 Prozentpunkte",
+     "Fed-Chef Kevin Warsh"
+    ],
+    "pillsAt": 2.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 5.5,
+   "script": "0:14 · Das eigentliche Problem: Die Fed selbst rechnet für 2027 mit zwei weiteren Erhöhungen. Einige Notenbanker sogar mit drei.",
+   "params": {
+    "context": "Der Ausblick",
+    "title": "2027: *noch mehr*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Mittel: *2 weitere* Erhöhungen",
+      "sub": "Zinsprognose der Fed für 2027",
+      "mark": "2",
+      "markColor": "#e5392f",
+      "at": 0.8
+     },
+     {
+      "text": "Manche erwarten *3*",
+      "sub": "8 von 18 Notenbankern",
+      "mark": "3",
+      "markColor": "#e5392f",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 5.2,
+   "script": "0:20 · Und große Banken sehen das genauso: Morgan Stanley, Barclays und UBS erwarten 2027 mindestens zwei weitere Zinsschritte.",
+   "params": {
+    "context": "Die Banken",
+    "title": "Wall Street *erwartet mehr*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Morgan Stanley",
+      "sub": "≥ 2 Erhöhungen 2027",
+      "mark": "MS",
+      "markColor": "#0a2c5a",
+      "at": 0.8
+     },
+     {
+      "text": "Barclays",
+      "sub": "≥ 2 Erhöhungen 2027",
+      "mark": "B",
+      "markColor": "#00aeef",
+      "at": 1.8
+     },
+     {
+      "text": "UBS",
+      "sub": "≥ 2 Erhöhungen 2027",
+      "mark": "U",
+      "markColor": "#e60000",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 7.2,
+   "script": "0:25 · Der Grund: Die Inflation in den USA liegt immer noch bei 3,7 Prozent – fast doppelt so hoch wie das Ziel von 2 Prozent.",
+   "params": {
+    "brand": "FED",
+    "title": "US-Inflation *November*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "label": "Ziel der Fed: 2 %",
+    "value": "3,7 %",
+    "size": 150,
+    "at": 1.0,
+    "countDur": 1.0
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:32 · Und was heißt das jetzt für Aktien?",
+   "params": {
+    "brand": "SPX",
+    "context": "Die Frage",
+    "text": "Was heißt das für *Aktien*?",
+    "accent": "#e5392f",
+    "size": 84
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:35 · Ganz einfach: Höhere Zinsen machen Anleihen und Tagesgeld attraktiver. Und sie verteuern Kredite für Unternehmen. Beides drückt auf die Aktienkurse.",
+   "params": {
+    "context": "Der Mechanismus",
+    "title": "Warum Zinsen *wehtun*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Tagesgeld & Anleihen *attraktiver*",
+      "sub": "Geld fließt aus Aktien ab",
+      "mark": "1",
+      "markColor": "#111317",
+      "at": 0.8
+     },
+     {
+      "text": "Kredite *teurer*",
+      "sub": "weniger Gewinn für Firmen",
+      "mark": "2",
+      "markColor": "#111317",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 4.9,
+   "script": "0:41 · Besonders treffen kann es teure Tech-Aktien mit hoher Bewertung – und Firmen, die viele Schulden haben.",
+   "params": {
+    "context": "Wen es trifft",
+    "title": "Die *Verlierer*?",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Teure *Tech-Aktien*",
+      "sub": "hohe Bewertung = zinsempfindlich",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Firmen mit *vielen Schulden*",
+      "sub": "Zinslast steigt",
+      "ok": false,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trChart",
+   "duration": 5.8,
+   "script": "0:46 · Wie nervös der Markt ist, sieht man heute: Nach den Inflationsdaten fiel der Dow zeitweise um über 1.000 Punkte.",
+   "params": {
+    "ticker": "DJI",
+    "name": "Dow Jones · Donnerstag",
+    "price": "≈ 49.650",
+    "countPrice": false,
+    "change": "−1.000+ Pkt. zeitweise",
+    "range": "1T",
+    "data": [
+     50735,
+     50690,
+     50420,
+     50260,
+     49980,
+     49720,
+     49640,
+     49700,
+     49650,
+     49690
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 4.9,
+   "script": "0:52 · Aber: Sicher ist das alles nicht. Fällt die Inflation 2027 schneller, könnte die Fed auch stillhalten.",
+   "params": {
+    "context": "Aber …",
+    "title": "Noch *offen*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Prognosen sind *keine Garantie*",
+      "sub": "die Fed entscheidet Sitzung für Sitzung",
+      "mark": "?",
+      "markColor": "#e8830c",
+      "at": 0.8
+     },
+     {
+      "text": "Inflation sinkt? *Pause möglich*",
+      "sub": "Benzinpreise zuletzt −8,6 %",
+      "ok": true,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.6,
+   "script": "0:57 · Mein Fazit: Steigende Zinsen heißen nicht automatisch Crash – aber Gegenwind für 2027. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Kein Grund",
+     "title": "für Panik",
+     "result": "Wirtschaft läuft noch",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Aber",
+     "title": "Gegenwind 2027",
+     "result": "vor allem für Tech",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:01 · Glaubst du, die Fed erhöht 2027 wirklich weiter? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Erhöht die Fed *2027 weiter*?",
+    "options": [
+     "Ja, 2× oder mehr 📈",
+     "Nur einmal",
+     "Nein, sie senkt sogar"
+    ],
+    "note": "Keine Anlageberatung · Prognosen sind keine Garantie · Stand: 10.12.2026"
+   }
+  }
+ ]
+}

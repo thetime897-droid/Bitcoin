@@ -1,0 +1,299 @@
+{
+ "name": "boersenwoche-kw50",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trWeek",
+   "duration": 7.6,
+   "script": "0:00 · Bitcoin crasht, Musks Mega-Fusion platzt, die Fed erhöht die Zinsen – und heute rauscht der Dow um über 1.000 Punkte ab. Das war die Börsenwoche.",
+   "params": {
+    "tag": "KW 50",
+    "right": "Stand: Donnerstag",
+    "title": "Die *Chaos-Woche* an der Börse",
+    "items": [
+     {
+      "day": "WOCHENENDE",
+      "brand": "BTC",
+      "name": "Bitcoin",
+      "value": "40.900 $",
+      "at": 0.5
+     },
+     {
+      "day": "MONTAG",
+      "brand": "TSLA",
+      "name": "Tesla",
+      "value": "−10 %",
+      "at": 1.3
+     },
+     {
+      "day": "MITTWOCH",
+      "brand": "FED",
+      "name": "Fed",
+      "value": "Zinsen ↑",
+      "at": 2.1
+     },
+     {
+      "day": "DONNERSTAG",
+      "brand": "DJI",
+      "name": "Dow Jones",
+      "value": "−1.000 Pkt.",
+      "at": 3.0
+     }
+    ],
+    "ticker": [
+     "BITCOIN-CRASH",
+     "TESLA-SPACEX GEPLATZT",
+     "FED ERHÖHT ZINSEN",
+     "US-INFLATION 3,7 %",
+     "GAMESTOP VERKAUFT ALLE BITCOIN"
+    ],
+    "sub": "Alles der *Reihe nach* …",
+    "stamp": "CHAOS-WOCHE",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trPanic",
+   "duration": 7.4,
+   "script": "0:07 · Los ging's am Wochenende: Bitcoin fiel bis auf 40.900 Dollar – aus Angst, KI könnte die Verschlüsselung knacken. Minus 32 Prozent in nur fünf Tagen.",
+   "params": {
+    "tag": "WOCHENENDE",
+    "right": "seit 1. Dezember",
+    "title": "*Bitcoin* stürzt ab",
+    "size": 76,
+    "from": 60000,
+    "to": 40900,
+    "crashAt": 0.5,
+    "crashDur": 2.0,
+    "badge": "−32 %",
+    "badgeAt": 1.4,
+    "stageH": 520,
+    "coinSize": 250,
+    "sub": "Angst vor *KI-Hacks*",
+    "subAt": 3.6,
+    "stamp": "CRASH",
+    "stampAt": 4.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSplit",
+   "duration": 6.0,
+   "script": "0:15 · Montag: Die Fusion von Tesla und SpaceX ist geplatzt. Tesla verliert rund 10 Prozent – etwa 170 Milliarden Dollar Börsenwert.",
+   "params": {
+    "tag": "MONTAG",
+    "right": "Börsenwert an 1 Tag",
+    "title": "Musks *Mega-Fusion* ist tot",
+    "left": "TSLA",
+    "rightBrand": "SPACEX",
+    "badge": "−170 Mrd. $",
+    "winner": "GEWINNER?",
+    "sub": "Tesla-Aktie *≈ −10 %*",
+    "stamp": "GESCHEITERT",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "04",
+   "type": "trStat",
+   "duration": 6.3,
+   "script": "0:21 · Dazu ziehen Chipwerte rund um Nvidia die Märkte runter: Der Nasdaq verliert am Montag 2,4 Prozent, der S&P 500 knapp 1,5.",
+   "params": {
+    "brand": "NDX",
+    "context": "Montag",
+    "label": "Nasdaq Composite · Tagesverlust",
+    "icon": "▼",
+    "value": "−2,4 %",
+    "tone": "red",
+    "size": 160,
+    "at": 1.0,
+    "countDur": 0.8,
+    "sub": "Chipwerte unter *Druck*",
+    "subAccent": "#e5392f"
+   }
+  },
+  {
+   "id": "05",
+   "type": "trHeadline",
+   "duration": 4.9,
+   "script": "0:27 · Dienstag: GameStop meldet, dass es alle Bitcoin verkauft hat – mit rund 150 Millionen Dollar Verlust.",
+   "params": {
+    "brand": "GME",
+    "context": "Dienstag",
+    "text": "Alle Bitcoin *verkauft*",
+    "accent": "#e5392f",
+    "size": 84,
+    "pills": [
+     "≈ −150 Mio. $",
+     "vor dem Crash raus"
+    ],
+    "pillsAt": 2.6
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 4.1,
+   "script": "0:32 · Und dann kam der Mittwoch – der Tag, auf den alle gewartet haben.",
+   "params": {
+    "brand": "FED",
+    "context": "Und dann …",
+    "text": "… kam der *Mittwoch*",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "07",
+   "type": "trStrike",
+   "duration": 5.8,
+   "script": "0:36 · Die Fed erhöht den Leitzins auf 4 bis 4,25 Prozent – und kündigt für 2027 zwei weitere Erhöhungen an.",
+   "params": {
+    "brand": "FED",
+    "context": "Mittwoch · Zinsentscheid",
+    "title": "Zinsen *erhöht*",
+    "accent": "#e5392f",
+    "old": "Leitzins: 3,75–4 %",
+    "new": "Neu: *4–4,25 %*",
+    "newTone": "red",
+    "newSize": 72,
+    "strikeAt": 1.2,
+    "newAt": 2.0,
+    "sub": "2027: *2 weitere* Erhöhungen geplant",
+    "pills": [
+     "+0,25 Punkte",
+     "Chef: Kevin Warsh"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 5.8,
+   "script": "0:42 · Gute News gab's auch: Nvidia hat seinen verspäteten Quartalsbericht eingereicht – erst mal Erleichterung. Die Untersuchungen laufen aber weiter.",
+   "params": {
+    "context": "Lichtblick",
+    "title": "Nvidia *liefert* nach",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Quartalsbericht *eingereicht*",
+      "sub": "nach Fristverschiebung",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Untersuchungen *laufen weiter*",
+      "sub": "Huang erneut vor dem Kongress",
+      "ok": false,
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trChart",
+   "duration": 7.2,
+   "script": "0:47 · Donnerstag: Die US-Inflation bleibt bei 3,7 Prozent. Der Dow fällt zeitweise über 1.000 Punkte – fast alle Aktien im S&P 500 liegen im Minus.",
+   "params": {
+    "ticker": "DJI",
+    "name": "Dow Jones · Donnerstag",
+    "price": "≈ 49.650",
+    "countPrice": false,
+    "change": "−1.000+ Pkt. zeitweise",
+    "range": "1T",
+    "data": [
+     50735,
+     50690,
+     50420,
+     50260,
+     49980,
+     49720,
+     49640,
+     49700,
+     49650,
+     49690
+    ],
+    "color": "#e5392f"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 5.8,
+   "script": "0:55 · Auch der Dax rutscht ab: minus 1,4 Prozent auf rund 25.600 Punkte. Rheinmetall plus 3 Prozent, SAP minus 3,4.",
+   "params": {
+    "context": "Deutschland",
+    "title": "Dax *−1,4 %*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Dax ≈ *25.600* Punkte",
+      "sub": "Donnerstag · −370 Punkte",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Rheinmetall *+3,1 %*",
+      "sub": "stärkster Dax-Wert",
+      "ok": true,
+      "at": 2.6
+     },
+     {
+      "text": "SAP *−3,4 %*",
+      "sub": "schwächster Dax-Wert",
+      "ok": false,
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.6,
+   "script": "1:00 · Mein Fazit: Die Zinsangst ist zurück – und der Markt reagiert extrem nervös. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Zurück",
+     "title": "Zinsangst",
+     "result": "Fed bleibt hart",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Markt",
+     "title": "extrem nervös",
+     "result": "große Tagesschwankungen",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:05 · Was war für dich die größte News der Woche? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Größte News der *Woche*?",
+    "options": [
+     "Bitcoin-Crash ₿",
+     "Tesla-SpaceX geplatzt 🚀",
+     "Fed-Zinserhöhung 🏦"
+    ],
+    "note": "Keine Anlageberatung · Stand: Do., 10.12.2026 · Freitag fehlt noch"
+   }
+  }
+ ]
+}
