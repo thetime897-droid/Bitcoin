@@ -1,0 +1,133 @@
+{
+ "name": "nvidia-huang-20s",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trComeback",
+   "duration": 5.04,
+   "script": "Eilmeldung: Jensen Huang ist zurück! Nur zwölf Tage nach dem Rücktritt holt Nvidia ihn zurück.",
+   "params": {
+    "tag": "BREAKING NEWS",
+    "brand": "NVDA",
+    "name": "Nvidia",
+    "title": "Jensen Huang ist\n*zurück an Bord!*",
+    "size": 70,
+    "value": "+27 %",
+    "bubble": "Ich bin zurück! 👋",
+    "door": "CEO",
+    "sign": false,
+    "stamp": "ZURÜCK AN BORD",
+    "stampSize": 58,
+    "ticker": [
+     "Eilmeldung: Nvidia holt Jensen Huang zurück",
+     "nur 12 Tage nach Rücktritt",
+     "Aktie +27 %",
+     "einstimmig"
+    ],
+    "doorAt": 0.3,
+    "walkAt": 0.5,
+    "walkDur": 1.0,
+    "badgeAt": 1.7,
+    "stampAt": 2.6
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeadline",
+   "duration": 4.04,
+   "script": "Der Verwaltungsrat ist sich sicher: Jensen ist die richtige Person. Einstimmig.",
+   "params": {
+    "brand": {
+     "name": "Harvey Jones",
+     "glyph": "HJ",
+     "color": "#111317"
+    },
+    "text": "„Jensen ist die *richtige Person*“",
+    "accent": "#0d7d4d",
+    "size": 74,
+    "pills": [
+     "Harvey Jones · Chairman",
+     "einstimmig"
+    ],
+    "pillsAt": 1.8
+   }
+  },
+  {
+   "id": "09",
+   "type": "trMetric",
+   "duration": 4.2,
+   "script": "Die Börse jubelt: plus siebenundzwanzig Prozent. Aber zum Rekordhoch fehlt noch ein Drittel.",
+   "params": {
+    "title": "Die Börse *jubelt*",
+    "accent": "#0d7d4d",
+    "label": "Nvidia-Aktie heute",
+    "logos": [
+     "NVDA"
+    ],
+    "value": "+27 %",
+    "size": 180,
+    "at": 0.5,
+    "countDur": 0.9,
+    "second": {
+     "value": "noch rund 33 % unter dem Hoch",
+     "size": 54,
+     "tone": "red",
+     "at": 2.1
+    }
+   }
+  },
+  {
+   "id": "06",
+   "type": "trList",
+   "duration": 3.27,
+   "script": "Und die Untersuchung läuft weiter. Huang will kooperieren.",
+   "params": {
+    "title": "Untersuchung *läuft weiter*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*Unabhängige Direktoren* + Anwälte",
+      "sub": "bis zum Abschluss",
+      "value": "🔍",
+      "ok": false,
+      "at": 0.4
+     },
+     {
+      "text": "Ziel eines *ausländischen Geheimdienstes*?",
+      "sub": "laut Nvidia-Mitteilung",
+      "value": "!",
+      "ok": false,
+      "at": 1.2
+     },
+     {
+      "text": "Huang will kooperieren",
+      "mark": "✓",
+      "markColor": "#0d7d4d",
+      "at": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 3.33,
+   "script": "Richtige Entscheidung oder Fehler? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Huang-Comeback: *richtig*?",
+    "options": [
+     "Ja, Jensen ist Nvidia",
+     "Nein, zu riskant",
+     "Abwarten"
+    ],
+    "note": "Keine Anlageberatung · Stand: 23. November 2026"
+   }
+  }
+ ]
+}

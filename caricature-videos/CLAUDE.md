@@ -270,3 +270,7 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   → weißer Hintergrund, Karten automatisch vertikal zentriert (Mitte y≈760), Untertitel in Versalien mit gelbem
   aktivem Wort (y≈1340), Stimme + Clip-SFX, −14 LUFS / TP −1,5. Tag-Pille der Karte zeigt die News-Art.
 - Beispiel: `demo/nvidia_news_tr_design.mp4` (20,35 s, TTS-Platzhalterstimme).
+- **Inhalt aus dem Code** (Nutzer: „Aus dem Code“): Storyboard aus `tiktok-clips/storyboards/` übernehmen (Szenen,
+  Karten, Texte, Fakten), für 20 s Szenen auswählen + Skript kürzen, dann `python3 tools/tr_voice.py sb.json work/`
+  (Stimme + Wörter + Dauern) → Clips rendern → `compose_tr.py`. Beispiel: `examples/nvidia_huang_tr_20s_storyboard.json`
+  (aus `nvidia-huang-zurueck-v2.json`) → `demo/nvidia_huang_tr_code_20s.mp4`.
