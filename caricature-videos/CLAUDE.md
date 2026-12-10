@@ -298,3 +298,16 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - Zooms dezent: `card` 1,07–1,08 auf Kartenpunkte, `frame` 1,08–1,1 auf den Panda bei „Regel“/„Herzstück“/„Nachteile“.
   Sound zurückhaltend: Clip-SFX −9 dB, nur leise Whooshs bei Kamera-Zooms.
 - Ergebnis: `demo/tr_karte_saveback_panda_desk.mp4` (63,2 s).
+- **v2 nach Referenz-Video (Nutzer: Mund + Gestik verbessern, Zooms/Zoom-Sound/Tempo wie Referenz, News mehr im
+  Vordergrund, mehr Animationen):** `demo/tr_karte_saveback_panda_desk_v2.mp4`.
+  - Mund: Silben-Track (`mouth_track_v2`): Öffnung = Lautheit × Vokal-Anteil (250–1100 Hz), zu in Wortpausen, kurze
+    Schließer in Silbentälern, Wechsel alle 2 Frames, höchstens 2 Stufen pro Wechsel.
+  - Gestik: Pose ca. alle 2 s (Zeigestock zur Karte bei Fakten, Zeigefinger bei „Aber/Regel/Nachteile“, Mikrofon bei
+    neuen Themen, Kaffee bei „Kleingeld“), Nicken auf betonte Silben, Neigung je Pose um die Hüfte, Wiegen beim Sprechen.
+  - Kamera (`shots`: wide / news / panda) wie Referenz: rein ~0,45 s ease-in-out, raus ~0,35 s ease-out, Wechsel alle
+    2–4 s; `news` = 1,17× auf die Karte (Oberkante bleibt sichtbar), `panda` = 1,24× auf den Panda. Zoom-Sound: kurzer
+    heller Luft-Swish (rein steigend, raus fallend), `swish_gain` 0,3. Karten-Punch wird gedämpft, wenn die Kamera nah ist.
+  - Karten größer (max. 960 px), Lichtwisch über jede neue Karte, alte Karte schrumpft zum Abgang weg (0,2 s).
+  - 3D-Icons (`stickers`, Fluent 3D, `toonfin/emoji3d/`, u. a. credit_card, phone, gem, coin, euro, airplane, globe, car,
+    coffee, stop) ploppen links/rechts neben dem Kopf auf, `bursts` = Münzregen bei Geldbeträgen; leiser Pop/Münz-Sound.
+  - Untertitel als Ebene nach der Kamera (Panel-Innenfeld), bleiben bei Zooms an derselben Stelle.
