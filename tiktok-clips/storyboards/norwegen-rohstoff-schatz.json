@@ -1,0 +1,307 @@
+{
+ "name": "norwegen-rohstoff-schatz",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trSeabed",
+   "duration": 7.4,
+   "script": "0:00 · Unter dem Meer vor Norwegen liegen fast 5.000 Tonnen Gold – und 141 Millionen Tonnen Kupfer. Fast viermal so viel wie bisher gedacht.",
+   "params": {
+    "tag": "RIESENFUND",
+    "right": "vor Norwegen",
+    "title": "Ein *Schatz* unter dem Meer",
+    "items": [
+     {
+      "label": "Gold",
+      "value": "4.971 t",
+      "color": "#b8860b"
+     },
+     {
+      "label": "Kupfer",
+      "value": "141,5 Mio. t",
+      "color": "#c0581f"
+     }
+    ],
+    "pill": "Kupfer ≈ 4× mehr als gedacht",
+    "sub": "…und das ist noch *nicht alles*",
+    "stamp": "RIESENFUND",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trFlag",
+   "duration": 5.2,
+   "script": "0:07 · Das zeigt eine neue Schätzung der norwegischen Behörde für den Meeresboden. Und sie könnte Europas Industrie verändern.",
+   "params": {
+    "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAyMiAxNiI+PHJlY3Qgd2lkdGg9IjIyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjYmEwYzJmIi8+PHJlY3QgeD0iNiIgd2lkdGg9IjQiIGhlaWdodD0iMTYiIGZpbGw9IiNmZmYiLz48cmVjdCB5PSI2IiB3aWR0aD0iMjIiIGhlaWdodD0iNCIgZmlsbD0iI2ZmZiIvPjxyZWN0IHg9IjciIHdpZHRoPSIyIiBoZWlnaHQ9IjE2IiBmaWxsPSIjMDAyMDViIi8+PHJlY3QgeT0iNyIgd2lkdGg9IjIyIiBoZWlnaHQ9IjIiIGZpbGw9IiMwMDIwNWIiLz48L3N2Zz4=",
+    "ratio": 1.375,
+    "tag": "NEUE SCHÄTZUNG",
+    "title": "Norwegens *Meeresboden*",
+    "value": "281.200 km²",
+    "size": 120,
+    "at": 1.4,
+    "countDur": 1.1,
+    "sub": "untersuchte Fläche · Hoffnung für *Europas Industrie*",
+    "stamp": "HOFFNUNG",
+    "stampSize": 64,
+    "flagH": 420,
+    "padTop": 12,
+    "center": true,
+    "accent": "#0d7d4d",
+    "good": true
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:12 · Neben Gold und Kupfer stecken dort rund 200 Millionen Tonnen Zink, 3,2 Millionen Tonnen Kobalt und über 360.000 Tonnen Silber.",
+   "params": {
+    "context": "Was noch?",
+    "title": "Die *Rohstoffe*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Zink *≈ 200 Mio. t*",
+      "sub": "Korrosionsschutz, Batterien",
+      "mark": "Zn",
+      "markColor": "#7d8a96",
+      "at": 0.8
+     },
+     {
+      "text": "Kobalt *3,2 Mio. t*",
+      "sub": "für Akkus",
+      "mark": "Co",
+      "markColor": "#3c6fe0",
+      "at": 2.4
+     },
+     {
+      "text": "Silber *≈ 360.000 t*",
+      "sub": "Elektronik, Solar",
+      "mark": "Ag",
+      "markColor": "#8a939c",
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trBars",
+   "duration": 6.6,
+   "script": "0:18 · Zum Vergleich: Vor drei Jahren ging man noch von 38 Millionen Tonnen Kupfer aus. Und jetzt wurde sogar ein kleineres Gebiet untersucht.",
+   "params": {
+    "title": "Kupfer: *2023 vs. jetzt*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Schätzung 2023",
+      "brand": "SODIR",
+      "value": 38,
+      "label": "38 Mio. t",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "Neue Schätzung",
+      "brand": "SODIR",
+      "value": 141.5,
+      "label": "141,5 Mio. t",
+      "at": 2.4,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 160,
+    "note": "Kupfer auf Norwegens Kontinentalschelf · Schätzung, kein Abbau-Nachweis"
+   }
+  },
+  {
+   "id": "05",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:25 · Warum das so wichtig ist? Ein Wort: China.",
+   "params": {
+    "brand": {
+     "name": "CHINA",
+     "glyph": "CN",
+     "color": "#de2910"
+    },
+    "context": "Warum wichtig?",
+    "text": "Ein Wort: *China*",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "06",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:28 · Kupfer braucht man für Stromnetze, E-Autos und Rechenzentren, Kobalt für Batterien. Und bei vielen dieser Rohstoffe hängt Europa stark von China ab.",
+   "params": {
+    "context": "Die Abhängigkeit",
+    "title": "Europa *hängt fest*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Kupfer: Strom & KI",
+      "sub": "Netze, E-Autos, Rechenzentren",
+      "mark": "Cu",
+      "markColor": "#c0581f",
+      "at": 0.8
+     },
+     {
+      "text": "Kobalt: Batterien",
+      "sub": "Akkus für E-Autos",
+      "mark": "Co",
+      "markColor": "#3c6fe0",
+      "at": 2.6
+     },
+     {
+      "text": "Abhängig von *China*",
+      "sub": "bei vielen kritischen Rohstoffen",
+      "ok": false,
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 5.5,
+   "script": "0:34 · Und es kommt noch mehr: An Land, im Fen-Gebiet, liegt eines der größten Vorkommen Seltener Erden in Europa.",
+   "params": {
+    "brand": {
+     "name": "SELTENE ERDEN",
+     "glyph": "Nd",
+     "color": "#6b4fd8"
+    },
+    "context": "Noch mehr",
+    "text": "Plus: *Seltene Erden*",
+    "accent": "#0d7d4d",
+    "size": 86,
+    "pills": [
+     "Fen · Telemark",
+     "eines der größten in Europa"
+    ],
+    "pillsAt": 2.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:40 · Die braucht man für starke Magnete in E-Motoren und Windrädern. Die EU stuft das Projekt bereits als strategisch wichtig ein.",
+   "params": {
+    "context": "Wofür?",
+    "title": "Die *Magnet-Metalle*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Magnete für *E-Motoren*",
+      "sub": "und Windräder",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "EU: *strategisches Projekt*",
+      "sub": "Rare Earths Norway",
+      "ok": true,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:46 · Aber: Bis heute wird davon noch nichts abgebaut.",
+   "params": {
+    "brand": "SODIR",
+    "context": "Der Haken",
+    "text": "Noch *nichts* gefördert",
+    "accent": "#e5392f",
+    "size": 88
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 7.7,
+   "script": "0:49 · Tiefseebergbau ist hoch umstritten – Umweltschützer warnen vor Schäden am Meeresboden. Eine Förderung gilt frühestens in den 2030ern als realistisch. Und Europa fehlt die eigene Verarbeitung.",
+   "params": {
+    "context": "Die Probleme",
+    "title": "Der *Haken*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Umwelt: *Tiefsee in Gefahr*",
+      "sub": "Tiefseebergbau hoch umstritten",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Förderung *erst 2030+*",
+      "sub": "technisch schwierig",
+      "ok": false,
+      "at": 3.4
+     },
+     {
+      "text": "Keine eigene *Verarbeitung*",
+      "sub": "Raffinerien fehlen in Europa",
+      "ok": false,
+      "at": 5.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.1,
+   "script": "0:57 · Mein Fazit: Ein riesiger Schatz – aber ein Marathon, kein Sprint. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Chance",
+     "title": "Riesiger Schatz",
+     "result": "weg von China",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Realität",
+     "title": "Marathon",
+     "result": "Förderung erst in Jahren",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:01 · Sollte Europa unter dem Meer nach Rohstoffen graben – ja oder nein? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Tiefsee-Bergbau: *ja oder nein*?",
+    "options": [
+     "Ja – weg von China",
+     "Nein – Umwelt geht vor",
+     "Nur an Land"
+    ],
+    "note": "Keine Anlageberatung · Schätzungen, kein Abbau-Nachweis · Stand: 10.12.2026"
+   }
+  }
+ ]
+}

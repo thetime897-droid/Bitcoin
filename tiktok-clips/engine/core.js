@@ -199,6 +199,8 @@
     GEELY: { name: 'GEELY', color: '#1f5fae', glyph: 'G' },
     MBG: { name: 'MERCEDES-BENZ', color: '#2b2f36', glyph: 'MB' },
     BTC: { name: 'BITCOIN', color: '#f7931a', glyph: '₿' },
+    GME: { name: 'GAMESTOP', color: '#d0021b', glyph: 'GME' },
+    SODIR: { name: 'SOKKELDIREKTORATET', color: '#1f5fbf', glyph: '🌊' },
     ETH: { name: 'ETHEREUM', color: '#627eea', glyph: 'Ξ' },
     SOL: { name: 'SOLANA', color: '#9945ff', glyph: '◎' },
     XRP: { name: 'XRP', color: '#23292f', glyph: 'X' },

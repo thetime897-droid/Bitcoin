@@ -1,0 +1,284 @@
+{
+ "name": "gamestop-bitcoin-ausstieg",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trBail",
+   "duration": 7.6,
+   "script": "0:00 · GameStop hat gerade rund 150 Millionen Dollar mit Bitcoin verloren. Und trotzdem könnte das der beste Verkauf des Jahres gewesen sein.",
+   "params": {
+    "tag": "VERKAUFT",
+    "right": "GameStop · Bitcoin",
+    "title": "*150 Mio. $* Verlust – und trotzdem Glück?",
+    "brand": "GME",
+    "badge": "−150 Mio. $",
+    "outLabel": "RAUS ≈ 85.000 $",
+    "jumpX": 560,
+    "buyLabel": "KAUF ≈ 106.000 $",
+    "sub": "…warum? *Gleich* …",
+    "stamp": "ABGESPRUNGEN",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.2,
+   "script": "0:07 · Der Videospiel-Händler hat alle seine Bitcoin verkauft. Komplett. Das steht in einer neuen Mitteilung an die US-Börsenaufsicht.",
+   "params": {
+    "brand": "GME",
+    "context": "Pflichtmitteilung",
+    "text": "Alle Bitcoin *verkauft*",
+    "accent": "#e5392f",
+    "size": 84,
+    "pills": [
+     "GameStop",
+     "Meldung an die SEC"
+    ],
+    "pillsAt": 2.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "trStat",
+   "duration": 6.0,
+   "script": "0:12 · Rückblick: 2025 kaufte GameStop 4.710 Bitcoin – im Schnitt für rund 106.000 Dollar pro Stück. Gut eine halbe Milliarde Dollar.",
+   "params": {
+    "brand": "BTC",
+    "context": "Der Kauf 2025",
+    "label": "4.710 Bitcoin · Ø ≈ 106.000 $",
+    "icon": "₿",
+    "value": "500 Mio. $",
+    "tone": "gold",
+    "size": 150,
+    "at": 1.2,
+    "countDur": 1.0,
+    "sub": "die große *Bitcoin-Wette*",
+    "subAccent": "#e8830c"
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.9,
+   "script": "0:18 · Bis Ende Oktober hat GameStop rund 3.860 Bitcoin verkauft – im Schnitt für etwa 85.000 Dollar. Weitere 864 Coins gingen über Optionsgeschäfte weg.",
+   "params": {
+    "context": "Der Ausstieg",
+    "title": "So wurde *verkauft*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "≈ 3.860 BTC *verkauft*",
+      "sub": "Ø ≈ 85.000 $ · 328,7 Mio. $",
+      "mark": "1",
+      "markColor": "#111317",
+      "at": 0.8
+     },
+     {
+      "text": "864 BTC über *Optionen*",
+      "sub": "Covered Calls ausgeübt",
+      "mark": "2",
+      "markColor": "#111317",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trBars",
+   "duration": 6.0,
+   "script": "0:25 · Das heißt: rund 20 Prozent Verlust pro Coin. Insgesamt schätzen Berichte das Minus vor Steuern auf etwa 150 Millionen Dollar.",
+   "params": {
+    "title": "Kauf vs. *Verkauf*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Kaufpreis Ø",
+      "brand": "GME",
+      "value": 106157,
+      "label": "≈ 106.000 $",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "Verkaufspreis Ø",
+      "brand": "BTC",
+      "value": 85200,
+      "label": "≈ 85.000 $ · −20 %",
+      "at": 2.2,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 118000,
+    "note": "pro Bitcoin · Verlust ≈ 150 Mio. $ vor Steuern laut Berichten"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:31 · Und jetzt kommt der Teil, der alles dreht.",
+   "params": {
+    "brand": "BTC",
+    "context": "Aber …",
+    "text": "Jetzt wird's *verrückt*",
+    "accent": "#0d7d4d",
+    "size": 88
+   }
+  },
+  {
+   "id": "07",
+   "type": "trPanic",
+   "duration": 5.8,
+   "script": "0:34 · Kurz danach ist Bitcoin abgestürzt – am Wochenende bis auf rund 40.900 Dollar. Der tiefste Stand seit Anfang 2024.",
+   "params": {
+    "tag": "CRASH",
+    "right": "Wochenende",
+    "title": "*Bitcoin* stürzt ab",
+    "size": 76,
+    "from": 85200,
+    "to": 40900,
+    "crashAt": 0.5,
+    "crashDur": 2.0,
+    "badge": "−52 %",
+    "badgeAt": 1.4,
+    "stageH": 540,
+    "coinSize": 250,
+    "sub": "tiefster Stand seit *Anfang 2024*",
+    "subAt": 3.6,
+    "stamp": "CRASH",
+    "stampAt": 4.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:40 · Der Auslöser: Angst, dass KI und Quantencomputer die Verschlüsselung knacken könnten. Ein echter Angriff auf Bitcoin wurde aber bisher nicht gezeigt.",
+   "params": {
+    "context": "Warum?",
+    "title": "Die *Hacker-Angst*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "KI knackt *Verschlüsselung*?",
+      "sub": "Warnung von US-Behörden",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Angriff auf Bitcoin *nicht gezeigt*",
+      "sub": "Behörden: keine akute Gefahr",
+      "ok": true,
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trBars",
+   "duration": 4.3,
+   "script": "0:46 · Hätte GameStop einfach gehalten, wäre der Verlust heute fast doppelt so groß. Rechtzeitig abgesprungen.",
+   "params": {
+    "title": "Verkauft vs. *gehalten*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Verkauft (realisiert)",
+      "brand": "GME",
+      "value": 150,
+      "label": "≈ −150 Mio. $",
+      "at": 0.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Gehalten bis heute",
+      "brand": "BTC",
+      "value": 280,
+      "label": "≈ −280 Mio. $",
+      "at": 2.2,
+      "color": "#e5392f",
+      "barColor": "#e5392f"
+     }
+    ],
+    "max": 310,
+    "note": "eigene Schätzung · 4.710 BTC bei ≈ 46.000 $ · Kurse schwanken stark"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:51 · Aber: Die Aktie fiel vorbörslich trotzdem um knapp 6 Prozent. Und Bitcoin bleibt laut Anlagerichtlinie erlaubt – ein Comeback ist möglich.",
+   "params": {
+    "context": "Aber …",
+    "title": "Noch nicht *vorbei*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Aktie *−6 %*",
+      "sub": "vorbörslich nach der Meldung",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Bitcoin weiter *erlaubt*",
+      "sub": "laut Anlagerichtlinie",
+      "mark": "?",
+      "markColor": "#e8830c",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.6,
+   "script": "0:57 · Mein Fazit: teuer ausgestiegen – aber vor dem großen Crash. Glück oder Timing? Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Verkauft",
+     "title": "−150 Mio. $",
+     "result": "teurer Ausstieg",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Timing",
+     "title": "vor dem Crash",
+     "result": "größeres Minus vermieden",
+     "good": true,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:01 · Hättest du verkauft – oder jetzt erst recht Bitcoin gekauft? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Verkauft *oder* nachgekauft?",
+    "options": [
+     "Verkauft – wie GameStop",
+     "Jetzt erst recht kaufen ₿",
+     "Einfach halten"
+    ],
+    "note": "Keine Anlageberatung · Krypto ist hochriskant · Stand: 10.12.2026"
+   }
+  }
+ ]
+}
