@@ -1,0 +1,255 @@
+{
+ "name": "tr-karte-saveback-user",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trCardHook",
+   "duration": 6.1,
+   "script": "0:00 · Diese Karte zahlt dir bei jedem Einkauf Geld zurück – bis zu 180 Euro im Jahr. Aber nur, wenn du eine Regel kennst.",
+   "params": {
+    "tag": "GELD ZURÜCK",
+    "right": "Trade Republic",
+    "title": "Diese Karte *zahlt dich*",
+    "brand": "TR",
+    "skin": "mirror",
+    "pct": "1 %",
+    "month": "15 €",
+    "year": "180 €",
+    "sub": "…aber nur mit *einer Regel*",
+    "stamp": "SAVEBACK",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.0,
+   "script": "0:07 · Die Rede ist von der Karte von Trade Republic: eine Visa-Debitkarte, direkt mit deinem Konto verbunden.",
+   "params": {
+    "brand": "TR",
+    "context": "Welche Karte?",
+    "text": "Die Karte von *Trade Republic*",
+    "accent": "#0d7d4d",
+    "size": 80,
+    "pills": [
+     "Visa Debit",
+     "direkt am Konto"
+    ],
+    "pillsAt": 2.3
+   }
+  },
+  {
+   "id": "03",
+   "type": "trVariants",
+   "duration": 8.9,
+   "script": "0:12 · Es gibt drei Varianten: virtuell nur auf dem Handy – kostenlos. Die Classic-Karte für einmalig 5 Euro. Oder die Mirror-Metallkarte für 50 Euro.",
+   "params": {
+    "title": "*3* Varianten",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "skin": "virtual",
+      "name": "Virtuell",
+      "price": "0 €",
+      "sub": "nur aufs Handy",
+      "at": 1.6
+     },
+     {
+      "skin": "classic",
+      "name": "Classic",
+      "price": "5 €",
+      "sub": "einmalig",
+      "at": 4.1
+     },
+     {
+      "skin": "mirror",
+      "name": "Mirror",
+      "price": "50 €",
+      "sub": "einmalig · Metall",
+      "at": 6.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:19 · Das Herzstück heißt Saveback: Ein Prozent jeder Kartenzahlung bekommst du zurück – automatisch in deinen Sparplan investiert.",
+   "params": {
+    "context": "Feature 1",
+    "title": "*Saveback*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*1 %* jeder Zahlung",
+      "sub": "zurück auf dein Depot",
+      "mark": "1",
+      "markColor": "#0d7d4d",
+      "at": 1.5
+     },
+     {
+      "text": "*Automatisch* investiert",
+      "sub": "in deinen Sparplan",
+      "mark": "2",
+      "markColor": "#0d7d4d",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trBars",
+   "duration": 6.95,
+   "script": "0:24 · Gedeckelt bei 15 Euro im Monat. Heißt: Gibst du 1.500 Euro mit der Karte aus, sind das bis zu 180 Euro im Jahr.",
+   "params": {
+    "title": "So viel *bringt's*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "pro Monat (max.)",
+      "brand": "TR",
+      "value": 15,
+      "label": "15 €",
+      "at": 0.8,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     },
+     {
+      "name": "pro Jahr (max.)",
+      "brand": "TR",
+      "value": 180,
+      "label": "180 €",
+      "at": 5.6,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 200,
+    "note": "bei 1.500 € Kartenumsatz im Monat · laut Konditionen"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 1.25,
+   "script": "0:31 · Aber hier kommt die Regel.",
+   "params": {
+    "brand": "TR",
+    "context": "Achtung",
+    "text": "Hier kommt die *Regel*",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 6.65,
+   "script": "0:34 · Saveback gibt's nur mit einem Sparplan ab 50 Euro im Monat. Läuft der in einem Monat nicht, gibt's für diesen Monat nichts.",
+   "params": {
+    "context": "Der Haken",
+    "title": "Ohne Sparplan *kein* Saveback",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Sparplan *ab 50 €*/Monat",
+      "sub": "Pflicht für Saveback",
+      "ok": true,
+      "at": 1.9
+     },
+     {
+      "text": "Sparplan pausiert?",
+      "sub": "kein Saveback in dem Monat",
+      "ok": false,
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trList",
+   "duration": 7.05,
+   "script": "0:40 · Feature zwei: Round up. Jede Zahlung wird auf den nächsten Euro aufgerundet – die Differenz wird investiert. Kleingeld, das sich summiert.",
+   "params": {
+    "context": "Feature 2",
+    "title": "*Round up*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Kaffee *3,40 €* → 4 €",
+      "sub": "60 Cent werden investiert",
+      "mark": "↑",
+      "markColor": "#0d7d4d",
+      "at": 1.6
+     },
+     {
+      "text": "Kleingeld *summiert* sich",
+      "sub": "auf Wunsch vervielfacht",
+      "mark": "Σ",
+      "markColor": "#0d7d4d",
+      "at": 5.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:47 · Im Ausland zahlst du ohne Fremdwährungsgebühren. Und Geld abheben ist ab 100 Euro kostenlos – darunter kostet's einen Euro.",
+   "params": {
+    "context": "Unterwegs",
+    "title": "Ausland & *Bargeld*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*0 €* Fremdwährungsgebühr",
+      "sub": "zum Visa-Kurs",
+      "ok": true,
+      "at": 0.9
+     },
+     {
+      "text": "Abheben ab *100 €* gratis",
+      "sub": "darunter 1 € Gebühr",
+      "ok": true,
+      "at": 2.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 8.1,
+   "script": "0:52 · Die Nachteile: Kein Saveback auf Bargeld, Überweisungen oder PayPal. Und als Debitkarte gibt's bei Mietwagen-Kautionen manchmal Probleme.",
+   "params": {
+    "context": "Nachteile",
+    "title": "Das musst du *wissen*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*Kein* Saveback auf …",
+      "sub": "Bargeld, Überweisung, PayPal",
+      "ok": false,
+      "at": 0.9
+     },
+     {
+      "text": "Mietwagen-*Kaution*",
+      "sub": "Debitkarte teils nicht akzeptiert",
+      "ok": false,
+      "at": 5.6
+     }
+    ]
+   }
+  }
+ ]
+}

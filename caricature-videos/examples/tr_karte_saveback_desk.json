@@ -1,0 +1,192 @@
+{
+ "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers aus seinem Video. Karten = Storyboard tr-karte-saveback aus tiktok-clips (Szenen 01-10, auf die Stimme getimt). Panda sitzt hinter dem Börsenschreibtisch und spricht mit.",
+ "storyboard": "tr_karte_saveback_storyboard.json",
+ "clips": "/tmp/claude-0/tt/tiktok-clips/out/tr-karte-saveback-user",
+ "voice": "/tmp/claude-0/tt/user1/voice.wav",
+ "words": "/tmp/claude-0/tt/user1/words.json",
+ "ticker": "PANDA_INVESTIERT  ●  FINANZ-NEWS  ●  TRADE REPUBLIC KARTE  ●  SAVEBACK  ●  ROUND UP  ●  KARTE IM CHECK",
+ "panda": {
+  "x": 540,
+  "feet": 1700,
+  "h": 760
+ },
+ "cards": {
+  "center": 520,
+  "top": 120,
+  "bottom": 905,
+  "max_w": 900
+ },
+ "cap_words": 3,
+ "cap_chars": 22,
+ "sfx_db": -9,
+ "whoosh_gain": 0.14,
+ "poses": [
+  {
+   "at": 0,
+   "pose": "selbstbewusst"
+  },
+  {
+   "word": "aber",
+   "pose": "zeigen"
+  },
+  {
+   "word": "rede",
+   "pose": "mikrofon"
+  },
+  {
+   "word": "varianten",
+   "pose": "zeigestock"
+  },
+  {
+   "word": "mirror",
+   "pose": "cool"
+  },
+  {
+   "word": "herzstück",
+   "pose": "zeigestock"
+  },
+  {
+   "word": "gedeckelt",
+   "pose": "entspannt"
+  },
+  {
+   "word": "aber",
+   "n": 2,
+   "pose": "zeigen"
+  },
+  {
+   "word": "saveback",
+   "n": 3,
+   "pose": "zeigestock"
+  },
+  {
+   "word": "feature",
+   "pose": "mikrofon"
+  },
+  {
+   "word": "kleingeld",
+   "pose": "kaffee"
+  },
+  {
+   "word": "ausland",
+   "pose": "entspannt"
+  },
+  {
+   "word": "nachteile",
+   "pose": "zeigen"
+  },
+  {
+   "word": "mietwagen",
+   "pose": "selbstbewusst"
+  }
+ ],
+ "zooms": [
+  {
+   "word": "180",
+   "scale": 1.08,
+   "hold": 1.0,
+   "focus": [
+    0.75,
+    0.72
+   ]
+  },
+  {
+   "word": "regel",
+   "kind": "frame",
+   "scale": 1.1,
+   "hold": 0.8
+  },
+  {
+   "word": "visa",
+   "scale": 1.07,
+   "hold": 1.0,
+   "focus": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "word": "mirror",
+   "scale": 1.08,
+   "hold": 1.2,
+   "focus": [
+    0.83,
+    0.6
+   ]
+  },
+  {
+   "word": "herzstück",
+   "kind": "frame",
+   "scale": 1.08,
+   "hold": 0.9
+  },
+  {
+   "word": "1",
+   "scale": 1.08,
+   "hold": 1.2,
+   "focus": [
+    0.35,
+    0.45
+   ]
+  },
+  {
+   "word": "180",
+   "n": 2,
+   "scale": 1.08,
+   "hold": 1.0,
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "word": "regel",
+   "n": 2,
+   "kind": "frame",
+   "scale": 1.1,
+   "hold": 0.9
+  },
+  {
+   "word": "ab",
+   "scale": 1.08,
+   "hold": 1.2,
+   "focus": [
+    0.35,
+    0.5
+   ]
+  },
+  {
+   "word": "aufgerundet",
+   "scale": 1.08,
+   "hold": 1.2,
+   "focus": [
+    0.35,
+    0.45
+   ]
+  },
+  {
+   "word": "fremdwährungsgebühren",
+   "scale": 1.08,
+   "hold": 1.0,
+   "focus": [
+    0.35,
+    0.45
+   ]
+  },
+  {
+   "word": "nachteile",
+   "kind": "frame",
+   "scale": 1.08,
+   "hold": 0.8
+  },
+  {
+   "word": "paypal",
+   "scale": 1.08,
+   "hold": 1.0,
+   "focus": [
+    0.35,
+    0.45
+   ]
+  }
+ ]
+}
