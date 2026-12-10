@@ -283,3 +283,18 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   ganz im Bild und nie im Panda-Bereich), langsamer Push pro Szene, `zooms`: `card` = Punch-in auf einen Fokuspunkt
   der Karte, `frame` = Reaktions-Zoom aufs ganze Bild nahe den Füßen (Füße bleiben drin), Whoosh je Zoom.
   Untertitel rechts neben dem Panda (x 700, y 1478, 2 Wörter). Beispiel: `demo/nvidia_huang_tr_panda_20s.mp4`.
+
+## Panda am Börsenschreibtisch (Nutzerwunsch: eigene Stimme, Panda sitzt hinter Börsentisch, Mund bewegt sich)
+- `python3 tools/compose_tr_desk.py examples/tr_karte_saveback_desk.json out.mp4` (`--stills 3.2,22` zum Prüfen).
+- Ton: eigene Aufnahme des Nutzers extrahieren → `tools/voice_match.py raw.wav match.wav 8` → `highpass 80, afftdn 6,
+  agate, deesser 0,5, Kompressor 1,7:1` → Whisper-Wörter, Fachbegriffe/Zahlen von Hand korrigieren (`words.json`).
+- Karten: passendes Storyboard aus `tiktok-clips/storyboards/` (hier `tr-karte-saveback`), Szenendauern + `at` der
+  Listenpunkte auf die Wortzeiten der Stimme legen → `examples/tr_karte_saveback_storyboard.json`, mit `--alpha` rendern.
+- Bild: weißer Hintergrund, Karten oben (y 120–905, max. 900 px), Panda Mitte (Füße hinter dem Tisch, Höhe 760),
+  nur sprechfähige Posen (`TALK` im Skript), Mund nach Stimm-Lautheit (pandaface, 5 Öffnungen, auf 4 Frames gehalten),
+  Blinzeln, Nicken beim Sprechen, Posenwechsel mit kleinem Hüpfer. Tisch: Monitore links/rechts mit animiertem
+  Linien-/Kerzenchart (ohne Zahlen, hinter dem Panda), Tasse, Tastatur, Frontpanel mit grünem Akzent, Laufband
+  (`ticker`), Untertiteln (3 Wörter, aktives Wort gelb) und „Keine Anlageberatung“.
+- Zooms dezent: `card` 1,07–1,08 auf Kartenpunkte, `frame` 1,08–1,1 auf den Panda bei „Regel“/„Herzstück“/„Nachteile“.
+  Sound zurückhaltend: Clip-SFX −9 dB, nur leise Whooshs bei Kamera-Zooms.
+- Ergebnis: `demo/tr_karte_saveback_panda_desk.mp4` (63,2 s).
