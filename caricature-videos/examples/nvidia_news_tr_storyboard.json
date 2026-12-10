@@ -1,0 +1,157 @@
+{
+ "name": "nvidia-news-weiss",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.45,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trComeback",
+   "duration": 3.19,
+   "script": "Eilmeldung: Jensen Huang ist zurück an der Spitze von Nvidia.",
+   "params": {
+    "tag": "EILMELDUNG",
+    "brand": "NVDA",
+    "name": "Nvidia",
+    "title": "Jensen Huang ist\n*zurück an der Spitze!*",
+    "size": 64,
+    "door": "CEO",
+    "sign": false,
+    "doorAt": 0.3,
+    "walkAt": 0.5,
+    "walkDur": 1.0,
+    "badgeAt": 1.6,
+    "value": "+30 %",
+    "stamp": "ZURÜCK",
+    "stampSize": 58,
+    "stampAt": 2.3,
+    "ticker": [
+     "Eilmeldung: Nvidia holt Jensen Huang zurück",
+     "Verwaltungsrat einstimmig",
+     "Aktie ≈ +30 %"
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 2.54,
+   "script": "Der Verwaltungsrat hat ihn einstimmig zurückgeholt.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Verwaltungsrat",
+    "text": "*Einstimmig* zurückgeholt",
+    "accent": "#2f6bff",
+    "size": 84,
+    "pills": [
+     "Verwaltungsrat",
+     "100 % dafür"
+    ],
+    "pillsAt": 1.1
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMetric",
+   "duration": 1.88,
+   "script": "Die Aktie springt um rund dreißig Prozent.",
+   "params": {
+    "title": "Die Aktie *springt*",
+    "accent": "#0d7d4d",
+    "label": "Nvidia-Aktie",
+    "logos": [
+     "NVDA"
+    ],
+    "value": "+30 %",
+    "size": 180,
+    "at": 0.4,
+    "countDur": 0.8
+   }
+  },
+  {
+   "id": "04",
+   "type": "trBars",
+   "duration": 3.22,
+   "script": "Der Börsenwert steigt von drei auf fast vier Billionen Dollar.",
+   "params": {
+    "title": "Börsenwert *fast 4 Bio. $*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Vorher",
+      "brand": "NVDA",
+      "value": 3.03,
+      "label": "3,03 Bio. $",
+      "at": 1.2,
+      "color": "#8b9099",
+      "barColor": "#c5c9cf"
+     },
+     {
+      "name": "Jetzt",
+      "brand": "NVDA",
+      "value": 3.95,
+      "label": "3,95 Bio. $",
+      "at": 1.9,
+      "color": "#0d7d4d"
+     }
+    ],
+    "max": 4.4,
+    "note": "+920 Mrd. $ Börsenwert"
+   }
+  },
+  {
+   "id": "05",
+   "type": "trWarn",
+   "duration": 2.68,
+   "script": "Aber: Die Untersuchung in den USA läuft weiter.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Aber …",
+    "tag": "USA",
+    "live": true,
+    "text": "Untersuchung\n*läuft weiter*",
+    "size": 70,
+    "sub": "Ermittlungen noch *nicht abgeschlossen*"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trStat",
+   "duration": 2.96,
+   "script": "Am ersten Dezember muss Huang vor dem Kongress aussagen.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Der Termin",
+    "label": "Anhörung im US-Kongress",
+    "icon": "📅",
+    "value": "1. Dezember",
+    "tone": "red",
+    "size": 130,
+    "at": 0.5,
+    "sub": "Huang muss *aussagen*",
+    "subAccent": "#e5392f"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.88,
+   "script": "Nvidia bleibt der König der KI-Chips. Folg mir für mehr News.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Fazit",
+    "text": "König der *KI-Chips*",
+    "accent": "#0d7d4d",
+    "size": 88,
+    "pills": [
+     "Folgen für mehr News",
+     "Keine Anlageberatung"
+    ],
+    "pillsAt": 2.0
+   }
+  }
+ ]
+}

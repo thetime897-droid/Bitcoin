@@ -260,3 +260,13 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   `illus` neu: `caricature` (Karikatur: großer Kopf, Lederjacke, Namensschild), `chip` (Chip-Skizze, zerlegt sich),
   `capitol` (Kapitol-Skizze, Fahne, Tag); dazu alle bisherigen (`rocket`, `calendar`, `bars`, `stamp` …).
   Headline y=330, Illustrationen unter y=540 (`layout.clip_top`), Untertitel y=1480.
+
+## TR-Clip-Design (Nutzerwunsch: Clip-Design der Session „Animationen für TikTok-Retention“)
+- Clips kommen aus der Engine auf Branch `claude/tiktok-animations-retention-hdg590`, Ordner `tiktok-clips/`
+  (Node + Playwright, `theme: "tr"`, Typen `trComeback`, `trHeadline`, `trMetric`, `trBars`, `trWarn`, `trStat` …).
+  Storyboard: `examples/nvidia_news_tr_storyboard.json` (Szenendauern = Stimm-Abschnitte), dort rendern mit
+  `node render.cjs storyboards/<name>.json --alpha` (ProRes 4444 mit Alpha + Stereo-SFX).
+- Zusammensetzen: `python3 tools/compose_tr.py storyboard.json clips_dir voice.wav words.json out.mp4`
+  → weißer Hintergrund, Karten automatisch vertikal zentriert (Mitte y≈760), Untertitel in Versalien mit gelbem
+  aktivem Wort (y≈1340), Stimme + Clip-SFX, −14 LUFS / TP −1,5. Tag-Pille der Karte zeigt die News-Art.
+- Beispiel: `demo/nvidia_news_tr_design.mp4` (20,35 s, TTS-Platzhalterstimme).
