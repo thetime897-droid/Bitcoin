@@ -1,5 +1,5 @@
 {
- "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers aus seinem Video. Karten = Storyboard tr-karte-saveback aus tiktok-clips (Szenen 01-10, auf die Stimme getimt). Panda sitzt hinter dem Börsenschreibtisch und spricht mit.",
+ "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers aus seinem Video. Karten = Storyboard tr-karte-saveback aus tiktok-clips (Szenen 01-10, auf die Stimme getimt). Panda sitzt hinter dem Börsenschreibtisch und spricht mit. v2 nach Referenz: Kamera-Zooms (rein 0,45 s / raus 0,35 s) mit Luft-Swish, mehr Gestik, Silben-Mund, 3D-Icons + Münzregen.",
  "storyboard": "tr_karte_saveback_storyboard.json",
  "clips": "/tmp/claude-0/tt/tiktok-clips/out/tr-karte-saveback-user",
  "voice": "/tmp/claude-0/tt/user1/voice.wav",
@@ -11,10 +11,10 @@
   "h": 760
  },
  "cards": {
-  "center": 520,
-  "top": 120,
-  "bottom": 905,
-  "max_w": 900
+  "center": 515,
+  "top": 110,
+  "bottom": 915,
+  "max_w": 960
  },
  "cap_words": 3,
  "cap_chars": 22,
@@ -26,58 +26,112 @@
    "pose": "selbstbewusst"
   },
   {
-   "word": "aber",
-   "pose": "zeigen"
-  },
-  {
-   "word": "rede",
-   "pose": "mikrofon"
-  },
-  {
-   "word": "varianten",
+   "at": 1.82,
    "pose": "zeigestock"
   },
   {
-   "word": "mirror",
+   "at": 4.64,
+   "pose": "zeigen"
+  },
+  {
+   "at": 6.22,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 8.54,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 11.22,
+   "pose": "entspannt"
+  },
+  {
+   "at": 12.84,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 17.88,
    "pose": "cool"
   },
   {
-   "word": "herzstück",
-   "pose": "zeigestock"
-  },
-  {
-   "word": "gedeckelt",
-   "pose": "entspannt"
-  },
-  {
-   "word": "aber",
-   "n": 2,
-   "pose": "zeigen"
-  },
-  {
-   "word": "saveback",
-   "n": 2,
-   "pose": "zeigestock"
-  },
-  {
-   "word": "feature",
+   "at": 20.18,
    "pose": "mikrofon"
   },
   {
-   "word": "kleingeld",
-   "pose": "kaffee"
+   "at": 21.68,
+   "pose": "zeigestock"
   },
   {
-   "word": "ausland",
-   "pose": "entspannt"
+   "at": 24.32,
+   "pose": "selbstbewusst"
   },
   {
-   "word": "nachteile",
+   "at": 26.76,
    "pose": "zeigen"
   },
   {
-   "word": "mietwagen",
+   "at": 29.24,
+   "pose": "entspannt"
+  },
+  {
+   "at": 32.3,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 33.66,
+   "pose": "zeigen"
+  },
+  {
+   "at": 35.6,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 37.0,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 38.48,
+   "pose": "zeigen"
+  },
+  {
+   "at": 41.56,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 43.24,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 47.26,
+   "pose": "kaffee"
+  },
+  {
+   "at": 48.62,
+   "pose": "entspannt"
+  },
+  {
+   "at": 51.26,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 53.68,
    "pose": "selbstbewusst"
+  },
+  {
+   "at": 55.24,
+   "pose": "zeigen"
+  },
+  {
+   "at": 57.74,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 59.42,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 60.78,
+   "pose": "zeigen"
   }
  ],
  "zooms": [
@@ -89,12 +143,6 @@
     0.75,
     0.72
    ]
-  },
-  {
-   "word": "regel",
-   "kind": "frame",
-   "scale": 1.1,
-   "hold": 0.8
   },
   {
    "word": "visa",
@@ -115,12 +163,6 @@
    ]
   },
   {
-   "word": "herzstück",
-   "kind": "frame",
-   "scale": 1.08,
-   "hold": 0.9
-  },
-  {
    "word": "1",
    "scale": 1.08,
    "hold": 1.2,
@@ -138,13 +180,6 @@
     0.5,
     0.75
    ]
-  },
-  {
-   "word": "regel",
-   "n": 2,
-   "kind": "frame",
-   "scale": 1.1,
-   "hold": 0.9
   },
   {
    "word": "ab",
@@ -174,12 +209,6 @@
    ]
   },
   {
-   "word": "nachteile",
-   "kind": "frame",
-   "scale": 1.08,
-   "hold": 0.8
-  },
-  {
    "word": "paypal",
    "scale": 1.08,
    "hold": 1.0,
@@ -188,5 +217,253 @@
     0.45
    ]
   }
- ]
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "mode": "wide"
+  },
+  {
+   "at": 1.82,
+   "mode": "news"
+  },
+  {
+   "at": 4.64,
+   "mode": "panda"
+  },
+  {
+   "at": 6.1,
+   "mode": "wide"
+  },
+  {
+   "at": 7.54,
+   "mode": "news"
+  },
+  {
+   "at": 10.0,
+   "mode": "wide"
+  },
+  {
+   "at": 11.3,
+   "mode": "news"
+  },
+  {
+   "at": 20.0,
+   "mode": "panda"
+  },
+  {
+   "at": 21.6,
+   "mode": "news"
+  },
+  {
+   "at": 24.32,
+   "mode": "wide"
+  },
+  {
+   "at": 26.76,
+   "mode": "news"
+  },
+  {
+   "at": 29.24,
+   "mode": "wide"
+  },
+  {
+   "at": 32.25,
+   "mode": "news"
+  },
+  {
+   "at": 33.6,
+   "mode": "panda"
+  },
+  {
+   "at": 35.0,
+   "mode": "news"
+  },
+  {
+   "at": 38.48,
+   "mode": "panda"
+  },
+  {
+   "at": 40.3,
+   "mode": "wide"
+  },
+  {
+   "at": 41.5,
+   "mode": "news"
+  },
+  {
+   "at": 46.3,
+   "mode": "wide"
+  },
+  {
+   "at": 47.26,
+   "mode": "panda"
+  },
+  {
+   "at": 48.62,
+   "mode": "news"
+  },
+  {
+   "at": 53.68,
+   "mode": "wide"
+  },
+  {
+   "at": 55.2,
+   "mode": "panda"
+  },
+  {
+   "at": 56.1,
+   "mode": "news"
+  },
+  {
+   "at": 59.42,
+   "mode": "wide"
+  },
+  {
+   "at": 60.78,
+   "mode": "news"
+  },
+  {
+   "at": 62.3,
+   "mode": "wide"
+  }
+ ],
+ "stickers": [
+  {
+   "at": 0.56,
+   "emoji": "credit_card",
+   "side": "l"
+  },
+  {
+   "at": 2.96,
+   "emoji": "money_bag",
+   "side": "r"
+  },
+  {
+   "at": 5.48,
+   "emoji": "warning",
+   "side": "l"
+  },
+  {
+   "at": 7.54,
+   "emoji": "bank",
+   "side": "r"
+  },
+  {
+   "at": 12.84,
+   "emoji": "phone",
+   "side": "l"
+  },
+  {
+   "at": 14.54,
+   "emoji": "thumbs_up",
+   "side": "r"
+  },
+  {
+   "at": 17.88,
+   "emoji": "gem",
+   "side": "l"
+  },
+  {
+   "at": 20.74,
+   "emoji": "fire",
+   "side": "r"
+  },
+  {
+   "at": 22.2,
+   "emoji": "coin",
+   "side": "l"
+  },
+  {
+   "at": 25.56,
+   "emoji": "chart_increasing",
+   "side": "r"
+  },
+  {
+   "at": 27.48,
+   "emoji": "euro",
+   "side": "l"
+  },
+  {
+   "at": 32.3,
+   "emoji": "money_bag",
+   "side": "r"
+  },
+  {
+   "at": 34.62,
+   "emoji": "warning",
+   "side": "l"
+  },
+  {
+   "at": 37.1,
+   "emoji": "check_mark_button",
+   "side": "r"
+  },
+  {
+   "at": 39.7,
+   "emoji": "stop",
+   "side": "l"
+  },
+  {
+   "at": 42.52,
+   "emoji": "up_arrow",
+   "side": "r"
+  },
+  {
+   "at": 43.36,
+   "emoji": "coffee",
+   "side": "l"
+  },
+  {
+   "at": 47.26,
+   "emoji": "coin",
+   "side": "r"
+  },
+  {
+   "at": 48.72,
+   "emoji": "airplane",
+   "side": "l"
+  },
+  {
+   "at": 49.9,
+   "emoji": "globe",
+   "side": "r"
+  },
+  {
+   "at": 51.48,
+   "emoji": "money_wings",
+   "side": "l"
+  },
+  {
+   "at": 55.42,
+   "emoji": "thumbs_down",
+   "side": "r"
+  },
+  {
+   "at": 60.78,
+   "emoji": "car",
+   "side": "l"
+  }
+ ],
+ "bursts": [
+  {
+   "at": 3.1,
+   "side": "r"
+  },
+  {
+   "at": 22.3,
+   "side": "l"
+  },
+  {
+   "at": 32.45,
+   "side": "r"
+  },
+  {
+   "at": 47.4,
+   "side": "r"
+  }
+ ],
+ "swish_gain": 0.3,
+ "pop_gain": 0.14,
+ "coin_gain": 0.12
 }

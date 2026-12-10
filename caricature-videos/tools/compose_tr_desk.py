@@ -147,6 +147,54 @@ def ticker_strip(text, t, w):
     return strip
 
 
+EMOJI = ROOT / "toonfin" / "emoji3d"
+
+
+def load_audio(path, sr=SR):
+    raw = subprocess.run(["ffmpeg", "-v", "error", "-i", str(path), "-f", "f32le", "-ac", "1", "-ar", str(sr), "-"],
+                         capture_output=True, check=True).stdout
+    return np.frombuffer(raw, np.float32).astype(float)
+
+
+def mouth_track_v2(v, words, nfr):
+    """Lippen nach Silben: Öffnung = Lautheit × Vokal-Anteil (250–1100 Hz), zu in Wortpausen, kurze Schließer in
+    Silbentälern, Wechsel auf 2 Frames (15 Hz) – lebendiger als reine Lautheit, ohne Flackern."""
+    hop = SR / FPS
+    n = 2048
+    win = np.hanning(n)
+    f = np.fft.rfftfreq(n, 1 / SR)
+    vb, ab = (f >= 250) & (f < 1100), (f >= 150) & (f < 6000)
+    db, vow = np.full(nfr, -90.0), np.zeros(nfr)
+    for i in range(nfr):
+        a = int(i * hop + hop / 2 - n / 2)
+        seg = v[max(0, a):max(0, a) + n]
+        if len(seg) < n:
+            seg = np.pad(seg, (0, n - len(seg)))
+        sp = np.abs(np.fft.rfft(seg * win)) ** 2
+        tot = sp[ab].sum() + 1e-12
+        db[i] = 10 * math.log10(tot / n + 1e-12)
+        vow[i] = sp[vb].sum() / tot
+    peak = np.percentile(db, 97)
+    lev = np.clip((db - (peak - 28)) / 22, 0, 1)
+    inword = np.zeros(nfr, bool)
+    for w in words:
+        inword[int(w["s"] * FPS):int(w["e"] * FPS) + 1] = True
+    raw = lev * (0.45 + 0.75 * np.clip(vow, 0, 1))
+    st = np.clip(np.round(raw * 4.4), 0, 4).astype(int)
+    st[~inword & (lev < 0.35)] = 0
+    sm = np.convolve(db, np.ones(3) / 3, mode="same")          # Silbentäler → kurz schließen
+    for i in range(1, nfr - 1):
+        if sm[i] < sm[i - 1] - 1.5 and sm[i] < sm[i + 1] - 1.5:
+            st[i] = min(st[i], 1)
+    out = st.copy()
+    for i in range(0, nfr, 2):
+        out[i:i + 2] = int(np.max(st[i:i + 2]))
+    for i in range(2, nfr, 2):                                 # nie > 2 Stufen pro Wechsel (weicher Lippenlauf)
+        if out[i] - out[i - 1] > 2:
+            out[i:i + 2] = out[i - 1] + 2
+    return out, lev
+
+
 class Talker:
     def __init__(self, cfg, words, voice_wav, nfr):
         self.x, self.feet, self.h = cfg["panda"]["x"], cfg["panda"]["feet"], cfg["panda"]["h"]
@@ -154,20 +202,24 @@ class Talker:
         for _, p in self.track:
             if p not in TALK:
                 raise SystemExit(f"Pose '{p}' kann nicht sprechen (nur {sorted(TALK)}).")
-        raw = subprocess.run(["ffmpeg", "-v", "error", "-i", voice_wav, "-f", "f32le", "-ac", "1", "-ar", str(SR), "-"],
-                             capture_output=True, check=True).stdout
-        v = np.frombuffer(raw, np.float32).astype(float)
-        self.mouth = pandaface.mouth_track(v, SR, nfr, FPS)
-        hop = SR / FPS
-        lv = np.array([np.sqrt(np.mean(v[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-9) for i in range(nfr)])
-        lv = np.clip((20 * np.log10(lv) + 42) / 30, 0, 1)
-        self.level = np.convolve(lv, np.ones(5) / 5, mode="same")
+        v = load_audio(voice_wav)
+        self.mouth, lev = mouth_track_v2(v, words, nfr)
+        sm = np.convolve(lev, np.ones(3) / 3, mode="same")
+        # betonte Silben (lokale Maxima mit Abstand) → kleines Kopfnicken
+        self.accents = [i / FPS for i in range(2, nfr - 2)
+                        if sm[i] > 0.72 and sm[i] == sm[i - 2:i + 3].max()]
+        acc, last = [], -1
+        for a in self.accents:
+            if a - last > 0.32:
+                acc.append(a); last = a
+        self.accents = acc
+        self.level = sm
         rng = np.random.default_rng(7)
         self.blinks, tb = [], 1.2
         while tb < nfr / FPS:
-            self.blinks.append(tb); tb += rng.uniform(2.6, 4.4)
+            self.blinks.append(tb); tb += rng.uniform(2.4, 4.2)
 
-    @lru_cache(maxsize=96)
+    @lru_cache(maxsize=128)
     def sprite(self, pose, state, blink):
         im = pandaface.talking(pose, int(state))
         if blink and pose in BLINK:
@@ -179,49 +231,130 @@ class Talker:
         xs = np.where(a[int(self.h * 0.9):].max(0) > 40)[0]
         return im, (xs[0] + xs[-1]) / 2
 
+    LEAN = {"zeigestock": -2.2, "zeigen": -1.6, "cool": 1.2, "kaffee": 0.8, "entspannt": 1.0}
+
     def draw(self, canvas, fr):
         t = fr / FPS
         cur, prev, tc = self.track[0][1], self.track[0][1], -9.0
         for ts, p in self.track:
             if t >= ts:
                 prev, cur, tc = cur, p, ts
-        u = (t - tc) / 0.34
-        pose = prev if u < 0.25 else cur
-        blink = any(0 <= t - b < 0.11 for b in self.blinks)
+        u = (t - tc) / 0.3
+        pose = prev if u < 0.3 else cur
+        blink = any(0 <= t - b < 0.1 for b in self.blinks)
         im, fx = self.sprite(pose, int(self.mouth[min(fr, len(self.mouth) - 1)]), blink)
-        sy = 1 + 0.006 * math.sin(2 * math.pi * t / 3.1)
-        dy = -5 * float(self.level[min(fr, len(self.level) - 1)])           # leichtes Nicken beim Sprechen
-        if 0 <= u < 1:
-            sy *= 1 - 0.05 * math.sin(2 * math.pi * u) * (1 - u)
-            dy -= 12 * math.sin(math.pi * max(0.0, (u - 0.25) / 0.75)) if u > 0.25 else 0
+        # Gestik: Atmen, Nicken auf betonte Silben, Neigung je Pose, sanftes Wiegen beim Sprechen
+        lvl = float(self.level[min(fr, len(self.level) - 1)])
+        nod = sum(math.exp(-((t - a - 0.06) / 0.075) ** 2) for a in self.accents if abs(t - a) < 0.4)
+        dy = 7 * nod - 3 * lvl
+        lean_to = self.LEAN.get(cur, 0.0)
+        lean_from = self.LEAN.get(prev, 0.0)
+        ang = lean_from + (lean_to - lean_from) * ease(u) + 0.9 * math.sin(t * 1.7) * (0.4 + lvl) - 1.2 * nod * 0
+        sy = 1 + 0.006 * math.sin(2 * math.pi * t / 3.1) - 0.012 * nod
+        if 0 <= u < 1:                                           # Posenwechsel: Squash + kleiner Sitz-Hüpfer
+            sy *= 1 - 0.06 * math.sin(2 * math.pi * u) * (1 - u)
+            dy -= 16 * math.sin(math.pi * max(0.0, (u - 0.3) / 0.7)) if u > 0.3 else 0
         if abs(sy - 1) > 1e-3:
             im = im.resize((im.width, max(1, round(im.height * sy))), Image.BICUBIC)
+        if abs(ang) > 0.05:
+            # Drehung um die Hüfte (Höhe des Tisches), damit der Oberkörper sich neigt
+            pivot = (fx, im.height * 0.78)
+            im = im.rotate(ang, resample=Image.BICUBIC, center=pivot, expand=False)
         canvas.alpha_composite(im, (round(self.x - fx), round(self.feet - im.height + dy)))
 
 
-def draw_caption(canvas, cs, t):
+def caption_layer(cs, t):
+    """Untertitel als eigene Ebene (nach der Kamera), dunkle Pille = Tisch-Panel-Farbe."""
     cur = None
     for c in cs:
         if c[0]["s"] - 0.05 <= t:
             cur = c
     if cur is None or t > cur[-1]["e"] + 1.2:
-        return
+        return None
     act = max([i for i, w in enumerate(cur) if w["s"] <= t + 0.03] or [0])
-    f = font(56)
+    size = 58
     toks = [w["w"].upper() for w in cur]
-    sp = f.getlength(" ")
+    f = font(size); sp = f.getlength(" ")
     tw = sum(f.getlength(x) for x in toks) + sp * (len(toks) - 1)
-    scale = min(1.0, (DX1 - DX0 - 90) / tw)
-    if scale < 1:
-        f = font(int(56 * scale)); sp = f.getlength(" ")
+    if tw > 900:
+        size = int(size * 900 / tw); f = font(size); sp = f.getlength(" ")
         tw = sum(f.getlength(x) for x in toks) + sp * (len(toks) - 1)
-    d = ImageDraw.Draw(canvas)
     k = ease((t - cur[0]["s"]) / 0.12)
-    x, y = W / 2 - tw / 2, (TOP_FRONT + 68 + PANEL_BOT - 46) / 2 + 8 * (1 - k)
+    lay = Image.new("RGBA", (W, 150), (0, 0, 0, 0))
+    d = ImageDraw.Draw(lay)
+    rr(d, (DX0 + 22, 0, DX1 - 22, 150), 18, fill=(17, 20, 25, 255))            # = Innenfeld des Tisch-Panels
+    x = W / 2 - tw / 2
+    pop = 1 + 0.08 * (1 - ease((t - cur[act]["s"]) / 0.1))
     for i, tok in enumerate(toks):
         col = (255, 212, 0) if i == act else (255, 255, 255)
-        d.text((x, y), tok, font=f, fill=col + (int(255 * k),), anchor="lm")
+        if i == act and pop > 1.001:
+            fb = font(int(size * pop))
+            d.text((x + f.getlength(tok) / 2, 75 + 6 * (1 - k)), tok, font=fb, fill=col + (int(255 * k),), anchor="mm")
+        else:
+            d.text((x, 75 + 6 * (1 - k)), tok, font=f, fill=col + (int(255 * k),), anchor="lm")
         x += f.getlength(tok) + sp
+    return lay
+
+
+@lru_cache(maxsize=None)
+def emoji(name, size):
+    im = Image.open(EMOJI / f"{name}_3d.png").convert("RGBA")
+    return im.resize((size, size), Image.LANCZOS)
+
+
+def draw_sticker(canvas, st, t):
+    """3D-Icon ploppt mit Drehung neben dem Panda-Kopf auf, schwebt, ploppt weg."""
+    a, b = st["t"], st["t"] + st.get("dur", 1.7)
+    if not (a <= t <= b + 0.2):
+        return
+    u_in = (t - a) / 0.28
+    k = 1.0
+    if u_in < 1:
+        uu = min(1.0, max(0.0, u_in)) - 1
+        k = 1 + 2.7 * uu ** 3 + 1.7 * uu ** 2                     # back-ease
+    if t > b:
+        k *= max(0.0, 1 - ease((t - b) / 0.2))
+    if k <= 0.02:
+        return
+    size = st.get("size", 170)
+    im = emoji(st["emoji"], size)
+    s = max(1, round(size * k))
+    im = im.resize((s, s), Image.BICUBIC)
+    rot = (1 - min(1.0, max(0.0, u_in))) * (-35 if st.get("side", "r") == "r" else 35) + 6 * math.sin(t * 2.3)
+    im = im.rotate(rot, resample=Image.BICUBIC, expand=True)
+    cx = 215 if st.get("side", "r") == "l" else 865
+    cy = 1050 + 10 * math.sin(t * 2.0 + cx)
+    sh = Image.new("RGBA", im.size, (0, 0, 0, 0))
+    sh.putalpha(im.getchannel("A").point(lambda v: int(v * 0.18)).filter(ImageFilter.GaussianBlur(8)))
+    canvas.alpha_composite(sh, (round(cx - im.width / 2 + 6), round(cy - im.height / 2 + 14)))
+    canvas.alpha_composite(im, (round(cx - im.width / 2), round(cy - im.height / 2)))
+
+
+def draw_burst(canvas, bu, t):
+    """Münzregen: Münzen springen aus dem Icon und fallen mit Drehung."""
+    dt = t - bu["t"]
+    if not (0 <= dt <= 1.3):
+        return
+    rng = np.random.default_rng(int(bu["t"] * 100))
+    cx = 215 if bu.get("side", "r") == "l" else 865
+    for i in range(bu.get("n", 11)):
+        ang = rng.uniform(-2.6, -0.5)
+        sp = rng.uniform(520, 900)
+        vx, vy = math.cos(ang) * sp * (1 if rng.random() > 0.5 else -1), math.sin(ang) * sp
+        x = cx + vx * dt; y = 1050 + vy * dt + 1500 * dt * dt
+        sz = int(rng.uniform(48, 72))
+        im = emoji(bu.get("emoji", "coin"), sz).rotate(dt * rng.uniform(-400, 400), resample=Image.BICUBIC, expand=True)
+        fade = 1 - ease((dt - 0.9) / 0.4)
+        if fade < 1:
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * fade)))
+        canvas.alpha_composite(im, (round(x - im.width / 2), round(y - im.height / 2)))
+
+
+def swish(dur, up, seed):
+    """Zoom-Sound wie in Referenz: kurzer, heller Luft-Swish (zoom rein: steigt an, zoom raus: fällt ab)."""
+    if up:
+        return cine_whoosh(dur, seed=seed, lo=700, hi=7500, peak=0.62, body=0.25)
+    return cine_whoosh(dur, seed=seed + 50, lo=500, hi=5200, peak=0.22, body=0.35)
 
 
 def main():
@@ -234,7 +367,7 @@ def main():
     sb = json.load(open(rp(cfg["storyboard"])))
     words = json.load(open(rp(cfg["words"])))["words"]
     tmp = tempfile.mkdtemp(prefix="trd_")
-    cc = {"center": 520, "top": 120, "bottom": 905, "max_w": 900, **cfg.get("cards", {})}
+    cc = {"center": 520, "top": 110, "bottom": 915, "max_w": 960, **cfg.get("cards", {})}
     CX0, CX1 = 37, 1057
 
     clips, t0 = [], 0.0
@@ -249,6 +382,12 @@ def main():
     total = t0
     nfr = int(round(total * FPS))
     zooms = [dict(z, t=word_time(words, z)) for z in cfg.get("zooms", [])]
+    stickers = [dict(s_, t=word_time(words, s_)) for s_ in cfg.get("stickers", [])]
+    bursts = [dict(b_, t=word_time(words, b_)) for b_ in cfg.get("bursts", [])]
+    for side in ("l", "r"):                                       # Sticker einer Seite enden, wenn der nächste kommt
+        ss = sorted([x for x in stickers if x.get("side", "r") == side], key=lambda x: x["t"])
+        for x, y in zip(ss, ss[1:]):
+            x["dur"] = min(x.get("dur", 1.7), y["t"] - x["t"] - 0.22)
     talker = Talker(cfg, words, rp(cfg["voice"]), nfr)
     desk = desk_base()
     cs = chunks(words, cfg.get("cap_words", 3), cfg.get("cap_chars", 22))
@@ -256,32 +395,89 @@ def main():
     disc = Image.new("RGBA", (400, 30), (0, 0, 0, 0))
     ImageDraw.Draw(disc).text((400, 15), "KEINE ANLAGEBERATUNG", font=font(19, True), fill=(120, 128, 142), anchor="rm")
 
+    # Kamera wie Referenz: weich rein (~0,45 s), schneller raus (~0,35 s)
+    MODES = {"wide": (1.0, None), "news": (cfg.get("news_scale", 1.17), "card"),
+             "panda": (cfg.get("panda_scale", 1.24), (W / 2, 1330))}
+    shots = sorted((word_time(words, s_), s_["mode"]) for s_ in cfg.get("shots", []))
+    if not shots or shots[0][0] > 0:
+        shots.insert(0, (0.0, "wide"))
+
     def scene_at(t):
         for k, c in enumerate(clips):
             if c["start"] <= t < c["start"] + c["dur"] or k == len(clips) - 1:
                 return k
 
+    def cam_params(mode, t):
+        sc_, pv = MODES[mode]
+        if pv == "card":
+            c = clips[scene_at(t)]
+            top = c["cy"] - (c["y1"] - c["y0"]) * c["s"] / 2
+            pv = (W / 2, min(c["cy"] + 40, (sc_ * top - 24) / (sc_ - 1)))
+        return sc_, pv or (W / 2, H / 2)
+
+    def camera(t):
+        i = max(k for k, (ts, _) in enumerate(shots) if ts <= t + 1e-6)
+        ts, mode = shots[i]
+        prevm = shots[i - 1][1] if i > 0 else mode
+        s1, p1 = cam_params(mode, t)
+        s0, p0 = cam_params(prevm, t)
+        zoom_in = s1 > s0
+        dur = 0.45 if zoom_in else 0.35
+        u = (t - ts) / dur
+        if u >= 1 or i == 0:
+            k = 1.0
+        elif zoom_in:
+            k = 4 * u ** 3 if u < 0.5 else 1 - (-2 * u + 2) ** 3 / 2     # ease-in-out (cubic)
+        else:
+            k = 1 - (1 - u) ** 3                                         # ease-out (schnell raus)
+        s = s0 + (s1 - s0) * k
+        px, py = p0[0] + (p1[0] - p0[0]) * k, p0[1] + (p1[1] - p0[1]) * k
+        hold = max(0.0, t - ts - dur)
+        s *= 1 + 0.008 * min(hold, 3.0)                                  # ruhiger Push im Halten
+        return s, (px, py)
+
     def compose(fr, card):
         t = fr / FPS
-        c = clips[scene_at(t)]
+        ci = scene_at(t)
+        c = clips[ci]
         canvas = Image.new("RGBA", (W, H), (255, 255, 255, 255))
         reg = card.crop((0, c["y0"], W, c["y1"] + 1))
-        loc = (t - c["start"]) / c["dur"]
-        bs = c["s"] * (1 + 0.02 * ease(loc))
+        loc = t - c["start"]
+        # Lichtwisch über die neue Karte
+        if 0.35 <= loc <= 1.0:
+            u = (loc - 0.35) / 0.65
+            rw_, rh_ = reg.size
+            xx = np.arange(rw_)[None, :] + np.arange(rh_)[:, None] * 0.5
+            pos = -300 + (rw_ + rh_ * 0.5 + 600) * ease(u)
+            band = np.clip(1 - np.abs(xx - pos) / 120, 0, 1) * 0.28
+            al = np.asarray(reg.getchannel("A"), float) / 255
+            sh = Image.new("RGBA", reg.size, (255, 255, 255, 0))
+            sh.putalpha(Image.fromarray((band * al * 255).astype(np.uint8)))
+            reg = reg.copy(); reg.alpha_composite(sh)
+        bs = c["s"] * (1 + 0.02 * ease(loc / c["dur"]))
         s, fx, fy = bs, 0.5, 0.5
+        fs, (px, py) = camera(t)
+        damp = max(0.0, 1 - (fs - 1) / 0.08)            # Karten-Punch nur, wenn die Kamera nicht schon nah ist
         for z, k in zoom_amount([z for z in zooms if z.get("kind", "card") == "card"], t):
+            k *= damp
             s *= 1 + (z.get("scale", 1.08) - 1) * k
             fx += (z.get("focus", [0.5, 0.5])[0] - fx) * k
             fy += (z.get("focus", [0.5, 0.5])[1] - fy) * k
-        s = min(s, 1040 / (CX1 - CX0))
+        ex = c["start"] + c["dur"] - t                                   # Abgang: Karte schrumpft weg (wie Referenz)
+        out_k = ease((0.2 - ex) / 0.2) if ex < 0.2 and ci < len(clips) - 1 else 0.0
+        s = min(s, 1040 / (CX1 - CX0)) * (1 - 0.75 * out_k)
         rw, rh = reg.size
-        nw, nh = round(rw * s), round(rh * s)
+        nw, nh = max(1, round(rw * s)), max(1, round(rh * s))
         im = reg.resize((nw, nh), Image.BICUBIC)
+        if out_k > 0:
+            im.putalpha(im.getchannel("A").point(lambda v: int(v * (1 - out_k))))
         bx, by = W / 2 - rw * bs / 2, c["cy"] - rh * bs / 2
         ox, oy = bx + fx * rw * bs - fx * nw, by + fy * rh * bs - fy * nh
+        if out_k > 0:
+            ox, oy = W / 2 - nw / 2, c["cy"] - nh / 2
         l, r = ox + CX0 * s, ox + CX1 * s
         ox += max(0, 20 - l) - max(0, r - (W - 20))
-        oy = min(max(oy, 40), cc["bottom"] + 20 - nh)
+        oy = min(max(oy, 30), cc["bottom"] + 20 - nh)
         canvas.alpha_composite(im, (round(ox), round(oy)))
         for x0, kind, seed in ((52, "line", 3), (W - 52 - 228, "candles", 11)):
             m, pos = monitor(t, x0, kind, seed)
@@ -291,16 +487,21 @@ def main():
         st = ticker_strip(tick, t, DX1 - DX0 - 60)
         canvas.alpha_composite(st, (DX0 + 30, TOP_FRONT + 20))
         canvas.alpha_composite(disc, (DX1 - 30 - 400, PANEL_BOT - 40))
-        draw_caption(canvas, cs, t)
-        fs = 1.0
-        for z, k in zoom_amount([z for z in zooms if z.get("kind") == "frame"], t):
-            fs *= 1 + (z.get("scale", 1.08) - 1) * k
-        fs *= 1 + 0.012 * math.sin(2 * math.pi * t / 11)                 # ruhige Kamera-Atmung
+        for st_ in stickers:
+            draw_sticker(canvas, st_, t)
+        for bu in bursts:
+            draw_burst(canvas, bu, t)
         if fs > 1.0005:
-            px, py = cfg.get("frame_pivot", [W / 2, 1180])
             cw, ch = W / fs, H / fs
             x0 = min(max(0, px - px / fs), W - cw); y0 = min(max(0, py - py / fs), H - ch)
             canvas = canvas.resize((W, H), Image.BICUBIC, box=(x0, y0, x0 + cw, y0 + ch))
+        cap = caption_layer(cs, t)
+        if cap is not None:
+            canvas.alpha_composite(cap, (0, round((TOP_FRONT + 68 + PANEL_BOT - 46) / 2 - 75)))
+        elif fs > 1.0005:
+            blank = Image.new("RGBA", (DX1 - DX0 - 44, 150), (0, 0, 0, 0))
+            rr(ImageDraw.Draw(blank), (0, 0, blank.width - 1, 149), 18, fill=(17, 20, 25, 255))
+            canvas.alpha_composite(blank, (DX0 + 22, round((TOP_FRONT + 68 + PANEL_BOT - 46) / 2 - 75)))
         return canvas.convert("RGB")
 
     if a.stills:
@@ -314,14 +515,23 @@ def main():
             print(out)
         return
 
-    # Ton: Stimme + leise Clip-SFX + sehr leise Whooshs auf Kamera-Zooms
+    # Ton: Stimme + leise Clip-SFX + Zoom-Swishs (wie Referenz) + Pop für Icons + Münzen
     fxt = np.zeros(int((total + 1) * SR))
-    for k, z in enumerate(zooms):
-        if z.get("kind") != "frame":
-            continue
-        wsh = cine_whoosh(0.6, seed=k) * cfg.get("whoosh_gain", 0.14)
-        a0 = max(0, int((z["t"] - 0.3) * SR))
-        fxt[a0:a0 + len(wsh)] += wsh[: len(fxt) - a0]
+
+    def put(sig, at, gain):
+        a0 = max(0, int(at * SR))
+        seg = sig[: max(0, len(fxt) - a0)] * gain
+        fxt[a0:a0 + len(seg)] += seg
+    for k, (ts, mode) in enumerate(shots[1:], 1):
+        zin = MODES[mode][0] > MODES[shots[k - 1][1]][0]
+        sw = swish(0.42 if zin else 0.34, zin, k)
+        put(sw, ts - (0.24 if zin else 0.06), cfg.get("swish_gain", 0.3))
+    pop = load_audio(ROOT / "toonfin" / "sfx" / "uisfx" / "card_pop.ogg")
+    for st_ in stickers:
+        put(pop / (np.abs(pop).max() + 1e-9), st_["t"], cfg.get("pop_gain", 0.16))
+    coin = load_audio(ROOT / "toonfin" / "sfx" / "uisfx" / "reward.ogg")
+    for bu in bursts:
+        put(coin / (np.abs(coin).max() + 1e-9), bu["t"] + 0.05, cfg.get("coin_gain", 0.14))
     fxw = os.path.join(tmp, "fx.wav")
     with wave.open(fxw, "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
