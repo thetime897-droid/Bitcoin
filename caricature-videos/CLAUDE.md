@@ -274,3 +274,12 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   Karten, Texte, Fakten), für 20 s Szenen auswählen + Skript kürzen, dann `python3 tools/tr_voice.py sb.json work/`
   (Stimme + Wörter + Dauern) → Clips rendern → `compose_tr.py`. Beispiel: `examples/nvidia_huang_tr_20s_storyboard.json`
   (aus `nvidia-huang-zurueck-v2.json`) → `demo/nvidia_huang_tr_code_20s.mp4`.
+- **Mit Panda + Zooms** (Nutzer: Panda zurück, immer mit Beinen und Schuhen, mit Zoom, professionell):
+  `python3 tools/compose_tr_panda.py examples/nvidia_huang_tr_panda.json out.mp4` (`--stills 1.0,6.0` zum Prüfen).
+  Panda unten links ganz im Bild (`panda` x 235, Füße y 1690, Höhe 600), am Fuß verankert (kein Springen beim
+  Posenwechsel), weicher Bodenschatten, Atmen, Posenwechsel per Squash + Hüpfer auf Wörter (`poses`).
+  **Nur Ganzkörper-Posen mit Schuhen** (`FULL_BODY` im Skript); `arme_verschraenkt`, `kaffee`, `mikrofon`,
+  `zeigen_tablet` sind gesperrt (Beine/Schuhe abgeschnitten). Karten oben (y 170–1015, max. 880 px breit, bleiben
+  ganz im Bild und nie im Panda-Bereich), langsamer Push pro Szene, `zooms`: `card` = Punch-in auf einen Fokuspunkt
+  der Karte, `frame` = Reaktions-Zoom aufs ganze Bild nahe den Füßen (Füße bleiben drin), Whoosh je Zoom.
+  Untertitel rechts neben dem Panda (x 700, y 1478, 2 Wörter). Beispiel: `demo/nvidia_huang_tr_panda_20s.mp4`.

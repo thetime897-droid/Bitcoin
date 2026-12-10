@@ -38,9 +38,12 @@ def ass_time(t):
     return f"{int(t // 3600)}:{int(t % 3600 // 60):02d}:{t % 60:05.2f}"
 
 
-def chunks(words, n=3):
+def chunks(words, n=3, max_chars=99):
     out, cur = [], []
     for w in words:
+        if cur and len(" ".join(x["w"] for x in cur + [w])) > max_chars:
+            out.append(cur)
+            cur = []
         cur.append(w)
         if len(cur) >= n or w["w"][-1:] in ".:!?,":
             out.append(cur)
@@ -50,7 +53,7 @@ def chunks(words, n=3):
     return out
 
 
-def write_ass(words, path, cap_y, end, size=74):
+def write_ass(words, path, cap_y, end, size=74, cap_x=540, n=3, max_chars=99):
     head = f"""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080
@@ -65,7 +68,7 @@ Style: Cap,Inter Display,{size},&H00FFFFFF,&H00FFFFFF,&H00000000,&H64000000,-1,0
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 """
     ev = []
-    cs = chunks(words)
+    cs = chunks(words, n, max_chars)
     for ci, c in enumerate(cs):
         c_end = cs[ci + 1][0]["s"] if ci + 1 < len(cs) else end
         for wi, w in enumerate(c):
@@ -77,7 +80,7 @@ Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
                 parts.append("{\\c&H00D7FF&}" + t + "{\\c&HFFFFFF&}" if j == wi else t)
             pop = "{\\fscx112\\fscy112\\t(0,90,\\fscx100\\fscy100)}" if wi == 0 else ""
             ev.append(f"Dialogue: 0,{ass_time(s)},{ass_time(e)},Cap,,0,0,0,,"
-                      f"{{\\an5\\pos(540,{cap_y})}}{pop}" + "\\h".join(parts))
+                      f"{{\\an5\\pos({cap_x},{cap_y})}}{pop}" + "\\h".join(parts))
     open(path, "w", encoding="utf-8").write(head + "\n".join(ev) + "\n")
 
 

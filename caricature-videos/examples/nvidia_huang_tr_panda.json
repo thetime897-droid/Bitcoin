@@ -1,0 +1,121 @@
+{
+ "_doc": "Nvidia/Huang 20 s: TR-Clips aus dem Code (nvidia-huang-zurueck-v2) + Panda (nur Ganzkörper-Posen mit Schuhen) + Zooms. Stimme = TTS-Platzhalter, Fakten aus dem Storyboard der Retention-Session.",
+ "storyboard": "nvidia_huang_tr_20s_storyboard.json",
+ "clips": "/tmp/claude-0/tt/tiktok-clips/out/nvidia-huang-20s",
+ "voice": "/tmp/claude-0/tt/h20/voice.wav",
+ "words": "/tmp/claude-0/tt/h20/words.json",
+ "panda": {
+  "x": 235,
+  "feet": 1690,
+  "h": 600
+ },
+ "cards": {
+  "center": 610,
+  "top": 170,
+  "bottom": 1015,
+  "max_w": 880
+ },
+ "captions": {
+  "x": 700,
+  "y": 1478,
+  "size": 58,
+  "n": 2,
+  "max_chars": 14
+ },
+ "poses": [
+  {
+   "at": 0,
+   "pose": "ueberrascht"
+  },
+  {
+   "word": "zurück",
+   "pose": "begeistert"
+  },
+  {
+   "word": "holt",
+   "pose": "selbstbewusst"
+  },
+  {
+   "word": "verwaltungsrat",
+   "pose": "zeigestock"
+  },
+  {
+   "word": "einstimmig",
+   "pose": "tipp_geben"
+  },
+  {
+   "word": "börse",
+   "pose": "begeistert"
+  },
+  {
+   "word": "aber",
+   "pose": "ueberrascht"
+  },
+  {
+   "word": "untersuchung",
+   "pose": "nachdenklich"
+  },
+  {
+   "word": "kooperieren",
+   "pose": "zeigen"
+  },
+  {
+   "word": "richtige",
+   "pose": "augenzwinkern"
+  },
+  {
+   "word": "schreib",
+   "pose": "winken"
+  }
+ ],
+ "zooms": [
+  {
+   "word": "zurück",
+   "scale": 1.1400000000000001,
+   "hold": 1.0,
+   "focus": [
+    0.5,
+    0.55
+   ]
+  },
+  {
+   "word": "einstimmig",
+   "scale": 1.1600000000000001,
+   "hold": 0.8,
+   "focus": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "word": "siebenundzwanzig",
+   "scale": 1.18,
+   "hold": 0.9,
+   "focus": [
+    0.3,
+    0.5
+   ]
+  },
+  {
+   "word": "aber",
+   "kind": "frame",
+   "scale": 1.14,
+   "hold": 0.8
+  },
+  {
+   "word": "kooperieren",
+   "scale": 1.1400000000000001,
+   "hold": 0.9,
+   "focus": [
+    0.4,
+    0.85
+   ]
+  },
+  {
+   "word": "kommentare",
+   "kind": "frame",
+   "scale": 1.1,
+   "hold": 0.9
+  }
+ ]
+}
