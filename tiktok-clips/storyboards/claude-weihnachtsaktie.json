@@ -1,0 +1,364 @@
+{
+ "name": "claude-weihnachtsaktie",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trGift",
+   "duration": 8.4,
+   "script": "0:00 · Ich gebe Claude 5.000 Euro als Weihnachtsgeschenk: Finde die Aktie mit dem meisten Potenzial bis Silvester. Die Antwort ist verrückt: Umsatz plus 52, Aktie minus 55 Prozent.",
+   "params": {
+    "tag": "GESCHENK",
+    "right": "Claude · bis Silvester",
+    "title": "5.000 € – *welche Aktie* liegt im Paket?",
+    "accent": "#e5392f",
+    "label1": "Umsatz (Q3)",
+    "value1": "+52 %",
+    "label2": "Aktie 2026",
+    "value2": "−55 %",
+    "sub": "Wie passt das *zusammen*?",
+    "subAccent": "#e5392f",
+    "stamp": "WELCHE AKTIE?",
+    "stampColor": "#e5392f",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trPost",
+   "duration": 4.9,
+   "script": "0:08 · Mein Prompt: Finde eine Aktie ohne Tech, die stark gefallen ist, obwohl der Umsatz kräftig wächst.",
+   "params": {
+    "name": "Mein Prompt",
+    "role": "an Claude · zum Kopieren",
+    "avatar": {
+     "name": "Prompt",
+     "glyph": "›_",
+     "color": "#111317"
+    },
+    "quote": "„Finde eine Aktie *ohne Tech*, die 2026 *stark gefallen* ist, obwohl der *Umsatz kräftig wächst* – mit Chance auf Erholung *bis 31.12.* Nenne Chancen & Risiken.“",
+    "quoteAt": 0.8,
+    "playAt": 0.4,
+    "videoLabel": "Prompt",
+    "meta": "Experiment · 14.–31.12.2026",
+    "sticker": {
+     "text": "PROMPT ZUM KOPIEREN",
+     "icon": "📋",
+     "color": "#2f6bff",
+     "at": 2.4,
+     "x": 700,
+     "y": 56
+    }
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 4.6,
+   "script": "0:13 · Claude prüft drei Dinge: Wächst das Geschäft? Warum so tief? Und gibt's Rückenwind zum Jahresende?",
+   "params": {
+    "title": "Claudes *3 Checks*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Wächst das *Geschäft*?",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.7
+     },
+     {
+      "text": "Warum so *tief*?",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 1.7
+     },
+     {
+      "text": "*Rückenwind* zum Jahresende?",
+      "mark": "3",
+      "markColor": "#2f6bff",
+      "at": 2.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trWarn",
+   "duration": 3.5,
+   "script": "0:17 · Vorher wichtig: ein Experiment mit meinem eigenen Geld – keine Anlageberatung.",
+   "params": {
+    "brand": {
+     "name": "Claude",
+     "glyph": "A",
+     "color": "#c96442"
+    },
+    "context": "Wichtig",
+    "tag": "Vorher",
+    "text": "*Experiment* –\nkeine Anlageberatung",
+    "size": 64,
+    "sub": "Mein eigenes Geld · *Totalverlust-Risiko* bei Einzelaktien",
+    "pills": [
+     "nicht nachmachen"
+    ],
+    "pillsAt": 2.2
+   }
+  },
+  {
+   "id": "05",
+   "type": "trGift",
+   "duration": 4.8,
+   "script": "0:21 · Claudes Wahl: Alnylam. Ein US-Biotech-Konzern mit Medikamenten gegen eine seltene, lebensbedrohliche Herzkrankheit.",
+   "params": {
+    "reveal": true,
+    "tag": "REVEAL",
+    "right": "Claudes Wahl",
+    "title": "Im Paket: *Alnylam*",
+    "accent": "#0d7d4d",
+    "brand": "ALNY",
+    "stock": "Alnylam",
+    "stockSub": "Ticker: ALNY · US-Biotech",
+    "date": "5.000 € investiert",
+    "dateAt": 3.0,
+    "openAt": 0.9,
+    "sub": "RNA-Medikamente gegen *seltene Herzkrankheit*",
+    "subAccent": "#0d7d4d",
+    "stamp": "REVEAL",
+    "stampColor": "#0d7d4d",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMetric",
+   "duration": 4.9,
+   "script": "0:26 · Grund eins: das Medikament Amvuttra – im dritten Quartal 1,13 Milliarden Dollar Umsatz, plus 65 Prozent.",
+   "params": {
+    "title": "Grund #1: *Amvuttra*",
+    "accent": "#0d7d4d",
+    "label": "Umsatz im 3. Quartal 2026",
+    "logos": [
+     "ALNY"
+    ],
+    "value": "1,13 Mrd. $",
+    "size": 140,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "+65 % zum Vorjahr",
+     "size": 58,
+     "at": 2.6
+    },
+    "pills": [
+     "Konzern-Produktumsatz +52 %"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "07",
+   "type": "trChart",
+   "duration": 6.3,
+   "script": "0:31 · Trotzdem stürzte die Aktie von über 420 auf rund 143 Dollar ab. Zweimal an einem Tag um mehr als 25 Prozent.",
+   "params": {
+    "ticker": "ALNY",
+    "name": "Alnylam · 2026",
+    "price": "~178 $",
+    "countPrice": false,
+    "priceFrom": 398,
+    "change": "−55 % seit Jahresstart",
+    "color": "#e5392f",
+    "range": "1J",
+    "ranges": [
+     "1M",
+     "3M",
+     "1J",
+     "Max"
+    ],
+    "data": [
+     398,
+     412,
+     427,
+     405,
+     384,
+     362,
+     340,
+     318,
+     296,
+     305,
+     322,
+     331,
+     318,
+     236,
+     228,
+     241,
+     252,
+     238,
+     226,
+     219,
+     164,
+     151,
+     143.4,
+     158,
+     166,
+     172,
+     178
+    ],
+    "height": 400,
+    "drawAt": 0.3,
+    "drawDur": 2.8,
+    "threshold": {
+     "value": 143.4,
+     "label": "Tief: ~143 $",
+     "at": 2.6
+    },
+    "sticker": {
+     "text": "2× an einem Tag −25 %",
+     "icon": "📉",
+     "color": "#e5392f",
+     "at": 3.6,
+     "x": 560,
+     "y": 330,
+     "size": 40
+    }
+   }
+  },
+  {
+   "id": "08",
+   "type": "trVersus",
+   "duration": 4.3,
+   "script": "0:37 · Das Problem: Das Wachstum bremst. Und Pfizer und BridgeBio bieten Tabletten an – günstiger.",
+   "params": {
+    "title": "Das *Problem*",
+    "titleAccent": "#e5392f",
+    "left": {
+     "brand": "ALNY",
+     "name": "Alnylam",
+     "sub": "Amvuttra · Spritze",
+     "value": "Wachstum bremst",
+     "tone": "red"
+    },
+    "right": {
+     "brand": "PFE",
+     "name": "Pfizer & BridgeBio",
+     "sub": "Tabletten · günstiger",
+     "value": "Konkurrenz"
+    },
+    "at": [
+     0.7,
+     1.7
+    ],
+    "vsAt": 2.2
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:41 · Grund zwei, der Kalender: Im Dezember verkaufen viele US-Anleger ihre Verlierer, um Steuern zu sparen. Danach erholen sich solche Aktien oft.",
+   "params": {
+    "context": "Grund #2",
+    "title": "Der *Kalender*-Effekt",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Dezember: *Steuer-Verkäufe*",
+      "sub": "Verlierer werden abgestoßen",
+      "mark": "📅",
+      "markColor": "#e8830c",
+      "at": 0.8
+     },
+     {
+      "text": "Danach oft *Erholung*",
+      "sub": "„Januar-Effekt“ · keine Garantie",
+      "ok": true,
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trBars",
+   "duration": 6.0,
+   "script": "0:47 · Grund drei: Die meisten Analysten sagen Kaufen – Kursziel im Schnitt rund 290 Dollar, über 60 Prozent über dem Kurs.",
+   "params": {
+    "title": "Grund #3: *Kursziele*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Aktie jetzt",
+      "brand": "ALNY",
+      "value": 178,
+      "label": "≈ 178 $",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "JPMorgan",
+      "brand": "JPM",
+      "value": 254,
+      "label": "254 $",
+      "at": 2.0,
+      "color": "#0d7d4d",
+      "barColor": "#cdebd9"
+     },
+     {
+      "name": "Ø Analysten",
+      "brand": "ALNY",
+      "value": 293,
+      "label": "≈ 290 $ · +64 %",
+      "at": 3.2,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 330,
+    "note": "Kursziele sind keine Garantie · Stand Mitte Nov./Dez. 2026"
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 7.7,
+   "script": "0:53 · Mein Ziel bis Silvester: über 200 Dollar – rund 12 Prozent, also etwa 600 Euro. Aber die Prognose für 2027 kommt erst im Februar. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Ziel* bis 31.12.",
+    "left": {
+     "label": "Chance",
+     "title": "Kurs > 200 $",
+     "result": "+12 % ≈ +600 €",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Risiko",
+     "title": "Prognose 2027",
+     "result": "erst im Februar",
+     "good": false,
+     "at": 2.6
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.6,
+   "script": "1:01 · Was meinst du: Wird Alnylam mein Weihnachtsgeschenk – oder liegt am 31. Dezember Kohle unterm Baum? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Geschenk *oder* Kohle?",
+    "options": [
+     "Geschenk – Plus bis Silvester 🎁",
+     "Kohle – Minus 📉",
+     "Ungefähr null"
+    ],
+    "note": "Experiment · Keine Anlageberatung · Auflösung am 31.12.2026"
+   }
+  }
+ ]
+}

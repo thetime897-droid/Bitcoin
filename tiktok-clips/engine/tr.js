@@ -3619,6 +3619,112 @@
     };
   };
 
+  // -------------------------------------------------------------- trGift ---
+  // Christmas-present hook: snow falls in a dark festive stage, a red gift
+  // box with gold ribbon and a "5.000 €" tag shakes, a "?" glows through the
+  // lid gap; two boxes show a paradox (green / red). With p.reveal the lid
+  // flies off, light rays burst and the stock card rises out with confetti.
+  S.trGift = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.reveal ? 'REVEAL' : 'GESCHENK', SH: 600, tagBg: '#b3122a', dot: '#ffd34d', pulse: '255,211,77', bg: 'radial-gradient(circle at 50% 75%, #1f4a33, #0f2219 60%, #0b140f)' });
+    const { stage, SH, W } = F;
+    const LX = W / 2, BW = 330, BH = 220, BT = SH - 40 - BH;
+    // snow (inside the stage only)
+    const flakes = [...Array(46)].map((_, i) => ({ el: C.h('div', { style: { position: 'absolute', left: 0, top: 0, width: 4 + C.rand(i + 3) * 8 + 'px', height: 4 + C.rand(i + 3) * 8 + 'px', borderRadius: '50%', background: '#fff', opacity: 0.35 + C.rand(i + 9) * 0.5, zIndex: 0 } }, stage), x: C.rand(i + 1) * W, sp: 40 + C.rand(i + 5) * 70, ph: C.rand(i + 11) * SH, sw: 10 + C.rand(i + 13) * 20 }));
+    // light rays (reveal)
+    const rays = C.h('div', { style: { position: 'absolute', left: LX - 420 + 'px', top: BT - 420 + 'px', width: '840px', height: '840px', borderRadius: '50%', background: 'repeating-conic-gradient(rgba(255,226,120,.28) 0deg 9deg, rgba(255,226,120,0) 9deg 22deg)', opacity: 0, zIndex: 1, WebkitMaskImage: 'radial-gradient(circle, #000 25%, transparent 68%)' } }, stage);
+    const glow = C.h('div', { style: { position: 'absolute', left: LX - 150 + 'px', top: BT - 40 + 'px', width: '300px', height: '80px', borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(255,226,120,.95), rgba(255,226,120,0) 70%)', opacity: 0, zIndex: 2 } }, stage);
+    // box
+    const box = C.h('div', { style: { position: 'absolute', left: LX - BW / 2 + 'px', top: BT + 'px', width: BW + 'px', height: BH + 'px', borderRadius: '14px', background: 'linear-gradient(160deg,#e23a4e,#b3122a 60%,#7d0b1c)', boxShadow: '0 22px 40px rgba(0,0,0,.55), inset 0 -12px 0 rgba(0,0,0,.18)', zIndex: 4, transformOrigin: '50% 100%' } }, stage);
+    C.h('div', { style: { position: 'absolute', left: BW / 2 - 24 + 'px', top: 0, width: '48px', height: '100%', background: 'linear-gradient(90deg,#d9a520,#ffe27a,#d9a520)' } }, box);
+    const lid = C.h('div', { style: { position: 'absolute', left: LX - BW / 2 - 18 + 'px', top: BT - 62 + 'px', width: BW + 36 + 'px', height: '66px', zIndex: 5, transformOrigin: '50% 100%' } }, stage);
+    C.h('div', { style: { position: 'absolute', inset: 0, borderRadius: '12px', background: 'linear-gradient(160deg,#ef4b5f,#c3162f 60%,#8e0d20)', boxShadow: '0 8px 16px rgba(0,0,0,.35)' } }, lid);
+    C.h('div', { style: { position: 'absolute', left: (BW + 36) / 2 - 24 + 'px', top: 0, width: '48px', height: '100%', background: 'linear-gradient(90deg,#d9a520,#ffe27a,#d9a520)' } }, lid);
+    const bow = C.h('div', { style: { position: 'absolute', left: (BW + 36) / 2 - 90 + 'px', top: '-74px', width: '180px', height: '80px' } }, lid);
+    bow.innerHTML = '<svg width="180" height="80" viewBox="0 0 180 80"><path d="M90 66 C60 10 8 8 14 40 C18 64 60 66 90 66Z" fill="#f2c232" stroke="#b88a10" stroke-width="4"/><path d="M90 66 C120 10 172 8 166 40 C162 64 120 66 90 66Z" fill="#f2c232" stroke="#b88a10" stroke-width="4"/><circle cx="90" cy="64" r="15" fill="#ffe27a" stroke="#b88a10" stroke-width="4"/></svg>';
+    // "?" peeking through lid gap
+    const q = C.h('div', { style: { position: 'absolute', left: LX - 40 + 'px', top: BT - 150 + 'px', width: '80px', textAlign: 'center', fontSize: '110px', fontWeight: 900, color: '#ffe27a', textShadow: '0 0 30px rgba(255,226,120,.9)', opacity: 0, zIndex: 3 } }, stage, '?');
+    // gift tag
+    const tagEl = C.h('div', { style: { position: 'absolute', left: LX - BW / 2 - 205 + 'px', top: BT + 40 + 'px', padding: '14px 22px 14px 34px', borderRadius: '12px 22px 22px 12px', background: '#fffaf0', boxShadow: '0 10px 24px rgba(0,0,0,.45)', zIndex: 6, opacity: 0, transformOrigin: '100% 50%', textAlign: 'center' } }, stage);
+    C.h('div', { style: { position: 'absolute', left: '10px', top: '50%', width: '14px', height: '14px', marginTop: '-7px', borderRadius: '50%', background: '#0f2219' } }, tagEl);
+    C.h('div', { style: { fontSize: '20px', fontWeight: 800, color: GR, whiteSpace: 'nowrap' } }, tagEl, p.tagLabel || 'Einsatz');
+    const tagV = C.h('div', { style: { fontSize: '46px', fontWeight: 900, color: '#b3122a', whiteSpace: 'nowrap', letterSpacing: '-1px' } }, tagEl, '');
+    const tagValue = p.stake || '5.000 €';
+    const date = pillEl(stage, p.date || 'bis 31.12.', '#ffd34d', '#3a2a00', 34, { right: '34px', top: BT + 60 + 'px', boxShadow: '0 10px 26px rgba(255,211,77,.45)' });
+    // paradox boxes (teaser) or stock card (reveal)
+    const mkBox = (x, label, col) => {
+      const b = C.h('div', { style: { position: 'absolute', left: x + 'px', top: '22px', width: '400px', height: '130px', borderRadius: '22px', background: '#fff', textAlign: 'center', paddingTop: '14px', boxSizing: 'border-box', zIndex: 7, opacity: 0, boxShadow: '0 12px 30px rgba(0,0,0,.35)', borderBottom: `8px solid ${col}` } }, stage);
+      C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: GR, whiteSpace: 'nowrap' } }, b, label);
+      const v = C.h('div', { style: { fontSize: '64px', fontWeight: 900, color: col, letterSpacing: '-2px', whiteSpace: 'nowrap' } }, b, '');
+      return { b, v };
+    };
+    let b1, b2, card, conf = [];
+    if (!p.reveal) {
+      b1 = mkBox(30, p.label1 || 'Umsatz', '#0d9f5a'); b2 = mkBox(W - 430, p.label2 || 'Aktie 2026', RD);
+    } else {
+      card = C.h('div', { class: 'ctr', style: { position: 'absolute', left: LX - 260 + 'px', top: BT - 40 + 'px', width: '520px', gap: '20px', padding: '22px 26px', borderRadius: '26px', background: '#fff', boxShadow: '0 0 60px rgba(255,226,120,.75), 0 20px 40px rgba(0,0,0,.4)', zIndex: 3, opacity: 0, boxSizing: 'border-box' } }, stage);
+      C.chip(p.brand || 'ALNY', 92, card);
+      const ct = C.h('div', {}, card);
+      C.h('div', { style: { fontSize: '62px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1 } }, ct, p.stock || 'Alnylam');
+      C.h('div', { style: { fontSize: '26px', fontWeight: 800, color: GR, marginTop: '6px', whiteSpace: 'nowrap' } }, ct, p.stockSub || 'Ticker: ALNY · Biotech');
+      const cols = ['#ffd34d', '#e23a4e', '#2fd17f', '#ffffff', '#4aa3ff'];
+      conf = [...Array(40)].map((_, i) => ({ el: C.h('div', { style: { position: 'absolute', left: 0, top: 0, width: '12px', height: '20px', borderRadius: '3px', background: cols[i % 5], opacity: 0, zIndex: 8 } }, stage), vx: (C.rand(i + 21) - 0.5) * 700, vy: -380 - C.rand(i + 31) * 360, r: (C.rand(i + 41) - 0.5) * 900, d: C.rand(i + 51) * 0.25 }));
+    }
+    const v1 = p.value1 || '+52 %', v2 = p.value2 || '−55 %';
+    const tagAt = p.tagAt ?? 0.4, shakeAt = p.shakeAt ?? 0.9, qAt = p.qAt ?? 1.3, c1 = p.count1At ?? 2.2, c2 = p.count2At ?? 3.3, dAt = p.dateAt ?? 4.2;
+    const openAt = p.openAt ?? 1.2, cardAt = openAt + 0.25;
+    ctx.cue('whoosh', tagAt - 0.1, 0.4); T.countSfx(ctx, tagValue, tagAt + 0.1, 0.6);
+    if (!p.reveal) {
+      ctx.cue('lock', shakeAt, 0.4); for (let i = 0; i < 5; i++) ctx.cue('tick', shakeAt + 0.05 + i * 0.1, 0.25);
+      ctx.cue('shine', qAt, 0.5);
+      ctx.cue('whoosh', c1 - 0.15, 0.35); T.countSfx(ctx, v1, c1, 0.9); ctx.cue('success', c1 + 0.9, 0.4);
+      ctx.cue('whoosh', c2 - 0.15, 0.35); T.countSfx(ctx, v2, c2, 0.9); ctx.cue('downer', c2 + 0.9, 0.45);
+      ctx.cue('pop', dAt, 0.45);
+      F.cues(dAt + 0.7, dAt + 1.2);
+    } else {
+      ctx.cue('riser', openAt - 0.5, 0.4); ctx.cue('crack', openAt, 0.5); ctx.cue('whoosh', openAt + 0.05, 0.5);
+      ctx.cue('shine', cardAt, 0.6); ctx.cue('success', cardAt + 0.5, 0.55); ctx.cue('pop', cardAt + 0.55, 0.4);
+      ctx.cue('pop', dAt, 0.4);
+      F.cues(cardAt + 1.4, cardAt + 2.0);
+    }
+    return (t) => {
+      T.enter(F.card, t);
+      flakes.forEach((f) => { const y = (f.ph + t * f.sp) % (SH + 20) - 10; f.el.style.transform = `translate(${f.x + Math.sin(t * 1.3 + f.ph) * f.sw}px, ${y}px)`; });
+      popIn(tagEl, t, tagAt, -8 + Math.sin(t * 2.2) * 3);
+      tagV.textContent = C.count(tagValue, C.k(t, tagAt + 0.1, 0.6, 'out'));
+      if (!p.reveal) {
+        const sh = t > shakeAt ? Math.sin(t * 38) * 5 * (0.4 + 0.6 * Math.abs(Math.sin(t * 1.7))) : 0;
+        const hop = t > shakeAt ? Math.max(0, Math.sin(t * 6.5)) * 14 : 0;
+        box.style.transform = `rotate(${sh * 0.5}deg)`;
+        lid.style.transform = `translateY(${-hop}px) rotate(${sh * 0.7}deg)`;
+        q.style.opacity = t > qAt ? (0.55 + 0.45 * Math.sin(t * 5)) * Math.min(1, hop / 8) : 0;
+        q.style.transform = `translateY(${-hop * 2.5}px) scale(${0.8 + hop / 50})`;
+        glow.style.opacity = t > qAt ? Math.min(1, hop / 10) : 0;
+        [[b1, c1, v1], [b2, c2, v2]].forEach(([b, at, v]) => { const k = C.k(t, at - 0.15, 0.35, 'back'); b.b.style.opacity = C.k(t, at - 0.15, 0.1); b.b.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, k))) * -30}px)`; b.v.textContent = C.count(v, C.k(t, at, 0.9, 'out')); });
+        if (t > c2 + 0.9) b2.b.style.transform += ` rotate(${Math.sin(t * 9) * 1.5}deg)`;
+      } else {
+        const pre = t < openAt ? Math.sin(t * 40) * 6 * C.k(t, openAt - 0.6, 0.4) : 0;
+        box.style.transform = `rotate(${pre * 0.4}deg)`;
+        const ko = C.k(t, openAt, 0.7, 'out');
+        lid.style.transform = `translate(${pre + ko * 330}px, ${-ko * 260 + ko * ko * 120}px) rotate(${ko * 65}deg)`;
+        lid.style.opacity = 1 - C.k(t, openAt + 0.45, 0.25);
+        rays.style.opacity = C.k(t, openAt, 0.3) * 0.95; rays.style.transform = `rotate(${t * 18}deg) scale(${0.6 + 0.4 * C.k(t, openAt, 0.5, 'out')})`;
+        glow.style.opacity = C.k(t, openAt, 0.2);
+        const kc = C.k(t, cardAt, 0.6, 'back');
+        card.style.opacity = C.k(t, cardAt, 0.12);
+        card.style.transform = `translateY(${-kc * 250 + Math.sin(t * 2.4) * 4}px) scale(${0.5 + 0.5 * Math.max(0, kc)})`;
+        conf.forEach((c, i) => {
+          const tt = t - cardAt - c.d; if (tt < 0) { c.el.style.opacity = 0; return; }
+          const x = LX + c.vx * tt, y = BT - 20 + c.vy * tt + 620 * tt * tt;
+          c.el.style.opacity = y > SH - 30 ? 0 : 1;
+          c.el.style.transform = `translate(${Math.min(W - 20, Math.max(8, x))}px, ${Math.max(6, y)}px) rotate(${c.r * tt}deg)`;
+        });
+      }
+      popIn(date, t, dAt, 4);
+      F.extraShake = p.reveal && t > openAt && t < openAt + 0.25 ? Math.sin(t * 90) * 6 : 0;
+      F.fin(t);
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.
