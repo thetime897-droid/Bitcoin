@@ -60,7 +60,7 @@
    "id": "03",
    "type": "trList",
    "duration": 4.6,
-   "script": "0:13 · Claude prüft drei Dinge: Wächst das Geschäft? Warum so tief? Und gibt's Rückenwind zum Jahresende?",
+   "script": "0:13 · Claude prüft drei Dinge: Wächst das Geschäft? Warum so tief? Und wer kauft bis Silvester?",
    "params": {
     "title": "Claudes *3 Checks*",
     "accent": "#2f6bff",
@@ -78,7 +78,7 @@
       "at": 1.7
      },
      {
-      "text": "*Rückenwind* zum Jahresende?",
+      "text": "Wer *kauft* bis Silvester?",
       "mark": "3",
       "markColor": "#2f6bff",
       "at": 2.7
@@ -257,35 +257,36 @@
   },
   {
    "id": "09",
-   "type": "trList",
-   "duration": 6.3,
-   "script": "0:41 · Grund zwei, der Kalender: Im Dezember verkaufen viele US-Anleger ihre Verlierer, um Steuern zu sparen. Danach erholen sich solche Aktien oft.",
+   "type": "trMetric",
+   "duration": 6.6,
+   "script": "0:41 · Und jetzt kommt der Trumpf: Alnylam kauft selbst. Für eine Milliarde Dollar eigene Aktien – rund 500 Millionen davon schon bis Silvester.",
    "params": {
-    "context": "Grund #2",
-    "title": "Der *Kalender*-Effekt",
+    "title": "Grund #2: *Alnylam kauft selbst*",
     "accent": "#0d7d4d",
-    "items": [
-     {
-      "text": "Dezember: *Steuer-Verkäufe*",
-      "sub": "Verlierer werden abgestoßen",
-      "mark": "📅",
-      "markColor": "#e8830c",
-      "at": 0.8
-     },
-     {
-      "text": "Danach oft *Erholung*",
-      "sub": "„Januar-Effekt“ · keine Garantie",
-      "ok": true,
-      "at": 3.6
-     }
-    ]
+    "label": "Aktienrückkauf bis 31.12.2026 (geplant)",
+    "logos": [
+     "ALNY"
+    ],
+    "value": "≈ 500 Mio. $",
+    "size": 140,
+    "at": 1.6,
+    "countDur": 1.0,
+    "second": {
+     "value": "von insgesamt 1 Mrd. $",
+     "size": 54,
+     "at": 3.4
+    },
+    "pills": [
+     "beschlossen am 2.11.2026"
+    ],
+    "pillsAt": 4.6
    }
   },
   {
    "id": "10",
    "type": "trBars",
    "duration": 6.0,
-   "script": "0:47 · Grund drei: Die meisten Analysten sagen Kaufen – Kursziel im Schnitt rund 290 Dollar, über 60 Prozent über dem Kurs.",
+   "script": "0:48 · Grund drei: Die meisten Analysten sagen Kaufen – Kursziel im Schnitt rund 290 Dollar, über 60 Prozent über dem Kurs.",
    "params": {
     "title": "Grund #3: *Kursziele*",
     "accent": "#0d7d4d",
@@ -326,7 +327,7 @@
    "id": "11",
    "type": "trRule",
    "duration": 7.7,
-   "script": "0:53 · Mein Ziel bis Silvester: über 200 Dollar – rund 12 Prozent, also etwa 600 Euro. Aber die Prognose für 2027 kommt erst im Februar. Keine Anlageberatung.",
+   "script": "0:54 · Mein Ziel bis Silvester: über 200 Dollar – rund 12 Prozent, also etwa 600 Euro. Aber die Prognose für 2027 kommt erst im Februar. Keine Anlageberatung.",
    "params": {
     "title": "Mein *Ziel* bis 31.12.",
     "left": {
@@ -349,7 +350,7 @@
    "id": "12",
    "type": "trPoll",
    "duration": 4.6,
-   "script": "1:01 · Was meinst du: Wird Alnylam mein Weihnachtsgeschenk – oder liegt am 31. Dezember Kohle unterm Baum? Schreib's in die Kommentare.",
+   "script": "1:02 · Was meinst du: Wird Alnylam mein Weihnachtsgeschenk – oder liegt am 31. Dezember Kohle unterm Baum? Schreib's in die Kommentare.",
    "params": {
     "question": "Geschenk *oder* Kohle?",
     "options": [
