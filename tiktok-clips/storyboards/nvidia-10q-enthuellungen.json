@@ -1,0 +1,281 @@
+{
+ "name": "nvidia-10q-enthuellungen",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trFiling",
+   "duration": 7.8,
+   "script": "0:00 · 50 Minuten vor Fristende hat Nvidia seinen Bericht eingereicht. Und darin stehen Dinge, die bisher niemand wusste. Zum Beispiel: Der Chef verdient jetzt nur noch einen Dollar.",
+   "params": {
+    "tag": "ENTHÜLLT",
+    "right": "Nvidia · 10-Q",
+    "title": "Last Minute – und *voller Überraschungen*",
+    "sub": "Was steht *noch* drin?",
+    "stamp": "ENTHÜLLT",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.5,
+   "script": "0:07 · Es geht um Nvidias verspäteten Quartalsbericht an die US-Börsenaufsicht. Zum ersten Mal seit 2006 kam er zu spät.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Der Bericht",
+    "text": "Erstmals seit 2006 *zu spät*",
+    "accent": "#e5392f",
+    "size": 80,
+    "pills": [
+     "Form 10-Q",
+     "US-Börsenaufsicht SEC"
+    ],
+    "pillsAt": 2.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 7.7,
+   "script": "0:13 · Erste Enthüllung: Schon im Dezember 2025 bekam Nvidia eine Vorladung einer Grand Jury – wegen einer Firma namens Megaspeed. Im letzten Bericht stand davon kein Wort.",
+   "params": {
+    "context": "Enthüllung 1",
+    "title": "Die *Vorladung*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Grand Jury: *Vorladung*",
+      "sub": "schon seit Dezember 2025",
+      "mark": "1",
+      "markColor": "#e5392f",
+      "at": 0.8
+     },
+     {
+      "text": "Thema: *Megaspeed*",
+      "sub": "bisher nie erwähnt",
+      "ok": false,
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:21 · Zweitens: Lieferungen der stärksten Chips an einen Kunden in Taiwan werden geprüft. Nvidia warnt: Strafen sind möglich – und könnten erheblich sein.",
+   "params": {
+    "context": "Enthüllung 2",
+    "title": "Export-*Strafen*?",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Top-Chips nach *Taiwan*",
+      "sub": "Lieferungen werden geprüft",
+      "mark": "2",
+      "markColor": "#e5392f",
+      "at": 0.8
+     },
+     {
+      "text": "Strafen *„erheblich“* möglich",
+      "sub": "Höhe noch unklar",
+      "ok": false,
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trList",
+   "duration": 4.6,
+   "script": "0:27 · Drittens: Die eigenen Kontrollen zur Offenlegung waren nicht wirksam. Dazu kommen acht Klagen von Aktionären.",
+   "params": {
+    "context": "Enthüllung 3",
+    "title": "Kontrollen *versagt*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Kontrollen *nicht wirksam*",
+      "sub": "laut Nvidia selbst",
+      "mark": "3",
+      "markColor": "#e5392f",
+      "at": 0.8
+     },
+     {
+      "text": "*8* Aktionärsklagen",
+      "sub": "u. a. Sammelklagen",
+      "ok": false,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:32 · Und dann ist da noch Jensen Huang.",
+   "params": {
+    "brand": "NVDA",
+    "context": "Der Chef",
+    "text": "Und dann: *Jensen Huang*",
+    "accent": "#e5392f",
+    "size": 84
+   }
+  },
+  {
+   "id": "07",
+   "type": "trStrike",
+   "duration": 7.7,
+   "script": "0:35 · Der Chef war im November zurückgetreten und wurde wieder eingesetzt. Jetzt bekommt er bis 2028 ein Gehalt von einem Dollar – und keinen Bonus in bar.",
+   "params": {
+    "brand": "NVDA",
+    "context": "CEO-Vergütung",
+    "title": "Gehalt: *1 Dollar*",
+    "accent": "#e5392f",
+    "old": "Aktienpakete: ≈ 189 Mio. $",
+    "new": "Gehalt: *1 $* bis 2028",
+    "newTone": "red",
+    "newSize": 70,
+    "strikeAt": 1.8,
+    "newAt": 2.6,
+    "sub": "kein *Cash-Bonus*",
+    "subAccent": "#e5392f",
+    "pills": [
+     "Rücktritt im November",
+     "wieder eingesetzt"
+    ],
+    "pillsAt": 4.0
+   }
+  },
+  {
+   "id": "08",
+   "type": "trChart",
+   "duration": 5.5,
+   "script": "0:42 · Und die Aktie? Nachbörslich erst runter auf knapp 126 Dollar – dann innerhalb von Minuten hoch auf 136.",
+   "params": {
+    "ticker": "NVDA",
+    "name": "Nvidia · nachbörslich",
+    "price": "136,00 $",
+    "countPrice": false,
+    "change": "+2,4 % nach Tief bei 125,87 $",
+    "range": "1T",
+    "data": [
+     132.8,
+     131.9,
+     129.4,
+     127.2,
+     125.9,
+     127.8,
+     131.5,
+     134.2,
+     135.6,
+     136.0
+    ],
+    "color": "#0d7d4d"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 5.8,
+   "script": "0:48 · Warum die Erleichterung? Nvidia sagt: Die Zahlen selbst wurden nicht falsch ausgewiesen. Das Schlimmste ist also erst mal ausgeblieben.",
+   "params": {
+    "context": "Die Erleichterung",
+    "title": "Zahlen *sauber*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Keine *falschen Zahlen*",
+      "sub": "laut Nvidia",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Bericht *eingereicht*",
+      "sub": "Frist eingehalten",
+      "ok": true,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 5.5,
+   "script": "0:54 · Aber: Börsenaufsicht, Justizministerium, Handelsministerium und mehrere US-Staaten ermitteln weiter. Das dürfte Nvidia bis weit ins Jahr 2027 begleiten.",
+   "params": {
+    "context": "Aber …",
+    "title": "Ermittlungen *laufen*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "SEC & *Justizministerium*",
+      "sub": "ermitteln weiter",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Handelsministerium & *Staaten*",
+      "sub": "Export & Verbraucherschutz",
+      "ok": false,
+      "at": 2.8
+     },
+     {
+      "text": "Dauer: *bis 2027+*",
+      "sub": "Unsicherheit bleibt",
+      "mark": "?",
+      "markColor": "#e8830c",
+      "at": 4.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 3.5,
+   "script": "0:59 · Mein Fazit: Kein Bilanzskandal – aber ein echtes Vertrauensproblem. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Gut",
+     "title": "Zahlen sauber",
+     "result": "kein Bilanzskandal",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Schlecht",
+     "title": "Vertrauen",
+     "result": "Ermittlungen bis 2027",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:03 · Ist Nvidia jetzt ein Kauf – oder dir zu riskant? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Nvidia jetzt: *Kauf oder Risiko*?",
+    "options": [
+     "Kaufen – Chance 🟢",
+     "Abwarten ⏳",
+     "Zu riskant 🔴"
+    ],
+    "note": "Keine Anlageberatung · Stand: 12.12.2026"
+   }
+  }
+ ]
+}

@@ -609,7 +609,7 @@
     const line = C.h('div', { style: { position: 'absolute', left: '-8px', top: '50%', height: '8px', marginTop: '-4px', width: '0%', borderRadius: '4px', background: RD } }, oldRow);
     const nw = C.h('div', { style: { marginTop: '24px', padding: '22px 30px', borderRadius: '24px', border: `5px solid ${p.newTone === 'red' ? RD : GL}`, background: p.newTone === 'red' ? '#fff1ef' : '#f2fbf6', color: p.newTone === 'red' ? RD : G, fontSize: (p.newSize || 50) + 'px', fontWeight: 900, letterSpacing: '-1px', lineHeight: 1.1 } }, card, T.rich(p.new || '', INK));
     nw.dataset.own = 1;
-    if (p.sub) { const sb = C.h('div', { style: { fontSize: '30px', fontWeight: 700, color: '#4b5058', marginTop: '20px' } }, card, T.rich(p.sub)); sb.dataset.own = 1; sb.className = 'trsub'; }
+    if (p.sub) { const sb = C.h('div', { style: { fontSize: '30px', fontWeight: 700, color: '#4b5058', marginTop: '20px' } }, card, T.rich(p.sub, p.subAccent)); sb.dataset.own = 1; sb.className = 'trsub'; }
     const subEl = card.querySelector('.trsub');
     const pills = p.pills ? T.pills(card, p.pills) : [];
     pills.forEach((x) => (x.parentNode.dataset.own = 1));
@@ -3340,6 +3340,282 @@
       if (stamp) { const kS = C.k(t, stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
       const shake = stamp && t > stampAt && t < stampAt + 0.3 ? Math.sin(t * 80) * 8 * (stampAt + 0.3 - t) / 0.3 : 0;
       card.style.translate = `${shake}px 0`;
+    };
+  };
+
+  // ------------------------------------------------------------ hookFrame ---
+  // Shared frame for hook cards: tag + right text, title, own stage, optional
+  // sub line and bottom stamp. fin(t) handles entrance, dot pulse, sub,
+  // stamp and stamp shake.
+  const hookFrame = (st, p, ctx, o = {}) => {
+    const card = T.card(st, { pad: 40, ...p.card });
+    const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px' } }, card);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '10px 22px', borderRadius: '14px', background: o.tagBg || INK, color: '#fff', fontSize: '30px', fontWeight: 900, letterSpacing: '2px' } }, head);
+    const dot = C.h('span', { style: { width: '16px', height: '16px', borderRadius: '50%', background: o.dot || '#fff' } }, tag);
+    tag.insertAdjacentHTML('beforeend', `<span>${p.tag || o.tag || 'BREAKING'}</span>`);
+    if (p.right) C.h('div', { style: { fontSize: '30px', fontWeight: 800, color: GR } }, head, p.right);
+    const hl = C.h('div', { style: { fontSize: (p.size || 62) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1.5px', lineHeight: 1.06, margin: '18px 0 18px' } }, card);
+    hl.innerHTML = T.rich(p.title || '', p.accent || o.accent || RD);
+    const SH = p.stageH || o.SH || 540, W = 904;
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: o.bg || '#16181d' } }, card); stage.dataset.own = 1;
+    let sub;
+    if (p.sub) { sub = C.h('div', { style: { fontSize: (p.subSize || 40) + 'px', fontWeight: 900, color: INK, marginTop: '20px', textAlign: 'center', opacity: 0 } }, card); sub.innerHTML = T.rich(p.sub, p.subAccent || o.subAccent || RD); }
+    if (p.stamp) C.h('div', { style: { height: (p.stampRow || 110) + 'px' } }, card);
+    const stamp = p.stamp ? stampEl(card, p.stamp, p.stampColor || o.stampColor || RD, 0, 0, p.stampSize || 60) : null;
+    if (stamp) { stamp.style.left = '50%'; stamp.style.top = 'auto'; stamp.style.bottom = '30px'; stamp.style.zIndex = 10; }
+    const F = { card, stage, SH, W, sub, stamp, subAt: 99, stampAt: 99, extraShake: 0 };
+    F.cues = (subAt, stampAt) => { F.subAt = p.subAt ?? subAt; F.stampAt = p.stampAt ?? stampAt; if (sub) ctx.cue('pop', F.subAt, 0.5); if (stamp) ctx.cue('stamp', F.stampAt, 0.95); };
+    const dc = o.pulse || '255,255,255';
+    F.fin = (t) => {
+      const ph = (t * 1.8) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(${dc},${0.6 * (1 - ph)})`;
+      if (sub) { sub.style.opacity = C.k(t, F.subAt, 0.15); sub.style.transform = `translateY(${(1 - C.k(t, F.subAt, 0.3, 'out')) * 24}px)`; }
+      if (stamp) { const kS = C.k(t, F.stampAt, 0.35, 'back'); stamp.style.opacity = C.k(t, F.stampAt, 0.1); stamp.style.transform = `translateX(-50%) scale(${Math.max(0, kS) * (1 + 0.8 * (1 - Math.min(1, kS)))}) rotate(-6deg)`; }
+      const shake = (stamp && t > F.stampAt && t < F.stampAt + 0.3 ? Math.sin(t * 80) * 8 * (F.stampAt + 0.3 - t) / 0.3 : 0) + F.extraShake;
+      card.style.translate = `${shake}px 0`;
+    };
+    return F;
+  };
+  const pillEl = (parent, txt, bg, col, size, extra = {}) => C.h('div', { style: { position: 'absolute', padding: '8px 18px', borderRadius: '14px', background: bg, color: col, fontSize: size + 'px', fontWeight: 900, whiteSpace: 'nowrap', opacity: 0, zIndex: 4, ...extra } }, parent, txt);
+  const popIn = (el, t, at, rot = 0, base = '') => { const k = C.k(t, at, 0.3, 'back'); el.style.opacity = C.k(t, at, 0.08); el.style.transform = `${base} scale(${Math.max(0, k)}) rotate(${rot}deg)`; };
+
+  // ------------------------------------------------------------ trTarget ---
+  // Price-target crash: a price scale, the bank's target flag sits high and
+  // then drops (old level struck through, "−35 %"), the current price line
+  // sits far below; a green arrow then grows from "now" to the new target
+  // with an upside pill ("+122 %?").
+  S.trTarget = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: 'KURSZIEL', dot: '#f7931a', pulse: '247,147,26' });
+    const { stage, SH, W } = F;
+    const lo = p.lo ?? 30000, hi = p.hi ?? 175000, Y = (v) => 30 + (hi - v) / (hi - lo) * (SH - 60);
+    (p.grid || [50000, 100000, 150000]).forEach((g) => {
+      C.h('div', { style: { position: 'absolute', left: '110px', right: '20px', top: Y(g) + 'px', height: '2px', background: 'rgba(255,255,255,.07)' } }, stage);
+      C.h('div', { style: { position: 'absolute', left: '22px', top: Y(g) - 16 + 'px', fontSize: '24px', fontWeight: 800, color: '#5d636c' } }, stage, Math.round(g / 1000) + 'k $');
+    });
+    const oldV = p.old ?? 159159, newV = p.new ?? 104038, now = p.now ?? 46757;
+    const fmt = (v) => Math.round(v).toLocaleString('de-DE') + ' $';
+    // current price line + coin
+    const yN = Y(now);
+    const nowLine = C.h('div', { style: { position: 'absolute', left: '110px', right: '20px', top: yN + 'px', height: '0', borderTop: '4px dashed #f7931a', opacity: 0 } }, stage);
+    const coin = C.chip(p.coin || 'BTC', 64, stage); Object.assign(coin.style, { position: 'absolute', left: W - 110 + 'px', top: yN - 32 + 'px', opacity: 0, zIndex: 3 });
+    const nowLab = pillEl(stage, p.nowLabel || 'JETZT ≈ ' + fmt(now), '#f7931a', '#2b1600', 28, { left: '120px', top: yN - 62 + 'px' });
+    // ghost of the old target
+    const yO = Y(oldV), yNew = Y(newV);
+    const ghost = C.h('div', { style: { position: 'absolute', left: '110px', right: '20px', top: yO + 'px', height: '0', borderTop: '3px dashed rgba(255,255,255,.25)', opacity: 0 } }, stage);
+    const ghostTxt = C.h('div', { style: { position: 'absolute', right: '30px', top: yO - 44 + 'px', fontSize: '30px', fontWeight: 900, color: 'rgba(255,255,255,.4)', opacity: 0 } }, stage, fmt(oldV));
+    const strike = C.h('div', { style: { position: 'absolute', right: '22px', top: yO - 26 + 'px', height: '5px', width: '0px', background: RD, borderRadius: '3px', transform: 'rotate(-6deg)', zIndex: 2 } }, stage);
+    // target group
+    const grp = C.h('div', { style: { position: 'absolute', left: '110px', right: '20px', top: yO + 'px', height: 0, zIndex: 3, opacity: 0 } }, stage);
+    C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: '-2px', height: '5px', background: '#fff', borderRadius: '3px', boxShadow: '0 0 14px rgba(255,255,255,.6)' } }, grp);
+    const flag = C.h('div', { class: 'ctr', style: { position: 'absolute', left: (p.flagX ?? 150) + 'px', top: '-74px', gap: '12px', padding: '8px 18px 8px 10px', borderRadius: '16px', background: '#fff', boxShadow: '0 8px 24px rgba(0,0,0,.4)' } }, grp);
+    C.chip(p.brand || 'TDC', 48, flag);
+    const fl = C.h('div', {}, flag);
+    C.h('div', { style: { fontSize: '20px', fontWeight: 800, color: GR, whiteSpace: 'nowrap' } }, fl, p.flagLabel || 'Ziel Ende 2027');
+    const fv = C.h('div', { style: { fontSize: '36px', fontWeight: 900, color: INK, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } }, fl, fmt(oldV));
+    const badge = pillEl(stage, p.badge || '−35 %', RD, '#fff', 48, { left: (p.badgeX ?? 560) + 'px', top: (yO + yNew) / 2 - 30 + 'px', boxShadow: '0 10px 30px rgba(229,57,47,.5)' });
+    // up arrow now -> new target
+    const AX = p.arrowX ?? 470;
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:2' }, stage);
+    const shaft = C.s('line', { x1: AX, x2: AX, y1: yN - 8, y2: yN - 8, stroke: '#2fd17f', 'stroke-width': 10, 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 10px rgba(47,209,127,.8))' }, svg);
+    const head = C.s('path', { d: '', fill: '#2fd17f', style: 'filter:drop-shadow(0 0 10px rgba(47,209,127,.8))' }, svg);
+    const up = pillEl(stage, p.upside || '+122 % ?', '#2fd17f', '#06331d', 40, { left: AX + 30 + 'px', top: (yN + yNew) / 2 - 30 + 'px', boxShadow: '0 0 26px rgba(47,209,127,.7)' });
+    const showAt = 0.2, nowAt = p.nowAt ?? 0.6, dropAt = p.dropAt ?? 1.3, dropDur = 0.9, arrowAt = p.arrowAt ?? 2.8, upAt = arrowAt + 0.7;
+    ctx.cue('whoosh', showAt, 0.5); ctx.cue('pop', nowAt, 0.45);
+    ctx.cue('alert', dropAt - 0.15, 0.4); ctx.cue('downer', dropAt, 0.6); for (let s = 0; s < dropDur; s += 0.12) ctx.cue('tick', dropAt + s, 0.3); ctx.cue('impact', dropAt + dropDur, 0.65); ctx.cue('stamp', dropAt + dropDur + 0.1, 0.55);
+    ctx.cue('riser', arrowAt - 0.2, 0.4); ctx.cue('success', upAt, 0.6);
+    F.cues(upAt + 0.6, upAt + 1.15);
+    return (t) => {
+      T.enter(F.card, t);
+      grp.style.opacity = C.k(t, showAt, 0.15);
+      const kd = C.k(t, dropAt, dropDur, 'out'), bounce = t > dropAt + dropDur ? Math.sin((t - dropAt - dropDur) * 18) * 6 * Math.max(0, 1 - (t - dropAt - dropDur) * 2.5) : 0;
+      const y = yO + (yNew - yO) * kd + bounce;
+      grp.style.top = y + 'px';
+      fv.textContent = fmt(oldV + (newV - oldV) * kd); fv.style.color = kd > 0.02 ? RD : INK;
+      grp.style.transform = `translateY(${Math.sin(t * 2) * 2}px)`;
+      ghost.style.opacity = t > dropAt ? 1 : 0; ghostTxt.style.opacity = C.k(t, dropAt + 0.1, 0.2);
+      strike.style.width = 190 * C.k(t, dropAt + dropDur, 0.25) + 'px';
+      popIn(badge, t, dropAt + dropDur + 0.1, -4);
+      nowLine.style.opacity = C.k(t, nowAt, 0.2); popIn(nowLab, t, nowAt, -2); popIn(coin, t, nowAt + 0.1);
+      coin.style.transform += ` translateY(${Math.sin(t * 3) * 3}px)`;
+      const ka = C.k(t, arrowAt, 0.7, 'out'), ty = yN - 8 + (yNew + 26 - (yN - 8)) * ka;
+      shaft.setAttribute('y2', ty);
+      head.setAttribute('d', ka > 0 ? `M${AX - 22} ${ty + 6} L${AX} ${ty - 22} L${AX + 22} ${ty + 6}Z` : '');
+      popIn(up, t, upAt, -3);
+      if (t > upAt + 0.3) up.style.transform += ` scale(${1 + 0.04 * Math.sin(t * 6)})`;
+      F.extraShake = t > dropAt + dropDur && t < dropAt + dropDur + 0.25 ? Math.sin(t * 90) * 6 : 0;
+      F.fin(t);
+    };
+  };
+
+  // -------------------------------------------------------------- trPill ---
+  // Pharma hook: a pill bottle shakes, the cap pops off and tablets burst
+  // out and rain down; a white box counts prescriptions up, a green "+x %"
+  // pill lands, then a navy analyst verdict badge slams in at the top.
+  S.trPill = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: 'ABNEHMPILLE', tagBg: '#001965', bg: 'linear-gradient(160deg,#e7f0ff,#f7faff 60%,#e9f1fb)', accent: '#e8830c', subAccent: '#e8830c' });
+    const { stage, SH, W } = F;
+    const BX = 70, BY = 170, BW = 210, BH = 300;
+    const bottle = C.h('div', { style: { position: 'absolute', left: BX + 'px', top: BY + 'px', width: BW + 'px', height: BH + 'px', zIndex: 3, transformOrigin: '50% 100%' } }, stage);
+    bottle.innerHTML = `<svg width="${BW}" height="${BH}" viewBox="0 0 210 300"><defs><linearGradient id="btl" x1="0" x2="1"><stop offset="0" stop-color="#ffffff"/><stop offset=".55" stop-color="#eef2f8"/><stop offset="1" stop-color="#cfd8e6"/></linearGradient></defs><rect x="20" y="22" width="170" height="270" rx="34" fill="url(#btl)" stroke="#b9c4d4" stroke-width="4"/><rect x="34" y="96" width="142" height="130" rx="14" fill="${p.labelColor || '#001965'}"/><text x="105" y="150" text-anchor="middle" font-family="Arial" font-weight="900" font-size="30" fill="#fff">${p.label || 'Wegovy'}</text><text x="105" y="186" text-anchor="middle" font-family="Arial" font-weight="700" font-size="20" fill="#9fc0ff">${p.label2 || 'Tablette'}</text><rect x="50" y="40" width="18" height="230" rx="9" fill="#fff" opacity=".55"/></svg>`;
+    const cap = C.h('div', { style: { position: 'absolute', left: BX + 22 + 'px', top: BY - 24 + 'px', width: BW - 44 + 'px', height: '54px', borderRadius: '14px', background: 'linear-gradient(180deg,#2f6bff,#1340b8)', zIndex: 4, boxShadow: 'inset 0 -6px 0 rgba(0,0,0,.2)' } }, stage);
+    for (let i = 0; i < 7; i++) C.h('div', { style: { position: 'absolute', left: 14 + i * 20 + 'px', top: '8px', width: '6px', height: '38px', borderRadius: '3px', background: 'rgba(255,255,255,.25)' } }, cap);
+    const pills = [...Array(p.count ?? 26)].map((_, i) => {
+      const w = 46, h = 22, c = i % 3 === 0 ? ['#ffffff', '#2f6bff'] : i % 3 === 1 ? ['#ffffff', '#9fc0ff'] : ['#e8f0ff', '#1340b8'];
+      const el = C.h('div', { style: { position: 'absolute', left: BX + BW / 2 - w / 2 + 'px', top: BY + 'px', width: w + 'px', height: h + 'px', borderRadius: h / 2 + 'px', background: `linear-gradient(90deg, ${c[0]} 50%, ${c[1]} 50%)`, boxShadow: '0 3px 6px rgba(0,30,90,.3)', opacity: 0, zIndex: 2 } }, stage);
+      return { el, vx: 120 + C.rand(i + 3) * 640, vy: -(380 + C.rand(i + 9) * 300), rot: C.rand(i + 5) * 720 - 360, d: C.rand(i + 1) * 0.35, floor: SH - 28 - C.rand(i + 7) * 40 };
+    });
+    const box = C.h('div', { style: { position: 'absolute', left: '380px', top: '160px', width: '490px', height: '180px', borderRadius: '26px', background: '#fff', boxShadow: '0 16px 40px rgba(0,25,101,.18)', textAlign: 'center', padding: '22px 0 0', boxSizing: 'border-box', zIndex: 5, opacity: 0 } }, stage);
+    C.h('div', { style: { fontSize: '28px', fontWeight: 800, color: GR } }, box, p.boxLabel || 'Rezepte pro Woche (USA)');
+    const num = C.h('div', { style: { fontSize: '92px', fontWeight: 900, color: '#001965', letterSpacing: '-3px', fontVariantNumeric: 'tabular-nums' } }, box, '0');
+    const up = pillEl(stage, p.up || '▲ +22 % in 1 Woche', '#2fd17f', '#06331d', 40, { left: '400px', top: '362px', boxShadow: '0 0 24px rgba(47,209,127,.6)' });
+    const verdict = C.h('div', { class: 'ctr', style: { position: 'absolute', right: '24px', top: '22px', gap: '12px', padding: '10px 20px 10px 10px', borderRadius: '18px', background: '#003b70', color: '#fff', fontSize: '32px', fontWeight: 900, whiteSpace: 'nowrap', opacity: 0, zIndex: 6, boxShadow: '0 12px 30px rgba(0,30,80,.35)' } }, stage);
+    C.chip(p.bank || 'CITI', 50, verdict);
+    verdict.insertAdjacentHTML('beforeend', `<span>${p.verdict || 'Citi: NEUTRAL'}</span>`);
+    const vTxt = pillEl(stage, p.verdictSub || 'Kursziel 298 DKK', '#fff', '#003b70', 28, { left: '30px', top: '28px', border: '3px solid #003b70' });
+    const shakeAt = 0.2, popAt = p.popAt ?? 0.8, cntAt = p.countAt ?? 1.3, cntDur = 1.1, upAt = cntAt + cntDur + 0.15, vAt = p.verdictAt ?? upAt + 0.8;
+    ctx.cue('blip', shakeAt, 0.4); ctx.cue('blip', shakeAt + 0.25, 0.4); ctx.cue('pop', popAt, 0.8); ctx.cue('whoosh', popAt + 0.05, 0.5);
+    for (let i = 0; i < 6; i++) ctx.cue('tick', popAt + 0.5 + i * 0.09, 0.25);
+    ctx.cue('whoosh', cntAt - 0.15, 0.35); T.countSfx(ctx, '', cntAt, cntDur); ctx.cue('success', upAt, 0.55);
+    ctx.cue('impact', vAt, 0.6); ctx.cue('stamp', vAt + 0.05, 0.5);
+    F.cues(vAt + 0.7, vAt + 1.25);
+    const val = p.value || '185.187';
+    return (t) => {
+      T.enter(F.card, t);
+      const sh = t > shakeAt && t < popAt ? Math.sin(t * 60) * 5 : 0;
+      bottle.style.transform = `rotate(${sh * 0.6}deg) translateY(${Math.sin(t * 2) * 3}px)`;
+      const kc = C.k(t, popAt, 0.7, 'out');
+      cap.style.transform = `translate(${sh + kc * 150}px, ${-kc * 140 + Math.pow(kc, 2) * 60}px) rotate(${kc * 200}deg)`;
+      cap.style.opacity = 1 - C.k(t, popAt + 0.55, 0.2);
+      pills.forEach((o) => {
+        const tt = t - popAt - o.d; if (tt < 0) { o.el.style.opacity = 0; return; }
+        const x = o.vx * Math.min(tt, 1.2) * 0.9, yRaw = BY + o.vy * tt + 900 * tt * tt, y = Math.min(yRaw, o.floor);
+        o.el.style.opacity = 1; o.el.style.transform = `translate(${x}px, ${y - BY}px) rotate(${o.rot * Math.min(tt, 1)}deg)`;
+      });
+      const kb = C.k(t, cntAt - 0.15, 0.35, 'back'); box.style.opacity = C.k(t, cntAt - 0.15, 0.1); box.style.transform = `scale(${0.9 + 0.1 * Math.max(0, kb)})`;
+      num.textContent = C.count(val, C.k(t, cntAt, cntDur, 'out'));
+      popIn(up, t, upAt, -2);
+      const kv = C.k(t, vAt, 0.3, 'back');
+      verdict.style.opacity = C.k(t, vAt, 0.08); verdict.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, kv))) * -60}px) scale(${1 + 0.3 * (1 - Math.min(1, Math.max(0, kv)))})`;
+      popIn(vTxt, t, vAt + 0.25, 0);
+      F.extraShake = t > vAt && t < vAt + 0.25 ? Math.sin(t * 90) * 6 : 0;
+      F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------ trFiling ---
+  // Last-minute filing: a deadline clock races down and freezes when the
+  // document is stamped "EINGEREICHT"; a highlighter then marks the
+  // revelations one by one (red text), while "who investigates" chips pop
+  // in on the left. Ends with sub + stamp.
+  S.trFiling = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: 'ENTHÜLLT', tagBg: RD, bg: 'radial-gradient(circle at 75% 30%, #1f2a12, #16181d 65%)' });
+    const { stage, SH, W } = F;
+    const clock = C.h('div', { style: { position: 'absolute', left: '20px', top: '20px', width: '280px', height: '150px', borderRadius: '22px', background: '#23262d', border: '3px solid #3a3f48', textAlign: 'center', paddingTop: '16px', boxSizing: 'border-box', zIndex: 3 } }, stage);
+    C.h('div', { style: { fontSize: '22px', fontWeight: 900, color: '#9aa0a8', letterSpacing: '2px' } }, clock, p.clockLabel || 'FRIST ENDET IN');
+    const cnum = C.h('div', { style: { fontSize: '58px', fontWeight: 900, color: '#ff5a4f', fontVariantNumeric: 'tabular-nums', letterSpacing: '-1px', marginTop: '6px' } }, clock, '');
+    const who = C.h('div', { style: { position: 'absolute', left: '20px', top: '196px', width: '280px', zIndex: 3 } }, stage);
+    C.h('div', { style: { fontSize: '24px', fontWeight: 900, color: '#9aa0a8', letterSpacing: '1px', marginBottom: '10px', opacity: 0 } }, who, p.whoLabel || 'ES ERMITTELN:');
+    const whoH = who.firstChild;
+    const chips = (p.who || ['SEC', 'Justizministerium', 'Handelsministerium', 'US-Staaten']).map((w) => C.h('div', { style: { display: 'block', width: 'fit-content', padding: '8px 16px', borderRadius: '12px', background: 'rgba(229,57,47,.18)', border: '2px solid #ff5a4f', color: '#ffb3ad', fontSize: '26px', fontWeight: 900, marginBottom: '10px', opacity: 0, whiteSpace: 'nowrap' } }, who, w));
+    const doc = C.h('div', { style: { position: 'absolute', left: '330px', top: '22px', width: '550px', height: SH - 44 + 'px', borderRadius: '14px', background: '#fbfbf8', boxShadow: '0 20px 50px rgba(0,0,0,.5)', padding: '24px 28px', boxSizing: 'border-box', zIndex: 2, transformOrigin: '50% 100%' } }, stage);
+    const dh = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '12px', borderBottom: '3px solid #e2e4e8', paddingBottom: '14px', marginBottom: '14px' } }, doc);
+    C.chip(p.brand || 'NVDA', 50, dh);
+    const dht = C.h('div', {}, dh);
+    C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: INK } }, dht, p.docTitle || 'FORM 10-Q');
+    C.h('div', { style: { fontSize: '20px', fontWeight: 700, color: GR } }, dht, p.docSub || 'Quartalsbericht an die SEC');
+    const rows = (p.rows || ['Vorladung: Grand Jury', 'Export-Strafen möglich', 'Kontrollen nicht wirksam', 'CEO-Gehalt: 1 $']).map((r, i) => {
+      const wrap = C.h('div', { style: { position: 'relative', height: '62px', marginBottom: '8px' } }, doc);
+      const bar = C.h('div', { style: { position: 'absolute', left: 0, top: '22px', height: '16px', width: (70 + (i * 37) % 25) + '%', borderRadius: '8px', background: '#e3e5e9' } }, wrap);
+      const hi = C.h('div', { style: { position: 'absolute', left: '-6px', top: '6px', height: '50px', width: '0%', borderRadius: '8px', background: 'rgba(255,214,0,.75)' } }, wrap);
+      const tx = C.h('div', { style: { position: 'absolute', left: '6px', top: '8px', fontSize: (i === 3 ? 36 : 30) + 'px', fontWeight: 900, color: RD, whiteSpace: 'nowrap', opacity: 0 } }, wrap, r);
+      return { bar, hi, tx };
+    });
+    for (let i = 0; i < 2; i++) C.h('div', { style: { height: '16px', width: (60 - i * 15) + '%', borderRadius: '8px', background: '#eceef1', marginTop: '18px' } }, doc);
+    const ok = C.h('div', { style: { position: 'absolute', right: '40px', bottom: '40px', padding: '6px 18px', border: '6px solid #0d7d4d', borderRadius: '12px', color: '#0d7d4d', fontSize: '40px', fontWeight: 900, letterSpacing: '2px', opacity: 0, zIndex: 4, background: 'rgba(255,255,255,.85)' } }, stage, p.filed || 'EINGEREICHT');
+    const docAt = 0.15, tickDur = p.tickDur ?? 1.2, fileAt = docAt + tickDur + 0.1, hiAt = p.hiAt ?? fileAt + 0.55, hiStep = p.hiStep ?? 0.55;
+    const from = p.fromSec ?? 3 * 3600, to = p.toSec ?? 49 * 60 + 12;
+    const hms = (s) => [Math.floor(s / 3600), Math.floor(s / 60) % 60, Math.floor(s % 60)].map((v) => String(v).padStart(2, '0')).join(':');
+    ctx.cue('whoosh', docAt, 0.55); for (let s = 0; s < tickDur; s += 0.1) ctx.cue('tick', docAt + s, 0.3);
+    ctx.cue('stamp', fileAt, 0.8); ctx.cue('ding', fileAt + 0.1, 0.4);
+    rows.forEach((r, i) => { ctx.cue('marker', hiAt + i * hiStep, 0.6); ctx.cue(i === rows.length - 1 ? 'cash' : 'alert', hiAt + i * hiStep + 0.25, i === rows.length - 1 ? 0.6 : 0.3); });
+    const whoAt = hiAt + 0.2;
+    chips.forEach((c, i) => ctx.cue('blip', whoAt + i * 0.45, 0.35));
+    const lastAt = hiAt + (rows.length - 1) * hiStep;
+    F.cues(lastAt + 0.7, lastAt + 1.25);
+    return (t) => {
+      T.enter(F.card, t);
+      const kd = C.k(t, docAt, 0.5, 'back');
+      doc.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, kd))) * SH}px) rotate(${1.5 - kd * 2.5}deg)`;
+      const kt = C.k(t, docAt, tickDur, 'out');
+      cnum.textContent = hms(from + (to - from) * kt);
+      clock.style.borderColor = t > fileAt ? '#2fd17f' : t % 0.5 < 0.25 ? '#ff5a4f' : '#3a3f48';
+      cnum.style.color = t > fileAt ? '#2fd17f' : '#ff5a4f';
+      const kO = C.k(t, fileAt, 0.3, 'back'); ok.style.opacity = C.k(t, fileAt, 0.08) * (1 - 0.65 * C.k(t, hiAt - 0.1, 0.3));
+      ok.style.transform = `scale(${Math.max(0, kO) * (1 + 0.8 * (1 - Math.min(1, Math.max(0, kO))))}) rotate(-8deg)`;
+      rows.forEach((r, i) => {
+        const a = hiAt + i * hiStep, kh = C.k(t, a, 0.3, 'out');
+        r.hi.style.width = (kh * 102) + '%'; r.bar.style.opacity = 1 - C.k(t, a + 0.1, 0.15); r.tx.style.opacity = C.k(t, a + 0.12, 0.15);
+        r.tx.style.transform = `scale(${1 + 0.1 * Math.sin(Math.PI * C.k(t, a + 0.12, 0.3))})`; r.tx.style.transformOrigin = '0 50%';
+      });
+      whoH.style.opacity = C.k(t, whoAt - 0.1, 0.2);
+      chips.forEach((c, i) => popIn(c, t, whoAt + i * 0.45, 0));
+      F.extraShake = t > fileAt && t < fileAt + 0.2 ? Math.sin(t * 90) * 5 : 0;
+      F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------ trUnlock ---
+  // Lock-up expiry: a big padlock (date on the body) shakes, the shackle
+  // springs open and share tiles pour out and pile up on the floor; two
+  // white boxes count shares and dollar value; a red "Ausverkauf?" badge.
+  S.trUnlock = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: 'SPERRFRIST', SH: 590, tagBg: '#c96442', bg: 'radial-gradient(circle at 50% 60%, #3a2219, #16181d 70%)' });
+    const { stage, SH, W } = F;
+    const LX = W / 2, BW = 250, BH = 190, BT = p.lockTop ?? 350;
+    const shackle = C.h('div', { style: { position: 'absolute', left: LX - 90 + 'px', top: BT - 130 + 'px', width: '180px', height: '170px', zIndex: 2, transformOrigin: '86% 100%' } }, stage);
+    shackle.innerHTML = '<svg width="180" height="170" viewBox="0 0 180 170"><path d="M22 170 L22 80 A68 68 0 0 1 158 80 L158 170" fill="none" stroke="#c9ced6" stroke-width="30" stroke-linecap="round"/><path d="M22 170 L22 80 A68 68 0 0 1 158 80 L158 170" fill="none" stroke="#eef1f4" stroke-width="10" stroke-linecap="round" opacity=".6"/></svg>';
+    const body = C.h('div', { style: { position: 'absolute', left: LX - BW / 2 + 'px', top: BT + 'px', width: BW + 'px', height: BH + 'px', borderRadius: '30px', background: 'linear-gradient(160deg,#e9a17d,#c96442 55%,#9c4528)', boxShadow: '0 18px 40px rgba(0,0,0,.5), inset 0 -10px 0 rgba(0,0,0,.15)', zIndex: 3, textAlign: 'center', paddingTop: '22px', boxSizing: 'border-box' } }, stage);
+    C.h('div', { style: { fontSize: '24px', fontWeight: 900, color: '#ffe8dc', letterSpacing: '3px' } }, body, p.lockLabel || 'LOCK-UP ENDET');
+    C.h('div', { style: { fontSize: '64px', fontWeight: 900, color: '#fff', letterSpacing: '-1px', lineHeight: 1.1 } }, body, p.date || '15.12.');
+    const kh = C.h('div', { style: { width: '22px', height: '34px', borderRadius: '11px', background: '#5a2614', margin: '4px auto 0' } }, body);
+    const tiles = [...Array(p.count ?? 34)].map((_, i) => {
+      const el = C.h('div', { class: 'ctr', style: { position: 'absolute', left: LX - 34 + 'px', top: BT + 60 + 'px', width: '68px', height: '44px', borderRadius: '10px', background: i % 4 ? '#f4e9e1' : '#ffffff', color: '#c96442', fontSize: '20px', fontWeight: 900, boxShadow: '0 4px 10px rgba(0,0,0,.35)', opacity: 0, zIndex: 1 } }, stage, p.tile || 'ANT');
+      const side = i % 2 ? 1 : -1, dist = 160 + C.rand(i + 2) * 260;
+      return { el, tx: side * dist, d: C.rand(i + 7) * 0.9, floor: SH - 50 - (Math.floor(i / 6) % 3) * 30 - C.rand(i + 4) * 10, rot: (C.rand(i + 1) - 0.5) * 70 };
+    });
+    const mkBox = (x, label) => {
+      const b = C.h('div', { style: { position: 'absolute', left: x + 'px', top: '22px', width: '400px', height: '130px', borderRadius: '22px', background: '#fff', textAlign: 'center', paddingTop: '14px', boxSizing: 'border-box', zIndex: 5, opacity: 0, boxShadow: '0 12px 30px rgba(0,0,0,.35)' } }, stage);
+      C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: GR } }, b, label);
+      const v = C.h('div', { style: { fontSize: '62px', fontWeight: 900, color: INK, letterSpacing: '-2px', whiteSpace: 'nowrap' } }, b, '');
+      return { b, v };
+    };
+    const b1 = mkBox(30, p.label1 || 'Aktien werden frei'), b2 = mkBox(W - 430, p.label2 || 'Wert');
+    const badge = pillEl(stage, p.badge || 'Ausverkauf?', RD, '#fff', 40, { right: '30px', top: BT + 40 + 'px', boxShadow: '0 10px 30px rgba(229,57,47,.5)' });
+    const v1 = p.value1 || '303 Mio.', v2 = p.value2 || '≈ 35 Mrd. $';
+    const shakeAt = 0.3, openAt = p.openAt ?? 1.0, c1 = p.count1At ?? 1.6, c2 = p.count2At ?? 2.5, bAt = p.badgeAt ?? 3.5;
+    ctx.cue('lock', shakeAt, 0.5); ctx.cue('crack', openAt, 0.7); ctx.cue('impact', openAt + 0.05, 0.5); ctx.cue('whoosh', openAt + 0.1, 0.5);
+    for (let i = 0; i < 8; i++) ctx.cue('tick', openAt + 0.2 + i * 0.12, 0.25);
+    ctx.cue('whoosh', c1 - 0.15, 0.35); T.countSfx(ctx, '', c1, 0.9); ctx.cue('whoosh', c2 - 0.15, 0.35); T.countSfx(ctx, v2, c2, 0.9);
+    ctx.cue('alert', bAt, 0.5);
+    F.cues(bAt + 0.6, bAt + 1.15);
+    return (t) => {
+      T.enter(F.card, t);
+      const sh = t > shakeAt && t < openAt ? Math.sin(t * 70) * 6 * C.k(t, shakeAt, 0.3) : 0;
+      const ko = C.k(t, openAt, 0.45, 'back');
+      shackle.style.transform = `translate(${sh}px, ${-ko * 46}px) rotate(${ko * 28}deg)`;
+      body.style.transform = `translateX(${sh}px) rotate(${sh * 0.4}deg) scale(${1 + 0.06 * Math.sin(Math.PI * C.k(t, openAt, 0.25))})`;
+      kh.style.background = t > openAt ? '#2fd17f' : '#5a2614';
+      tiles.forEach((o) => {
+        const tt = t - openAt - 0.1 - o.d; if (tt < 0) { o.el.style.opacity = 0; return; }
+        const k = Math.min(1, tt / 0.8), x = o.tx * k, yUp = -200 * Math.sin(Math.PI * Math.min(1, tt / 0.6)) * (1 - k * 0.3);
+        const y = Math.min(BT + 60 + yUp + 700 * Math.max(0, tt - 0.3) * Math.max(0, tt - 0.3), o.floor);
+        o.el.style.opacity = 1; o.el.style.transform = `translate(${x}px, ${y - BT - 60}px) rotate(${o.rot * k}deg)`;
+      });
+      [[b1, c1, v1], [b2, c2, v2]].forEach(([b, at, v]) => { const k = C.k(t, at - 0.15, 0.35, 'back'); b.b.style.opacity = C.k(t, at - 0.15, 0.1); b.b.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, k))) * -30}px)`; b.v.textContent = C.count(v, C.k(t, at, 0.9, 'out')); });
+      b2.v.style.color = t > c2 + 0.9 ? RD : INK;
+      popIn(badge, t, bAt, 4);
+      if (t > bAt + 0.3) badge.style.transform += ` scale(${1 + 0.05 * Math.sin(t * 7)})`;
+      F.extraShake = t > openAt && t < openAt + 0.25 ? Math.sin(t * 90) * 6 : 0;
+      F.fin(t);
     };
   };
 

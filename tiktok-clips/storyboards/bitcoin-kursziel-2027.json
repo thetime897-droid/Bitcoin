@@ -1,0 +1,297 @@
+{
+ "name": "bitcoin-kursziel-2027",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trTarget",
+   "duration": 7.6,
+   "script": "0:00 · Eine große US-Bank streicht ihr Bitcoin-Kursziel um 35 Prozent zusammen. Und trotzdem sagt sie: Bitcoin soll sich mehr als verdoppeln. Wie passt das zusammen?",
+   "params": {
+    "tag": "KURSZIEL",
+    "right": "Bitcoin · Ende 2027",
+    "title": "Ziel *gekappt* – und trotzdem bullisch?",
+    "brand": "TDC",
+    "nowLabel": "JETZT ≈ 46.800 $",
+    "sub": "Wie passt das *zusammen*?",
+    "stamp": "TROTZDEM BULLISCH?",
+    "stampColor": "#0d7d4d",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 6.0,
+   "script": "0:07 · Die Rede ist von TD Cowen – einer bekannten Investmentbank aus den USA, die Krypto-Aktien und Bitcoin sehr genau verfolgt.",
+   "params": {
+    "brand": "TDC",
+    "context": "Wer?",
+    "text": "Die Bank: *TD Cowen*",
+    "accent": "#0d7d4d",
+    "size": 86,
+    "pills": [
+     "US-Investmentbank",
+     "Analyst Lance Vitanza"
+    ],
+    "pillsAt": 2.4
+   }
+  },
+  {
+   "id": "03",
+   "type": "trStrike",
+   "duration": 5.5,
+   "script": "0:13 · Ihr Kursziel für Ende 2027 lag bisher bei rund 159.000 Dollar. Jetzt sind es nur noch 104.000 Dollar.",
+   "params": {
+    "brand": "BTC",
+    "context": "Kursziel Ende 2027",
+    "title": "Ziel *gesenkt*",
+    "accent": "#e5392f",
+    "old": "Bisher: 159.159 $",
+    "new": "Neu: *104.038 $*",
+    "newTone": "red",
+    "newSize": 76,
+    "strikeAt": 1.6,
+    "newAt": 2.4,
+    "sub": "minus *35 Prozent*",
+    "subAccent": "#e5392f",
+    "pills": [
+     "Bitcoin",
+     "TD Cowen"
+    ],
+    "pillsAt": 3.8
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:19 · Der Grund: der Quanten-Schock. Die Angst, dass KI und Quantencomputer die Verschlüsselung knacken, hat Bitcoin zuletzt bis auf 40.900 Dollar gedrückt.",
+   "params": {
+    "context": "Der Grund",
+    "title": "Der *Quanten-Schock*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "KI & Quanten knacken *Krypto*?",
+      "sub": "Warnung von US-Behörden",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Tief bei *40.900 $*",
+      "sub": "Samstag, 5. Dezember",
+      "ok": false,
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:25 · Aber jetzt kommt der wirklich spannende Teil.",
+   "params": {
+    "brand": "BTC",
+    "context": "Aber …",
+    "text": "Jetzt wird's *spannend*",
+    "accent": "#0d7d4d",
+    "size": 90
+   }
+  },
+  {
+   "id": "06",
+   "type": "trBars",
+   "duration": 7.2,
+   "script": "0:28 · Bitcoin steht gerade bei rund 46.800 Dollar. Bis zum neuen Ziel wären das also immer noch über 120 Prozent Plus – trotz der Kürzung.",
+   "params": {
+    "title": "Kurs vs. *neues Ziel*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Bitcoin aktuell",
+      "brand": "BTC",
+      "value": 46757,
+      "label": "≈ 46.800 $",
+      "at": 0.8,
+      "color": "#e8830c",
+      "barColor": "#f9d19c"
+     },
+     {
+      "name": "Ziel Ende 2027",
+      "brand": "TDC",
+      "value": 104038,
+      "label": "104.038 $ · +122 %",
+      "at": 2.4,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 115000,
+    "note": "Kurs zum Zeitpunkt der Studie · Kursziel ist keine Garantie"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 4.6,
+   "script": "0:35 · Denn TD Cowen glaubt: 2027 wird die Sicherheitslücke gelöst. Entwickler arbeiten schon an quantensicheren Lösungen.",
+   "params": {
+    "context": "Die These",
+    "title": "2027: *Problem gelöst*?",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Angriff bisher *nicht gezeigt*",
+      "sub": "Bitcoin heute nicht geknackt",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "*Quantensichere* Upgrades",
+      "sub": "Entwickler arbeiten daran",
+      "ok": true,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 5.5,
+   "script": "0:40 · Und langfristig bleibt die Bank sogar richtig optimistisch: Ende 2028 rund 182.000 Dollar, Ende 2029 sogar über 276.000.",
+   "params": {
+    "title": "Die *Langfrist*-Ziele",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Ende 2027",
+      "brand": "BTC",
+      "value": 104038,
+      "label": "≈ 104.000 $",
+      "at": 0.8,
+      "color": "#0d7d4d",
+      "barColor": "#cdebd9"
+     },
+     {
+      "name": "Ende 2028",
+      "brand": "BTC",
+      "value": 181963,
+      "label": "≈ 182.000 $",
+      "at": 2.2,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     },
+     {
+      "name": "Ende 2029",
+      "brand": "BTC",
+      "value": 276233,
+      "label": "≈ 276.000 $",
+      "at": 3.6,
+      "color": "#0d7d4d",
+      "barColor": "#7fcda2"
+     }
+    ],
+    "max": 300000,
+    "note": "Kursziele TD Cowen · keine Garantie"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.9,
+   "script": "0:45 · Auch bei Ethereum wurde gekürzt – auf rund 2.600 Dollar. Und Strategy, die größte Bitcoin-Firma, bekommt nur noch 180 statt 260 Dollar Kursziel.",
+   "params": {
+    "context": "Auch gekürzt",
+    "title": "Nicht nur *Bitcoin*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Ethereum: *2.579 $*",
+      "sub": "vorher 3.163 $ · −18,5 %",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Strategy: *180 $*",
+      "sub": "vorher 260 $ · Rating weiter Kaufen",
+      "ok": false,
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 4.9,
+   "script": "0:52 · Aber Vorsicht: Kursziele sind keine Garantie. Und ob die Quanten-Angst wirklich verschwindet, weiß heute wirklich niemand.",
+   "params": {
+    "context": "Vorsicht",
+    "title": "Keine *Garantie*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Kursziele werden *oft angepasst*",
+      "sub": "gerade erst um 35 % gesenkt",
+      "mark": "!",
+      "markColor": "#e8830c",
+      "at": 0.8
+     },
+     {
+      "text": "Quanten-Angst *bleibt*?",
+      "sub": "Lösung noch nicht umgesetzt",
+      "mark": "?",
+      "markColor": "#e8830c",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.3,
+   "script": "0:57 · Mein Fazit: Weniger Euphorie – aber noch lange kein Abschied von Bitcoin. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Kurzfristig",
+     "title": "Weniger Euphorie",
+     "result": "Ziel −35 %",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Langfristig",
+     "title": "Weiter bullisch",
+     "result": "Ziel 2029: 276.000 $",
+     "good": true,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:01 · Wo steht Bitcoin Ende 2027 – über oder unter 104.000 Dollar? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Bitcoin Ende 2027: *über 104.000 $*?",
+    "options": [
+     "Ja, locker drüber 🚀",
+     "Knapp drunter",
+     "Weit drunter 📉"
+    ],
+    "note": "Keine Anlageberatung · Krypto ist hochriskant · Kursziele sind keine Garantie · Stand: 12.12.2026"
+   }
+  }
+ ]
+}

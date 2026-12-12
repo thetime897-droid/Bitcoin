@@ -1,0 +1,286 @@
+{
+ "name": "anthropic-lockup",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trUnlock",
+   "duration": 7.6,
+   "script": "0:00 · Ab Dienstag dürfen Anthropic-Altaktionäre plötzlich Aktien für rund 35 Milliarden Dollar verkaufen. Droht jetzt der große Ausverkauf – oder ist das sogar die Chance?",
+   "params": {
+    "tag": "SPERRFRIST",
+    "right": "Anthropic · ANT",
+    "title": "*35 Mrd. $* dürfen raus",
+    "sub": "Ausverkauf – oder *Chance*?",
+    "stamp": "LOCK-UP ENDET",
+    "stampSize": 58
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 4.9,
+   "script": "0:07 · Anthropic, die Firma hinter dem KI-Chatbot Claude, ist seit November an der Börse. Ausgabepreis: 83 Dollar.",
+   "params": {
+    "brand": "ANT",
+    "context": "Wer?",
+    "text": "Börsengang: *83 $*",
+    "accent": "#c96442",
+    "size": 88,
+    "pills": [
+     "KI-Firma hinter Claude",
+     "Nasdaq seit November"
+    ],
+    "pillsAt": 2.4
+   }
+  },
+  {
+   "id": "03",
+   "type": "trBars",
+   "duration": 5.8,
+   "script": "0:12 · Seitdem ging's kräftig rauf: Zuletzt lag die Aktie bei rund 120 Dollar – über 40 Prozent über dem Ausgabepreis.",
+   "params": {
+    "title": "Seit dem *Börsengang*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Ausgabepreis",
+      "brand": "ANT",
+      "value": 83,
+      "label": "83 $",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "Schluss 11.12.",
+      "brand": "ANT",
+      "value": 121.64,
+      "label": "≈ 121,6 $ · +46 %",
+      "at": 2.2,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 135,
+    "note": "laut Berichten · Kurse schwanken stark"
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:18 · Doch viele frühe Investoren und Mitarbeiter durften bisher nicht verkaufen. Das nennt man Lock-up – eine Haltefrist nach dem Börsengang.",
+   "params": {
+    "context": "Was ist das?",
+    "title": "Der *Lock-up*",
+    "accent": "#c96442",
+    "items": [
+     {
+      "text": "Frühe *Investoren*",
+      "sub": "bisher gesperrt",
+      "mark": "🔒",
+      "markColor": "#111317",
+      "at": 0.8
+     },
+     {
+      "text": "*Mitarbeiter* mit Aktien",
+      "sub": "bisher gesperrt",
+      "mark": "🔒",
+      "markColor": "#111317",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 4.3,
+   "script": "0:24 · Am 15. Dezember endet die erste Frist: Bis zu 303 Millionen Aktien werden frei.",
+   "params": {
+    "brand": "ANT",
+    "title": "Dienstag, *15. Dezember*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "label": "Aktien, die verkauft werden dürfen",
+    "value": "303 Mio.",
+    "size": 150,
+    "at": 1.0,
+    "countDur": 1.0
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:28 · Und das ist erst der Anfang.",
+   "params": {
+    "brand": "ANT",
+    "context": "Aber …",
+    "text": "Erst der *Anfang*",
+    "accent": "#e5392f",
+    "size": 92
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 5.2,
+   "script": "0:31 · Am 5. Januar folgen weitere 303 Millionen Aktien. Und bis Anfang Februar kommen noch drei weitere Tranchen.",
+   "params": {
+    "context": "Der Fahrplan",
+    "title": "Welle für *Welle*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "15. Dezember: *303 Mio.*",
+      "sub": "erste Tranche",
+      "mark": "1",
+      "markColor": "#e5392f",
+      "at": 0.8
+     },
+     {
+      "text": "5. Januar: *303 Mio.*",
+      "sub": "zweite Tranche",
+      "mark": "2",
+      "markColor": "#e5392f",
+      "at": 2.2
+     },
+     {
+      "text": "bis Februar: *3 weitere*",
+      "sub": "Tranchen",
+      "mark": "3",
+      "markColor": "#e5392f",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 6.9,
+   "script": "0:36 · Aber es gibt eine Gegenkraft: Am 21. Dezember kommt Anthropic in den Nasdaq 100. Indexfonds müssen dann für gut 12 Milliarden Dollar kaufen.",
+   "params": {
+    "title": "Angebot vs. *Pflichtkäufe*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Mögliche Verkäufe",
+      "brand": "ANT",
+      "value": 35,
+      "label": "≈ 35 Mrd. $",
+      "at": 0.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Nasdaq-100-Fonds (21.12.)",
+      "brand": "NDX",
+      "value": 12,
+      "label": "≈ 12 Mrd. $",
+      "at": 3.0,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 40,
+    "note": "Schätzungen laut Berichten · Verkäufe sind nicht Pflicht"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:43 · Das mögliche Angebot ist also fast dreimal so groß. Aber: Großaktionäre wie Amazon und Alphabet bleiben noch ein ganzes Jahr gesperrt.",
+   "params": {
+    "context": "Die Rechnung",
+    "title": "Fast *3× so viel*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Angebot ≈ *3× Nachfrage*",
+      "sub": "35 vs. 12 Mrd. $",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Amazon & Alphabet *gesperrt*",
+      "sub": "volle 365 Tage",
+      "ok": true,
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 7.2,
+   "script": "0:50 · Und ein Blick auf SpaceX zeigt: Dort fiel der Kurs schon vor dem Stichtag – am Tag selbst blieb die große Verkaufswelle dann aus.",
+   "params": {
+    "context": "Das Muster",
+    "title": "Was bei *SpaceX* passierte",
+    "accent": "#e8830c",
+    "items": [
+     {
+      "text": "Kurs fällt *vorher*",
+      "sub": "Angst vor dem Stichtag",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Am Tag selbst: *keine Welle*",
+      "sub": "Verkäufe blieben aus",
+      "ok": true,
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.6,
+   "script": "0:57 · Mein Fazit: Frei heißt nicht verkauft. Aber die nächsten Wochen dürften wackelig werden. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Ruhig bleiben",
+     "title": "Frei ≠ verkauft",
+     "result": "Index-Käufe als Puffer",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Aber",
+     "title": "Wackelige Wochen",
+     "result": "Tranchen bis Februar",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:01 · Glaubst du, die Anthropic-Aktie fällt am Dienstag? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Fällt Anthropic am *Dienstag*?",
+    "options": [
+     "Ja, Ausverkauf 📉",
+     "Nein, Nasdaq-Käufe 📈",
+     "Erst fällt sie, dann steigt sie"
+    ],
+    "note": "Keine Anlageberatung · Stand: 12.12.2026 · Hinweis: Skript mit Claude (Anthropic) erstellt"
+   }
+  }
+ ]
+}

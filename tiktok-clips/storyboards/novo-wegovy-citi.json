@@ -1,0 +1,277 @@
+{
+ "name": "novo-wegovy-citi",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trPill",
+   "duration": 7.6,
+   "script": "0:00 · Die Abnehmpille von Novo Nordisk geht gerade durch die Decke: 22 Prozent mehr Rezepte in nur einer Woche. Und trotzdem bleibt eine Großbank skeptisch. Warum?",
+   "params": {
+    "tag": "ABNEHMPILLE",
+    "right": "Novo Nordisk",
+    "title": "Rezepte *explodieren* – Bank bleibt skeptisch",
+    "value": "185.187",
+    "sub": "Warum nur *neutral*?",
+    "stamp": "SKEPTISCH",
+    "stampColor": "#e8830c",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 7.2,
+   "script": "0:07 · Es geht um die Wegovy-Tablette – die bekannte Abnehmspritze, nur als Pille. In den USA ist sie seit Anfang des Jahres auf dem Markt.",
+   "params": {
+    "brand": "NOVO",
+    "context": "Das Produkt",
+    "text": "Die *Wegovy-Pille*",
+    "accent": "#2f6bff",
+    "size": 86,
+    "pills": [
+     "Abnehmspritze als Tablette",
+     "USA seit Januar 2026"
+    ],
+    "pillsAt": 2.8
+   }
+  },
+  {
+   "id": "03",
+   "type": "trStat",
+   "duration": 6.6,
+   "script": "0:14 · In der Woche bis zum 4. Dezember wurden in den USA über 185.000 Rezepte ausgestellt. Ein Plus von 22 Prozent zur Vorwoche.",
+   "params": {
+    "brand": "NOVO",
+    "context": "Woche bis 4. Dezember",
+    "label": "US-Rezepte für die Wegovy-Pille",
+    "icon": "💊",
+    "value": "185.187",
+    "size": 150,
+    "at": 1.2,
+    "countDur": 1.0,
+    "sub": "*+22 %* zur Vorwoche",
+    "subAccent": "#0d7d4d"
+   }
+  },
+  {
+   "id": "04",
+   "type": "trBars",
+   "duration": 8.0,
+   "script": "0:21 · Klingt stark – aber Achtung: In der Woche davor, rund um Thanksgiving, waren die Rezepte um 17 Prozent eingebrochen. Das Plus ist also vor allem eine Erholung.",
+   "params": {
+    "title": "Der *Haken* am Plus",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Vor Thanksgiving",
+      "brand": "NOVO",
+      "value": 184,
+      "label": "≈ 184.000",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "Thanksgiving-Woche",
+      "brand": "NOVO",
+      "value": 152,
+      "label": "≈ 152.000 · −17 %",
+      "at": 2.2,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Woche bis 4.12.",
+      "brand": "NOVO",
+      "value": 185,
+      "label": "≈ 185.000 · +22 %",
+      "at": 3.8,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 200,
+    "note": "US-Rezepte pro Woche · laut Citi-Tracker / Berichten"
+   }
+  },
+  {
+   "id": "05",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:29 · Und genau das sieht auch die US-Bank Citi.",
+   "params": {
+    "brand": "CITI",
+    "context": "Die Bank",
+    "text": "Citi bleibt *skeptisch*",
+    "accent": "#e8830c",
+    "size": 86
+   }
+  },
+  {
+   "id": "06",
+   "type": "trMetric",
+   "duration": 4.1,
+   "script": "0:32 · Sie bleibt bei ihrer Einstufung: neutral. Das Kursziel liegt bei 298 dänischen Kronen.",
+   "params": {
+    "brand": "CITI",
+    "title": "Rating: *Neutral*",
+    "accent": "#e8830c",
+    "tone": "gold",
+    "label": "Kursziel Citi für Novo Nordisk",
+    "value": "298 DKK",
+    "size": 140,
+    "at": 1.0,
+    "countDur": 1.0
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 5.5,
+   "script": "0:36 · Ihre Gründe: Die Preise für Abnehmmittel fallen immer weiter. Und die Konkurrenz wird von Monat zu Monat härter.",
+   "params": {
+    "context": "Die Gründe",
+    "title": "Warum *nur neutral*?",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Preise *fallen*",
+      "sub": "Preisdruck im Abnehm-Markt",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Konkurrenz *wächst*",
+      "sub": "immer mehr Abnehm-Mittel",
+      "ok": false,
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trVersus",
+   "duration": 5.5,
+   "script": "0:42 · Vor allem Eli Lilly: Mit der Spritze Zepbound und der eigenen Abnehmpille Foundayo greift der Rivale direkt an.",
+   "params": {
+    "title": "Novo *gegen* Lilly",
+    "titleAccent": "#e5392f",
+    "left": {
+     "brand": "NOVO",
+     "name": "Novo Nordisk",
+     "sub": "Wegovy · Spritze & Pille",
+     "value": "Platz 2?",
+     "tone": "red"
+    },
+    "right": {
+     "brand": "LLY",
+     "name": "Eli Lilly",
+     "sub": "Zepbound · Foundayo",
+     "value": "greift an"
+    },
+    "at": [
+     1.0,
+     2.4
+    ],
+    "vsAt": 3.0
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 5.5,
+   "script": "0:47 · Und Citi steht nicht allein da: Laut Berichten sind 18 von 26 Analysten neutral oder sogar negativ eingestellt.",
+   "params": {
+    "context": "Die Analysten",
+    "title": "*18 von 26* skeptisch",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*18* neutral oder negativ",
+      "sub": "laut Analysten-Übersicht",
+      "mark": "18",
+      "markColor": "#e5392f",
+      "at": 0.8
+     },
+     {
+      "text": "nur *8* positiv",
+      "sub": "Kaufempfehlung",
+      "mark": "8",
+      "markColor": "#0d7d4d",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:53 · Aber es gibt auch Lichtblicke: Die Pille ist jetzt auch in Großbritannien gestartet. Und Novo zahlt eine Dividende von rund 4 Prozent.",
+   "params": {
+    "context": "Lichtblicke",
+    "title": "Was *für* Novo spricht",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Start in *Großbritannien*",
+      "sub": "nächster Markt für die Pille",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Dividende *≈ 4 %*",
+      "sub": "laut Berichten",
+      "ok": true,
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 4.3,
+   "script": "0:59 · Mein Fazit: Die Pille läuft – aber der Preiskampf frisst die Gewinne. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Produkt",
+     "title": "Pille läuft",
+     "result": "185.000 Rezepte/Woche",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Aktie",
+     "title": "Preiskampf",
+     "result": "drückt die Marge",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:03 · Würdest du jetzt eher Novo Nordisk kaufen – oder lieber Eli Lilly? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Novo *oder* Lilly?",
+    "options": [
+     "Novo Nordisk 🇩🇰",
+     "Eli Lilly 🇺🇸",
+     "Keine von beiden"
+    ],
+    "note": "Keine Anlageberatung · Kursziele sind keine Garantie · Stand: 12.12.2026"
+   }
+  }
+ ]
+}
