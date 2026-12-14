@@ -1,0 +1,256 @@
+{
+ "name": "aendert-2027-geld",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trNewYear",
+   "duration": 8.0,
+   "script": "0:00 · Ab dem 1. Januar legt dir der Staat bis zu 540 Euro im Jahr in dein Depot. Das ist die wichtigste Änderung 2027 – aber nicht die einzige für dein Geld.",
+   "params": {
+    "tag": "DAS ÄNDERT SICH 2027",
+    "part": "TEIL 1/3 · GELD",
+    "title": "Der Staat *zahlt* in dein Depot",
+    "accent": "#0d7d4d",
+    "change": {
+     "icon": "📈",
+     "label": "Staatliche Zulage pro Jahr",
+     "value": "bis 540 €",
+     "tone": "green"
+    },
+    "locked": [
+     "Änderung 2",
+     "Änderung 3"
+    ],
+    "sub": "Und *zwei* weitere Änderungen …",
+    "subAccent": "#0d7d4d",
+    "stamp": "AB 1.1.2027",
+    "stampColor": "#0d7d4d",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trStrike",
+   "duration": 4.9,
+   "script": "0:08 · Das neue Altersvorsorgedepot ersetzt Riester. Nach 25 Jahren gibt es ab 2027 keine neuen Riester-Verträge mehr.",
+   "params": {
+    "context": "Altersvorsorge-Reform",
+    "title": "Riester ist *raus*",
+    "accent": "#0d7d4d",
+    "old": "Neue Riester-Verträge",
+    "new": "*Altersvorsorgedepot*",
+    "newTone": "green",
+    "newSize": 70,
+    "strikeAt": 1.2,
+    "newAt": 2.0,
+    "pills": [
+     "Riester seit 2002",
+     "beschlossen: Bundestag & Bundesrat"
+    ],
+    "pillsAt": 3.2
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMetric",
+   "duration": 8.3,
+   "script": "0:12 · Je mehr du einzahlst, desto mehr legt der Staat drauf – bis zu 540 Euro Zulage im Jahr. Schon ab 120 Euro Eigenbeitrag im Jahr bist du dabei.",
+   "params": {
+    "title": "Die *Zulage*",
+    "accent": "#0d7d4d",
+    "label": "Staatliche Zulage pro Jahr, maximal",
+    "value": "540 €",
+    "size": 170,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "ab 120 € Eigenbeitrag im Jahr",
+     "size": 50,
+     "at": 3.0
+    }
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:21 · Und das Beste: Du darfst in ETFs investieren statt in teure Versicherungen. Wer unter 25 startet, bekommt einmalig 200 Euro Bonus.",
+   "params": {
+    "context": "Die Vorteile",
+    "title": "Darum ist das *neu*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*ETFs* statt Versicherung",
+      "sub": "eigenes Depot, günstiger",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "*+200 €* Startbonus",
+      "sub": "Vertrag vor dem 25. Geburtstag",
+      "ok": true,
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trWarn",
+   "duration": 4.9,
+   "script": "0:27 · Aber Achtung: Die Zulage kommt nicht automatisch. Du musst sie beantragen – sonst verschenkst du Geld.",
+   "params": {
+    "tag": "Achtung",
+    "live": true,
+    "text": "Zulage *nicht* automatisch",
+    "size": 62,
+    "sub": "Du musst sie *beantragen*",
+    "pills": [
+     "sonst verschenkt"
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 5.2,
+   "script": "0:32 · Änderung Nummer zwei spüren Millionen direkt auf dem Lohnzettel – und viele wissen es noch gar nicht.",
+   "params": {
+    "context": "Änderung 2",
+    "text": "Mehr auf dem *Lohnzettel*",
+    "accent": "#0d7d4d",
+    "size": 84
+   }
+  },
+  {
+   "id": "07",
+   "type": "trStrike",
+   "duration": 6.0,
+   "script": "0:37 · Der Mindestlohn steigt von 13,90 auf 14,60 Euro pro Stunde. In Vollzeit sind das rund 120 Euro mehr im Monat.",
+   "params": {
+    "context": "Mindestlohn ab 1.1.2027",
+    "title": "Mindestlohn *rauf*",
+    "accent": "#0d7d4d",
+    "old": "13,90 € pro Stunde",
+    "new": "*14,60 €* pro Stunde",
+    "newTone": "green",
+    "newSize": 76,
+    "strikeAt": 1.2,
+    "newAt": 2.0,
+    "sub": "Vollzeit: *≈ +120 €* im Monat",
+    "subAccent": "#0d7d4d"
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 5.8,
+   "script": "0:43 · Und die Minijob-Grenze steigt von 603 auf 633 Euro im Monat. Damit passen rund 43 Stunden zum Mindestlohn rein.",
+   "params": {
+    "title": "Minijob-*Grenze*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "2026",
+      "value": 603,
+      "label": "603 €",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "2027",
+      "value": 633,
+      "label": "633 € · +30 €",
+      "at": 1.8,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 680,
+    "note": "≈ 43 Stunden zum Mindestlohn"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trMetric",
+   "duration": 4.9,
+   "script": "0:49 · Änderung drei: Der Grundfreibetrag soll auf 12.564 Euro steigen. Bis dahin zahlst du keinen Cent Einkommensteuer.",
+   "params": {
+    "title": "Änderung 3: *weniger Steuern*",
+    "accent": "#0d7d4d",
+    "label": "Grundfreibetrag 2027 (geplant)",
+    "value": "12.564 €",
+    "size": 150,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "bisher 12.348 €",
+     "size": 50,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "10",
+   "type": "trWarn",
+   "duration": 5.2,
+   "script": "0:54 · Der Haken: Der Bundesrat stimmt erst am 18. Dezember ab. Lehnt er ab, bleibt alles beim Alten.",
+   "params": {
+    "tag": "Noch offen",
+    "live": true,
+    "text": "Bundesrat: *18. Dezember*",
+    "size": 60,
+    "sub": "Lehnt er ab: *alles beim Alten*",
+    "pills": [
+     "Bundestag hat zugestimmt"
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 3.8,
+   "script": "0:59 · Mein Fazit: Zulage beantragen, Lohnzettel prüfen, Steuern sparen. Keine Anlage- oder Steuerberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Mitnehmen",
+     "title": "bis 540 € Zulage",
+     "result": "beantragen!",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Prüfen",
+     "title": "Lohn & Steuern",
+     "result": "Mindestlohn 14,60 €",
+     "good": true,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 6.6,
+   "script": "1:03 · In Teil zwei: Was 2027 für Kinder und Familien neu ist. Folg mir – und sag mir: Machst du das neue Depot?",
+   "params": {
+    "question": "Machst du das *neue Depot*?",
+    "options": [
+     "Ja, sofort 📈",
+     "Erst mal abwarten",
+     "Bleibe bei meinem ETF"
+    ],
+    "note": "Keine Anlage- oder Steuerberatung · Stand: 14.12.2026"
+   }
+  }
+ ]
+}

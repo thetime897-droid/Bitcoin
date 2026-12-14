@@ -1,0 +1,260 @@
+{
+ "name": "aendert-2027-teurer",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trNewYear",
+   "duration": 8.0,
+   "script": "0:00 · Ab dem 1. Januar zahlst du in der Apotheke bis zu 15 Euro pro Medikament – 50 Prozent mehr. Und das ist nur die erste von drei Sachen, die 2027 teurer werden.",
+   "params": {
+    "tag": "DAS ÄNDERT SICH 2027",
+    "part": "TEIL 3/3 · TEURER",
+    "title": "Das wird *teurer*",
+    "accent": "#e5392f",
+    "change": {
+     "icon": "💊",
+     "label": "Zuzahlung pro Medikament",
+     "value": "bis 15 €",
+     "tone": "red"
+    },
+    "locked": [
+     "Änderung 2",
+     "Änderung 3"
+    ],
+    "sub": "Und *zwei* weitere Kostenfallen …",
+    "subAccent": "#e5392f",
+    "stamp": "+50 %",
+    "stampColor": "#e5392f",
+    "stampSize": 64
+   }
+  },
+  {
+   "id": "02",
+   "type": "trBars",
+   "duration": 6.9,
+   "script": "0:08 · Die Zuzahlung steigt von 5 bis 10 Euro auf 7,50 bis 15 Euro pro Packung. Wer jeden Monat Medikamente braucht, merkt das sofort.",
+   "params": {
+    "title": "Zuzahlung *Medikamente*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "bisher max.",
+      "value": 10,
+      "label": "5–10 €",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "ab 2027 max.",
+      "value": 15,
+      "label": "7,50–15 €",
+      "at": 1.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 17,
+    "note": "10 % des Preises, pro Packung"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 8.3,
+   "script": "0:14 · Auch das Krankenhaus kostet mehr: 15 statt 10 Euro pro Tag. Physiotherapie und andere Heilmittel: pauschal 15 Euro je Verordnung. Und Homöopathie zahlt die Kasse gar nicht mehr.",
+   "params": {
+    "context": "Gesundheitsreform",
+    "title": "Was noch *teurer* wird",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Krankenhaus: *15 €* pro Tag",
+      "sub": "bisher 10 €",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Heilmittel: *15 €* je Verordnung",
+      "sub": "z. B. Physiotherapie",
+      "ok": false,
+      "at": 2.8
+     },
+     {
+      "text": "Homöopathie: *keine* Erstattung",
+      "sub": "komplett gestrichen",
+      "ok": false,
+      "at": 5.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trWarn",
+   "duration": 5.5,
+   "script": "0:23 · Und beim Zahnersatz sinkt der Zuschuss der Kasse. Lass dir wichtige Behandlungen am besten noch vor Silvester genehmigen.",
+   "params": {
+    "tag": "Zahnersatz",
+    "live": true,
+    "text": "Zuschuss *sinkt*",
+    "size": 66,
+    "sub": "Vor dem 1.1. genehmigt = *alte Regeln*",
+    "pills": [
+     "laut Krankenkassen"
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:28 · Änderung zwei trifft vor allem Gutverdiener.",
+   "params": {
+    "context": "Änderung 2",
+    "text": "Gutverdiener *zahlen mehr*",
+    "accent": "#e5392f",
+    "size": 84
+   }
+  },
+  {
+   "id": "06",
+   "type": "trStrike",
+   "duration": 8.3,
+   "script": "0:31 · Die Beitragsbemessungsgrenze der Krankenkasse steigt auf 6.375 Euro im Monat. Wer so viel verdient, zahlt rund 49 Euro mehr – jeden Monat, ohne einen Euro mehr zu verdienen.",
+   "params": {
+    "context": "Krankenkasse · Beitragsbemessungsgrenze",
+    "title": "Grenze *springt*",
+    "accent": "#e5392f",
+    "old": "5.812,50 € im Monat",
+    "new": "*6.375 €* im Monat",
+    "newTone": "red",
+    "newSize": 72,
+    "strikeAt": 1.2,
+    "newAt": 2.0,
+    "sub": "bis zu *≈ +49 €* Beitrag im Monat",
+    "subAccent": "#e5392f",
+    "pills": [
+     "Ø Zusatzbeitrag 2,9 %"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "07",
+   "type": "trHeadline",
+   "duration": 3.6,
+   "script": "0:40 · Und Änderung drei spürst du, wenn du Bus und Bahn fährst.",
+   "params": {
+    "context": "Änderung 3",
+    "text": "*Bus & Bahn*",
+    "accent": "#e5392f",
+    "size": 96
+   }
+  },
+  {
+   "id": "08",
+   "type": "trStrike",
+   "duration": 7.4,
+   "script": "0:43 · Das Deutschlandticket steigt von 63 auf 66,80 Euro im Monat. Das sind über 800 Euro im Jahr. Und 2028 kann es schon wieder teurer werden.",
+   "params": {
+    "context": "Deutschlandticket ab 1.1.2027",
+    "title": "Ticket *teurer*",
+    "accent": "#e5392f",
+    "old": "63,00 € im Monat",
+    "new": "*66,80 €* im Monat",
+    "newTone": "red",
+    "newSize": 76,
+    "strikeAt": 1.2,
+    "newAt": 2.0,
+    "sub": "über *800 €* im Jahr",
+    "subAccent": "#e5392f",
+    "pills": [
+     "2028: nächste Erhöhung möglich"
+    ],
+    "pillsAt": 3.4
+   }
+  },
+  {
+   "id": "09",
+   "type": "trHeadline",
+   "duration": 3.2,
+   "script": "0:51 · Aber es gibt auch gute Nachrichten.",
+   "params": {
+    "context": "Aber …",
+    "text": "Es gibt auch *gute News*",
+    "accent": "#0d7d4d",
+    "size": 84
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:54 · Die Renten sollen im Juli um rund 4,4 Prozent steigen. Und der CO2-Preis für Sprit und Heizöl bleibt 2027 stabil.",
+   "params": {
+    "context": "Gute News",
+    "title": "Das *entlastet*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Rente *≈ +4,4 %*",
+      "sub": "ab Juli · Prognose",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "CO₂-Preis *bleibt* 55–65 €",
+      "sub": "Sprit & Heizöl: kein Aufschlag",
+      "ok": true,
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 3.8,
+   "script": "1:00 · Mein Fazit: Arzttermine planen, Ticket prüfen, Rentenplus mitnehmen. Keine Anlage- oder Steuerberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Teurer",
+     "title": "Apotheke & Ticket",
+     "result": "bis 15 € pro Packung",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Besser",
+     "title": "Rente",
+     "result": "≈ +4,4 % im Juli",
+     "good": true,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 5.8,
+   "script": "1:04 · Welche Änderung trifft dich am härtesten? Schreib's in die Kommentare – alle drei Teile findest du auf meinem Profil.",
+   "params": {
+    "question": "Was trifft dich *am härtesten*?",
+    "options": [
+     "Apotheke 💊",
+     "Krankenkasse 🏥",
+     "Deutschlandticket 🚆"
+    ],
+    "note": "Keine Anlage- oder Steuerberatung · Stand: 14.12.2026"
+   }
+  }
+ ]
+}

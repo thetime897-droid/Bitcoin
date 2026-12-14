@@ -1,0 +1,276 @@
+{
+ "name": "aendert-2027-familie",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trNewYear",
+   "duration": 8.0,
+   "script": "0:00 · Ab 2027 zahlt der Staat deinem Kind jeden Monat Geld in ein Aktiendepot. Das ist die wichtigste Änderung für Familien – aber nicht jedes Kind bekommt es.",
+   "params": {
+    "tag": "DAS ÄNDERT SICH 2027",
+    "part": "TEIL 2/3 · FAMILIE",
+    "title": "Geld fürs *Kinderdepot*",
+    "accent": "#2f6bff",
+    "change": {
+     "icon": "👶",
+     "label": "Frühstart-Rente pro Monat",
+     "value": "10 €",
+     "tone": "green"
+    },
+    "locked": [
+     "Änderung 2",
+     "Änderung 3"
+    ],
+    "sub": "Aber *nicht jedes* Kind …",
+    "subAccent": "#e5392f",
+    "stamp": "AB 2027",
+    "stampColor": "#2f6bff",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMetric",
+   "duration": 8.0,
+   "script": "0:08 · Die Frühstart-Rente: 10 Euro im Monat, vom sechsten bis zum achtzehnten Geburtstag. Macht bis zu 1.440 Euro vom Staat – und das Geld arbeitet bis zur Rente.",
+   "params": {
+    "title": "Die *Frühstart-Rente*",
+    "accent": "#0d7d4d",
+    "label": "vom Staat, 6. bis 18. Geburtstag",
+    "value": "1.440 €",
+    "size": 160,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "10 € × 12 Monate × 12 Jahre",
+     "size": 46,
+     "at": 3.0
+    }
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 5.2,
+   "script": "0:16 · Das Depot müssen die Eltern selbst eröffnen. Und ihr dürft bis zu 6.840 Euro im Jahr dazulegen.",
+   "params": {
+    "context": "So läuft's",
+    "title": "Eltern sind *gefragt*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Depot *selbst* eröffnen",
+      "sub": "bei einem Anbieter deiner Wahl",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "Bis *6.840 €* im Jahr dazu",
+      "sub": "von Eltern & Verwandten",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trWarn",
+   "duration": 4.3,
+   "script": "0:21 · Der Haken: Die Frühstart-Rente startet schrittweise. Wer schon zu alt ist, geht leer aus.",
+   "params": {
+    "tag": "Haken",
+    "live": true,
+    "text": "Ältere Kinder gehen *leer aus*",
+    "size": 58,
+    "sub": "Start *schrittweise* nach Jahrgang",
+    "pills": [
+     "erst die Jüngsten"
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:25 · Änderung zwei landet direkt auf deinem Konto.",
+   "params": {
+    "context": "Änderung 2",
+    "text": "Mehr *Kindergeld*",
+    "accent": "#0d7d4d",
+    "size": 90
+   }
+  },
+  {
+   "id": "06",
+   "type": "trStrike",
+   "duration": 8.3,
+   "script": "0:28 · Das Kindergeld soll von 259 auf 267 Euro pro Kind steigen. Bei zwei Kindern sind das 192 Euro mehr im Jahr. Und der Kinderfreibetrag steigt auf 7.128 Euro.",
+   "params": {
+    "context": "Kindergeld ab 1.1.2027",
+    "title": "Kindergeld *rauf*",
+    "accent": "#0d7d4d",
+    "old": "259 € pro Kind",
+    "new": "*267 €* pro Kind",
+    "newTone": "green",
+    "newSize": 78,
+    "strikeAt": 1.2,
+    "newAt": 2.0,
+    "sub": "2 Kinder: *+192 €* im Jahr",
+    "subAccent": "#0d7d4d",
+    "pills": [
+     "Bundesrat am 18.12."
+    ],
+    "pillsAt": 3.4
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 5.5,
+   "script": "0:36 · Und neu: Kindergeld ohne Antrag. Nach der Geburt zahlt die Familienkasse automatisch – zuerst ab dem zweiten Kind.",
+   "params": {
+    "context": "Neu ab 2027",
+    "title": "Kindergeld *ohne Antrag*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "Zahlung *automatisch*",
+      "sub": "wenn Konto & Daten bekannt",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Zuerst ab dem *2. Kind*",
+      "sub": "Erstgeborene folgen später",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trHeadline",
+   "duration": 3.6,
+   "script": "0:42 · Doch Änderung drei dürfte viele Eltern richtig ärgern.",
+   "params": {
+    "context": "Änderung 3",
+    "text": "Das *ärgert* Eltern",
+    "accent": "#e5392f",
+    "size": 88
+   }
+  },
+  {
+   "id": "09",
+   "type": "trBars",
+   "duration": 7.2,
+   "script": "0:45 · Beim Elterngeld gibt es geplant zwar 80 Prozent in den ersten vier Monaten. Danach aber nur noch 50 statt bisher 65 Prozent vom Netto.",
+   "params": {
+    "title": "Elterngeld *neu*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Monat 1–4",
+      "value": 80,
+      "label": "80 % vom Netto",
+      "at": 0.8,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     },
+     {
+      "name": "danach bisher",
+      "value": 65,
+      "label": "65 %",
+      "at": 1.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "danach neu",
+      "value": 50,
+      "label": "nur noch 50 %",
+      "at": 2.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 90,
+    "note": "für Geburten ab 1. November 2027 · Entwurf"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 4.9,
+   "script": "0:53 · Das gilt für Kinder, die ab November 2027 geboren werden. Und es ist noch nicht beschlossen.",
+   "params": {
+    "context": "Wichtig",
+    "title": "Ab *November 2027*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Geburten ab *1.11.2027*",
+      "sub": "laufende Fälle nicht betroffen",
+      "mark": "📅",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "Noch *nicht beschlossen*",
+      "sub": "Kabinett ja, Bundestag offen",
+      "ok": false,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 5.5,
+   "script": "0:58 · Mein Fazit: Depot fürs Kind vorbereiten, Kindergeld-Daten prüfen – und beim Elterngeld genau rechnen. Keine Anlage- oder Steuerberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Plus",
+     "title": "Depot & Kindergeld",
+     "result": "+1.440 € & +96 €/Jahr",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Minus",
+     "title": "Elterngeld",
+     "result": "ab Monat 5: 50 %",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 5.2,
+   "script": "1:03 · In Teil drei: Was 2027 richtig teurer wird. Folg mir – und schreib: Welche Änderung trifft dich?",
+   "params": {
+    "question": "Welche Änderung *trifft dich*?",
+    "options": [
+     "Frühstart-Rente 👶",
+     "Kindergeld 💶",
+     "Elterngeld 🍼"
+    ],
+    "note": "Keine Anlage- oder Steuerberatung · Stand: 14.12.2026"
+   }
+  }
+ ]
+}
