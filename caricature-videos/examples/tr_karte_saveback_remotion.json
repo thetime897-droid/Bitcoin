@@ -1,5 +1,5 @@
 {
- "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers. v3 mit Remotion: Karten mit 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang; Panda mit Mundformen je Laut (Viseme + Zähne), Augenbrauen (Staunen/Skepsis), Blinzeln, mehr Posenwechsel; Kamera wide/news/panda/close. Keine Emoji-Sticker. v4 (Nutzer: ruhiger, cleaner): nur 6 sanfte Zooms auf die Clips (1,10×, 0,7 s rein / 0,6 s raus), keine Panda-Zooms, leiserer Swish, Pop bei jedem neuen Clip, Listenpunkte exakt aufs Wort getimt. v5: Stimme unverändert (Originalspur), Pop = pop-intro aus den Retention-Clips in Originallautstärke, keine Monitore, Bitcoin-Tasse, Zoom nur auf der Clip-Ebene.",
+ "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers. v3 mit Remotion: Karten mit 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang; Panda mit Mundformen je Laut (Viseme + Zähne), Augenbrauen (Staunen/Skepsis), Blinzeln, mehr Posenwechsel; Kamera wide/news/panda/close. Keine Emoji-Sticker. v4 (Nutzer: ruhiger, cleaner): nur 6 sanfte Zooms auf die Clips (1,10×, 0,7 s rein / 0,6 s raus), keine Panda-Zooms, leiserer Swish, Pop bei jedem neuen Clip, Listenpunkte exakt aufs Wort getimt. v5: Stimme unverändert (Originalspur), Pop = pop-intro aus den Retention-Clips in Originallautstärke, keine Monitore, Bitcoin-Tasse, Zoom nur auf der Clip-Ebene. v9: Gesten-Posen (winken zum Einstieg, Finger hoch bei Regel/Nachteilen, Jubel beim Herzstück, Daumen bei automatisch), Kopf ohne Doppelkonturen, Karten mit weichem Schatten + Akzent-Schein.",
  "storyboard": "tr_karte_saveback_storyboard.json",
  "clips": "/tmp/claude-0/tt/tiktok-clips/out/tr-karte-saveback-user",
  "voice": "/tmp/claude-0/tt/user1/raw.wav",
@@ -22,7 +22,7 @@
  "poses": [
   {
    "at": 0,
-   "pose": "selbstbewusst"
+   "pose": "winken"
   },
   {
    "at": 1.82,
@@ -30,7 +30,7 @@
   },
   {
    "at": 4.64,
-   "pose": "zeigen"
+   "pose": "finger"
   },
   {
    "at": 6.22,
@@ -54,7 +54,7 @@
   },
   {
    "at": 20.18,
-   "pose": "mikrofon"
+   "pose": "jubel"
   },
   {
    "at": 21.68,
@@ -62,7 +62,7 @@
   },
   {
    "at": 24.32,
-   "pose": "selbstbewusst"
+   "pose": "daumen"
   },
   {
    "at": 26.76,
@@ -78,7 +78,7 @@
   },
   {
    "at": 33.66,
-   "pose": "zeigen"
+   "pose": "finger"
   },
   {
    "at": 35.6,
@@ -118,7 +118,7 @@
   },
   {
    "at": 55.24,
-   "pose": "zeigen"
+   "pose": "finger"
   },
   {
    "at": 57.74,

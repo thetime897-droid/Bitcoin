@@ -367,3 +367,13 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     („kein/nicht/Nachteile“) → Kopfschütteln, Positives („kostenlos/automatisch/zurück“) → Doppel-Nicken,
     Skepsis → Kopf schief. Posenwechsel: ducken → wechseln → Arm schwingt hoch, Kopf federt nach.
   - Panda-Größe/Position unverändert, Zoom weiter nur auf der Clip-Ebene; Ton identisch zu v7.
+- **v9 (Nutzer: keine Doppelungen/Abschneider am Kopf, mehr Handgesten, Karten vom weißen Grund abheben):**
+  `demo/tr_karte_saveback_panda_desk_v9.mp4`.
+  - Kopf-Maske ohne Ellipsen-Schnitt: alles über der Kinnlinie inkl. Wangen-Kontur und loser Strähnen gehört zum Kopf,
+    Körper ohne Konturreste/Krümel, Hals als einfarbiges Fellband (kein Spalt beim Kopfheben).
+  - **Gesten-Posen** (`pandaparts.GESTURE`): Körper einer Bild-Pose mit Handgeste + sprechender Kopf einer anderen Pose
+    (gleicher Hals, gleiche Kopfbreite): `finger` (Zeigefinger hoch, tipp_geben; wackelt bei „nicht“), `daumen`
+    (Daumen hoch, aus tipp_geben + umgefärbter Hand aus hoodie_daumen → `toonfin/panda/daumen.png`), `winken`,
+    `jubel` (zwei Fäuste pumpen, begeistert + Kopf von kaffee). Grüne Glanzstriche werden entfernt.
+    Einsatz: winken zum Einstieg, finger bei „Regel“/„Nachteile“, jubel beim „Herzstück“, daumen bei „automatisch“.
+  - Karten: weicher Schlagschatten (drop-shadow) + leiser, atmender Akzent-Schein dahinter → helle Clips heben sich ab.

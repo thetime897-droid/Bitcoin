@@ -18,10 +18,10 @@ export type CardD = {
   src: string; start: number; dur: number; y0: number; y1: number; s: number; cy: number;
   beats: number[]; accent: string;
 };
-type PartD = { src: string; w: number; h: number; x: number; y: number; px: number; py: number };
+type PartD = { src: string; w: number; h: number; x: number; y: number; px: number; py: number; sg?: number };
 export type PoseD = {
   body: { src: string; w: number; h: number }; fx: number;
-  head: { x: number; y: number; px: number; py: number }; arm: PartD | null; front: PartD | null;
+  head: { x: number; y: number; px: number; py: number }; arms: PartD[]; front: PartD | null;
 };
 export type Word = { w: string; s: number; e: number };
 export type DeskData = {
@@ -107,7 +107,16 @@ const Card: React.FC<{ c: CardD; last: boolean; data: DeskData; first: boolean }
           opacity: op * (1 - out),
         }}
       >
-        <div style={{ position: "absolute", inset: 0, overflow: "hidden" }}>
+        {/* weicher Akzent-Schein hinter der Karte (atmet langsam) – hebt helle Clips vom weißen Grund ab */}
+        <div
+          style={{
+            position: "absolute", left: "6%", right: "6%", top: "10%", bottom: "4%", borderRadius: 60,
+            background: `radial-gradient(ellipse at ${50 + 8 * Math.sin(t * 0.6)}% 55%, ${c.accent}33 0%, ${c.accent}14 45%, rgba(255,255,255,0) 72%)`,
+            filter: "blur(38px)", opacity: 0.75 + 0.25 * Math.sin(t * 1.3),
+          }}
+        />
+        <div style={{ position: "absolute", inset: 0, overflow: "hidden",
+                      filter: "drop-shadow(0 18px 34px rgba(15,23,42,0.16)) drop-shadow(0 3px 8px rgba(15,23,42,0.10))" }}>
           <OffthreadVideo
             src={staticFile(c.src)}
             transparent
@@ -223,7 +232,7 @@ const Panda: React.FC<{ data: DeskData; frame: number }> = ({ data, frame }) => 
     >
       <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 100%", transform: `scaleY(${bsy})` }}>
         <Img src={staticFile(B.src)} style={{ width: B.w, height: B.h, display: "block" }} />
-        {P.arm ? part(P.arm, aang, 0) : null}
+        {P.arms.map((q, j) => <React.Fragment key={j}>{part(q, aang * (q.sg ?? 1), 0)}</React.Fragment>)}
         <div style={{ position: "absolute", left: P.head.x + hdx, top: P.head.y + hdy, width: hd.w, height: hd.h,
                       transformOrigin: `${P.head.px}px ${P.head.py}px`, transform: `rotate(${-hang}deg)` }}>
           <Img src={staticFile(hd.src)} style={{ width: hd.w, height: hd.h, display: "block" }} />

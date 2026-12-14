@@ -28,7 +28,8 @@ from toonfin import pandarig as rig  # noqa: E402
 from toonfin import pandaparts as pp  # noqa: E402
 from toonfin.cine import SR  # noqa: E402
 
-TALK = ["mikrofon", "zeigen", "selbstbewusst", "cool", "kaffee", "entspannt", "zeigestock"]
+TALK = ["mikrofon", "zeigen", "selbstbewusst", "cool", "kaffee", "entspannt", "zeigestock",
+        "finger", "daumen", "winken", "jubel"]          # Gesten-Posen: Körper mit Hand-Geste + sprechender Spender-Kopf
 BLINK = {"mikrofon", "selbstbewusst", "kaffee", "zeigestock"}
 LEAN = {"zeigestock": -2.4, "zeigen": -1.8, "cool": 1.4, "kaffee": 0.9, "entspannt": 1.2, "mikrofon": 0.3}
 # Wörter, bei denen der Panda skeptisch guckt (Brauen zusammen) bzw. staunt (Brauen hoch)
@@ -181,7 +182,8 @@ def main():
             raise SystemExit(f"Pose '{p}' kann nicht sprechen (nur {TALK}).")
     # lange Haltephasen automatisch aufbrechen (mehr Gestik): Wechsel auf ein Wort in der Mitte
     alt = {"zeigestock": "zeigen", "zeigen": "selbstbewusst", "mikrofon": "selbstbewusst", "selbstbewusst": "mikrofon",
-           "entspannt": "mikrofon", "cool": "entspannt", "kaffee": "entspannt"}
+           "entspannt": "mikrofon", "cool": "entspannt", "kaffee": "entspannt", "finger": "zeigen",
+           "daumen": "selbstbewusst", "winken": "mikrofon", "jubel": "selbstbewusst"}
     ext = list(track)
     for (ta, pa), (tb, _) in zip(track, track[1:] + [(total, None)]):
         if tb - ta > cfg.get("max_hold", 2.9):
@@ -224,35 +226,44 @@ def main():
     poses_used = sorted({p for _, p in track})
     pinfo, pidx = [], {}
     for p in poses_used:
-        src = Image.open(ROOT / "toonfin" / "panda" / f"{p}.png").convert("RGBA")
+        bi, dn = pp.body_image(p), pp.head_donor(p)
+        src_a = pp._src(bi)
+        src = Image.fromarray(src_a, "RGBA")
         sc_ = PH / src.height
         rs = lambda im: im.resize((max(1, round(im.width * sc_)), max(1, round(im.height * sc_))), Image.LANCZOS)
-        al = np.asarray(src)[..., 3]
+        al = src_a[..., 3]
         xs = np.where(al[int(al.shape[0] * 0.9):].max(0) > 40)[0]
-        b = rs(pp.body(p)); b.save(pub / "panda" / f"body_{p}.png")
-        head_m, arm_m, front_m, _ = pp.masks(p)
-        _, hb = pp.part(src, head_m)
-        (nx, ny) = pp.HEAD[p][1]
+        b = rs(pp.body(bi)); b.save(pub / "panda" / f"body_{p}.png")
+        _, arm_ms, front_m, _ = pp.masks(bi)
+        k, (dnx, dny), (tnx, tny) = pp.head_fit(p)
+        _, hb = pp.part(Image.fromarray(pp._src(dn), "RGBA"), pp.masks(dn)[0])
+        f_ = sc_ * k                                           # Spender-Kopf → Zielgröße
         info = dict(body=dict(src=f"{name}/panda/body_{p}.png", w=b.width, h=b.height), fx=round((xs[0] + xs[-1]) / 2 * sc_, 1),
-                    head=dict(x=round(hb[0] * sc_, 1), y=round(hb[1] * sc_, 1), px=round((nx - hb[0]) * sc_, 1),
-                              py=round((ny - hb[1]) * sc_, 1)), arm=None, front=None)
-        for key, m, spec in (("arm", arm_m, pp.ARM), ("front", front_m, pp.FRONT)):
-            if m.any():
-                im, bb = pp.part(src, m)
-                im = rs(im); im.save(pub / "panda" / f"{key}_{p}.png")
-                qx, qy = spec[p][1]
-                info[key] = dict(src=f"{name}/panda/{key}_{p}.png", w=im.width, h=im.height, x=round(bb[0] * sc_, 1),
+                    head=dict(x=round(tnx * sc_ - (dnx - hb[0]) * f_, 1), y=round(tny * sc_ - (dny - hb[1]) * f_, 1),
+                              px=round((dnx - hb[0]) * f_, 1), py=round((dny - hb[1]) * f_, 1), f=f_), arms=[], front=None)
+        for j, (m, (_, (qx, qy), sg)) in enumerate(zip(arm_ms, pp.ARM.get(bi, []))):
+            im, bb = pp.part(src, m)
+            im = rs(im); im.save(pub / "panda" / f"arm{j}_{p}.png")
+            info["arms"].append(dict(src=f"{name}/panda/arm{j}_{p}.png", w=im.width, h=im.height, x=round(bb[0] * sc_, 1),
+                                     y=round(bb[1] * sc_, 1), px=round((qx - bb[0]) * sc_, 1),
+                                     py=round((qy - bb[1]) * sc_, 1), sg=sg))
+        if front_m.any():
+            im, bb = pp.part(src, front_m)
+            im = rs(im); im.save(pub / "panda" / f"front_{p}.png")
+            qx, qy = pp.FRONT[bi][1]
+            info["front"] = dict(src=f"{name}/panda/front_{p}.png", w=im.width, h=im.height, x=round(bb[0] * sc_, 1),
                                  y=round(bb[1] * sc_, 1), px=round((qx - bb[0]) * sc_, 1), py=round((qy - bb[1]) * sc_, 1))
         pidx[p] = len(pinfo); pinfo.append(info)
     heads, hkeys = {}, []
 
     def head_sprite(p, vi, ok, bq, lq):
-        key = (p, vi, ok, bq, lq)
+        dn = pp.head_donor(p)
+        f_ = pinfo[pidx[p]]["head"]["f"]
+        key = (dn, round(f_, 4), vi, ok, bq, lq)
         if key not in heads:
-            src_face = rig.face(p, vi, (0, 0), bq, lq, ok)
-            im, _ = pp.part(src_face, pp.masks(p)[0])
-            sc_ = PH / src_face.height
-            im = im.resize((round(im.width * sc_), round(im.height * sc_)), Image.LANCZOS)
+            src_face = rig.face(dn, vi, (0, 0), bq, lq, ok)
+            im, _ = pp.part(src_face, pp.masks(dn)[0])
+            im = im.resize((round(im.width * f_), round(im.height * f_)), Image.LANCZOS)
             fn = f"h{len(heads):04d}.png"
             im.save(pub / "panda" / fn, optimize=False, compress_level=3)
             heads[key] = len(hkeys)
@@ -309,8 +320,9 @@ def main():
         pose = prev if u < 0.09 else cur                        # Antizipation: erst ducken, dann wechseln
         vi = vis[fr]
         ok = 10 if vi in ("X", "MBP") else (5 if opn[fr] < 0.55 else 7 if opn[fr] < 0.8 else 10)
-        bq = float(brow_q[fr]) if pose in BLINK else 0.0
-        lq = float(lid[fr]) if pose in BLINK else 0.0
+        hd_ = pp.head_donor(pose)
+        bq = float(brow_q[fr]) if hd_ in BLINK else 0.0
+        lq = float(lid[fr]) if hd_ in BLINK else 0.0
         hi = head_sprite(pose, vi, ok, bq, lq)
         lv = float(lev_s[fr])
         # Körper: Atmen, langsames Wiegen, Gewichtsverlagerung (Ziel weich angesteuert)
@@ -346,7 +358,7 @@ def main():
             if -0.15 < t - c_ < 1.0:
                 k = bump(t - c_ + 0.15, 1.15)
                 hdy -= 6 * k; hang -= 1.5 * k
-        hang += -1.6 * float(sm[fr])                            # Skepsis: Kopf schief (mit Brauen)
+        hang += -1.6 * float(sm[fr]) if hd_ in BLINK else 0      # Skepsis: Kopf schief (mit Brauen)
         # Posenwechsel: ducken → wechseln → Überschwingen, Kopf hängt nach
         if -0.1 < u < 0.09:
             d = bump(u + 0.1, 0.19)
@@ -357,16 +369,29 @@ def main():
             bang += 2.2 * sgn * math.exp(-5 * v) * math.cos(11 * v) * (1 - min(1, v))
             hang -= 2.8 * sgn * math.exp(-4 * v) * math.sin(10 * v)
             bdy -= 7 * math.sin(math.pi * min(v, 0.25) / 0.25) if v < 0.25 else 0
-        # Arm: Zeigestock tippt auf Listenpunkte / neue Clips, schwingt beim Reinkommen hoch
+        # Arme/Hände: jede Geste mit eigener Bewegung; Einschwingen von unten beim Posenwechsel
         aang = 0.0
-        if pose in pp.ARM:
-            amp = 1.0 if pose == "zeigestock" else 0.45
+        AMP = {"zeigestock": 1.0, "zeigen": 0.4, "finger": 0.7, "daumen": 0.6, "winken": 1.0, "jubel": 0.55}
+        if pose in AMP:
+            amp = AMP[pose]
             aang = 2.0 * noise(t, 12, 0.9) * amp - 2.5 * lv * amp
-            if u >= 0.09 and u < 0.7:
-                aang += (1 - spring(u - 0.09, 13, 5.5)) * 28 * amp    # von unten hochschwingen
-            for b_ in beats + card_in:
-                if -0.12 < t - b_ < 0.6:
-                    aang -= 11 * amp * (bump(t - b_ + 0.12, 0.3) - 0.25 * bump(t - b_ - 0.18, 0.3))
+            if 0.09 <= u < 0.7:
+                aang += (1 - spring(u - 0.09, 13, 5.5)) * 28 * amp    # Arm schwingt hoch (Antizipation → Überschwingen)
+            if pose in ("zeigestock", "zeigen", "finger"):
+                for b_ in beats + card_in:                            # Tipp zum Clip / Listenpunkt, kurz vor dem Wort
+                    if -0.12 < t - b_ < 0.6:
+                        aang -= 11 * amp * (bump(t - b_ + 0.12, 0.3) - 0.25 * bump(t - b_ - 0.18, 0.3))
+            if pose == "finger":                                      # erhobener Zeigefinger: Betonung, bei „nicht“ wackeln
+                for s_ in shakes:
+                    if 0 <= t - s_ < 0.8:
+                        kk = (t - s_) / 0.8
+                        aang += 9 * math.sin(kk * 2 * math.pi * 3) * (1 - kk)
+            if pose == "daumen" and 0.35 < u < 1.0:                   # Daumen hoch: kurzer Nachdruck
+                aang -= 9 * bump(u - 0.35, 0.4)
+            if pose == "winken":                                      # Winken: erst kräftig, dann ruhig
+                aang += math.sin(2 * math.pi * 2.3 * u) * (9 if u < 1.6 else 3.5)
+            if pose == "jubel" and u > 0.3:                           # Fäuste pumpen
+                aang -= 10 * abs(math.sin(math.pi * 2.6 * (u - 0.3))) * math.exp(-max(0, u - 1.4) * 1.5)
         fdy = -3.0 * lv if pose in pp.FRONT else 0.0
         per.append([pidx[pose], hi, round(bdx, 1), round(bdy, 1), round(bang, 2), round(bsy, 4),
                     round(hang, 2), round(hdx, 1), round(hdy, 1), round(aang, 2), round(fdy, 1)])
