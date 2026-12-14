@@ -336,3 +336,16 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   - Clean: kein 3D-Kippen, kein Lichtwisch, Listenpunkt-Punch nur 1,5 %, Posenwechsel höchstens alle 3,2 s, kleiner Hüpfer.
   - **Austaktung:** jeder Listenpunkt/jede Pille erscheint 0,12 s vor dem Wort, das ihn ausspricht (Wortzeiten aus
     `words.json`), danach Clips neu rendern.
+- **v5/v6 (Nutzer: Stimme nicht verändern, Pop wie Retention-Clips, keine Monitore, Tasse, Zoom sauber) – aktueller Stand:**
+  `demo/tr_karte_saveback_panda_desk_v6.mp4` (v5 = gleiches Bild ohne Riser).
+  - **Stimme 1:1 Originalspur** (`voice` = extrahierte Rohspur, keine Kette, kein Loudnorm; Mix bleibt auf Originalpegel,
+    hier −19,7 LUFS). `voice_bright.py` nur noch auf ausdrücklichen Wunsch.
+  - **Pop = `pop-intro` der Retention-Engine** (steckt in jedem Clip-Ton, „POP 7“, 0,12 s nach Clip-Start): Clip-Ton in
+    Originallautstärke (`sfx_db: 0`), kein eigener Pop dazu.
+  - **Keine Monitore.** Tisch nur mit Tastatur + **Bitcoin-Tasse** links (vom Panda aus rechts, `btc_mug` in prep_remotion).
+  - **Zoom nur auf der Clip-Ebene:** Panda, Tisch, Laufband, Untertitel bleiben immer exakt gleich; der Clip wächst
+    weich (1,10×) und bleibt im Bereich y 40–930, max. 1040 px breit.
+  - **Eigene Akzent-Sounds** (`toonfin/sfxsynth.py`, nachgebaut nach Nutzer-Referenz „Steal my favorite Sound Effects“,
+    nicht kopiert): `riser` (metallisch, endet auf dem Moment) für Hook/wichtige Infos, `punch_riser` (mit Schlag am
+    Ende), `typing` (Laptop-Tippen) für Zitate/Text, der sich aufbaut. Config `fx: [{name, end|at|word, dur, gain}]`.
+    Hörprobe: `demo/sfx_vorschau_riser_punch_typing.mp3`. Typing nur, wo Text wirklich getippt erscheint.
