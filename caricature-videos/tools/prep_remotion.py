@@ -217,9 +217,9 @@ def main():
     tb_ = 1.0
     while tb_ < total:
         f0 = int(tb_ * FPS)
-        for j, k in enumerate((0.55, 1.0, 1.0, 0.5)):
+        for j, k in enumerate((0.3, 0.55, 0.55, 0.25)):
             if f0 + j < nfr:
-                lid[f0 + j] = k
+                lid[f0 + j] = k   # Nutzer: Augen immer sichtbar → nur halbes Lid
         tb_ += rng.uniform(2.2, 4.0)
 
     per = []

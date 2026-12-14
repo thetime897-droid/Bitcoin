@@ -385,3 +385,4 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     leicht am Ellbogen/Handgelenk (Einschwingen max. ~14°, Tipps ~5–8°).
   - Gespiegelte Gesten: Pose mit Endung `_l` (z. B. `finger_l`, `daumen_l`, `zeigen_l`, `zeigestock_l`) = andere Hand /
     andere Seite; der Panda rückt dabei weich 55 px nach rechts (Abstand zur Tasse).
+  - Blinzeln nur noch halb (Lid max. 55 %), damit die Augen immer sichtbar bleiben.
