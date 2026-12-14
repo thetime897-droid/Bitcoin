@@ -163,7 +163,8 @@
       C.h('div', { style: { fontSize: '34px', fontWeight: 800, color: INK } }, tx, T.rich(it.text, it.ok === false ? RD : p.accent ? C.color(p.accent) : GL));
       if (it.sub) C.h('div', { style: { fontSize: '24px', fontWeight: 600, color: GR, marginTop: '4px' } }, tx, it.sub);
       if (it.value) C.h('div', { style: { fontSize: '34px', fontWeight: 900, color: it.ok === false ? RD : G } }, r, it.value);
-      const mark = C.h('div', { class: 'ctr', style: { width: '50px', height: '50px', borderRadius: '50%', background: it.mark ? C.color(it.markColor || INK) : it.ok === false ? RD : CHK, color: '#fff', fontSize: '28px', fontWeight: 900, flex: 'none' } }, r, it.mark || (it.ok === false ? '✕' : '✓'));
+      const mark = it.brand ? C.chip(it.brand, 50, r) : C.h('div', { class: 'ctr', style: { width: '50px', height: '50px', borderRadius: '50%', background: it.mark ? C.color(it.markColor || INK) : it.ok === false ? RD : CHK, color: '#fff', fontSize: '28px', fontWeight: 900, flex: 'none' } }, r, it.mark || (it.ok === false ? '✕' : '✓'));
+      if (it.brand) mark.style.flex = 'none';
       const at = it.at ?? 0.6 + i * 0.6;
       r.dataset.own = 1;
       ctx.cue('whoosh', at - 0.38, 0.32); ctx.cue('tick', at - 0.3, 0.5);
@@ -316,6 +317,7 @@
     const sides = [p.left || {}, p.right || {}].map((sd, i) => {
       const col = C.h('div', { class: 'ctr', style: { flexDirection: 'column', gap: '12px', width: '360px', padding: '22px 0', borderRadius: '28px', background: '#f6f7f8' } }, row);
       if (sd.brands) { const lr = C.h('div', { class: 'ctr', style: { gap: '10px' } }, col); sd.brands.forEach((b) => C.chip(b, sd.chip || 92, lr)); }
+      else if (sd.icon) C.h('div', { class: 'ctr', style: { width: '110px', height: '110px', borderRadius: '50%', background: '#fff', fontSize: '64px', justifyContent: 'center' } }, col, sd.icon);
       else C.chip(sd.brand || sd.name, 110, col);
       C.h('div', { style: { fontSize: (sd.nameSize || 46) + 'px', fontWeight: 900, color: INK, textAlign: 'center' } }, col, sd.name || C.brand(sd.brand).name);
       if (sd.sub) C.h('div', { style: { fontSize: '26px', fontWeight: 700, color: GR, textAlign: 'center' } }, col, sd.sub);
@@ -4239,6 +4241,73 @@
         l.lk.style.transform = `rotate(${Math.sin(t * 6 + i) * 8}deg)`;
         l.q.style.opacity = 0.55 + 0.45 * Math.abs(Math.sin(t * 3 + i));
       });
+      F.fin(t);
+    };
+  };
+
+  // ----------------------------------------------------------- trBlackBox ---
+  // "Black box" AI hook: a dark 3D cube with a glowing neural net inside
+  // (nodes pulse, question marks drift out), a scanner beam sweeps over it,
+  // a readout panel glitches through random characters and lands on a red
+  // "???"; then a quote bubble types out the key sentence with its speaker.
+  S.trBlackBox = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'KI', SH: 600, tagBg: RD, bg: 'radial-gradient(circle at 25% 40%, #2a1d4a, #13121c 62%, #0d0c12)' });
+    const { stage, W } = F;
+    const PU = '#9b7bff';
+    // cube
+    const CX = 40, CY = 46, CS = 290, D = 46;
+    const cube = C.h('div', { style: { position: 'absolute', left: CX + 'px', top: CY + 'px', width: CS + D + 'px', height: CS + D + 'px', zIndex: 2, opacity: 0 } }, stage);
+    C.h('div', { style: { position: 'absolute', left: D + 'px', top: 0, width: CS + 'px', height: D + 'px', background: 'linear-gradient(90deg,#2b2740,#3a3456)', clipPath: `polygon(0 100%, ${D}px 0, 100% 0, calc(100% - ${D}px) 100%)`, transform: `translateX(-${D}px)` } }, cube);
+    C.h('div', { style: { position: 'absolute', left: CS + 'px', top: 0, width: D + 'px', height: CS + 'px', background: 'linear-gradient(180deg,#221e33,#15131f)', clipPath: `polygon(0 ${D}px, 100% 0, 100% calc(100% - ${D}px), 0 100%)` } }, cube);
+    const face = C.h('div', { style: { position: 'absolute', left: 0, top: D + 'px', width: CS + 'px', height: CS + 'px', background: 'linear-gradient(145deg,#1d1a2b,#0b0a10)', borderRadius: '6px', overflow: 'hidden', boxShadow: `0 0 40px rgba(155,123,255,.25), inset 0 0 0 2px rgba(155,123,255,.35)` } }, cube);
+    const svg = C.s('svg', { width: CS, height: CS, viewBox: `0 0 ${CS} ${CS}`, style: 'position:absolute;left:0;top:0' }, face);
+    const nodes = [...Array(14)].map((_, i) => [26 + C.rand(i + 3) * (CS - 52), 26 + C.rand(i + 41) * (CS - 52)]);
+    const lines = [];
+    nodes.forEach((a, i) => nodes.forEach((b, j) => { if (j > i && Math.hypot(a[0] - b[0], a[1] - b[1]) < 120) lines.push(C.s('line', { x1: a[0], y1: a[1], x2: b[0], y2: b[1], stroke: PU, 'stroke-width': 2, opacity: 0.25 }, svg)); }));
+    const dots = nodes.map(([x, y]) => C.s('circle', { cx: x, cy: y, r: 7, fill: PU, style: 'filter:drop-shadow(0 0 6px #9b7bff)' }, svg));
+    const beam = C.h('div', { style: { position: 'absolute', left: '-10px', right: '-10px', height: '6px', top: '0px', background: '#5bc8ff', boxShadow: '0 0 24px 6px rgba(91,200,255,.7)', opacity: 0, zIndex: 3 } }, face);
+    const qs = [...Array(6)].map((_, i) => C.h('div', { style: { position: 'absolute', left: CX + 40 + C.rand(i + 7) * (CS - 60) + 'px', top: CY + D + 120 + 'px', fontSize: 34 + (i % 3) * 10 + 'px', fontWeight: 900, color: i % 2 ? '#fff' : PU, opacity: 0, zIndex: 4 } }, stage, '?'));
+    // readout panel
+    const RX = CX + CS + D + 30, RW = W - RX - 30;
+    const panel = C.h('div', { style: { position: 'absolute', left: RX + 'px', top: '46px', width: RW + 'px', borderRadius: '24px', background: '#fff', padding: '18px 22px', boxSizing: 'border-box', zIndex: 3, opacity: 0 } }, stage);
+    const ph = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '12px' } }, panel);
+    if (p.brand) C.chip(p.brand, 48, ph);
+    C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: GR, lineHeight: 1.15 } }, ph, p.readLabel || 'Wie funktioniert es?');
+    const rv = C.h('div', { style: { fontSize: '92px', fontWeight: 900, color: INK, letterSpacing: '4px', fontFamily: 'ui-monospace, Menlo, monospace', marginTop: '6px', whiteSpace: 'nowrap', overflow: 'hidden' } }, panel, '');
+    const bar = C.h('div', { style: { height: '12px', borderRadius: '6px', background: '#eceef1', overflow: 'hidden', marginTop: '8px' } }, panel);
+    const fill = C.h('div', { style: { height: '100%', width: '0%', background: '#5bc8ff', borderRadius: '6px' } }, bar);
+    const res = pillEl(stage, p.result || 'ANALYSE FEHLGESCHLAGEN', RD, '#fff', 26, { left: RX + 'px', top: '300px', boxShadow: '0 8px 24px rgba(229,57,47,.5)' });
+    // quote bubble
+    const QY = 380;
+    const bub = C.h('div', { style: { position: 'absolute', left: '30px', right: '30px', top: QY + 'px', borderRadius: '28px', background: '#fff', padding: '20px 28px', boxSizing: 'border-box', zIndex: 5, opacity: 0, borderLeft: `12px solid ${RD}` } }, stage);
+    const qt = C.h('div', { style: { fontSize: (p.quoteSize || 54) + 'px', fontWeight: 900, color: INK, letterSpacing: '-1px', lineHeight: 1.1, whiteSpace: 'nowrap', minHeight: '60px' } }, bub, '');
+    C.h('div', { style: { fontSize: '26px', fontWeight: 800, color: GR, marginTop: '8px' } }, bub, '— ' + (p.who || ''));
+    const qtxt = p.quote || '„We don\'t know how they work.“';
+    const cAt = 0.25, scanAt = p.scanAt ?? 1.0, scanD = 1.4, rAt = 1.1, doneAt = scanAt + scanD, qAt = p.quoteAt ?? 3.2, typeD = 1.1;
+    ctx.cue('whoosh', cAt, 0.45); ctx.cue('impact', cAt + 0.25, 0.4);
+    ctx.cue('riser', scanAt, 0.35); for (let s = 0; s < scanD; s += 0.14) ctx.cue('tick', scanAt + s, 0.25);
+    ctx.cue('whoosh', rAt, 0.35); ctx.cue('alert', doneAt + 0.05, 0.5); ctx.cue('stamp', doneAt + 0.35, 0.45);
+    ctx.cue('whoosh', qAt - 0.1, 0.45); for (let s = 0; s < typeD; s += 0.09) ctx.cue('tick', qAt + s, 0.22); ctx.cue('downer', qAt + typeD + 0.1, 0.45);
+    F.cues(p.subAt ?? 5.2, p.stampAt ?? 5.9);
+    const GL = '#%&$@!?01XZ<>/';
+    return (t) => {
+      T.enter(F.card, t);
+      cube.style.opacity = C.k(t, cAt, 0.12);
+      const kc = C.k(t, cAt, 0.45, 'back'); cube.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, kc))) * 60}px) rotate(${Math.sin(t * 1.3) * 1.5}deg)`;
+      dots.forEach((d, i) => { const v = 0.5 + 0.5 * Math.sin(t * 4 + i * 1.7); d.setAttribute('r', 5 + 4 * v); d.setAttribute('opacity', 0.35 + 0.65 * v); });
+      lines.forEach((l, i) => l.setAttribute('opacity', 0.12 + 0.3 * (0.5 + 0.5 * Math.sin(t * 3 + i))));
+      const sc = t >= scanAt && t <= doneAt; beam.style.opacity = sc ? 1 : 0;
+      if (sc) beam.style.top = ((((t - scanAt) / scanD) * 2) % 1) * CS + 'px';
+      qs.forEach((q, i) => { const tt = (t - 0.6 - i * 0.35) % 2.4; if (t < 0.6 + i * 0.35) { q.style.opacity = 0; return; } q.style.opacity = Math.max(0, Math.sin(Math.PI * tt / 2.4)); q.style.transform = `translate(${Math.sin(tt * 2 + i) * 20}px, ${-tt * 70}px)`; });
+      panel.style.opacity = C.k(t, rAt, 0.12); panel.style.transform = `translateX(${(1 - C.k(t, rAt, 0.35, 'out')) * 60}px)`;
+      fill.style.width = Math.min(1, Math.max(0, (t - scanAt) / scanD)) * 100 + '%';
+      fill.style.background = t > doneAt ? RD : '#5bc8ff';
+      if (t < doneAt) { let s = ''; for (let k = 0; k < 3; k++) s += GL[Math.floor(C.rand(Math.floor(t * 18) * 3 + k) * GL.length)]; rv.textContent = t < scanAt ? '…' : s; rv.style.color = INK; }
+      else { rv.textContent = '???'; rv.style.color = RD; rv.style.transform = `translateX(${t < doneAt + 0.3 ? Math.sin(t * 90) * 6 : 0}px)`; }
+      popIn(res, t, doneAt + 0.35, -3);
+      bub.style.opacity = C.k(t, qAt - 0.1, 0.12); bub.style.transform = `translateY(${(1 - C.k(t, qAt - 0.1, 0.35, 'back')) * 50}px)`;
+      const n = Math.round(qtxt.length * C.k(t, qAt, typeD)); qt.textContent = qtxt.slice(0, n) + (n < qtxt.length && t > qAt ? '▍' : '');
+      F.extraShake = t > doneAt && t < doneAt + 0.2 ? Math.sin(t * 90) * 5 : 0;
       F.fin(t);
     };
   };
