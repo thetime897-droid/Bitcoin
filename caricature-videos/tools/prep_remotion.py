@@ -322,7 +322,7 @@ def main():
         ok = 10 if vi in ("X", "MBP") else (5 if opn[fr] < 0.55 else 7 if opn[fr] < 0.8 else 10)
         hd_ = pp.head_donor(pose)
         bq = float(brow_q[fr]) if hd_ in BLINK else 0.0
-        lq = float(lid[fr]) if hd_ in BLINK else 0.0
+        lq = float(lid[fr]) if hd_ in BLINK and hd_ != "kaffee" else 0.0   # kaffee: Augen schon lachend zu
         hi = head_sprite(pose, vi, ok, bq, lq)
         lv = float(lev_s[fr])
         # Körper: Atmen, langsames Wiegen, Gewichtsverlagerung (Ziel weich angesteuert)
