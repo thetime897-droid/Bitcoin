@@ -329,3 +329,10 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     auf betonte Silben). Beim Zoom wird das Untertitelfeld zur durchgehenden dunklen Bauchbinde.
   - Karten (Remotion): federnder 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang.
   - Untertitel: Wort-für-Wort (gesprochene Wörter weiß, kommende gedimmt, aktives gelb mit Feder-Pop).
+- **v4 (Nutzer: kein krasses Zoomen, ruhiger, cleaner) – aktueller Stand:** `demo/tr_karte_saveback_panda_desk_v4.mp4`.
+  - **Zooms nur auf die Clips, nie auf den Panda** (`panda`/`close` gestrichen). Nur `wide` und `news` 1,10×, rein 0,7 s /
+    raus 0,6 s (weich), ca. 1 Zoom pro Themenblock (hier 6 in 63 s), sonst Totale.
+  - Swish leiser (`swish_gain` 0,14), nur bei echten Zoom-Wechseln. **Pop-Sound bei jedem neuen Clip oben** (`pop_gain` 0,22).
+  - Clean: kein 3D-Kippen, kein Lichtwisch, Listenpunkt-Punch nur 1,5 %, Posenwechsel höchstens alle 3,2 s, kleiner Hüpfer.
+  - **Austaktung:** jeder Listenpunkt/jede Pille erscheint 0,12 s vor dem Wort, das ihn ausspricht (Wortzeiten aus
+    `words.json`), danach Clips neu rendern.
