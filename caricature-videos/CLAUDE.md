@@ -386,3 +386,10 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   - Gespiegelte Gesten: Pose mit Endung `_l` (z. B. `finger_l`, `daumen_l`, `zeigen_l`, `zeigestock_l`) = andere Hand /
     andere Seite; der Panda rückt dabei weich 55 px nach rechts (Abstand zur Tasse).
   - Blinzeln nur noch halb (Lid max. 55 %), damit die Augen immer sichtbar bleiben.
+- **v11 (Nutzer: Kopf immer am Körper, Mund immer an der richtigen Stelle und ganz sichtbar, nichts unterbrochen, gut
+  austaktiert):** `demo/tr_karte_saveback_panda_desk_v11.mp4`.
+  - Kopf-Versatz weich begrenzt (tanh): seitlich ±2,5 px, hoch −2 / runter +4,5 px, Drehung ±4,5°. Größere Betonung
+    (Nicken) geht über den ganzen Körper, damit der Hals nie aufreißt.
+  - Spender-Köpfe (Gesten-Posen) sitzen 5 px tiefer → keine Naht zwischen Kinn und Kragen.
+  - Arm-Ebene nur das eigene zusammenhängende Stück (kein Wangen-Strich neben dem Kopf); `kaffee` ohne Rest-Pixel am Hals.
+  - Geprüft: 0 Mund-Pixel außerhalb der Kopfmaske für alle Köpfe und Viseme → Mund nie abgeschnitten.

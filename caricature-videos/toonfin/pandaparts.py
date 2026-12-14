@@ -55,6 +55,7 @@ FRONT = {
 GESTURE = {"finger": ("tipp_geben", "zeigestock"), "daumen": ("daumen", "zeigestock"),
            "winken": ("winken", "zeigestock"), "jubel": ("begeistert", "selbstbewusst"),
            "kaffee": ("kaffee", "selbstbewusst")}
+REST_UP = {"kaffee": 0}                                 # Kopfrand-Reste bis so weit über dem Hals-Punkt zum Kopf
 SPARKLES = {"tipp_geben", "begeistert", "daumen"}       # grüne Glanz-Striche entfernen
 
 
@@ -139,7 +140,13 @@ def masks(img):
     yy, xx = np.mgrid[0:H, 0:W]
     (cx, cy, rx, ry), (nx, ny) = HEAD[img]
     alpha = a[..., 3] > 8
-    arms = [_poly(a.shape, poly) & alpha for poly, _, _ in ARM.get(img, [])]
+    arms = []
+    for poly, _, _ in ARM.get(img, []):                  # nur das zusammenhängende Arm-/Handstück (keine Wangen-Reste)
+        m = _poly(a.shape, poly) & alpha
+        lab, n = ndimage.label(m)
+        if n > 1:
+            m = lab == (1 + int(np.argmax(ndimage.sum(np.ones_like(lab), lab, range(1, n + 1)))))
+        arms.append(m)
     excl = np.zeros_like(alpha)
     for m in arms:
         excl |= ndimage.binary_dilation(m, iterations=2)
@@ -168,7 +175,7 @@ def masks(img):
     head = ndimage.binary_fill_holes(head)
     # Reste am Kopfrand (Wangen-Kontur unterhalb der Kinnlinie, lose Strähnen) → zum Kopf, solange klar über den Schultern
     for _ in range(3):
-        add = alpha & ~head & ~excl & ndimage.binary_dilation(head, iterations=10) & (yy < ny - 25)
+        add = alpha & ~head & ~excl & ndimage.binary_dilation(head, iterations=10) & (yy < ny - REST_UP.get(img, 25))
         if not add.any():
             break
         head |= add

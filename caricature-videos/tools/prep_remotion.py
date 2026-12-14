@@ -242,7 +242,9 @@ def main():
         f_ = sc_ * k                                           # Spender-Kopf → Zielgröße
         info = dict(mirror=p.endswith("_l"),
                     body=dict(src=f"{name}/panda/body_{p}.png", w=b.width, h=b.height), fx=round((xs[0] + xs[-1]) / 2 * sc_, 1),
-                    head=dict(x=round(tnx * sc_ - (dnx - hb[0]) * f_, 1), y=round(tny * sc_ - (dny - hb[1]) * f_, 1),
+                    # Spender-Kopf etwas tiefer ansetzen → Kinn überlappt den Kragen, nie ein Spalt zum Körper
+                    head=dict(x=round(tnx * sc_ - (dnx - hb[0]) * f_, 1),
+                              y=round(tny * sc_ - (dny - hb[1]) * f_ + (5 if bi != dn else 0), 1),
                               px=round((dnx - hb[0]) * f_, 1), py=round((dny - hb[1]) * f_, 1), f=f_), arms=[], front=None)
         for j, (m, (_, (qx, qy), sg)) in enumerate(zip(arm_ms, pp.ARM.get(bi, []))):
             im, bb = pp.part(src, m)
@@ -346,8 +348,8 @@ def main():
         hdx, hdy = 1.5 * noise(t, 9, 0.6), 2.2 * lv
         for a_ in nods:                                         # Nicken auf betonte Silben (Kopf), Körper 70 ms später
             if -0.1 < t - a_ < 0.45:
-                hdy += 7 * bump(t - a_ + 0.06, 0.32); hang += 1.2 * bump(t - a_ + 0.06, 0.32)
-                bdy += 2.5 * bump(t - a_ - 0.01, 0.34)
+                hdy += 4 * bump(t - a_ + 0.06, 0.32); hang += 1.2 * bump(t - a_ + 0.06, 0.32)
+                bdy += 3.5 * bump(t - a_ - 0.01, 0.34)
         for s_ in shakes:                                       # Kopfschütteln bei Verneinung
             if 0 <= t - s_ < 0.7:
                 k = (t - s_) / 0.7
@@ -404,6 +406,10 @@ def main():
             for b_ in beats + card_in:
                 if -0.12 < t - b_ < 0.5:
                     bdx += 5 * bump(t - b_ + 0.12, 0.35); bang -= 1.2 * bump(t - b_ + 0.12, 0.35)
+        # Nutzer: Kopf bleibt immer am Körper → Verschiebung weich begrenzt (Drehung um den Hals-Punkt ist frei)
+        hdx = 2.5 * math.tanh(hdx / 2.5)
+        hdy = 4.5 * math.tanh(hdy / 4.5) if hdy > 0 else 2.0 * math.tanh(hdy / 2.0)
+        hang = 4.5 * math.tanh(hang / 4.5)
         per.append([pidx[pose], hi, round(bdx, 1), round(bdy, 1), round(bang, 2), round(bsy, 4),
                     round(hang, 2), round(hdx, 1), round(hdy, 1), round(aang, 2), round(fdy, 1)])
     print(f"Kopf-Bilder: {len(hkeys)}  Posenwechsel: {len(track)}  Akzente: {len(acc)}")
