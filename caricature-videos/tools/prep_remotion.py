@@ -316,12 +316,22 @@ def main():
         fc.append(f"[{k}:a]aresample=48000,volume={cfg.get('sfx_db', 0)}dB,adelay={ms}|{ms}[s{k}]"); mix.append(f"[s{k}]")
     n = len(cards)
     ins += ["-i", voice, "-i", fxw]
-    fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo[vo]")
+    # Stimme: nur lauter (reiner Gain auf `voice_lufs`), ein Limiter fängt die wenigen Spitzen ab – kein EQ, keine Kompression
+    vchain = "aresample=48000"
+    if cfg.get("voice_lufs"):
+        r = subprocess.run(["ffmpeg", "-hide_banner", "-i", voice, "-af", "ebur128", "-f", "null", "-"],
+                           capture_output=True, text=True).stderr
+        vi = float(r[r.rindex("I:"):].split()[1])
+        g = cfg["voice_lufs"] - vi
+        vchain += f",volume={g:.2f}dB,alimiter=limit=0.84:attack=1:release=60:level=disabled"
+        print(f"Stimme: {vi:.1f} LUFS → +{g:.1f} dB")
+    fc.append(f"[{n}:a]{vchain},aformat=channel_layouts=stereo[vo]")
     fc.append(f"[{n + 1}:a]aresample=48000,aformat=channel_layouts=stereo[fx]")
     fc.append(f"[vo][fx]{''.join(mix)}amix=inputs={n + 2}:normalize=0:duration=first,apad,atrim=0:{total:.3f}[m]")
     mixw = os.path.join(tmp, "mix.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fc), "-map", "[m]", mixw], check=True)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mixw, "-c:a", "pcm_s16le", str(pub / "audio.wav")], check=True)
+    safety = ["-af", "alimiter=limit=0.84:attack=1:release=40:level=disabled"] if cfg.get("voice_lufs") else []
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mixw, *safety, "-c:a", "pcm_s16le", str(pub / "audio.wav")], check=True)
 
     caps = [[dict(w=w_["w"].upper(), s=round(w_["s"], 3), e=round(w_["e"], 3)) for w_ in c]
             for c in chunks(words, cfg.get("cap_words", 3), cfg.get("cap_chars", 22))]

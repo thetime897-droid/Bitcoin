@@ -251,5 +251,8 @@
     ]
    }
   }
+ ],
+ "sfxOnly": [
+  "pop-intro"
  ]
 }

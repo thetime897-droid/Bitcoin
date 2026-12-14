@@ -18,7 +18,7 @@
  },
  "cap_words": 3,
  "cap_chars": 22,
- "sfx_db": 0,
+ "sfx_db": -4,
  "poses": [
   {
    "at": 0,
@@ -187,7 +187,7 @@
    "mode": "wide"
   }
  ],
- "swish_gain": 0.14,
+ "swish_gain": 0.06,
  "name": "saveback",
  "max_hold": 3.2,
  "fx": [
@@ -209,5 +209,6 @@
    "dur": 0.85,
    "gain": 0.18
   }
- ]
+ ],
+ "voice_lufs": -15.0
 }

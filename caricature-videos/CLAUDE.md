@@ -349,3 +349,9 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     nicht kopiert): `riser` (metallisch, endet auf dem Moment) für Hook/wichtige Infos, `punch_riser` (mit Schlag am
     Ende), `typing` (Laptop-Tippen) für Zitate/Text, der sich aufbaut. Config `fx: [{name, end|at|word, dur, gain}]`.
     Hörprobe: `demo/sfx_vorschau_riser_punch_typing.mp3`. Typing nur, wo Text wirklich getippt erscheint.
+- **v7 (Nutzer: Pop NUR wenn ein neuer Clip erscheint, Whooshs leiser, Stimme lauter/im Vordergrund):**
+  `demo/tr_karte_saveback_panda_desk_v7.mp4`.
+  - Clips mit `"sfxOnly": ["pop-intro"]` im Storyboard → jeder Clip hat nur noch seinen Einblend-Pop (0,12 s), keine
+    Pops/Whooshs bei Listenpunkten. Nur Ton neu: `node render.cjs storyboards/<name>.json --alpha --remix` (14 s).
+  - Stimme: reiner Gain auf `voice_lufs: -15` + Limiter nur für Spitzen (0,14 % der Samples), kein EQ/keine Kompression.
+    Clip-Pop `sfx_db: -4` (sonst Spitzen mit der Stimme), Swish `swish_gain: 0,06`, Sicherheits-Limiter am Mix-Ende.
