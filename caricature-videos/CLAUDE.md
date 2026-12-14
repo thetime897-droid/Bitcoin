@@ -355,3 +355,15 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     Pops/Whooshs bei Listenpunkten. Nur Ton neu: `node render.cjs storyboards/<name>.json --alpha --remix` (14 s).
   - Stimme: reiner Gain auf `voice_lufs: -15` + Limiter nur für Spitzen (0,14 % der Samples), kein EQ/keine Kompression.
     Clip-Pop `sfx_db: -4` (sonst Spitzen mit der Stimme), Swish `swish_gain: 0,06`, Sicherheits-Limiter am Mix-Ende.
+- **v8 (Nutzer: Panda soll reagieren, Hand-/Stock-Gesten passend zur Szene, natürlicher bewegen, mehr Mimik/Gestik,
+  Mund immer synchron, Clips bleiben im Vordergrund):** `demo/tr_karte_saveback_panda_desk_v8.mp4`.
+  - **Cut-out-Rig** `toonfin/pandaparts.py`: jede Pose zerlegt in Körper, Kopf (dreht um den Hals, Mund/Brauen/Lider aus
+    pandarig), Arm (`zeigestock`: Unterarm + Stock um den Ellbogen, `zeigen`: Arm um die Schulter) und Mikrofon-Hand.
+    Prüfbild: `pandaparts.preview(pose, out.png)`. Neue Pose = Kopf-Ellipse + Hals-Punkt in `HEAD` eintragen.
+  - Bewegung (prep_remotion, nach Animations-Grundregeln: Kopf führt, Körper folgt, Antizipation + Überschwingen, nicht
+    jede Silbe animieren): Atmen, langsames Wiegen, Gewichtsverlagerung alle 4–7 s, Kopf-Mikrobewegung beim Sprechen,
+    Nicken auf Akzente. **Reaktionen aus dem Inhalt:** neuer Clip → Kopf hebt sich zum Clip + Stock tippt hin,
+    Listenpunkt → Stock-/Finger-Tipp 0,1 s vor dem Wort, Zahl → Staunen (Kopf zurück, Brauen hoch), Verneinung
+    („kein/nicht/Nachteile“) → Kopfschütteln, Positives („kostenlos/automatisch/zurück“) → Doppel-Nicken,
+    Skepsis → Kopf schief. Posenwechsel: ducken → wechseln → Arm schwingt hoch, Kopf federt nach.
+  - Panda-Größe/Position unverändert, Zoom weiter nur auf der Clip-Ebene; Ton identisch zu v7.

@@ -18,13 +18,18 @@ export type CardD = {
   src: string; start: number; dur: number; y0: number; y1: number; s: number; cy: number;
   beats: number[]; accent: string;
 };
+type PartD = { src: string; w: number; h: number; x: number; y: number; px: number; py: number };
+export type PoseD = {
+  body: { src: string; w: number; h: number }; fx: number;
+  head: { x: number; y: number; px: number; py: number }; arm: PartD | null; front: PartD | null;
+};
 export type Word = { w: string; s: number; e: number };
 export type DeskData = {
   name: string; fps: number; frames: number; total: number; w: number; h: number;
   cards: CardD[];
   zooms: { t: number; scale: number; hold: number; focus: [number, number] }[];
   cam: [number, number, number][];
-  panda: { x: number; feet: number; sprites: { src: string; w: number; h: number; fx: number }[]; frames: [number, number, number, number][] };
+  panda: { x: number; feet: number; poses: PoseD[]; heads: { src: string; w: number; h: number }[]; frames: number[][] };
   caps: Word[][];
   ticker: { src: string; w: number };
   desk: string; audio: string; font: string;
@@ -195,18 +200,35 @@ const Monitor: React.FC<{ x0: number; kind: "line" | "candles"; seed: number; t:
 };
 
 // ---------------------------------------------------------------- Panda
+// Cut-out-Rig: Körper (Atmen, Wiegen, Gewicht verlagern) → darin Arm (Zeigen/Tippen), Kopf (Nicken, Neigen,
+// Schütteln, Mund/Brauen/Lider), Mikrofon-Hand. Frame: [pose, kopf, bdx, bdy, bang, bsy, hang, hdx, hdy, aang, fdy]
 const Panda: React.FC<{ data: DeskData; frame: number }> = ({ data, frame }) => {
-  const p = data.panda.frames[Math.min(frame, data.panda.frames.length - 1)];
-  const sp = data.panda.sprites[p[0]];
+  const f = data.panda.frames[Math.min(frame, data.panda.frames.length - 1)];
+  const [pi, hi, bdx, bdy, bang, bsy, hang, hdx, hdy, aang, fdy] = f;
+  const P = data.panda.poses[pi];
+  const hd = data.panda.heads[hi];
+  const B = P.body;
+  const part = (q: PartD, rot: number, dy: number) => (
+    <div style={{ position: "absolute", left: q.x, top: q.y + dy, width: q.w, height: q.h,
+                  transformOrigin: `${q.px}px ${q.py}px`, transform: `rotate(${rot}deg)` }}>
+      <Img src={staticFile(q.src)} style={{ width: q.w, height: q.h, display: "block" }} />
+    </div>
+  );
   return (
     <div
       style={{
-        position: "absolute", left: data.panda.x - sp.fx, top: data.panda.feet - sp.h + p[1], width: sp.w, height: sp.h,
-        transformOrigin: `${sp.fx}px ${sp.h * 0.78}px`, transform: `rotate(${-p[2]}deg)`,
+        position: "absolute", left: data.panda.x - P.fx + bdx, top: data.panda.feet - B.h + bdy, width: B.w, height: B.h,
+        transformOrigin: `${P.fx}px ${B.h * 0.8}px`, transform: `rotate(${-bang}deg)`,
       }}
     >
-      <div style={{ width: "100%", height: "100%", transformOrigin: "50% 100%", transform: `scaleY(${p[3]})` }}>
-        <Img src={staticFile(sp.src)} style={{ width: sp.w, height: sp.h, display: "block" }} />
+      <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 100%", transform: `scaleY(${bsy})` }}>
+        <Img src={staticFile(B.src)} style={{ width: B.w, height: B.h, display: "block" }} />
+        {P.arm ? part(P.arm, aang, 0) : null}
+        <div style={{ position: "absolute", left: P.head.x + hdx, top: P.head.y + hdy, width: hd.w, height: hd.h,
+                      transformOrigin: `${P.head.px}px ${P.head.py}px`, transform: `rotate(${-hang}deg)` }}>
+          <Img src={staticFile(hd.src)} style={{ width: hd.w, height: hd.h, display: "block" }} />
+        </div>
+        {P.front ? part(P.front, 0, fdy) : null}
       </div>
     </div>
   );

@@ -25,6 +25,7 @@ from compose_tr import card_bbox, chunks  # noqa: E402
 from compose_tr_panda import word_time  # noqa: E402
 from compose_tr_desk import desk_base, font, load_audio, swish, W, H, FPS, TOP_FRONT, PANEL_BOT, DX0, DX1  # noqa: E402
 from toonfin import pandarig as rig  # noqa: E402
+from toonfin import pandaparts as pp  # noqa: E402
 from toonfin.cine import SR  # noqa: E402
 
 TALK = ["mikrofon", "zeigen", "selbstbewusst", "cool", "kaffee", "entspannt", "zeigestock"]
@@ -217,58 +218,159 @@ def main():
                 lid[f0 + j] = k
         tb_ += rng.uniform(2.2, 4.0)
 
-    sprites, keys, per = {}, [], []
+    per = []
+    # ---------------- Panda-Rig: Körper / Kopf / Arm getrennt (natürliche Bewegung, Reaktionen auf Inhalte) -------
     PH = cfg["panda"]["h"]
-    crop_box, fxs = {}, {}
-    for p in TALK:
-        im = Image.open(ROOT / "toonfin" / "panda" / f"{p}.png").convert("RGBA")
-        bb = im.getbbox(); crop_box[p] = bb
-        sc_ = PH / (bb[3] - bb[1])
-        al = np.asarray(im.crop(bb))[..., 3]
+    poses_used = sorted({p for _, p in track})
+    pinfo, pidx = [], {}
+    for p in poses_used:
+        src = Image.open(ROOT / "toonfin" / "panda" / f"{p}.png").convert("RGBA")
+        sc_ = PH / src.height
+        rs = lambda im: im.resize((max(1, round(im.width * sc_)), max(1, round(im.height * sc_))), Image.LANCZOS)
+        al = np.asarray(src)[..., 3]
         xs = np.where(al[int(al.shape[0] * 0.9):].max(0) > 40)[0]
-        fxs[p] = (xs[0] + xs[-1]) / 2 * sc_
+        b = rs(pp.body(p)); b.save(pub / "panda" / f"body_{p}.png")
+        head_m, arm_m, front_m, _ = pp.masks(p)
+        _, hb = pp.part(src, head_m)
+        (nx, ny) = pp.HEAD[p][1]
+        info = dict(body=dict(src=f"{name}/panda/body_{p}.png", w=b.width, h=b.height), fx=round((xs[0] + xs[-1]) / 2 * sc_, 1),
+                    head=dict(x=round(hb[0] * sc_, 1), y=round(hb[1] * sc_, 1), px=round((nx - hb[0]) * sc_, 1),
+                              py=round((ny - hb[1]) * sc_, 1)), arm=None, front=None)
+        for key, m, spec in (("arm", arm_m, pp.ARM), ("front", front_m, pp.FRONT)):
+            if m.any():
+                im, bb = pp.part(src, m)
+                im = rs(im); im.save(pub / "panda" / f"{key}_{p}.png")
+                qx, qy = spec[p][1]
+                info[key] = dict(src=f"{name}/panda/{key}_{p}.png", w=im.width, h=im.height, x=round(bb[0] * sc_, 1),
+                                 y=round(bb[1] * sc_, 1), px=round((qx - bb[0]) * sc_, 1), py=round((qy - bb[1]) * sc_, 1))
+        pidx[p] = len(pinfo); pinfo.append(info)
+    heads, hkeys = {}, []
 
-    def sprite(p, vi, ok, bq, lq):
+    def head_sprite(p, vi, ok, bq, lq):
         key = (p, vi, ok, bq, lq)
-        if key not in sprites:
-            im = rig.face(p, vi, (0, 0), bq, lq, ok).crop(crop_box[p])
-            sc_ = PH / im.height
-            im = im.resize((round(im.width * sc_), PH), Image.LANCZOS)
-            fn = f"{len(sprites):04d}.png"
+        if key not in heads:
+            src_face = rig.face(p, vi, (0, 0), bq, lq, ok)
+            im, _ = pp.part(src_face, pp.masks(p)[0])
+            sc_ = PH / src_face.height
+            im = im.resize((round(im.width * sc_), round(im.height * sc_)), Image.LANCZOS)
+            fn = f"h{len(heads):04d}.png"
             im.save(pub / "panda" / fn, optimize=False, compress_level=3)
-            sprites[key] = len(keys)
-            keys.append(dict(src=f"{name}/panda/{fn}", w=im.width, h=im.height, fx=round(fxs[p], 1)))
-        return sprites[key]
+            heads[key] = len(hkeys)
+            hkeys.append(dict(src=f"{name}/panda/{fn}", w=im.width, h=im.height))
+        return heads[key]
 
-    nod_t = acc
-    for fr in range(nfr):
-        t = fr / FPS
+    # --- Ereignisse aus Inhalt + Stimme (Gesten führen das Wort leicht an: Stroke ~0,1 s vor dem Wort) ---
+    rng2 = np.random.default_rng(7)
+    ph = rng2.uniform(0, 2 * np.pi, 24)
+
+    def noise(t, k, f):                                         # weiches, nicht periodisches Rauschen (−1..1)
+        return (math.sin(t * f * 1.0 + ph[k]) * 0.55 + math.sin(t * f * 1.73 + ph[k + 1]) * 0.3
+                + math.sin(t * f * 2.91 + ph[k + 2]) * 0.15)
+
+    def spring(u, w=14.0, z=4.5):                               # 0→1 mit Überschwingen (u in s)
+        if u <= 0:
+            return 0.0
+        return 1 - math.exp(-z * u) * math.cos(w * u)
+
+    def bump(u, d):                                             # 0→1→0 über d Sekunden (weich)
+        return math.sin(math.pi * u / d) ** 2 if 0 <= u <= d else 0.0
+
+    NEG = {"kein", "keine", "keinen", "nicht", "nicht.", "nachteile", "probleme"}
+    POS = {"kostenlos", "gratis", "automatisch", "zurück", "investiert", "summiert"}
+    shakes, nods2, surpr, last = [], [], [], {"s": -9, "n": -9, "u": -9}
+    for w in words:
+        n_ = norm(w["w"])
+        if n_ in NEG and w["s"] - last["s"] > 2.5:
+            shakes.append(w["s"] - 0.08); last["s"] = w["s"]
+        elif n_ in POS and w["s"] - last["n"] > 2.0:
+            nods2.append(w["s"] - 0.1); last["n"] = w["s"]
+        elif any(ch.isdigit() for ch in n_) and w["s"] - last["u"] > 2.0:
+            surpr.append(w["s"] - 0.12); last["u"] = w["s"]
+    card_in = [c["start"] for c in cards]
+    beats = sorted(c["start"] + b - 0.1 for c in cards for b in c["beats"])
+    pauses = [(a["e"], b["s"]) for a, b in zip(words, words[1:]) if b["s"] - a["e"] > 0.35]
+    shifts, ts_ = [], 2.5                                       # Gewichtsverlagerung alle 4–7 s
+    while ts_ < total:
+        shifts.append((ts_, rng2.uniform(-1, 1))); ts_ += rng2.uniform(4, 7)
+    nods = [a_ for k, a_ in enumerate(acc)]
+    lev_s = np.convolve(lev, np.ones(7) / 7, mode="same")       # Sprech-Energie (geglättet)
+
+    def pose_at(t):
         cur, prev, tc = track[0][1], track[0][1], -9.0
         for ts, p in track:
             if t >= ts:
                 prev, cur, tc = cur, p, ts
-        u = (t - tc) / 0.3
-        pose = prev if u < 0.3 else cur
+        return cur, prev, tc
+
+    for fr in range(nfr):
+        t = fr / FPS
+        cur, prev, tc = pose_at(t)
+        u = t - tc                                              # Sekunden seit Posenwechsel
+        pose = prev if u < 0.09 else cur                        # Antizipation: erst ducken, dann wechseln
         vi = vis[fr]
         ok = 10 if vi in ("X", "MBP") else (5 if opn[fr] < 0.55 else 7 if opn[fr] < 0.8 else 10)
         bq = float(brow_q[fr]) if pose in BLINK else 0.0
         lq = float(lid[fr]) if pose in BLINK else 0.0
-        si = sprite(pose, vi, ok, bq, lq)
-        lv = float(lev[fr])
-        nod = sum(math.exp(-((t - a_ - 0.06) / 0.075) ** 2) for a_ in nod_t if abs(t - a_) < 0.4)
-        dy = 8 * nod - 3 * lv
-        lt, lf = LEAN.get(cur, 0.0), LEAN.get(prev, 0.0)
-        ang = lf + (lt - lf) * ease(u) + 0.9 * math.sin(t * 1.7) * (0.4 + lv)
-        # Kopf-Neigung bei Skepsis/Staunen (Mimik + Gestik zusammen)
-        ang += -1.4 * float(sm[fr]) if pose in BLINK else 0
-        sy = 1 + 0.006 * math.sin(2 * math.pi * t / 3.1) - 0.012 * nod
-        if 0 <= u < 1.6:                                         # Posenwechsel: Squash, Hüpfer, Nachfedern der Drehung
-            sy *= 1 - 0.04 * math.sin(2 * math.pi * min(u, 1)) * (1 - min(u, 1))
-            if 0.3 < u < 1:
-                dy -= 9 * math.sin(math.pi * (u - 0.3) / 0.7)
-            ang += 1.6 * math.sin(u * 7.5) * math.exp(-u * 3.2) * (1 if (int(tc * 10) % 2) else -1)
-        per.append([si, round(dy, 1), round(ang, 2), round(sy, 4)])
-    print(f"Panda-Bilder: {len(keys)}  Posenwechsel: {len(track)}  Akzente: {len(acc)}")
+        hi = head_sprite(pose, vi, ok, bq, lq)
+        lv = float(lev_s[fr])
+        # Körper: Atmen, langsames Wiegen, Gewichtsverlagerung (Ziel weich angesteuert)
+        wt = 0.0
+        for ts, v_ in shifts:
+            if t >= ts:
+                wt = wt + (v_ - wt) * ease((t - ts) / 0.9)
+        bdx = 5 * wt + 2.5 * noise(t, 0, 0.35)
+        bang = 0.9 * wt + 0.6 * noise(t, 3, 0.42) + LEAN.get(pose, 0) * 0.5
+        breath = math.sin(2 * math.pi * t / (3.6 if lv < 0.2 else 2.8))
+        bsy = 1 + 0.006 * breath
+        bdy = -1.5 * breath
+        # Kopf: führt, Körper folgt (Überlappung); Mikro-Bewegung beim Sprechen
+        hang = 1.1 * noise(t, 6, 0.8) * (0.4 + lv) - 0.5 * (0.9 * wt)
+        hdx, hdy = 1.5 * noise(t, 9, 0.6), 2.2 * lv
+        for a_ in nods:                                         # Nicken auf betonte Silben (Kopf), Körper 70 ms später
+            if -0.1 < t - a_ < 0.45:
+                hdy += 7 * bump(t - a_ + 0.06, 0.32); hang += 1.2 * bump(t - a_ + 0.06, 0.32)
+                bdy += 2.5 * bump(t - a_ - 0.01, 0.34)
+        for s_ in shakes:                                       # Kopfschütteln bei Verneinung
+            if 0 <= t - s_ < 0.7:
+                k = (t - s_) / 0.7
+                o = math.sin(k * 2 * math.pi * 2.5) * (1 - k) ** 1.2
+                hang += 4.2 * o; hdx += 7 * o
+        for s_ in nods2:                                        # Doppel-Nicken bei Positivem
+            if 0 <= t - s_ < 0.7:
+                hdy += 8 * (bump(t - s_, 0.32) + 0.7 * bump(t - s_ - 0.3, 0.34))
+        for s_ in surpr:                                        # Staunen bei Zahlen: Kopf zurück, Körper aufrichten
+            if -0.05 < t - s_ < 0.9:
+                k = bump(t - s_ + 0.05, 0.9)
+                hdy -= 7 * k; bsy += 0.012 * k; bang -= 0.8 * k
+        for c_ in card_in:                                      # neuer Clip: Blick/Kopf nach oben zum Clip
+            if -0.15 < t - c_ < 1.0:
+                k = bump(t - c_ + 0.15, 1.15)
+                hdy -= 6 * k; hang -= 1.5 * k
+        hang += -1.6 * float(sm[fr])                            # Skepsis: Kopf schief (mit Brauen)
+        # Posenwechsel: ducken → wechseln → Überschwingen, Kopf hängt nach
+        if -0.1 < u < 0.09:
+            d = bump(u + 0.1, 0.19)
+            bsy -= 0.03 * d; bdy += 6 * d
+        if 0.09 <= u < 1.2:
+            v = u - 0.09
+            sgn = 1 if (int(tc * 10) % 2) else -1
+            bang += 2.2 * sgn * math.exp(-5 * v) * math.cos(11 * v) * (1 - min(1, v))
+            hang -= 2.8 * sgn * math.exp(-4 * v) * math.sin(10 * v)
+            bdy -= 7 * math.sin(math.pi * min(v, 0.25) / 0.25) if v < 0.25 else 0
+        # Arm: Zeigestock tippt auf Listenpunkte / neue Clips, schwingt beim Reinkommen hoch
+        aang = 0.0
+        if pose in pp.ARM:
+            amp = 1.0 if pose == "zeigestock" else 0.45
+            aang = 2.0 * noise(t, 12, 0.9) * amp - 2.5 * lv * amp
+            if u >= 0.09 and u < 0.7:
+                aang += (1 - spring(u - 0.09, 13, 5.5)) * 28 * amp    # von unten hochschwingen
+            for b_ in beats + card_in:
+                if -0.12 < t - b_ < 0.6:
+                    aang -= 11 * amp * (bump(t - b_ + 0.12, 0.3) - 0.25 * bump(t - b_ - 0.18, 0.3))
+        fdy = -3.0 * lv if pose in pp.FRONT else 0.0
+        per.append([pidx[pose], hi, round(bdx, 1), round(bdy, 1), round(bang, 2), round(bsy, 4),
+                    round(hang, 2), round(hdx, 1), round(hdy, 1), round(aang, 2), round(fdy, 1)])
+    print(f"Kopf-Bilder: {len(hkeys)}  Posenwechsel: {len(track)}  Akzente: {len(acc)}")
 
     # ---------------- Tisch + Laufband ----------------------------------------------------------------------
     desk = desk_base(mug=False)
@@ -336,7 +438,7 @@ def main():
     caps = [[dict(w=w_["w"].upper(), s=round(w_["s"], 3), e=round(w_["e"], 3)) for w_ in c]
             for c in chunks(words, cfg.get("cap_words", 3), cfg.get("cap_chars", 22))]
     data = dict(name=name, fps=FPS, frames=nfr, total=total, w=W, h=H, cards=cards, zooms=zooms, cam=cam,
-                panda=dict(x=cfg["panda"]["x"], feet=cfg["panda"]["feet"], sprites=keys, frames=per),
+                panda=dict(x=cfg["panda"]["x"], feet=cfg["panda"]["feet"], poses=pinfo, heads=hkeys, frames=per),
                 caps=caps, ticker=dict(src=f"{name}/ticker.png", w=uw),
                 desk=f"{name}/desk.png", audio=f"{name}/audio.wav", font=f"{name}/font.otf",
                 geo=dict(top_front=TOP_FRONT, panel_bot=PANEL_BOT, dx0=DX0, dx1=DX1))
