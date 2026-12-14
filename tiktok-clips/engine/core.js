@@ -157,6 +157,8 @@
     CRCL: { name: 'CIRCLE', color: '#2f6bff', glyph: 'C' },
     STT: { name: 'STATE STREET', color: '#003a70', glyph: 'SS' },
     UBS: { name: 'UBS', color: '#e60000', glyph: 'UBS' },
+    MSTAN: { name: 'MORGAN STANLEY', color: '#002d72', glyph: 'MS' },
+    SCOT: { name: 'SCOTIABANK', color: '#ec111a', glyph: 'S' },
     ANT: { name: 'ANTHROPIC', color: '#c96442', glyph: 'A' },
     ALNY: { name: 'ALNYLAM', color: '#0a5fa8', glyph: 'ALNY' },
     PFE: { name: 'PFIZER', color: '#0093d0', glyph: 'Pfizer' },

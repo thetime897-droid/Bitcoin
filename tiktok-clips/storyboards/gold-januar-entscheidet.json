@@ -1,0 +1,334 @@
+{
+ "name": "gold-januar-entscheidet",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trGoldBar",
+   "duration": 8.0,
+   "script": "0:00 · Gold ist seit Januar um fast ein Drittel abgestürzt. Doch hinter den Kulissen kaufen Notenbanken Hunderte Tonnen. Und im Januar könnte sich alles entscheiden.",
+   "params": {
+    "tag": "GOLD",
+    "right": "Feinunze in US-Dollar",
+    "title": "Gold *zerbricht* – wer kauft trotzdem?",
+    "accent": "#e5392f",
+    "high": 5318,
+    "now": 3720,
+    "badge": "−30 %",
+    "green": "Notenbanken: +675 t",
+    "extra": "Januar entscheidet",
+    "sub": "Crash – oder *Kaufchance*?",
+    "subAccent": "#b8860b",
+    "stamp": "GOLD-SCHOCK",
+    "stampColor": "#e5392f",
+    "stampSize": 58
+   }
+  },
+  {
+   "id": "02",
+   "type": "trChart",
+   "duration": 6.6,
+   "script": "0:08 · Ende Januar der Rekord: über 5.300 Dollar pro Unze. Heute sind es nur noch rund 3.720 Dollar. Ein Minus von 30 Prozent.",
+   "params": {
+    "ticker": "GOLD",
+    "name": "Gold · Dollar je Unze · 2026",
+    "price": "≈ 3.720 $",
+    "countPrice": false,
+    "priceFrom": 5318,
+    "change": "−30 % vom Rekord",
+    "color": "#e5392f",
+    "range": "1J",
+    "ranges": [
+     "1M",
+     "3M",
+     "1J",
+     "Max"
+    ],
+    "data": [
+     4336,
+     4710,
+     5050,
+     5318,
+     5040,
+     4880,
+     4930,
+     4720,
+     4610,
+     4680,
+     4490,
+     4380,
+     4420,
+     4210,
+     4090,
+     3980,
+     4010,
+     3840,
+     3990,
+     3630,
+     3610,
+     3700,
+     3660,
+     3720
+    ],
+    "height": 400,
+    "drawAt": 0.3,
+    "drawDur": 2.6,
+    "threshold": {
+     "value": 5318,
+     "label": "Rekord 29.1.: 5.318 $",
+     "at": 0.9
+    }
+   }
+  },
+  {
+   "id": "03",
+   "type": "trList",
+   "duration": 6.9,
+   "script": "0:14 · Der Grund: Die US-Notenbank erhöht die Zinsen. US-Staatsanleihen bringen über 5 Prozent Rendite – Gold bringt null. Und der Dollar wird immer stärker.",
+   "params": {
+    "context": "Der Grund",
+    "title": "Gold gegen *Zinsen*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Fed erhöht auf *4,00–4,25 %*",
+      "sub": "zuletzt am 9. Dezember",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "US-Anleihen: *über 5 %*",
+      "sub": "Gold bringt keine Zinsen",
+      "ok": false,
+      "at": 2.6
+     },
+     {
+      "text": "Dollar wird *stärker*",
+      "sub": "Gold wird für alle anderen teurer",
+      "ok": false,
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeadline",
+   "duration": 4.1,
+   "script": "0:21 · Doch jetzt wird es merkwürdig – und genau das übersehen gerade viele Anleger.",
+   "params": {
+    "brand": "GOLD",
+    "context": "Aber …",
+    "text": "Jetzt wird's *merkwürdig*",
+    "accent": "#b8860b",
+    "size": 88
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 5.8,
+   "script": "0:25 · Die Notenbanken kaufen trotzdem: 675 Tonnen Gold in nur neun Monaten. Sie decken sich ein, während der Preis fällt.",
+   "params": {
+    "title": "Notenbanken *kaufen*",
+    "accent": "#0d7d4d",
+    "label": "Gold-Käufe der Notenbanken, Jan.–Sept. 2026",
+    "logos": [
+     "GOLD"
+    ],
+    "value": "675 t",
+    "size": 160,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "≈ 75 Tonnen pro Monat",
+     "size": 54,
+     "at": 3.0
+    },
+    "pills": [
+     "laut World Gold Council"
+    ],
+    "pillsAt": 4.2
+   }
+  },
+  {
+   "id": "06",
+   "type": "trBars",
+   "duration": 6.3,
+   "script": "0:31 · Und die Großbanken sehen Gold Ende 2027 deutlich höher: Goldman bei 4.650 Dollar, UBS bei 5.000, Morgan Stanley sogar bei 5.250.",
+   "params": {
+    "title": "Kursziele *Ende 2027*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Gold heute",
+      "brand": "GOLD",
+      "value": 3720,
+      "label": "≈ 3.720 $",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "Goldman Sachs",
+      "brand": "GS",
+      "value": 4650,
+      "label": "4.650 $ · +25 %",
+      "at": 1.8,
+      "color": "#0d7d4d",
+      "barColor": "#cdebd9"
+     },
+     {
+      "name": "UBS",
+      "brand": "UBS",
+      "value": 5000,
+      "label": "5.000 $ · +34 %",
+      "at": 2.8,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     },
+     {
+      "name": "Morgan Stanley",
+      "brand": "MSTAN",
+      "value": 5250,
+      "label": "5.250 $ · +41 %",
+      "at": 3.8,
+      "color": "#0d7d4d",
+      "barColor": "#7fcda2"
+     }
+    ],
+    "max": 5600,
+    "note": "Kursziele sind keine Garantie"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trStrike",
+   "duration": 5.8,
+   "script": "0:37 · Aber Vorsicht: Goldman hat sein Ziel gerade erst gesenkt – und rechnet mit einem neuen Rekord frühestens Ende 2028.",
+   "params": {
+    "brand": "GS",
+    "context": "Goldman Sachs",
+    "title": "Ziel *gesenkt*",
+    "accent": "#e5392f",
+    "old": "Ziel 2027: 4.800 $",
+    "new": "Neu: *4.650 $*",
+    "newTone": "red",
+    "newSize": 76,
+    "strikeAt": 1.4,
+    "newAt": 2.2,
+    "sub": "Neuer Rekord erst *Ende 2028*?",
+    "subAccent": "#e5392f",
+    "pills": [
+     "Ziel 2028: 5.600 $"
+    ],
+    "pillsAt": 3.4
+   }
+  },
+  {
+   "id": "08",
+   "type": "trVersus",
+   "duration": 7.2,
+   "script": "0:43 · Und warum Januar? Ende Januar trifft sich die Fed wieder. Erhöht sie erneut, droht der nächste Rutsch. Hört sie auf, könnte Gold kräftig zurückschlagen.",
+   "params": {
+    "title": "Januar *entscheidet*",
+    "titleAccent": "#b8860b",
+    "left": {
+     "brand": "FED",
+     "name": "Fed erhöht",
+     "sub": "Zinsen weiter rauf",
+     "value": "Gold fällt?",
+     "tone": "red"
+    },
+    "right": {
+     "brand": "GOLD",
+     "name": "Fed stoppt",
+     "sub": "Zinsgipfel erreicht",
+     "value": "Comeback?"
+    },
+    "at": [
+     1.0,
+     2.6
+    ],
+    "vsAt": 3.2
+   }
+  },
+  {
+   "id": "09",
+   "type": "trList",
+   "duration": 4.9,
+   "script": "0:50 · Die wichtigste Marke: 3.600 Dollar. Fällt sie, sehen Analysten schnell 3.500 – oder sogar 3.300 Dollar.",
+   "params": {
+    "context": "Charttechnik",
+    "title": "Die *3.600-$*-Linie",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "Unterstützung: *3.600 $*",
+      "sub": "hält bisher",
+      "mark": "1",
+      "markColor": "#b8860b",
+      "at": 0.8
+     },
+     {
+      "text": "Darunter: *3.500 $*",
+      "sub": "nächste Marke",
+      "mark": "2",
+      "markColor": "#e5392f",
+      "at": 2.2
+     },
+     {
+      "text": "Im Crash: *3.300 $*",
+      "sub": "laut Analysten möglich",
+      "mark": "3",
+      "markColor": "#e5392f",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 5.5,
+   "script": "0:55 · Mein Fazit: Kurzfristig drücken die Zinsen. Langfristig kaufen die Notenbanken. Wer jetzt einsteigt, braucht starke Nerven. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Kurzfristig",
+     "title": "Zinsen drücken",
+     "result": "Fed im Januar?",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Langfristig",
+     "title": "Notenbanken kaufen",
+     "result": "675 t in 9 Monaten",
+     "good": true,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.4,
+   "script": "1:01 · Wo steht Gold Ende Januar – über oder unter 3.600 Dollar? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Gold Ende Januar: *über 3.600 $*?",
+    "options": [
+     "Ja, Comeback 🥇",
+     "Nein, weiter runter 📉",
+     "Seitwärts"
+    ],
+    "note": "Keine Anlageberatung · Stand: 14.12.2026"
+   }
+  }
+ ]
+}

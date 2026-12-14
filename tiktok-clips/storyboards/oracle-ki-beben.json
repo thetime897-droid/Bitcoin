@@ -1,0 +1,342 @@
+{
+ "name": "oracle-ki-beben",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trQuake",
+   "duration": 8.0,
+   "script": "0:00 · Heute Nacht könnte eine einzige Aktie den ganzen KI-Markt erschüttern. Nvidia, AMD und Broadcom zittern schon – und der Optionsmarkt erwartet ein Beben.",
+   "params": {
+    "tag": "KI-BEBEN",
+    "right": "heute Nacht · 22 Uhr",
+    "title": "Diese Aktie kann den *KI-Markt* erschüttern",
+    "accent": "#e5392f",
+    "brand": "ORCL",
+    "tiles": [
+     "NVDA",
+     "AMD",
+     "AVGO"
+    ],
+    "tileNames": [
+     "Nvidia",
+     "AMD",
+     "Broadcom"
+    ],
+    "when": "Oracle-Zahlen\nheute 22 Uhr",
+    "mag": "±15 % erwartet",
+    "sub": "Rettung – oder *nächster Crash*?",
+    "subAccent": "#e5392f",
+    "stamp": "KI-BEBEN?",
+    "stampColor": "#e5392f",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trHeadline",
+   "duration": 5.2,
+   "script": "0:08 · Die Rede ist von Oracle. Heute nach US-Börsenschluss kommen die Quartalszahlen – gegen 22 Uhr deutscher Zeit.",
+   "params": {
+    "brand": "ORCL",
+    "context": "Wer?",
+    "text": "Es geht um *Oracle*",
+    "accent": "#e5392f",
+    "size": 90,
+    "pills": [
+     "Zahlen heute ~22 Uhr",
+     "Q2 Geschäftsjahr 2027"
+    ],
+    "pillsAt": 2.4
+   }
+  },
+  {
+   "id": "03",
+   "type": "trChart",
+   "duration": 5.8,
+   "script": "0:13 · Und die Aktie ist schon schwer angeschlagen: von 248 Dollar im Juni auf rund 97 Dollar. Minus 61 Prozent.",
+   "params": {
+    "ticker": "ORCL",
+    "name": "Oracle · 2026",
+    "price": "≈ 97 $",
+    "countPrice": false,
+    "priceFrom": 248,
+    "change": "−61 % vom Hoch",
+    "color": "#e5392f",
+    "range": "1J",
+    "ranges": [
+     "1M",
+     "3M",
+     "1J",
+     "Max"
+    ],
+    "data": [
+     194,
+     201,
+     212,
+     205,
+     219,
+     231,
+     240,
+     248,
+     236,
+     221,
+     208,
+     214,
+     190,
+     176,
+     181,
+     160,
+     148,
+     139,
+     128,
+     121,
+     112,
+     104,
+     99,
+     97
+    ],
+    "height": 400,
+    "drawAt": 0.3,
+    "drawDur": 2.6,
+    "threshold": {
+     "value": 248,
+     "label": "Hoch 1.6.: 248 $",
+     "at": 0.9
+    }
+   }
+  },
+  {
+   "id": "04",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:19 · Warum alle zittern? Oracle baut riesige Rechenzentren voller Nvidia-Chips und vermietet sie an KI-Firmen. Wackelt Oracle, wackelt die ganze Kette.",
+   "params": {
+    "context": "Die Kette",
+    "title": "Wackelt Oracle, *wackeln alle*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "*KI-Firmen* mieten Rechenleistung",
+      "sub": "z. B. OpenAI",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "*Oracle* baut Rechenzentren",
+      "sub": "auf Kredit",
+      "mark": "2",
+      "markColor": "#e5392f",
+      "at": 2.4
+     },
+     {
+      "text": "*Nvidia, AMD* liefern Chips",
+      "sub": "hängen an den Aufträgen",
+      "mark": "3",
+      "markColor": "#2f6bff",
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 4.6,
+   "script": "0:25 · Das Verrückte: Oracle hat Aufträge über 664 Milliarden Dollar in den Büchern. Ein gigantischer Berg.",
+   "params": {
+    "title": "Der *Auftragsberg*",
+    "accent": "#0d7d4d",
+    "label": "Auftragsbestand (RPO), Ende August 2026",
+    "logos": [
+     "ORCL"
+    ],
+    "value": "664 Mrd. $",
+    "size": 150,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "≈ 30 Quartalsumsätze",
+     "size": 54,
+     "at": 2.8
+    }
+   }
+  },
+  {
+   "id": "06",
+   "type": "trHeadline",
+   "duration": 3.0,
+   "script": "0:29 · Aber genau da liegt das Problem.",
+   "params": {
+    "brand": "ORCL",
+    "context": "Aber …",
+    "text": "Genau da liegt das *Problem*",
+    "accent": "#e5392f",
+    "size": 84
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 8.6,
+   "script": "0:32 · Rund die Hälfte soll von OpenAI kommen. Und laut Berichten hat OpenAI sein Umsatzziel zuletzt um 20 Prozent verfehlt. Nvidia, AMD und Broadcom fielen daraufhin um rund 8 Prozent.",
+   "params": {
+    "context": "Das Klumpenrisiko",
+    "title": "Abhängig von *OpenAI*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "≈ *Hälfte* der Aufträge: OpenAI",
+      "sub": "Schätzung S&P Global",
+      "ok": false,
+      "at": 0.8
+     },
+     {
+      "text": "Umsatzziel *−20 %* verfehlt",
+      "sub": "laut Medienberichten",
+      "ok": false,
+      "at": 2.8
+     },
+     {
+      "text": "Nvidia, AMD, Broadcom *≈ −8 %*",
+      "sub": "an einem Tag",
+      "ok": false,
+      "at": 4.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trBars",
+   "duration": 5.2,
+   "script": "0:41 · Dazu kommen Schulden von über 125 Milliarden Dollar – und ein Rating nur eine Stufe über Ramsch.",
+   "params": {
+    "title": "Der *Schuldenberg*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "Schulden Oracle",
+      "brand": "ORCL",
+      "value": 125,
+      "label": "≈ 125 Mrd. $",
+      "at": 0.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Investitionen im Quartal",
+      "brand": "ORCL",
+      "value": 28.5,
+      "label": "≈ 28,5 Mrd. $",
+      "at": 2.0,
+      "color": "#e8830c",
+      "barColor": "#f9d19c"
+     }
+    ],
+    "max": 140,
+    "note": "Rating S&P: BBB− (letzte Stufe vor Ramsch) · Stand Ende August"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trSwing",
+   "duration": 7.2,
+   "script": "0:46 · Der Optionsmarkt erwartet deshalb rund 15 Prozent Kursbewegung – so viel wie seit 2011 nicht. Enttäuscht Oracle, könnte es schnell Richtung 80 Dollar gehen.",
+   "params": {
+    "tag": "HEUTE NACHT",
+    "right": "Optionsmarkt",
+    "title": "*±15 %* in einer Nacht?",
+    "accent": "#e5392f",
+    "brand": "ORCL",
+    "when": "heute, 22 Uhr",
+    "nowLabel": "JETZT ≈ 97 $",
+    "upLabel": "≈ 112 $ · +15 %",
+    "downLabel": "≈ 83 $ · −15 %",
+    "move": 15,
+    "ghost": 8.9,
+    "ghostLabel": "sonst Ø ±8,9 %",
+    "record": "größter Sprung seit 2011",
+    "recordAt": 3.4
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 6.3,
+   "script": "0:53 · Worauf es heute ankommt: Wächst der Umsatz um über 30 Prozent? Kommen neue Aufträge? Und wie will Oracle das alles bezahlen?",
+   "params": {
+    "context": "Heute Nacht",
+    "title": "Die *3 Fragen*",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Umsatz *+30–34 %*?",
+      "sub": "Erwartung ≈ 21,3 Mrd. $",
+      "mark": "1",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "Neue *Aufträge*?",
+      "sub": "RPO über 664 Mrd. $",
+      "mark": "2",
+      "markColor": "#2f6bff",
+      "at": 2.2
+     },
+     {
+      "text": "Wie wird das *finanziert*?",
+      "sub": "Schulden & Cashflow",
+      "mark": "3",
+      "markColor": "#e5392f",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 5.5,
+   "script": "0:59 · Mein Fazit: Liefert Oracle, könnte das den ganzen KI-Sektor retten. Enttäuscht Oracle, droht das nächste Beben. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Liefert Oracle",
+     "title": "KI-Rettung",
+     "result": "Nvidia & Co. atmen auf",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Enttäuscht Oracle",
+     "title": "Nächstes Beben",
+     "result": "Richtung 80 $?",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:05 · Was glaubst du: Steigt oder fällt Oracle heute Nacht? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Oracle heute Nacht: *rauf* oder *runter*?",
+    "options": [
+     "Rauf – KI-Rettung 🚀",
+     "Runter – Beben 📉",
+     "Kaum Bewegung"
+    ],
+    "note": "Keine Anlageberatung · Stand: 14.12.2026 · Hinweis: Skript mit Claude (Anthropic) erstellt"
+   }
+  }
+ ]
+}

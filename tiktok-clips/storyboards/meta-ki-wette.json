@@ -1,0 +1,340 @@
+{
+ "name": "meta-ki-wette",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trFeed",
+   "duration": 8.0,
+   "script": "0:00 · Meta steckt dieses Jahr bis zu 145 Milliarden Dollar in KI – so viel, dass der freie Cashflow ins Minus gerutscht ist. Und trotzdem springt die Aktie.",
+   "params": {
+    "tag": "META",
+    "right": "Facebook · Instagram · WhatsApp",
+    "title": "Milliarden *verbrannt* – Aktie springt?",
+    "accent": "#e5392f",
+    "panels": [
+     {
+      "label": "Nutzer pro Tag",
+      "value": "3,64 Mrd.",
+      "tone": "blue",
+      "at": 0.9
+     },
+     {
+      "label": "KI-Ausgaben 2026",
+      "value": "bis 145 Mrd. $",
+      "tone": "orange",
+      "burn": true,
+      "at": 1.9,
+      "size": 56
+     },
+     {
+      "label": "Freier Cashflow Q3",
+      "value": "−2,1 Mrd. $",
+      "tone": "red",
+      "at": 2.9
+     }
+    ],
+    "stock": "+10 % in 1 Woche",
+    "stockAt": 3.9,
+    "sub": "Genie – oder *Größenwahn*?",
+    "subAccent": "#e5392f",
+    "stamp": "KI-WETTE",
+    "stampColor": "#e5392f",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trStat",
+   "duration": 6.6,
+   "script": "0:08 · Die Basis ist gigantisch: 3,64 Milliarden Menschen nutzen jeden Tag Facebook, Instagram oder WhatsApp. Das ist fast jeder zweite Mensch der Welt.",
+   "params": {
+    "brand": "META",
+    "context": "Täglich aktive Nutzer · September 2026",
+    "label": "Menschen nutzen täglich Meta-Apps",
+    "icon": "🌍",
+    "value": "3,64 Mrd.",
+    "size": 150,
+    "at": 1.2,
+    "countDur": 1.0,
+    "sub": "fast *jeder zweite* Mensch",
+    "subAccent": "#2f6bff"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMetric",
+   "duration": 4.9,
+   "script": "0:14 · Und das Werbegeschäft brummt: 63 Milliarden Dollar Werbeumsatz in nur einem Quartal – plus 26 Prozent.",
+   "params": {
+    "title": "Die *Gelddruckmaschine*",
+    "accent": "#0d7d4d",
+    "label": "Werbeumsatz im 3. Quartal 2026",
+    "logos": [
+     "META"
+    ],
+    "value": "63,1 Mrd. $",
+    "size": 140,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "+26 % zum Vorjahr",
+     "size": 58,
+     "at": 2.8
+    },
+    "pills": [
+     "Preis pro Anzeige +14 %"
+    ],
+    "pillsAt": 3.8
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeadline",
+   "duration": 3.4,
+   "script": "0:19 · Die große Frage: Lässt sich diese Macht auf KI übertragen?",
+   "params": {
+    "brand": "META",
+    "context": "Die große Frage",
+    "text": "Social-Media-Macht → *KI*?",
+    "accent": "#2f6bff",
+    "size": 80
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMetric",
+   "duration": 5.8,
+   "script": "0:22 · Meta wettet alles darauf: 135 bis 145 Milliarden Dollar Investitionen allein in diesem Jahr – vor allem für KI-Rechenzentren.",
+   "params": {
+    "title": "Die *Mega-Wette*",
+    "accent": "#e8830c",
+    "tone": "gold",
+    "label": "Investitionen (Capex) 2026",
+    "logos": [
+     "META"
+    ],
+    "value": "135–145 Mrd. $",
+    "size": 118,
+    "at": 1.2,
+    "countDur": 1.0,
+    "second": {
+     "value": "vor allem KI-Rechenzentren",
+     "size": 50,
+     "at": 2.8
+    },
+    "pills": [
+     "Ziel: Superintelligenz"
+    ],
+    "pillsAt": 3.8
+   }
+  },
+  {
+   "id": "06",
+   "type": "trStrike",
+   "duration": 6.0,
+   "script": "0:28 · Die Kehrseite: Im dritten Quartal fiel der freie Cashflow auf minus 2,1 Milliarden Dollar. Die Ausgaben fressen die Gewinne auf.",
+   "params": {
+    "brand": "META",
+    "context": "Freier Cashflow Q3",
+    "title": "Cash *weg*",
+    "accent": "#e5392f",
+    "old": "früher: Milliarden-Plus",
+    "new": "Q3: *−2,1 Mrd. $*",
+    "newTone": "red",
+    "newSize": 76,
+    "strikeAt": 1.4,
+    "newAt": 2.2,
+    "sub": "Investitionen: *34,9 Mrd. $* im Quartal",
+    "subAccent": "#e5392f",
+    "pills": [
+     "Analysten gespalten"
+    ],
+    "pillsAt": 3.6
+   }
+  },
+  {
+   "id": "07",
+   "type": "trList",
+   "duration": 6.6,
+   "script": "0:34 · Aber erste Belege gibt es: Fast 10 Millionen Werbekunden nutzen schon Metas KI-Tools. Und der Preis pro Anzeige steigt um 14 Prozent.",
+   "params": {
+    "context": "Der Beweis?",
+    "title": "KI *zahlt* sich aus",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "text": "*10 Mio.* Werbekunden",
+      "sub": "nutzen Metas KI-Tools",
+      "ok": true,
+      "at": 0.8
+     },
+     {
+      "text": "Preis pro Anzeige *+14 %*",
+      "sub": "bessere Treffer durch KI",
+      "ok": true,
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trChart",
+   "duration": 5.8,
+   "script": "0:41 · Und die Börse glaubt wieder dran: Rund 10 Prozent Plus in einer Woche – während der Gesamtmarkt gefallen ist.",
+   "params": {
+    "ticker": "META",
+    "name": "Meta · 1 Monat",
+    "price": "≈ 687 $",
+    "countPrice": false,
+    "priceFrom": 612,
+    "change": "≈ +10 % in 1 Woche",
+    "color": "#0d7d4d",
+    "range": "1M",
+    "ranges": [
+     "1M",
+     "3M",
+     "1J",
+     "Max"
+    ],
+    "data": [
+     612,
+     620,
+     631,
+     640,
+     648,
+     642,
+     633,
+     625,
+     641,
+     649,
+     687
+    ],
+    "height": 400,
+    "drawAt": 0.3,
+    "drawDur": 2.4,
+    "sticker": {
+     "text": "Markt fiel – Meta stieg",
+     "icon": "📈",
+     "color": "#0d7d4d",
+     "at": 3.0,
+     "x": 520,
+     "y": 330,
+     "size": 40
+    }
+   }
+  },
+  {
+   "id": "09",
+   "type": "trBars",
+   "duration": 4.9,
+   "script": "0:47 · Scotiabank hat auf Kaufen hochgestuft, Ziel 750 Dollar. Im Schnitt sehen Analysten sogar rund 843 Dollar.",
+   "params": {
+    "title": "Die *Kursziele*",
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "name": "Aktie jetzt",
+      "brand": "META",
+      "value": 687,
+      "label": "≈ 687 $",
+      "at": 0.8,
+      "color": "#111317",
+      "barColor": "#c9ccd2"
+     },
+     {
+      "name": "Scotiabank",
+      "brand": "SCOT",
+      "value": 750,
+      "label": "750 $ · Kaufen",
+      "at": 1.8,
+      "color": "#0d7d4d",
+      "barColor": "#cdebd9"
+     },
+     {
+      "name": "Ø 59 Analysten",
+      "brand": "META",
+      "value": 843,
+      "label": "≈ 843 $ · +23 %",
+      "at": 2.8,
+      "color": "#0d7d4d",
+      "barColor": "#a8dcc0"
+     }
+    ],
+    "max": 900,
+    "note": "Kursziele sind keine Garantie"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trList",
+   "duration": 6.9,
+   "script": "0:52 · Und ein Termin für den Kalender: Am 19. Januar führt Meta eine neue Aktienklasse ein – wirtschaftlich wie ein Aktiensplit zwei zu eins.",
+   "params": {
+    "context": "Termin",
+    "title": "*19. Januar* merken",
+    "accent": "#2f6bff",
+    "items": [
+     {
+      "text": "Neue *Klasse-C*-Aktien",
+      "sub": "Ausgabe am 19.01.2027",
+      "mark": "📅",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "Wirkt wie *Split 2 : 1*",
+      "sub": "Wert ändert sich nicht",
+      "mark": "½",
+      "markColor": "#2f6bff",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRule",
+   "duration": 5.5,
+   "script": "0:58 · Mein Fazit: Das Werbegeschäft ist stark genug, die KI-Wette zu bezahlen. Ob sie aufgeht, zeigt 2027. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Stark",
+     "title": "Werbung +26 %",
+     "result": "finanziert die Wette",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Risiko",
+     "title": "Capex 145 Mrd. $",
+     "result": "Cashflow im Minus",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "trPoll",
+   "duration": 4.0,
+   "script": "1:04 · Ist Meta für dich jetzt ein Kauf – oder zu riskant? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Meta: *Kauf* oder zu riskant?",
+    "options": [
+     "Kauf – KI-Gewinner 🚀",
+     "Zu riskant 📉",
+     "Abwarten bis 2027"
+    ],
+    "note": "Keine Anlageberatung · Stand: 14.12.2026"
+   }
+  }
+ ]
+}
