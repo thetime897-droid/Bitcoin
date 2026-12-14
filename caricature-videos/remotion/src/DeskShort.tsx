@@ -53,16 +53,16 @@ const Card: React.FC<{ c: CardD; last: boolean; data: DeskData; first: boolean }
 
   // Auftritt: federt mit leichter 3D-Kippung rein (Clip animiert sich zusätzlich selbst)
   const ent = first ? 1 : spring({ frame: f, fps, config: { damping: 14, stiffness: 150, mass: 0.7 } });
-  const rotX = (1 - ent) * 18;
-  const entScale = 0.86 + 0.14 * ent;
-  const ty = (1 - ent) * 60;
+  const rotX = 0;
+  const entScale = 0.9 + 0.1 * ent;
+  const ty = (1 - ent) * 30;
   const op = first ? 1 : clamp(loc / 0.1);
 
   // Mikro-Punch auf jeden Listenpunkt / jede Pille
   let punch = 1;
   for (const b of c.beats) {
     const d = loc - b;
-    if (d >= 0 && d < 0.55) punch += 0.03 * Math.sin(Math.PI * Math.min(1, d / 0.3)) * (d < 0.3 ? 1 : Math.exp(-(d - 0.3) * 8) * -0.25);
+    if (d >= 0 && d < 0.55) punch += 0.015 * Math.sin(Math.PI * Math.min(1, d / 0.3)) * (d < 0.3 ? 1 : Math.exp(-(d - 0.3) * 8) * -0.25);
   }
   // ruhiger Push über die Szene + Fokus-Zooms auf Wörter (gedämpft, wenn die Kamera schon nah ist)
   let s = 1 + 0.02 * ease(loc / c.dur);
@@ -106,7 +106,7 @@ const Card: React.FC<{ c: CardD; last: boolean; data: DeskData; first: boolean }
             style={{ position: "absolute", left: 0, top: -c.y0 * c.s, width: W * c.s, height: data.h * c.s }}
           />
         </div>
-        {sw > 0 && sw < 1 && (
+        {false && sw > 0 && sw < 1 && (
           <div
             style={{
               position: "absolute", inset: 0, mixBlendMode: "overlay", pointerEvents: "none",

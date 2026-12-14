@@ -35,7 +35,7 @@ FROWN = {"aber", "kein", "keine", "keinen", "nicht", "nachteile", "nachteil", "h
          "gebühr", "kaution", "pflicht", "nur", "probleme", "regel", "vorsicht"}
 RAISE = {"zahlt", "geld", "zurück", "gratis", "automatisch", "kostenlos", "herzstück", "maximal", "jeden", "jeder",
          "vervielfacht", "mirror", "metallkarte", "spannend", "drei", "1", "15", "180", "50", "100"}
-CAMS = {"wide": (1.0, None), "news": (1.17, "card"), "panda": (1.24, (W / 2, 1330)), "close": (1.5, (W / 2, 1150))}
+CAMS = {"wide": (1.0, None), "news": (1.10, "card")}   # Nutzer: nur noch ruhige Zooms auf die Clips, nie auf den Panda
 
 
 def norm(w):
@@ -137,22 +137,12 @@ def main():
         ts, mode = shots[i]
         s1, p1 = cam_params(mode, t)
         s0, p0 = cam_params(shots[i - 1][1] if i else mode, t)
-        zin = s1 > s0
-        dur = 0.45 if zin else 0.35
+        dur = 0.7 if s1 > s0 else 0.6                         # ruhig: weich rein und weich raus
         u = (t - ts) / dur
-        if u >= 1 or i == 0:
-            k = 1.0
-        elif zin:
-            k = 4 * u ** 3 if u < 0.5 else 1 - (-2 * u + 2) ** 3 / 2
-        else:
-            k = 1 - (1 - u) ** 3
+        k = 1.0 if (u >= 1 or i == 0) else (4 * u ** 3 if u < 0.5 else 1 - (-2 * u + 2) ** 3 / 2)
         s = s0 + (s1 - s0) * k
         px, py = p0[0] + (p1[0] - p0[0]) * k, p0[1] + (p1[1] - p0[1]) * k
-        s *= 1 + 0.008 * min(max(0.0, t - ts - dur), 3.0)
-        if mode in ("close", "panda") and k >= 1:              # Zoom-Akzente: kleiner Punch auf betonte Silben
-            s *= 1 + 0.022 * sum(math.exp(-((t - a_ - 0.05) / 0.09) ** 2) for a_ in acc if abs(t - a_) < 0.35)
-        if mode == "close":                                      # leichte Drift zur Seite, wirkt wie echte Kamera
-            px += 18 * math.sin((t - ts) * 0.9)
+        s *= 1 + 0.004 * min(max(0.0, t - ts - dur), 3.0)
         cam.append([round(s, 4), round(px, 1), round(py, 1)])
 
     # ---------------- Panda: Posen, Gestik, Mimik --------------------------------------------------------------
@@ -245,10 +235,10 @@ def main():
         ang += -1.4 * float(sm[fr]) if pose in BLINK else 0
         sy = 1 + 0.006 * math.sin(2 * math.pi * t / 3.1) - 0.012 * nod
         if 0 <= u < 1.6:                                         # Posenwechsel: Squash, Hüpfer, Nachfedern der Drehung
-            sy *= 1 - 0.07 * math.sin(2 * math.pi * min(u, 1)) * (1 - min(u, 1))
+            sy *= 1 - 0.04 * math.sin(2 * math.pi * min(u, 1)) * (1 - min(u, 1))
             if 0.3 < u < 1:
-                dy -= 18 * math.sin(math.pi * (u - 0.3) / 0.7)
-            ang += 3.2 * math.sin(u * 7.5) * math.exp(-u * 3.2) * (1 if (int(tc * 10) % 2) else -1)
+                dy -= 9 * math.sin(math.pi * (u - 0.3) / 0.7)
+            ang += 1.6 * math.sin(u * 7.5) * math.exp(-u * 3.2) * (1 if (int(tc * 10) % 2) else -1)
         per.append([si, round(dy, 1), round(ang, 2), round(sy, 4)])
     print(f"Panda-Bilder: {len(keys)}  Posenwechsel: {len(track)}  Akzente: {len(acc)}")
 
@@ -274,7 +264,13 @@ def main():
         fxt[a0:a0 + len(seg)] += seg
     for k, (ts, mode) in enumerate(shots[1:], 1):
         zin = CAMS[mode][0] > CAMS[shots[k - 1][1]][0]
-        put(swish(0.42 if zin else 0.34, zin, k), ts - (0.24 if zin else 0.06), cfg.get("swish_gain", 0.3))
+        if mode == shots[k - 1][1]:
+            continue
+        put(swish(0.6 if zin else 0.5, zin, k), ts - (0.3 if zin else 0.1), cfg.get("swish_gain", 0.14))
+    pop = load_audio(ROOT / "toonfin" / "sfx" / "uisfx" / "card_pop.ogg")
+    pop = pop / (np.abs(pop).max() + 1e-9)
+    for c in cards:                                              # Pop, wenn ein neuer Clip oben eingeblendet wird
+        put(pop, c["start"] + 0.03, cfg.get("pop_gain", 0.22))
     fxw = os.path.join(tmp, "fx.wav")
     with wave.open(fxw, "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)

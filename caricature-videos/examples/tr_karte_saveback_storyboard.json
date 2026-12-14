@@ -41,7 +41,7 @@
      "Visa Debit",
      "direkt am Konto"
     ],
-    "pillsAt": 2.3
+    "pillsAt": 2.32
    }
   },
   {
@@ -58,21 +58,21 @@
       "name": "Virtuell",
       "price": "0 €",
       "sub": "nur aufs Handy",
-      "at": 1.6
+      "at": 1.62
      },
      {
       "skin": "classic",
       "name": "Classic",
       "price": "5 €",
       "sub": "einmalig",
-      "at": 4.1
+      "at": 4.18
      },
      {
       "skin": "mirror",
       "name": "Mirror",
       "price": "50 €",
       "sub": "einmalig · Metall",
-      "at": 6.5
+      "at": 6.66
      }
     ]
    }
@@ -92,7 +92,7 @@
       "sub": "zurück auf dein Depot",
       "mark": "1",
       "markColor": "#0d7d4d",
-      "at": 1.5
+      "at": 1.56
      },
      {
       "text": "*Automatisch* investiert",
@@ -118,7 +118,7 @@
       "brand": "TR",
       "value": 15,
       "label": "15 €",
-      "at": 0.8,
+      "at": 0.76,
       "color": "#0d7d4d",
       "barColor": "#a8dcc0"
      },
@@ -127,7 +127,7 @@
       "brand": "TR",
       "value": 180,
       "label": "180 €",
-      "at": 5.6,
+      "at": 5.58,
       "color": "#0d7d4d",
       "barColor": "#a8dcc0"
      }
@@ -163,13 +163,13 @@
       "text": "Sparplan *ab 50 €*/Monat",
       "sub": "Pflicht für Saveback",
       "ok": true,
-      "at": 1.9
+      "at": 2.08
      },
      {
       "text": "Sparplan pausiert?",
       "sub": "kein Saveback in dem Monat",
       "ok": false,
-      "at": 3.6
+      "at": 3.56
      }
     ]
    }
@@ -189,14 +189,14 @@
       "sub": "60 Cent werden investiert",
       "mark": "↑",
       "markColor": "#0d7d4d",
-      "at": 1.6
+      "at": 3.35
      },
      {
       "text": "Kleingeld *summiert* sich",
       "sub": "auf Wunsch vervielfacht",
       "mark": "Σ",
       "markColor": "#0d7d4d",
-      "at": 5.7
+      "at": 5.69
      }
     ]
    }
@@ -215,13 +215,13 @@
       "text": "*0 €* Fremdwährungsgebühr",
       "sub": "zum Visa-Kurs",
       "ok": true,
-      "at": 0.9
+      "at": 1.06
      },
      {
       "text": "Abheben ab *100 €* gratis",
       "sub": "darunter 1 € Gebühr",
       "ok": true,
-      "at": 2.7
+      "at": 2.64
      }
     ]
    }
@@ -240,13 +240,13 @@
       "text": "*Kein* Saveback auf …",
       "sub": "Bargeld, Überweisung, PayPal",
       "ok": false,
-      "at": 0.9
+      "at": 0.88
      },
      {
       "text": "Mietwagen-*Kaution*",
       "sub": "Debitkarte teils nicht akzeptiert",
       "ok": false,
-      "at": 5.6
+      "at": 5.56
      }
     ]
    }
