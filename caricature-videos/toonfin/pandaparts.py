@@ -6,8 +6,8 @@
   arms   0–2 Arme/Hände (Zeigestock, Zeigefinger, Finger hoch, Winken, Fäuste, Daumen) – drehen um Ellbogen/Handgelenk
   front  optional: Mikrofon-Hand – liegt über dem Kopf, bewegt sich leicht mit
 
-Gesten-Posen (`GESTURE`) nehmen den Körper einer Bild-Pose, deren Mund nicht sauber spricht (tipp_geben, winken,
-begeistert), und setzen den sprechfähigen Kopf einer anderen Pose auf (gleiche Halsposition, gleiche Kopfbreite).
+Gesten-Posen (`GESTURE`) = Bild-Pose mit Handgeste; seit v12 sprechen finger/daumen/winken mit dem EIGENEN Kopf (Kopf starr,
+eine Figur). jubel/kaffee nutzen noch einen Spender-Kopf und werden nicht mehr verwendet.
 `daumen` wird aus tipp_geben + der Daumen-Hand aus hoodie_daumen (umgefärbt zum Handschuh) erzeugt.
 
 Alle Koordinaten in Pixeln des jeweiligen Körperbilds (`toonfin/panda/<bild>.png`).
@@ -52,8 +52,8 @@ FRONT = {
 }
 # Gesten-Pose → (Körperbild, Kopf-Spender)
 # Nutzer: Augen immer offen → keinen Kopf mit zusammengekniffenen Augen (kaffee) verwenden
-GESTURE = {"finger": ("tipp_geben", "zeigestock"), "daumen": ("daumen", "zeigestock"),
-           "winken": ("winken", "zeigestock"), "jubel": ("begeistert", "selbstbewusst"),
+GESTURE = {"finger": ("tipp_geben", "tipp_geben"), "daumen": ("daumen", "daumen"),
+           "winken": ("winken", "winken"), "jubel": ("begeistert", "selbstbewusst"),
            "kaffee": ("kaffee", "selbstbewusst")}
 REST_UP = {"kaffee": 0}                                 # Kopfrand-Reste bis so weit über dem Hals-Punkt zum Kopf
 SPARKLES = {"tipp_geben", "begeistert", "daumen"}       # grüne Glanz-Striche entfernen
@@ -197,16 +197,18 @@ def _soft(m, r=2.0):
 
 
 @lru_cache(maxsize=None)
-def body(img):
-    """Körper ohne Kopf und ohne Arm-Kerne (Rand am Drehpunkt bleibt → keine Naht)."""
+def body(img, keep_head=False):
+    """Körper ohne Arm-Kerne (Rand am Drehpunkt bleibt → keine Naht). keep_head: Kopf bleibt im Körperbild
+    (der sprechende Kopf liegt deckungsgleich darüber → Kopf und Hals sind immer eins)."""
     a = _src(img)
     head, arms, front, neck = masks(img)
     out = a.astype(float)
-    cut = ndimage.binary_dilation(head, iterations=2) & ~neck
-    out[..., 3] *= 1 - _soft(cut, 1.0)
-    fur_col = np.median(a[_fur(a) & head][:, :3], axis=0)
-    out[neck, :3] = fur_col                         # Hals einfarbig im Fellton (kein alter Mund sichtbar)
-    out[neck, 3] = 255
+    if not keep_head:
+        cut = ndimage.binary_dilation(head, iterations=2) & ~neck
+        out[..., 3] *= 1 - _soft(cut, 1.0)
+        fur_col = np.median(a[_fur(a) & head][:, :3], axis=0)
+        out[neck, :3] = fur_col                     # Hals einfarbig im Fellton (kein alter Mund sichtbar)
+        out[neck, 3] = 255
     yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
     for m, (_, (px, py), _) in zip(arms, ARM.get(img, [])):
         core = ndimage.binary_dilation(m, iterations=3) & (np.hypot(xx - px, yy - py) > 34)

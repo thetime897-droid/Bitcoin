@@ -393,3 +393,12 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   - Spender-Köpfe (Gesten-Posen) sitzen 5 px tiefer → keine Naht zwischen Kinn und Kragen.
   - Arm-Ebene nur das eigene zusammenhängende Stück (kein Wangen-Strich neben dem Kopf); `kaffee` ohne Rest-Pixel am Hals.
   - Geprüft: 0 Mund-Pixel außerhalb der Kopfmaske für alle Köpfe und Viseme → Mund nie abgeschnitten.
+- **v12 (Nutzer: „Kopf muss am Körper dran sein … es muss die ganze Zeit eine Figur bleiben“):**
+  `demo/tr_karte_saveback_panda_desk_v12.mp4`.
+  - **Keine Spender-Köpfe mehr.** Jede Pose spricht mit ihrem **eigenen** Kopf (`GESTURE` finger/daumen/winken = eigener
+    Kopf; Mund-Positionen in `pandaface.MOUTH/ERASE` für tipp_geben, daumen, winken neu vermessen). `jubel` (begeistert,
+    Mund zu nah am Kinn) und `kaffee` (zugekniffene Augen) nicht mehr verwenden.
+  - **Kopf starr am Körper:** Körperbild behält den Kopf (`pandaparts.body(img, keep_head=True)`), der sprechende Kopf liegt
+    deckungsgleich darüber; kein Kopf-Versatz, keine eigene Kopfdrehung. Nicken/Schütteln/Neigen läuft über den ganzen
+    Körper (`bdx/bdy/bang`). Nur Hände/Stock drehen noch am Ellbogen.
+  - Gesten-Köpfe (tipp_geben, daumen): Brauen ja (`BROWS`), Blinzeln nein (Lid-Maske passt nicht); winken weder noch.

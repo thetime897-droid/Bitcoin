@@ -31,6 +31,7 @@ from toonfin.cine import SR  # noqa: E402
 TALK = ["mikrofon", "zeigen", "selbstbewusst", "cool", "kaffee", "entspannt", "zeigestock",
         "finger", "daumen", "winken", "jubel"]          # Gesten-Posen: Körper mit Hand-Geste + sprechender Spender-Kopf
 BLINK = {"mikrofon", "selbstbewusst", "kaffee", "zeigestock"}
+BROWS = {"tipp_geben", "daumen"}                       # eigene Köpfe der Gesten-Posen: Brauen ja, Blinzeln nicht
 LEAN = {"zeigestock": -2.4, "zeigen": -1.8, "cool": 1.4, "kaffee": 0.9, "entspannt": 1.2, "mikrofon": 0.3}
 # Wörter, bei denen der Panda skeptisch guckt (Brauen zusammen) bzw. staunt (Brauen hoch)
 FROWN = {"aber", "kein", "keine", "keinen", "nicht", "nachteile", "nachteil", "haken", "achtung", "pausiert", "pausierst",
@@ -235,7 +236,7 @@ def main():
         rs = lambda im: im.resize((max(1, round(im.width * sc_)), max(1, round(im.height * sc_))), Image.LANCZOS)
         al = src_a[..., 3]
         xs = np.where(al[int(al.shape[0] * 0.9):].max(0) > 40)[0]
-        b = rs(pp.body(bi)); b.save(pub / "panda" / f"body_{p}.png")
+        b = rs(pp.body(bi, keep_head=(bi == dn))); b.save(pub / "panda" / f"body_{p}.png")
         _, arm_ms, front_m, _ = pp.masks(bi)
         k, (dnx, dny), (tnx, tny) = pp.head_fit(p)
         _, hb = pp.part(Image.fromarray(pp._src(dn), "RGBA"), pp.masks(dn)[0])
@@ -244,7 +245,7 @@ def main():
                     body=dict(src=f"{name}/panda/body_{p}.png", w=b.width, h=b.height), fx=round((xs[0] + xs[-1]) / 2 * sc_, 1),
                     # Spender-Kopf etwas tiefer ansetzen → Kinn überlappt den Kragen, nie ein Spalt zum Körper
                     head=dict(x=round(tnx * sc_ - (dnx - hb[0]) * f_, 1),
-                              y=round(tny * sc_ - (dny - hb[1]) * f_ + (5 if bi != dn else 0), 1),
+                              y=round(tny * sc_ - (dny - hb[1]) * f_, 1),
                               px=round((dnx - hb[0]) * f_, 1), py=round((dny - hb[1]) * f_, 1), f=f_), arms=[], front=None)
         for j, (m, (_, (qx, qy), sg)) in enumerate(zip(arm_ms, pp.ARM.get(bi, []))):
             im, bb = pp.part(src, m)
@@ -326,7 +327,7 @@ def main():
         vi = vis[fr]
         ok = 10 if vi in ("X", "MBP") else (5 if opn[fr] < 0.55 else 7 if opn[fr] < 0.8 else 10)
         hd_ = pp.head_donor(pose)
-        bq = float(brow_q[fr]) if hd_ in BLINK else 0.0
+        bq = float(brow_q[fr]) if hd_ in BLINK | BROWS else 0.0
         lq = float(lid[fr]) if hd_ in BLINK and hd_ != "kaffee" else 0.0   # kaffee: Augen schon lachend zu
         hi = head_sprite(pose, vi, ok, bq, lq)
         lv = float(lev_s[fr])
@@ -406,10 +407,10 @@ def main():
             for b_ in beats + card_in:
                 if -0.12 < t - b_ < 0.5:
                     bdx += 5 * bump(t - b_ + 0.12, 0.35); bang -= 1.2 * bump(t - b_ + 0.12, 0.35)
-        # Nutzer: Kopf bleibt immer am Körper → Verschiebung weich begrenzt (Drehung um den Hals-Punkt ist frei)
-        hdx = 2.5 * math.tanh(hdx / 2.5)
-        hdy = 4.5 * math.tanh(hdy / 4.5) if hdy > 0 else 2.0 * math.tanh(hdy / 2.0)
-        hang = 4.5 * math.tanh(hang / 4.5)
+        # Nutzer: Kopf und Körper sind immer EINE Figur → Kopfbewegung geht komplett auf den ganzen Körper,
+        # der Kopf liegt immer deckungsgleich auf seinem eigenen Hals (kein Versatz, keine eigene Drehung).
+        bdx += 0.6 * hdx; bdy += 0.6 * hdy; bang += 0.35 * hang
+        hdx = hdy = hang = 0.0
         per.append([pidx[pose], hi, round(bdx, 1), round(bdy, 1), round(bang, 2), round(bsy, 4),
                     round(hang, 2), round(hdx, 1), round(hdy, 1), round(aang, 2), round(fdy, 1)])
     print(f"Kopf-Bilder: {len(hkeys)}  Posenwechsel: {len(track)}  Akzente: {len(acc)}")

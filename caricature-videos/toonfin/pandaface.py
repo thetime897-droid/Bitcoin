@@ -17,11 +17,11 @@ from scipy import ndimage
 HERE = Path(__file__).parent
 
 # mouth centre (x, y) and width in the native pose images, measured by hand
-MOUTH = {"mikrofon": (352, 380, 70), "zeigen": (322, 308, 55), "tipp_geben": (270, 322, 60),
+MOUTH = {"mikrofon": (352, 380, 70), "zeigen": (322, 308, 55), "tipp_geben": (280, 312, 60), "daumen": (280, 312, 60),
          "selbstbewusst": (292, 316, 70), "nachdenklich": (290, 280, 55), "cool": (253, 294, 60),
          "wuetend": (246, 320, 55), "augenzwinkern": (251, 303, 55), "arme_verschraenkt": (393, 390, 60),
          "zeigestock": (293, 314, 45), "hoodie_daumen": (292, 285, 72), "kaffee": (350, 368, 80),
-         "laptop": (365, 322, 58), "winken": (277, 312, 70), "entspannt": (295, 308, 60),
+         "laptop": (365, 322, 58), "winken": (259, 298, 64), "entspannt": (295, 308, 60),
          "zeigen_tablet": (415, 372, 60)}
 STATES = 5  # 0 closed .. 4 wide open
 
@@ -36,9 +36,9 @@ def _ink_mask(a):
 
 # erase ellipse per pose (centre dx/dy and radii as multiples of the mouth width); default fits most poses
 ERASE = {"hoodie_daumen": (-0.05, 0.1, 1.0, 0.45), "cool": (0, 0.12, 1.05, 0.5), "selbstbewusst": (0, 0.12, 1.05, 0.5),
-         "zeigestock": (0.22, 0.2, 1.5, 0.72), "tipp_geben": (0, 0.15, 1.3, 0.6), "kaffee": (0, 0.1, 1.0, 0.5),
+         "zeigestock": (0.22, 0.2, 1.5, 0.72), "tipp_geben": (0.05, 0.03, 1.3, 0.72), "daumen": (0.05, 0.03, 1.3, 0.72), "kaffee": (0, 0.1, 1.0, 0.5),
          "arme_verschraenkt": (0.15, 0.1, 1.5, 0.55), "zeigen": (0.05, 0.15, 1.35, 0.6),
-         "winken": (0, 0.15, 1.15, 0.6), "augenzwinkern": (0.05, 0.12, 1.25, 0.55),
+         "winken": (0.1, 0.02, 1.15, 0.58), "augenzwinkern": (0.05, 0.12, 1.25, 0.55),
          "zeigen_tablet": (-0.05, 0.12, 1.45, 0.6), "mikrofon": (0, 0.15, 1.2, 0.6)}
 
 
