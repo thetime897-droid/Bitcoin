@@ -377,3 +377,11 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     `jubel` (zwei Fäuste pumpen, begeistert + Kopf von kaffee). Grüne Glanzstriche werden entfernt.
     Einsatz: winken zum Einstieg, finger bei „Regel“/„Nachteile“, jubel beim „Herzstück“, daumen bei „automatisch“.
   - Karten: weicher Schlagschatten (drop-shadow) + leiser, atmender Akzent-Schein dahinter → helle Clips heben sich ab.
+- **v10 (Nutzer: kein Mikrofon, Körper muss immer zusammenbleiben, Augen immer offen, immer Anzug, Gesten auch mit der
+  anderen Hand / zur anderen Seite):** `demo/tr_karte_saveback_panda_desk_v10.mp4`.
+  - `mikrofon` nicht mehr verwenden. Kein Kopf mit zusammengekniffenen Augen: `kaffee` und `jubel` bekommen den Kopf von
+    `selbstbewusst` (Augen offen).
+  - Zeige-Arm (`zeigen`) ist fest am Körper (keine Schulter-Naht); Betonung über den ganzen Körper. Andere Hände drehen nur
+    leicht am Ellbogen/Handgelenk (Einschwingen max. ~14°, Tipps ~5–8°).
+  - Gespiegelte Gesten: Pose mit Endung `_l` (z. B. `finger_l`, `daumen_l`, `zeigen_l`, `zeigestock_l`) = andere Hand /
+    andere Seite; der Panda rückt dabei weich 55 px nach rechts (Abstand zur Tasse).

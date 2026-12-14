@@ -178,15 +178,17 @@ def main():
     # ---------------- Panda: Posen, Gestik, Mimik --------------------------------------------------------------
     track = sorted((word_time(words, p), p["pose"]) for p in cfg["poses"])
     for _, p in track:
-        if p not in TALK:
+        if pp.base_pose(p) not in TALK:
             raise SystemExit(f"Pose '{p}' kann nicht sprechen (nur {TALK}).")
     # lange Haltephasen automatisch aufbrechen (mehr Gestik): Wechsel auf ein Wort in der Mitte
-    alt = {"zeigestock": "zeigen", "zeigen": "selbstbewusst", "mikrofon": "selbstbewusst", "selbstbewusst": "mikrofon",
-           "entspannt": "mikrofon", "cool": "entspannt", "kaffee": "entspannt", "finger": "zeigen",
-           "daumen": "selbstbewusst", "winken": "mikrofon", "jubel": "selbstbewusst"}
+    # Nutzer: kein Mikrofon mehr; Abwechslung über gespiegelte Gesten (`_l` = andere Hand / andere Seite)
+    alt = {"zeigestock": "zeigen", "zeigen": "selbstbewusst", "selbstbewusst": "entspannt", "entspannt": "zeigen_l",
+           "cool": "entspannt", "kaffee": "entspannt", "finger": "zeigen", "daumen": "selbstbewusst",
+           "winken": "entspannt", "jubel": "selbstbewusst", "zeigestock_l": "zeigen_l", "zeigen_l": "selbstbewusst",
+           "finger_l": "zeigen_l", "daumen_l": "entspannt"}
     ext = list(track)
     for (ta, pa), (tb, _) in zip(track, track[1:] + [(total, None)]):
-        if tb - ta > cfg.get("max_hold", 2.9):
+        if tb - ta > cfg.get("max_hold", 2.9) and pa in alt:
             mid = [w["s"] for w in words if ta + 1.1 < w["s"] < tb - 1.1]
             if mid:
                 tm = min(mid, key=lambda x: abs(x - (ta + tb) / 2))
@@ -238,7 +240,8 @@ def main():
         k, (dnx, dny), (tnx, tny) = pp.head_fit(p)
         _, hb = pp.part(Image.fromarray(pp._src(dn), "RGBA"), pp.masks(dn)[0])
         f_ = sc_ * k                                           # Spender-Kopf → Zielgröße
-        info = dict(body=dict(src=f"{name}/panda/body_{p}.png", w=b.width, h=b.height), fx=round((xs[0] + xs[-1]) / 2 * sc_, 1),
+        info = dict(mirror=p.endswith("_l"),
+                    body=dict(src=f"{name}/panda/body_{p}.png", w=b.width, h=b.height), fx=round((xs[0] + xs[-1]) / 2 * sc_, 1),
                     head=dict(x=round(tnx * sc_ - (dnx - hb[0]) * f_, 1), y=round(tny * sc_ - (dny - hb[1]) * f_, 1),
                               px=round((dnx - hb[0]) * f_, 1), py=round((dny - hb[1]) * f_, 1), f=f_), arms=[], front=None)
         for j, (m, (_, (qx, qy), sg)) in enumerate(zip(arm_ms, pp.ARM.get(bi, []))):
@@ -325,13 +328,16 @@ def main():
         lq = float(lid[fr]) if hd_ in BLINK and hd_ != "kaffee" else 0.0   # kaffee: Augen schon lachend zu
         hi = head_sprite(pose, vi, ok, bq, lq)
         lv = float(lev_s[fr])
+        bp_ = pp.base_pose(pose)
         # Körper: Atmen, langsames Wiegen, Gewichtsverlagerung (Ziel weich angesteuert)
         wt = 0.0
         for ts, v_ in shifts:
             if t >= ts:
                 wt = wt + (v_ - wt) * ease((t - ts) / 0.9)
         bdx = 5 * wt + 2.5 * noise(t, 0, 0.35)
-        bang = 0.9 * wt + 0.6 * noise(t, 3, 0.42) + LEAN.get(pose, 0) * 0.5
+        mo = lambda q: 55.0 if q.endswith("_l") else 0.0         # gespiegelte Geste: Platz zur Tasse lassen
+        bdx += mo(prev) + (mo(cur) - mo(prev)) * ease((u - 0.02) / 0.3)
+        bang = 0.9 * wt + 0.6 * noise(t, 3, 0.42) + LEAN.get(bp_, 0) * 0.5
         breath = math.sin(2 * math.pi * t / (3.6 if lv < 0.2 else 2.8))
         bsy = 1 + 0.006 * breath
         bdy = -1.5 * breath
@@ -371,28 +377,33 @@ def main():
             bdy -= 7 * math.sin(math.pi * min(v, 0.25) / 0.25) if v < 0.25 else 0
         # Arme/Hände: jede Geste mit eigener Bewegung; Einschwingen von unten beim Posenwechsel
         aang = 0.0
-        AMP = {"zeigestock": 1.0, "zeigen": 0.4, "finger": 0.7, "daumen": 0.6, "winken": 1.0, "jubel": 0.55}
-        if pose in AMP:
-            amp = AMP[pose]
+        # Nutzer: Körper muss immer zusammenbleiben → kleine Winkel an Ellbogen/Handgelenk, Zeige-Arm fest
+        AMP = {"zeigestock": 0.75, "finger": 0.4, "daumen": 0.35, "winken": 0.8, "jubel": 0.45}
+        if bp_ in AMP:
+            amp = AMP[bp_]
             aang = 2.0 * noise(t, 12, 0.9) * amp - 2.5 * lv * amp
             if 0.09 <= u < 0.7:
-                aang += (1 - spring(u - 0.09, 13, 5.5)) * 28 * amp    # Arm schwingt hoch (Antizipation → Überschwingen)
-            if pose in ("zeigestock", "zeigen", "finger"):
+                aang += (1 - spring(u - 0.09, 13, 5.5)) * 14 * amp    # Arm schwingt hoch (Antizipation → Überschwingen)
+            if bp_ in ("zeigestock", "finger"):
                 for b_ in beats + card_in:                            # Tipp zum Clip / Listenpunkt, kurz vor dem Wort
                     if -0.12 < t - b_ < 0.6:
                         aang -= 11 * amp * (bump(t - b_ + 0.12, 0.3) - 0.25 * bump(t - b_ - 0.18, 0.3))
-            if pose == "finger":                                      # erhobener Zeigefinger: Betonung, bei „nicht“ wackeln
+            if bp_ == "finger":                                      # erhobener Zeigefinger: Betonung, bei „nicht“ wackeln
                 for s_ in shakes:
                     if 0 <= t - s_ < 0.8:
                         kk = (t - s_) / 0.8
                         aang += 9 * math.sin(kk * 2 * math.pi * 3) * (1 - kk)
-            if pose == "daumen" and 0.35 < u < 1.0:                   # Daumen hoch: kurzer Nachdruck
+            if bp_ == "daumen" and 0.35 < u < 1.0:                   # Daumen hoch: kurzer Nachdruck
                 aang -= 9 * bump(u - 0.35, 0.4)
-            if pose == "winken":                                      # Winken: erst kräftig, dann ruhig
+            if bp_ == "winken":                                      # Winken: erst kräftig, dann ruhig
                 aang += math.sin(2 * math.pi * 2.3 * u) * (9 if u < 1.6 else 3.5)
-            if pose == "jubel" and u > 0.3:                           # Fäuste pumpen
+            if bp_ == "jubel" and u > 0.3:                           # Fäuste pumpen
                 aang -= 10 * abs(math.sin(math.pi * 2.6 * (u - 0.3))) * math.exp(-max(0, u - 1.4) * 1.5)
-        fdy = -3.0 * lv if pose in pp.FRONT else 0.0
+        fdy = -3.0 * lv if bp_ in pp.FRONT else 0.0
+        if bp_ in ("zeigen",):                                   # fester Zeige-Arm: Betonung über den ganzen Körper
+            for b_ in beats + card_in:
+                if -0.12 < t - b_ < 0.5:
+                    bdx += 5 * bump(t - b_ + 0.12, 0.35); bang -= 1.2 * bump(t - b_ + 0.12, 0.35)
         per.append([pidx[pose], hi, round(bdx, 1), round(bdy, 1), round(bang, 2), round(bsy, 4),
                     round(hang, 2), round(hdx, 1), round(hdy, 1), round(aang, 2), round(fdy, 1)])
     print(f"Kopf-Bilder: {len(hkeys)}  Posenwechsel: {len(track)}  Akzente: {len(acc)}")

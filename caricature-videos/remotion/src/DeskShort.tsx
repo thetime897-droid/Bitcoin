@@ -20,6 +20,7 @@ export type CardD = {
 };
 type PartD = { src: string; w: number; h: number; x: number; y: number; px: number; py: number; sg?: number };
 export type PoseD = {
+  mirror?: boolean;
   body: { src: string; w: number; h: number }; fx: number;
   head: { x: number; y: number; px: number; py: number }; arms: PartD[]; front: PartD | null;
 };
@@ -227,7 +228,7 @@ const Panda: React.FC<{ data: DeskData; frame: number }> = ({ data, frame }) => 
     <div
       style={{
         position: "absolute", left: data.panda.x - P.fx + bdx, top: data.panda.feet - B.h + bdy, width: B.w, height: B.h,
-        transformOrigin: `${P.fx}px ${B.h * 0.8}px`, transform: `rotate(${-bang}deg)`,
+        transformOrigin: `${P.fx}px ${B.h * 0.8}px`, transform: `rotate(${-bang}deg)${P.mirror ? " scaleX(-1)" : ""}`,
       }}
     >
       <div style={{ position: "absolute", inset: 0, transformOrigin: "50% 100%", transform: `scaleY(${bsy})` }}>

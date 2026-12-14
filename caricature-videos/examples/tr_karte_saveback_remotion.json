@@ -1,5 +1,5 @@
 {
- "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers. v3 mit Remotion: Karten mit 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang; Panda mit Mundformen je Laut (Viseme + Zähne), Augenbrauen (Staunen/Skepsis), Blinzeln, mehr Posenwechsel; Kamera wide/news/panda/close. Keine Emoji-Sticker. v4 (Nutzer: ruhiger, cleaner): nur 6 sanfte Zooms auf die Clips (1,10×, 0,7 s rein / 0,6 s raus), keine Panda-Zooms, leiserer Swish, Pop bei jedem neuen Clip, Listenpunkte exakt aufs Wort getimt. v5: Stimme unverändert (Originalspur), Pop = pop-intro aus den Retention-Clips in Originallautstärke, keine Monitore, Bitcoin-Tasse, Zoom nur auf der Clip-Ebene. v9: Gesten-Posen (winken zum Einstieg, Finger hoch bei Regel/Nachteilen, Jubel beim Herzstück, Daumen bei automatisch), Kopf ohne Doppelkonturen, Karten mit weichem Schatten + Akzent-Schein.",
+ "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers. v3 mit Remotion: Karten mit 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang; Panda mit Mundformen je Laut (Viseme + Zähne), Augenbrauen (Staunen/Skepsis), Blinzeln, mehr Posenwechsel; Kamera wide/news/panda/close. Keine Emoji-Sticker. v4 (Nutzer: ruhiger, cleaner): nur 6 sanfte Zooms auf die Clips (1,10×, 0,7 s rein / 0,6 s raus), keine Panda-Zooms, leiserer Swish, Pop bei jedem neuen Clip, Listenpunkte exakt aufs Wort getimt. v5: Stimme unverändert (Originalspur), Pop = pop-intro aus den Retention-Clips in Originallautstärke, keine Monitore, Bitcoin-Tasse, Zoom nur auf der Clip-Ebene. v9: Gesten-Posen (winken zum Einstieg, Finger hoch bei Regel/Nachteilen, Jubel beim Herzstück, Daumen bei automatisch), Kopf ohne Doppelkonturen, Karten mit weichem Schatten + Akzent-Schein. v10: kein Mikrofon, Augen immer offen (kein Kaffee-Kopf), Zeige-Arm fest am Körper, kleine Gelenkwinkel, gespiegelte Gesten (_l: Finger/Daumen mit der anderen Hand, Zeigen zur anderen Seite).",
  "storyboard": "tr_karte_saveback_storyboard.json",
  "clips": "/tmp/claude-0/tt/tiktok-clips/out/tr-karte-saveback-user",
  "voice": "/tmp/claude-0/tt/user1/raw.wav",
@@ -34,7 +34,7 @@
   },
   {
    "at": 6.22,
-   "pose": "mikrofon"
+   "pose": "zeigen_l"
   },
   {
    "at": 8.54,
@@ -66,7 +66,7 @@
   },
   {
    "at": 26.76,
-   "pose": "zeigen"
+   "pose": "zeigestock_l"
   },
   {
    "at": 29.24,
@@ -82,7 +82,7 @@
   },
   {
    "at": 35.6,
-   "pose": "mikrofon"
+   "pose": "finger_l"
   },
   {
    "at": 37.0,
@@ -94,7 +94,7 @@
   },
   {
    "at": 41.56,
-   "pose": "mikrofon"
+   "pose": "daumen_l"
   },
   {
    "at": 43.24,
@@ -126,7 +126,7 @@
   },
   {
    "at": 59.42,
-   "pose": "mikrofon"
+   "pose": "zeigen_l"
   },
   {
    "at": 60.78,

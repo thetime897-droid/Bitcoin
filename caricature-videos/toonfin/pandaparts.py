@@ -39,7 +39,6 @@ HEAD = {
 # Arme: Liste von (Polygon, Drehpunkt, Richtung) je Körperbild. Richtung: +1 = Winkel wie berechnet, −1 = gespiegelt
 ARM = {
     "zeigestock": [([(545, 330), (560, 545), (640, 520), (788, 520), (788, 0), (600, 0)], (568, 505), 1)],
-    "zeigen": [([(445, 330), (450, 455), (712, 455), (712, 280), (520, 300)], (452, 395), 1)],
     "tipp_geben": [([(428, 278), (545, 278), (545, 478), (470, 492), (428, 470)], (488, 468), 1)],
     "daumen": [([(428, 278), (545, 278), (545, 478), (470, 492), (428, 470)], (488, 468), 1)],
     "winken": [([(400, 236), (536, 236), (536, 405), (448, 418), (400, 352)], (452, 400), 1)],
@@ -52,16 +51,25 @@ FRONT = {
                  (280, 650)),
 }
 # Gesten-Pose → (Körperbild, Kopf-Spender)
+# Nutzer: Augen immer offen → keinen Kopf mit zusammengekniffenen Augen (kaffee) verwenden
 GESTURE = {"finger": ("tipp_geben", "zeigestock"), "daumen": ("daumen", "zeigestock"),
-           "winken": ("winken", "zeigestock"), "jubel": ("begeistert", "kaffee")}
+           "winken": ("winken", "zeigestock"), "jubel": ("begeistert", "selbstbewusst"),
+           "kaffee": ("kaffee", "selbstbewusst")}
 SPARKLES = {"tipp_geben", "begeistert", "daumen"}       # grüne Glanz-Striche entfernen
 
 
+def base_pose(pose):
+    """`<pose>_l` = gespiegelte Variante (andere Hand / andere Seite)."""
+    return pose[:-2] if pose.endswith("_l") else pose
+
+
 def body_image(pose):
+    pose = base_pose(pose)
     return GESTURE[pose][0] if pose in GESTURE else pose
 
 
 def head_donor(pose):
+    pose = base_pose(pose)
     return GESTURE[pose][1] if pose in GESTURE else pose
 
 
