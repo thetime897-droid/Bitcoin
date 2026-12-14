@@ -17,7 +17,7 @@ import argparse, json, math, os, shutil, subprocess, sys, tempfile, wave
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageDraw
+from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT)); sys.path.insert(0, str(ROOT / "tools"))
@@ -54,6 +54,35 @@ def level_track(v, nfr):
     return np.convolve(lev, np.ones(3) / 3, mode="same")
 
 
+def btc_mug(x0=150, bottom=TOP_FRONT - 4, w=118, h=132):
+    """Kaffeetasse mit Bitcoin-Logo auf dem Tisch (bleibt fest stehen)."""
+    S = 3
+    im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    s = lambda v: int(round(v * S))
+    ink, top = (14, 16, 20), bottom - h
+    # Schatten auf der Platte
+    d.ellipse((s(x0 - 14), s(bottom - 10), s(x0 + w + 14), s(bottom + 6)), fill=(0, 0, 0, 90))
+    # Henkel (außen = links)
+    d.rounded_rectangle((s(x0 - 40), s(top + 26), s(x0 + 16), s(top + 98)), s(30), outline=ink, width=s(5))
+    d.rounded_rectangle((s(x0 - 32), s(top + 34), s(x0 + 10), s(top + 90)), s(22), outline=(246, 246, 244), width=s(7))
+    # Körper
+    d.rounded_rectangle((s(x0), s(top), s(x0 + w), s(bottom)), s(16), fill=(250, 250, 248), outline=ink, width=s(5))
+    d.rectangle((s(x0 + w - 22), s(top + 8), s(x0 + w - 8), s(bottom - 8)), fill=(232, 233, 236))   # Schattierung
+    d.ellipse((s(x0 + 3), s(top - 9), s(x0 + w - 3), s(top + 11)), fill=(250, 250, 248), outline=ink, width=s(5))
+    d.ellipse((s(x0 + 12), s(top - 4), s(x0 + w - 12), s(top + 7)), fill=(92, 58, 38))              # Kaffee
+    # Bitcoin-Logo
+    cx, cy, r = x0 + w / 2 - 4, top + h / 2 + 6, 34
+    d.ellipse((s(cx - r), s(cy - r), s(cx + r), s(cy + r)), fill=(247, 147, 26))
+    f = ImageFont.truetype(str(ROOT / "toonfin" / "fonts" / "InterDisplay-ExtraBold.otf"), s(52))
+    d.text((s(cx + 1), s(cy + 1)), "B", font=f, fill="white", anchor="mm")
+    for dx in (-7, 6):                                           # die zwei Striche oben/unten wie im ₿
+        d.rectangle((s(cx + dx - 2.5), s(cy - 31), s(cx + dx + 2.5), s(cy - 22)), fill="white")
+        d.rectangle((s(cx + dx - 2.5), s(cy + 22), s(cx + dx + 2.5), s(cy + 31)), fill="white")
+    d.rounded_rectangle((s(x0 + 8), s(top + 10), s(x0 + 18), s(bottom - 16)), s(5), fill=(255, 255, 255))  # Glanz
+    return im.resize((W, H), Image.LANCZOS)
+
+
 def ease(u):
     u = min(1.0, max(0.0, u))
     return u * u * (3 - 2 * u)
@@ -78,8 +107,7 @@ def main():
 
     # ---------------- Ton: Stimme ----------------------------------------------------------------------------
     voice = rp(cfg["voice"])
-    if cfg.get("raw_voice") and not os.path.exists(voice):
-        subprocess.run([sys.executable, str(ROOT / "tools" / "voice_bright.py"), rp(cfg["raw_voice"]), voice], check=True)
+    # Nutzer: Stimme NICHT verändern → Originalspur 1:1 (kein EQ, keine Kompression, keine Lautheitsänderung)
 
     # ---------------- Karten ---------------------------------------------------------------------------------
     cc = {"center": 515, "top": 110, "bottom": 915, "max_w": 960, **cfg.get("cards", {})}
@@ -243,7 +271,8 @@ def main():
     print(f"Panda-Bilder: {len(keys)}  Posenwechsel: {len(track)}  Akzente: {len(acc)}")
 
     # ---------------- Tisch + Laufband ----------------------------------------------------------------------
-    desk = desk_base()
+    desk = desk_base(mug=False)
+    desk.alpha_composite(btc_mug(), (0, 0))
     d = ImageDraw.Draw(desk)
     d.text((DX1 - 30, PANEL_BOT - 25), "KEINE ANLAGEBERATUNG", font=font(19, True), fill=(120, 128, 142), anchor="rm")
     desk.save(pub / "desk.png")
@@ -267,10 +296,15 @@ def main():
         if mode == shots[k - 1][1]:
             continue
         put(swish(0.6 if zin else 0.5, zin, k), ts - (0.3 if zin else 0.1), cfg.get("swish_gain", 0.14))
-    pop = load_audio(ROOT / "toonfin" / "sfx" / "uisfx" / "card_pop.ogg")
-    pop = pop / (np.abs(pop).max() + 1e-9)
-    for c in cards:                                              # Pop, wenn ein neuer Clip oben eingeblendet wird
-        put(pop, c["start"] + 0.03, cfg.get("pop_gain", 0.22))
+    # Akzent-Sounds (toonfin.sfxsynth): Riser enden AUF dem wichtigen Moment, Tippen für Zitate/Text
+    from toonfin import sfxsynth
+    gen_fx = {"riser": sfxsynth.metallic_riser, "punch_riser": sfxsynth.punch_riser, "typing": sfxsynth.typing}
+    for e in cfg.get("fx", []):
+        dur = e.get("dur", 1.4)
+        sig = gen_fx[e["name"]](dur)
+        sig = np.interp(np.arange(0, len(sig), sfxsynth.SR / SR), np.arange(len(sig)), sig) if sfxsynth.SR != SR else sig
+        at = e["end"] - dur if "end" in e else (e["at"] if "at" in e else word_time(words, e))
+        put(sig, at, e.get("gain", 0.15))
     fxw = os.path.join(tmp, "fx.wav")
     with wave.open(fxw, "wb") as wf:
         wf.setnchannels(1); wf.setsampwidth(2); wf.setframerate(SR)
@@ -279,7 +313,7 @@ def main():
     for k, c in enumerate(cards):
         ins += ["-i", str(ROOT / "remotion" / "public" / c["src"])]
         ms = int(c["start"] * 1000)
-        fc.append(f"[{k}:a]aresample=48000,volume={cfg.get('sfx_db', -9)}dB,adelay={ms}|{ms}[s{k}]"); mix.append(f"[s{k}]")
+        fc.append(f"[{k}:a]aresample=48000,volume={cfg.get('sfx_db', 0)}dB,adelay={ms}|{ms}[s{k}]"); mix.append(f"[s{k}]")
     n = len(cards)
     ins += ["-i", voice, "-i", fxw]
     fc.append(f"[{n}:a]aresample=48000,aformat=channel_layouts=stereo[vo]")
@@ -287,13 +321,7 @@ def main():
     fc.append(f"[vo][fx]{''.join(mix)}amix=inputs={n + 2}:normalize=0:duration=first,apad,atrim=0:{total:.3f}[m]")
     mixw = os.path.join(tmp, "mix.wav")
     subprocess.run(["ffmpeg", "-y", "-v", "error", *ins, "-filter_complex", ";".join(fc), "-map", "[m]", mixw], check=True)
-    r = subprocess.run(["ffmpeg", "-hide_banner", "-i", mixw, "-af", "loudnorm=I=-14:TP=-1.5:LRA=11:print_format=json",
-                        "-f", "null", "-"], capture_output=True, text=True).stderr
-    m = json.loads(r[r.rindex("{"):r.rindex("}") + 1])
-    ln = (f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:"
-          f"measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mixw, "-af", f"{ln},aresample=48000", "-c:a", "pcm_s16le",
-                    str(pub / "audio.wav")], check=True)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", mixw, "-c:a", "pcm_s16le", str(pub / "audio.wav")], check=True)
 
     caps = [[dict(w=w_["w"].upper(), s=round(w_["s"], 3), e=round(w_["e"], 3)) for w_ in c]
             for c in chunks(words, cfg.get("cap_words", 3), cfg.get("cap_chars", 22))]

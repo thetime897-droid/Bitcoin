@@ -1,8 +1,8 @@
 {
- "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers. v3 mit Remotion: Karten mit 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang; Panda mit Mundformen je Laut (Viseme + Zähne), Augenbrauen (Staunen/Skepsis), Blinzeln, mehr Posenwechsel; Kamera wide/news/panda/close. Keine Emoji-Sticker. v4 (Nutzer: ruhiger, cleaner): nur 6 sanfte Zooms auf die Clips (1,10×, 0,7 s rein / 0,6 s raus), keine Panda-Zooms, leiserer Swish, Pop bei jedem neuen Clip, Listenpunkte exakt aufs Wort getimt.",
+ "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers. v3 mit Remotion: Karten mit 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang; Panda mit Mundformen je Laut (Viseme + Zähne), Augenbrauen (Staunen/Skepsis), Blinzeln, mehr Posenwechsel; Kamera wide/news/panda/close. Keine Emoji-Sticker. v4 (Nutzer: ruhiger, cleaner): nur 6 sanfte Zooms auf die Clips (1,10×, 0,7 s rein / 0,6 s raus), keine Panda-Zooms, leiserer Swish, Pop bei jedem neuen Clip, Listenpunkte exakt aufs Wort getimt. v5: Stimme unverändert (Originalspur), Pop = pop-intro aus den Retention-Clips in Originallautstärke, keine Monitore, Bitcoin-Tasse, Zoom nur auf der Clip-Ebene.",
  "storyboard": "tr_karte_saveback_storyboard.json",
  "clips": "/tmp/claude-0/tt/tiktok-clips/out/tr-karte-saveback-user",
- "voice": "/tmp/claude-0/tt/user1/voice2.wav",
+ "voice": "/tmp/claude-0/tt/user1/raw.wav",
  "words": "/tmp/claude-0/tt/user1/words.json",
  "ticker": "PANDA_INVESTIERT  ●  FINANZ-NEWS  ●  TRADE REPUBLIC KARTE  ●  SAVEBACK  ●  ROUND UP  ●  KARTE IM CHECK",
  "panda": {
@@ -18,7 +18,7 @@
  },
  "cap_words": 3,
  "cap_chars": 22,
- "sfx_db": -9,
+ "sfx_db": 0,
  "poses": [
   {
    "at": 0,
@@ -189,7 +189,25 @@
  ],
  "swish_gain": 0.14,
  "name": "saveback",
- "raw_voice": "/tmp/claude-0/tt/user1/raw.wav",
  "max_hold": 3.2,
- "pop_gain": 0.22
+ "fx": [
+  {
+   "name": "riser",
+   "end": 1.82,
+   "dur": 1.5,
+   "gain": 0.12
+  },
+  {
+   "name": "riser",
+   "end": 33.55,
+   "dur": 1.4,
+   "gain": 0.18
+  },
+  {
+   "name": "punch_riser",
+   "end": 55.1,
+   "dur": 0.85,
+   "gain": 0.18
+  }
+ ]
 }

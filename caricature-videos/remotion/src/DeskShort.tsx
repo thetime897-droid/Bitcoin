@@ -67,7 +67,7 @@ const Card: React.FC<{ c: CardD; last: boolean; data: DeskData; first: boolean }
   // ruhiger Push über die Szene + Fokus-Zooms auf Wörter (gedämpft, wenn die Kamera schon nah ist)
   let s = 1 + 0.02 * ease(loc / c.dur);
   let fx = 0.5, fy = 0.5;
-  const damp = Math.max(0, 1 - (camS - 1) / 0.08);
+  const damp = 1;
   for (const z of data.zooms) {
     const u = t - z.t;
     if (u < -0.05 || u > z.hold + 0.45) continue;
@@ -77,13 +77,17 @@ const Card: React.FC<{ c: CardD; last: boolean; data: DeskData; first: boolean }
     fx += (z.focus[0] - fx) * kk;
     fy += (z.focus[1] - fy) * kk;
   }
-  s = Math.min(s, 1040 / 1020 / c.s);
+  // Clip-Zoom (statt Kamera): gleiche weiche Kurve, bleibt ganz im Bereich y 40–930 und max. 1040 px breit
+  const zmax = Math.min(1040 / (1020 * c.s), 890 / (rh * c.s));
+  s *= Math.min(camS, Math.max(1, zmax / s));
   // Abgang wie Referenz: schrumpft zum Punkt weg (0,2 s)
   const ex = c.dur - loc;
   const out = !last && ex < 0.2 ? ease((0.2 - ex) / 0.2) : 0;
 
   const bw = W * c.s, bh = rh * c.s;
   const left = W / 2 - bw / 2, top = c.cy - bh / 2;
+  const S = entScale * punch * s * (1 - 0.8 * out);
+  const keepIn = out > 0 ? 0 : Math.max(0, 40 - (c.cy - (bh * S) / 2)) - Math.max(0, c.cy + (bh * S) / 2 - 930);
   // Lichtwisch über die neue Karte
   const sw = (loc - 0.35) / 0.7;
   const swPos = -40 + 180 * ease(sw);
@@ -94,7 +98,7 @@ const Card: React.FC<{ c: CardD; last: boolean; data: DeskData; first: boolean }
         style={{
           position: "absolute", inset: 0,
           transformOrigin: out > 0 ? "50% 50%" : `${fx * 100}% ${fy * 100}%`,
-          transform: `translateY(${ty}px) rotateX(${rotX}deg) scale(${entScale * punch * s * (1 - 0.8 * out)})`,
+          transform: `translateY(${ty + keepIn}px) rotateX(${rotX}deg) scale(${S})`,
           opacity: op * (1 - out),
         }}
       >
@@ -283,7 +287,7 @@ export const DeskShort: React.FC<{ data: DeskData }> = ({ data }) => {
   return (
     <AbsoluteFill style={{ background: "#ffffff" }}>
       <Audio src={staticFile(data.audio)} />
-      <AbsoluteFill style={{ transformOrigin: `${px}px ${py}px`, transform: `scale(${s})` }}>
+      <AbsoluteFill>
         {data.cards.map((c, i) => {
           const from = Math.round(c.start * fps);
           const to = i === data.cards.length - 1 ? data.frames : Math.round((c.start + c.dur) * fps);
@@ -293,8 +297,6 @@ export const DeskShort: React.FC<{ data: DeskData }> = ({ data }) => {
             </Sequence>
           );
         })}
-        <Monitor x0={52} kind="line" seed={3} t={t} />
-        <Monitor x0={data.w - 52 - 228} kind="candles" seed={11} t={t} />
         <Panda data={data} frame={frame} />
         <Img src={staticFile(data.desk)} style={{ position: "absolute", left: 0, top: 0, width: data.w, height: data.h }} />
         <div style={{
@@ -303,7 +305,7 @@ export const DeskShort: React.FC<{ data: DeskData }> = ({ data }) => {
           backgroundPositionX: -((t * 70) % data.ticker.w),
         }} />
       </AbsoluteFill>
-      <Captions data={data} t={t} fps={fps} frame={frame} camS={s} />
+      <Captions data={data} t={t} fps={fps} frame={frame} camS={1} />
     </AbsoluteFill>
   );
 };

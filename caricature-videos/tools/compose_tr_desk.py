@@ -48,7 +48,7 @@ def rr(d, box, r, **kw):
     d.rounded_rectangle(box, r, **kw)
 
 
-def desk_base():
+def desk_base(mug=True):
     """Statischer Tisch (2× gezeichnet, dann verkleinert): Schatten, Platte, Frontpanel, Tastatur, Tasse."""
     S = 2
     im = Image.new("RGBA", (W * S, H * S), (0, 0, 0, 0))
@@ -75,6 +75,8 @@ def desk_base():
         y = TOP_BACK + 17 + r * 6.5
         d.line([(s(404 + r * 2), s(y)), (s(676 - r * 2), s(y))], fill=(78, 84, 96), width=s(2))
     d.ellipse((s(716), s(TOP_BACK + 14), s(746), s(TOP_FRONT - 8)), fill=(30, 33, 40), outline=INK, width=s(3))
+    if not mug:
+        return im.resize((W, H), Image.LANCZOS)
     rr(d, (s(296), s(TOP_BACK - 34), s(340), s(TOP_FRONT - 10)), s(8), fill=(250, 250, 250), outline=INK, width=s(4))
     d.arc((s(330), s(TOP_BACK - 24), s(356), s(TOP_BACK + 2)), -90, 90, fill=INK, width=s(4))
     d.rectangle((s(300), s(TOP_BACK - 18), s(336), s(TOP_BACK - 12)), fill=GREEN)
