@@ -1,0 +1,357 @@
+{
+ "name": "boersenwoche-kw51",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trStopwatch",
+   "duration": 8.0,
+   "script": "0:00 · Das passiert diese Woche an der Börse – in 60 Sekunden. Drei Zinserhöhungen, eine Aktie, die 15 Prozent springen könnte, und 35 Milliarden Dollar, die frei werden.",
+   "params": {
+    "tag": "KW 51",
+    "right": "14.–18. Dezember",
+    "title": "Die Börsenwoche in *60 Sekunden*",
+    "accent": "#e5392f",
+    "days": [
+     {
+      "day": "MO",
+      "brand": "ORCL",
+      "name": "Oracle",
+      "value": "±15 %",
+      "tone": "red",
+      "at": 0.8
+     },
+     {
+      "day": "DI",
+      "brand": "ANT",
+      "name": "Anthropic",
+      "value": "35 Mrd. $",
+      "tone": "gold",
+      "at": 1.5
+     },
+     {
+      "day": "MI",
+      "flag": "US",
+      "name": "US-Daten",
+      "value": "Inflation?",
+      "tone": "blue",
+      "at": 2.2
+     },
+     {
+      "day": "DO",
+      "flag": "EU",
+      "name": "EZB · Micron",
+      "value": "Zinsen ↑",
+      "tone": "red",
+      "at": 2.9
+     },
+     {
+      "day": "FR",
+      "flag": "JP",
+      "name": "Japan · Verfall",
+      "value": "Zinsen ↑",
+      "tone": "red",
+      "at": 3.6
+     }
+    ],
+    "ticker": [
+     "3 ZINSERHÖHUNGEN?",
+     "ORACLE ±15 %",
+     "ANTHROPIC: 35 MRD. $ FREI",
+     "MICRON & NIKE",
+     "HEXENSABBAT AM FREITAG"
+    ],
+    "sub": "Der letzte *Härtetest* vor Weihnachten",
+    "subAccent": "#e5392f",
+    "stamp": "IN 60 SEKUNDEN",
+    "stampColor": "#e5392f",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trBars",
+   "duration": 5.8,
+   "script": "0:08 · Die Ausgangslage: Nach der Zinserhöhung der US-Notenbank hat der S&P 500 letzte Woche 3,2 Prozent verloren, der DAX 2,3.",
+   "params": {
+    "title": "Letzte Woche: *rot*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "name": "S&P 500",
+      "brand": "SPX",
+      "value": 3.2,
+      "label": "−3,2 %",
+      "at": 0.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "DAX",
+      "brand": "DAX",
+      "value": 2.3,
+      "label": "−2,3 %",
+      "at": 1.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     },
+     {
+      "name": "Nasdaq 100",
+      "brand": "NDX",
+      "value": 2.2,
+      "label": "−2,2 %",
+      "at": 2.8,
+      "color": "#e5392f",
+      "barColor": "#f3b3ae"
+     }
+    ],
+    "max": 3.8,
+    "note": "Wochenverlust · Fed erhöhte am 9.12. auf 4,00–4,25 %"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSwing",
+   "duration": 6.9,
+   "script": "0:13 · Montag nach US-Börsenschluss: Oracle. Der Optionsmarkt rechnet mit 15 Prozent Kurssprung – so viel wie seit 2011 nicht. Nur die Richtung kennt keiner.",
+   "params": {
+    "tag": "MONTAG",
+    "right": "nach US-Börsenschluss",
+    "title": "Oracle: *±15 %* in einer Nacht?",
+    "accent": "#e5392f",
+    "brand": "ORCL",
+    "when": "Mo, 22 Uhr",
+    "nowLabel": "JETZT ≈ 97 $",
+    "upLabel": "≈ 112 $ · +15 %",
+    "downLabel": "≈ 83 $ · −15 %",
+    "move": 15,
+    "ghost": 8.9,
+    "ghostLabel": "sonst Ø ±8,9 %",
+    "record": "größter Sprung seit 2011",
+    "recordAt": 3.4,
+    "sub": "Gradmesser für den *KI-Boom*",
+    "subAccent": "#2f6bff"
+   }
+  },
+  {
+   "id": "04",
+   "type": "trUnlock",
+   "duration": 7.7,
+   "script": "0:20 · Dienstag endet bei Anthropic die erste Sperrfrist: Aktien für rund 35 Milliarden Dollar dürfen raus. Die Gegenkraft: Am 21. Dezember kommt Anthropic in den Nasdaq 100.",
+   "params": {
+    "tag": "DIENSTAG",
+    "right": "Anthropic · ANT",
+    "title": "*35 Mrd. $* dürfen raus",
+    "sub": "Gegenkraft: *Nasdaq 100* ab 21.12.",
+    "subAccent": "#0d7d4d",
+    "stamp": "LOCK-UP ENDET",
+    "stampSize": 58
+   }
+  },
+  {
+   "id": "05",
+   "type": "trList",
+   "duration": 6.0,
+   "script": "0:28 · Dazu frische US-Daten: Dienstag die Erzeugerpreise, Mittwoch der Einzelhandel. Steigen die Preise weiter, wächst die Angst vor der nächsten Fed-Erhöhung.",
+   "params": {
+    "context": "US-Daten",
+    "title": "Die *US-Daten*",
+    "accent": "#e5392f",
+    "items": [
+     {
+      "text": "DI: *Erzeugerpreise*",
+      "sub": "Inflation in der Pipeline",
+      "mark": "DI",
+      "markColor": "#2f6bff",
+      "at": 0.8
+     },
+     {
+      "text": "MI: *Einzelhandel*",
+      "sub": "Prognose: ±0,0 % zum Vormonat",
+      "mark": "MI",
+      "markColor": "#2f6bff",
+      "at": 2.4
+     },
+     {
+      "text": "Nächste *Fed-Erhöhung*?",
+      "sub": "Polymarket: 77 % für Januar",
+      "mark": "!",
+      "markColor": "#e5392f",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trStairs",
+   "duration": 7.7,
+   "script": "0:34 · Donnerstag dann der große Tag: Die EZB soll die Zinsen zum dritten Mal in diesem Jahr anheben – auf 2,75 Prozent. Alle befragten Ökonomen rechnen damit.",
+   "params": {
+    "tag": "DONNERSTAG",
+    "right": "Europäische Zentralbank",
+    "title": "EZB: *dritte Erhöhung* 2026",
+    "brand": "EZB",
+    "steps": [
+     {
+      "rate": "2,00 %",
+      "cap": "bis Juni"
+     },
+     {
+      "rate": "2,25 %",
+      "cap": "JUNI"
+     },
+     {
+      "rate": "2,50 %",
+      "cap": "JETZT",
+      "hot": true
+     },
+     {
+      "rate": "2,75 % ?",
+      "cap": "DO, 14:15",
+      "ghost": true
+     }
+    ],
+    "pill": "71 von 71 Ökonomen",
+    "sub": "Einlagensatz der *EZB*"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trBanks",
+   "duration": 6.9,
+   "script": "0:42 · Und sie ist nicht allein: Auch die Bank of England dürfte erhöhen – und Japan am Freitag zum dritten Mal in diesem Jahr.",
+   "params": {
+    "tag": "ZINS-WOCHE",
+    "right": "4 Notenbanken",
+    "title": "*3 Erhöhungen* in 2 Tagen?",
+    "accent": "#e5392f",
+    "banks": [
+     {
+      "flag": "US",
+      "name": "Fed",
+      "day": "9.12. · erledigt",
+      "from": "4,00 %",
+      "to": "4,25 %",
+      "done": true,
+      "prob": 1,
+      "note": "✓ erhöht (Obergrenze)",
+      "at": 0.4
+     },
+     {
+      "flag": "EU",
+      "name": "EZB",
+      "day": "Donnerstag",
+      "from": "2,50 %",
+      "to": "2,75 %",
+      "prob": 1,
+      "note": "71 von 71 Ökonomen",
+      "at": 1.0
+     },
+     {
+      "flag": "UK",
+      "name": "Bank of England",
+      "day": "Donnerstag",
+      "from": "4,00 %",
+      "to": "4,25 %",
+      "prob": 0.8,
+      "note": "Markt: ~80 %",
+      "at": 1.6
+     },
+     {
+      "flag": "JP",
+      "name": "Bank of Japan",
+      "day": "Freitag",
+      "from": "1,25 %",
+      "to": "1,50 %",
+      "prob": 0.86,
+      "note": "86 % der Ökonomen",
+      "at": 2.2
+     }
+    ],
+    "sub": "Teures Geld = *Gegenwind* für Aktien",
+    "subAccent": "#e5392f"
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSwing",
+   "duration": 5.8,
+   "script": "0:49 · Donnerstagabend dann Micron, der Speicherchip-Gigant. Der Optionsmarkt preist fast 12 Prozent Bewegung ein. Und am selben Abend liefert Nike.",
+   "params": {
+    "tag": "DONNERSTAG",
+    "right": "nach US-Börsenschluss",
+    "title": "Micron: *±12 %* möglich",
+    "accent": "#e5392f",
+    "brand": "MU",
+    "when": "Do, 22 Uhr",
+    "nowLabel": "JETZT",
+    "upLabel": "+11,8 %",
+    "downLabel": "−11,8 %",
+    "move": 11.8,
+    "amp": 150,
+    "record": "+ Nike am selben Abend",
+    "recordAt": 3.0,
+    "sub": "Läuft der *KI-Speicher*-Boom weiter?",
+    "subAccent": "#2f6bff"
+   }
+  },
+  {
+   "id": "09",
+   "type": "trExpiry",
+   "duration": 5.2,
+   "script": "0:54 · Freitag dann der Hexensabbat: Futures und Optionen laufen aus. Das bringt oft riesige Umsätze und wilde Kursschwankungen.",
+   "params": {
+    "tag": "FREITAG",
+    "right": "Großer Verfall",
+    "title": "Der *Hexensabbat* 🧙",
+    "accent": "#6b2fd1",
+    "sub": "Oft *wilde Schwankungen* zum Wochenende",
+    "subAccent": "#e8830c"
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 5.2,
+   "script": "1:00 · Mein Fazit: Zinsen rauf, KI-Zahlen auf dem Prüfstand – der letzte große Härtetest vor Weihnachten. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Gegenwind",
+     "title": "3 Zinserhöhungen",
+     "result": "EZB · BoE · Japan",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Chance",
+     "title": "KI-Zahlen",
+     "result": "Oracle & Micron liefern?",
+     "good": true,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.4,
+   "script": "1:05 · Was glaubst du: Rallye oder Absturz bis Freitag? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Bis Freitag: *Rallye* oder *Absturz*?",
+    "options": [
+     "Rallye vor Weihnachten 🚀",
+     "Absturz 📉",
+     "Seitwärts"
+    ],
+    "note": "Keine Anlageberatung · Termine ohne Gewähr · Stand: 14.12.2026 · Hinweis: Skript mit Claude (Anthropic) erstellt"
+   }
+  }
+ ]
+}

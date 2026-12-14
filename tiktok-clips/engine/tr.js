@@ -3725,6 +3725,242 @@
     };
   };
 
+  // ------------------------------------------------------------ flagIcon ---
+  // Small flat SVG flags (no emoji, so they render everywhere).
+  const flagIcon = (code, w = 96, h = 64) => {
+    const F = {
+      EU: `<rect width="60" height="40" fill="#003399"/>${[...Array(12)].map((_, i) => { const a = i / 12 * Math.PI * 2; return `<circle cx="${30 + Math.cos(a) * 12}" cy="${20 + Math.sin(a) * 12}" r="1.9" fill="#ffcc00"/>`; }).join('')}`,
+      UK: `<rect width="60" height="40" fill="#012169"/><path d="M0 0L60 40M60 0L0 40" stroke="#fff" stroke-width="8"/><path d="M0 0L60 40M60 0L0 40" stroke="#c8102e" stroke-width="3"/><path d="M30 0V40M0 20H60" stroke="#fff" stroke-width="12"/><path d="M30 0V40M0 20H60" stroke="#c8102e" stroke-width="7"/>`,
+      JP: `<rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="11" fill="#bc002d"/>`,
+      US: `<rect width="60" height="40" fill="#b22234"/>${[1, 3, 5, 7, 9, 11].map((i) => `<rect y="${i * 40 / 13}" width="60" height="${40 / 13}" fill="#fff"/>`).join('')}<rect width="26" height="21.5" fill="#3c3b6e"/>`,
+      DE: `<rect width="60" height="13.4" fill="#000"/><rect y="13.3" width="60" height="13.4" fill="#dd0000"/><rect y="26.6" width="60" height="13.4" fill="#ffce00"/>`,
+    };
+    return `<svg width="${w}" height="${h}" viewBox="0 0 60 40" style="border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.35);display:block">${F[code] || F.EU}</svg>`;
+  };
+
+  // ---------------------------------------------------------- trStopwatch ---
+  // "Week in 60 seconds" hook: a big stopwatch counts down with a draining
+  // red ring; five day rows (MO–FR) slide in one by one with brand chip,
+  // headline and a coloured value pill; a red news ticker runs at the bottom.
+  S.trStopwatch = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'KW 51', SH: 600, tagBg: RD, bg: 'radial-gradient(circle at 22% 40%, #2a1a1d, #16181d 60%)' });
+    const { stage, SH, W } = F;
+    const TK = 60, CX = 175, CY = 250, R0 = 132;
+    // stopwatch
+    const sw = C.h('div', { style: { position: 'absolute', left: CX - R0 - 14 + 'px', top: CY - R0 - 14 + 'px', width: (R0 + 14) * 2 + 'px', height: (R0 + 14) * 2 + 'px', zIndex: 2, opacity: 0 } }, stage);
+    C.h('div', { style: { position: 'absolute', left: R0 + 14 - 22 + 'px', top: '-30px', width: '44px', height: '34px', borderRadius: '10px 10px 4px 4px', background: 'linear-gradient(180deg,#d7dbe0,#8d939b)' } }, sw);
+    C.h('div', { style: { position: 'absolute', left: R0 + 14 - 9 + 'px', top: '-44px', width: '18px', height: '18px', borderRadius: '50%', background: RD } }, sw);
+    C.h('div', { style: { position: 'absolute', inset: 0, borderRadius: '50%', background: 'linear-gradient(160deg,#eef1f4,#9aa0a8)', boxShadow: '0 18px 40px rgba(0,0,0,.55)' } }, sw);
+    const ring = C.h('div', { style: { position: 'absolute', inset: '12px', borderRadius: '50%' } }, sw);
+    const face = C.h('div', { style: { position: 'absolute', inset: '30px', borderRadius: '50%', background: '#111317', textAlign: 'center', boxSizing: 'border-box', paddingTop: R0 - 16 - 62 + 'px' } }, sw);
+    const dig = C.h('div', { style: { fontSize: '92px', fontWeight: 900, color: '#fff', letterSpacing: '-3px', lineHeight: 1, fontVariantNumeric: 'tabular-nums' } }, face, '60');
+    C.h('div', { style: { fontSize: '22px', fontWeight: 900, color: '#ff8a80', letterSpacing: '3px', marginTop: '4px' } }, face, 'SEKUNDEN');
+    const below = pillEl(stage, p.watchPill || '5 Tage · 1 Video', '#ffffff', INK, 28, { left: CX - 125 + 'px', top: CY + R0 + 34 + 'px', width: '250px', textAlign: 'center', boxSizing: 'border-box' });
+    // day rows
+    const RX = 372, RW = W - RX - 22, RH = 80, RG = 12, RT = 22;
+    const rows = (p.days || []).map((d, i) => {
+      const col = d.tone === 'green' ? '#2fd17f' : d.tone === 'gold' ? '#f2c230' : d.tone === 'blue' ? '#4aa3ff' : '#ff5a4f';
+      const el = C.h('div', { class: 'ctr', style: { position: 'absolute', left: RX + 'px', top: RT + i * (RH + RG) + 'px', width: RW + 'px', height: RH + 'px', borderRadius: '18px', background: '#23262d', borderLeft: `7px solid ${col}`, boxSizing: 'border-box', padding: '0 14px', gap: '12px', justifyContent: 'flex-start', opacity: 0, zIndex: 3 } }, stage);
+      C.h('div', { style: { width: '54px', fontSize: '24px', fontWeight: 900, color: '#9aa0a8', letterSpacing: '1px' } }, el, d.day);
+      if (d.flag) { const f = C.h('div', {}, el); f.innerHTML = flagIcon(d.flag, 54, 36); } else C.chip(d.brand, 50, el);
+      C.h('div', { style: { fontSize: (p.rowSize || 26) + 'px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap', flex: 1, overflow: 'hidden', textOverflow: 'ellipsis' } }, el, d.name);
+      const v = C.h('div', { style: { padding: '6px 14px', borderRadius: '12px', background: col, color: d.tone === 'gold' ? '#2b2100' : '#fff', fontSize: '26px', fontWeight: 900, whiteSpace: 'nowrap' } }, el, d.value);
+      const at = d.at ?? 0.7 + i * 0.55;
+      ctx.cue('whoosh', at - 0.06, 0.35); ctx.cue(i === (p.days.length - 1) ? 'impact' : 'tick', at + 0.18, 0.45);
+      return { el, v, at, col };
+    });
+    const tk = C.h('div', { style: { position: 'absolute', left: 0, right: 0, bottom: 0, height: TK + 'px', background: RD, overflow: 'hidden', opacity: 0, zIndex: 4 } }, stage);
+    const txt = (p.ticker || ['BREAKING']).map((x) => '+++ ' + x + ' ').join('');
+    const run = C.h('div', { style: { position: 'absolute', left: 0, top: 0, height: TK + 'px', lineHeight: TK + 'px', whiteSpace: 'nowrap', fontSize: '28px', fontWeight: 900, color: '#fff', letterSpacing: '1px' } }, tk, txt + txt + txt);
+    const swAt = 0.2, tkAt = 0.35, last = rows.length ? rows[rows.length - 1].at : 1;
+    ctx.cue('whoosh', swAt, 0.45); ctx.cue('alert', tkAt, 0.35);
+    for (let s = 1; s < 7; s++) ctx.cue('tick', swAt + s * 1.0, 0.18);
+    ctx.cue('pop', swAt + 0.9, 0.4);
+    F.cues(last + 0.7, last + 1.25);
+    let runW = 0;
+    return (t) => {
+      T.enter(F.card, t);
+      const ks = C.k(t, swAt, 0.4, 'back');
+      sw.style.opacity = C.k(t, swAt, 0.1); sw.style.transform = `scale(${Math.max(0, ks)}) rotate(${Math.sin(t * 9) * (t > swAt + 0.4 ? 1.2 : 0)}deg)`;
+      const el = Math.max(0, t - swAt - 0.3), left = Math.max(0, 60 - el);
+      dig.textContent = String(Math.ceil(left));
+      const frac = left / 60;
+      ring.style.background = `conic-gradient(${RD} 0turn ${frac}turn, #2a2d34 ${frac}turn 1turn)`;
+      popIn(below, t, swAt + 0.9, -2);
+      rows.forEach((o) => {
+        const k = C.k(t, o.at, 0.4, 'back');
+        o.el.style.opacity = C.k(t, o.at, 0.1);
+        o.el.style.transform = `translateX(${(1 - Math.min(1, Math.max(0, k))) * 120}px)`;
+        o.el.style.boxShadow = t > o.at + 0.4 ? `0 0 ${12 + 8 * Math.sin(t * 4 + o.at * 3)}px ${o.col}55` : 'none';
+        o.v.style.transform = `scale(${1 + 0.15 * Math.sin(Math.PI * C.k(t, o.at + 0.2, 0.3))})`;
+      });
+      tk.style.opacity = C.k(t, tkAt, 0.2);
+      if (!runW) runW = run.scrollWidth / 3 || 1;
+      run.style.transform = `translateX(${-((t * (p.tickerSpeed || 170)) % runW)}px)`;
+      F.fin(t);
+    };
+  };
+
+  // -------------------------------------------------------------- trSwing ---
+  // Earnings swing: the current price line in the middle, a green band up to
+  // +X % and a red band down to −X % grow out of it; a glowing ball swings
+  // between both edges like a pendulum; a dashed ghost band shows the
+  // "normal" move for comparison; a pill names the record.
+  S.trSwing = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'ZAHLEN', SH: p.stageH || 560, tagBg: INK, bg: 'radial-gradient(circle at 50% 50%, #20242c, #121418 70%)' });
+    const { stage, SH, W } = F;
+    const yC = SH / 2 + 10, AMP = p.amp ?? 190, BX = p.bandX ?? 330, BW = 250;
+    const gAmp = AMP * (p.ghost ?? 0) / (p.move || 15);
+    // grid
+    for (let i = -3; i <= 3; i++) if (i) C.h('div', { style: { position: 'absolute', left: '20px', right: '20px', top: yC + i * AMP / 3 + 'px', height: '2px', background: 'rgba(255,255,255,.05)' } }, stage);
+    const up = C.h('div', { style: { position: 'absolute', left: BX + 'px', width: BW + 'px', top: yC - AMP + 'px', height: AMP + 'px', borderRadius: '18px 18px 0 0', background: 'linear-gradient(0deg,rgba(47,209,127,.12),rgba(47,209,127,.45))', borderTop: '5px solid #2fd17f', boxSizing: 'border-box', transformOrigin: '50% 100%', zIndex: 1 } }, stage);
+    const dn = C.h('div', { style: { position: 'absolute', left: BX + 'px', width: BW + 'px', top: yC + 'px', height: AMP + 'px', borderRadius: '0 0 18px 18px', background: 'linear-gradient(180deg,rgba(255,90,79,.12),rgba(255,90,79,.45))', borderBottom: '5px solid #ff5a4f', boxSizing: 'border-box', transformOrigin: '50% 0', zIndex: 1 } }, stage);
+    const upL = pillEl(stage, p.upLabel || '+15 %', '#2fd17f', '#06331d', 34, { left: BX + BW + 18 + 'px', top: yC - AMP - 26 + 'px' });
+    const dnL = pillEl(stage, p.downLabel || '−15 %', '#ff5a4f', '#fff', 34, { left: BX + BW + 18 + 'px', top: yC + AMP - 26 + 'px' });
+    const line = C.h('div', { style: { position: 'absolute', left: '20px', right: '20px', top: yC - 2 + 'px', height: '4px', background: '#fff', boxShadow: '0 0 14px rgba(255,255,255,.6)', transformOrigin: '0 50%', zIndex: 2 } }, stage);
+    const nowL = pillEl(stage, p.nowLabel || 'JETZT', '#ffffff', INK, 28, { left: '28px', top: yC - 58 + 'px' });
+    // brand chip + date at left
+    const chip = C.chip(p.brand || 'ORCL', 110, stage); Object.assign(chip.style, { position: 'absolute', left: '60px', top: yC + 40 + 'px', opacity: 0, zIndex: 3 });
+    const when = C.h('div', { style: { position: 'absolute', left: '26px', top: yC + 162 + 'px', width: '180px', textAlign: 'center', fontSize: '24px', fontWeight: 900, color: '#c9ccd2', opacity: 0, zIndex: 3, lineHeight: 1.15 } }, stage, p.when || '');
+    // ghost band (normal move)
+    let ghost, ghostL;
+    if (gAmp) {
+      ghost = C.h('div', { style: { position: 'absolute', left: W - 170 + 'px', width: '120px', top: yC - gAmp + 'px', height: gAmp * 2 + 'px', borderRadius: '14px', border: '4px dashed rgba(255,255,255,.4)', boxSizing: 'border-box', opacity: 0, zIndex: 1 } }, stage);
+      ghostL = C.h('div', { style: { position: 'absolute', left: W - 200 + 'px', width: '180px', top: yC + gAmp + 12 + 'px', textAlign: 'center', fontSize: '22px', fontWeight: 900, color: '#c9ccd2', opacity: 0, lineHeight: 1.15 } }, stage, p.ghostLabel || 'sonst');
+    }
+    // pendulum ball + trail
+    const trail = [...Array(7)].map((_, i) => C.h('div', { style: { position: 'absolute', left: BX + BW / 2 - 20 + 'px', top: 0, width: '40px', height: '40px', borderRadius: '50%', background: '#fff', opacity: 0, zIndex: 3 } }, stage));
+    const ball = C.h('div', { style: { position: 'absolute', left: BX + BW / 2 - 26 + 'px', top: 0, width: '52px', height: '52px', borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%,#fff,#ffd34d 60%,#e8a400)', boxShadow: '0 0 30px rgba(255,211,77,.9)', opacity: 0, zIndex: 4 } }, stage);
+    const rec = p.record ? pillEl(stage, p.record, '#ffd34d', '#2b2100', 30, { left: '24px', top: '22px', boxShadow: '0 10px 26px rgba(255,211,77,.45)' }) : null;
+    const lineAt = 0.2, bandAt = p.bandAt ?? 0.7, ballAt = bandAt + 0.6, ghostAt = p.ghostAt ?? 2.6, recAt = p.recordAt ?? 3.3;
+    ctx.cue('whoosh', lineAt, 0.4); ctx.cue('pop', lineAt + 0.35, 0.4);
+    ctx.cue('riser', bandAt - 0.1, 0.35); ctx.cue('success', bandAt + 0.45, 0.35); ctx.cue('downer', bandAt + 0.6, 0.35);
+    for (let s = 0; s < 6; s++) ctx.cue('whoosh', ballAt + 0.35 + s * (Math.PI / (p.speed || 2.6)), 0.18);
+    if (gAmp) ctx.cue('blip', ghostAt, 0.45);
+    if (rec) ctx.cue('alert', recAt, 0.45);
+    F.cues(recAt + 0.7, recAt + 1.25);
+    return (t) => {
+      T.enter(F.card, t);
+      line.style.transform = `scaleX(${C.k(t, lineAt, 0.4, 'out')})`;
+      popIn(nowL, t, lineAt + 0.35, -2); popIn(chip, t, lineAt + 0.3);
+      chip.style.transform += ` translateY(${Math.sin(t * 2.6) * 3}px)`;
+      when.style.opacity = C.k(t, lineAt + 0.6, 0.2);
+      const kb = C.k(t, bandAt, 0.55, 'back');
+      up.style.transform = `scaleY(${Math.max(0.001, kb)})`; dn.style.transform = `scaleY(${Math.max(0.001, C.k(t, bandAt + 0.15, 0.55, 'back'))})`;
+      popIn(upL, t, bandAt + 0.45, -3); popIn(dnL, t, bandAt + 0.6, 3);
+      const sp = p.speed || 2.6, ph = (t - ballAt) * sp, a = t > ballAt ? Math.sin(ph) * Math.min(1, (t - ballAt) * 1.5) : 0;
+      ball.style.opacity = C.k(t, ballAt, 0.15);
+      ball.style.transform = `translateY(${yC - 26 - a * (AMP - 30)}px)`;
+      trail.forEach((tr, i) => { const tt = t - (i + 1) * 0.035, ph2 = (tt - ballAt) * sp, a2 = tt > ballAt ? Math.sin(ph2) * Math.min(1, (tt - ballAt) * 1.5) : 0; tr.style.opacity = t > ballAt ? 0.22 * (1 - i / 7) : 0; tr.style.transform = `translateY(${yC - 20 - a2 * (AMP - 30)}px) scale(${1 - i * 0.08})`; tr.style.background = a2 >= 0 ? '#2fd17f' : '#ff5a4f'; });
+      if (ghost) { ghost.style.opacity = C.k(t, ghostAt, 0.2); ghostL.style.opacity = C.k(t, ghostAt + 0.1, 0.2); }
+      if (rec) { popIn(rec, t, recAt, -3); if (t > recAt + 0.3) rec.style.transform += ` scale(${1 + 0.04 * Math.sin(t * 6)})`; }
+      F.fin(t);
+    };
+  };
+
+  // -------------------------------------------------------------- trBanks ---
+  // Central-bank board: 2x2 tiles with a flat flag, bank name, decision day,
+  // "old → new" rate (the new value flips in with an up arrow) and a
+  // probability bar that fills; a done tile gets a green check instead.
+  S.trBanks = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'ZINS-WOCHE', SH: p.stageH || 560, tagBg: RD, bg: 'radial-gradient(circle at 50% 30%, #23262f, #14161b 70%)' });
+    const { stage, SH, W } = F;
+    const gap = 18, TW = (W - 40 - gap) / 2, TH = (SH - 40 - gap) / 2;
+    const tiles = (p.banks || []).map((b, i) => {
+      const x = 20 + (i % 2) * (TW + gap), y = 20 + Math.floor(i / 2) * (TH + gap);
+      const col = b.done ? '#8b9099' : '#ff5a4f';
+      const el = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: TW + 'px', height: TH + 'px', borderRadius: '22px', background: b.done ? '#1d2026' : '#262a32', border: `3px solid ${b.done ? '#30343c' : 'rgba(255,90,79,.45)'}`, boxSizing: 'border-box', padding: '18px 20px', opacity: 0, transformOrigin: '50% 50%' } }, stage);
+      const top = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '14px' } }, el);
+      const f = C.h('div', {}, top); f.innerHTML = flagIcon(b.flag, 66, 44);
+      const nm = C.h('div', { style: { flex: 1 } }, top);
+      C.h('div', { style: { fontSize: '32px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap', lineHeight: 1 } }, nm, b.name);
+      C.h('div', { style: { fontSize: '21px', fontWeight: 800, color: '#9aa0a8', whiteSpace: 'nowrap', marginTop: '4px' } }, nm, b.day);
+      const rate = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '12px', marginTop: '18px' } }, el);
+      C.h('div', { style: { fontSize: '34px', fontWeight: 900, color: '#8b9099', whiteSpace: 'nowrap' } }, rate, b.from);
+      const arr = C.h('div', { style: { fontSize: '34px', fontWeight: 900, color: b.done ? '#2fd17f' : '#ff5a4f' } }, rate, '→');
+      const nv = C.h('div', { style: { fontSize: '50px', fontWeight: 900, color: b.done ? '#fff' : '#ff5a4f', whiteSpace: 'nowrap', letterSpacing: '-1px', opacity: 0 } }, rate, b.to);
+      const barW = TW - 44;
+      const bar = C.h('div', { style: { position: 'relative', marginTop: '16px', height: '16px', width: barW + 'px', borderRadius: '8px', background: 'rgba(255,255,255,.1)', overflow: 'hidden' } }, el);
+      const fill = C.h('div', { style: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '0px', borderRadius: '8px', background: b.done ? '#2fd17f' : 'linear-gradient(90deg,#ff8a80,#ff5a4f)' } }, bar);
+      const pl = C.h('div', { style: { fontSize: '21px', fontWeight: 800, color: b.done ? '#2fd17f' : '#ffb0a8', marginTop: '8px', whiteSpace: 'nowrap', opacity: 0 } }, el, b.note || '');
+      const at = b.at ?? 0.4 + i * 0.6;
+      ctx.cue('whoosh', at - 0.06, 0.35); ctx.cue(b.done ? 'ding' : 'impact', at + 0.45, 0.45);
+      return { el, nv, fill, pl, at, b, barW, arr };
+    });
+    const last = tiles.length ? tiles[tiles.length - 1].at : 1;
+    F.cues(last + 1.0, last + 1.55);
+    return (t) => {
+      T.enter(F.card, t);
+      tiles.forEach((o) => {
+        const k = C.k(t, o.at, 0.4, 'back');
+        o.el.style.opacity = C.k(t, o.at, 0.1);
+        o.el.style.transform = `scale(${0.85 + 0.15 * Math.max(0, Math.min(1.1, k))})`;
+        const kn = C.k(t, o.at + 0.4, 0.3, 'back');
+        o.nv.style.opacity = C.k(t, o.at + 0.4, 0.1);
+        o.nv.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, kn))) * 30}px) scale(${Math.max(0, kn)})`;
+        o.arr.style.transform = `translateX(${Math.sin(t * 6) * 3}px)`;
+        o.fill.style.width = o.barW * (o.b.prob ?? 1) * C.k(t, o.at + 0.5, 0.7, 'out') + 'px';
+        o.pl.style.opacity = C.k(t, o.at + 0.7, 0.2);
+        if (!o.b.done && t > o.at + 0.8) o.el.style.boxShadow = `0 0 ${14 + 10 * Math.sin(t * 4 + o.at * 2)}px rgba(255,90,79,.35)`;
+      });
+      F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------- trExpiry ---
+  // Expiry day ("Hexensabbat"): a tear-off calendar page (red header, big
+  // day) pops in; four contract tiles (futures, options …) get crossed out
+  // one after another with a "VERFALLEN" mark; an orange volatility zigzag
+  // draws along the bottom with a pulsing "Volatilität" pill.
+  S.trExpiry = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'FREITAG', SH: p.stageH || 560, tagBg: '#6b2fd1', dot: '#ffd34d', pulse: '255,211,77', bg: 'radial-gradient(circle at 25% 35%, #2b1d40, #16181d 65%)' });
+    const { stage, SH, W } = F;
+    const cal = C.h('div', { style: { position: 'absolute', left: '40px', top: '36px', width: '250px', height: '270px', borderRadius: '24px', background: '#fff', overflow: 'hidden', boxShadow: '0 18px 40px rgba(0,0,0,.5)', textAlign: 'center', opacity: 0, zIndex: 2 } }, stage);
+    C.h('div', { style: { height: '70px', lineHeight: '70px', background: RD, color: '#fff', fontSize: '30px', fontWeight: 900, letterSpacing: '3px' } }, cal, p.weekday || 'FREITAG');
+    C.h('div', { style: { fontSize: '150px', fontWeight: 900, color: INK, lineHeight: '150px', letterSpacing: '-6px', marginTop: '8px' } }, cal, p.dayNum || '18');
+    C.h('div', { style: { fontSize: '28px', fontWeight: 900, color: GR, letterSpacing: '2px' } }, cal, p.month || 'DEZEMBER');
+    for (let i = 0; i < 2; i++) C.h('div', { style: { position: 'absolute', top: '-8px', left: 60 + i * 110 + 'px', width: '20px', height: '30px', borderRadius: '10px', background: '#9aa0a8' } }, cal);
+    const items = p.items || ['Index-Futures', 'Index-Optionen', 'Aktien-Optionen', 'Aktien-Futures'];
+    const TX = 330, TW = W - TX - 30, TH = 58, TG = 14;
+    const tiles = items.map((it, i) => {
+      const el = C.h('div', { class: 'ctr', style: { position: 'absolute', left: TX + 'px', top: 36 + i * (TH + TG) + 'px', width: TW + 'px', height: TH + 'px', borderRadius: '16px', background: '#2a2d36', boxSizing: 'border-box', padding: '0 18px', justifyContent: 'space-between', opacity: 0, zIndex: 2, overflow: 'hidden' } }, stage);
+      const nm = C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap' } }, el, it);
+      const mk = C.h('div', { style: { padding: '4px 12px', borderRadius: '10px', border: '3px solid #ffd34d', color: '#ffd34d', fontSize: '20px', fontWeight: 900, letterSpacing: '1px', opacity: 0, transform: 'rotate(-6deg)' } }, el, 'VERFALLEN');
+      const strike = C.h('div', { style: { position: 'absolute', left: '14px', top: '50%', height: '4px', width: '0px', background: '#ffd34d', borderRadius: '2px' } }, el);
+      const at = (p.itemsAt ?? 0.9) + i * 0.45;
+      ctx.cue('whoosh', at - 0.05, 0.3); ctx.cue('stamp', at + 0.4, 0.4);
+      return { el, nm, mk, strike, at, w: nm.offsetWidth };
+    });
+    // volatility zigzag
+    const ZY = 36 + 270 + 50, ZH = SH - ZY - 30;
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:1' }, stage);
+    const N = 34, pts = [...Array(N + 1)].map((_, i) => { const x = 30 + i * (W - 60) / N, amp = (0.25 + 0.75 * Math.sin(Math.PI * i / N)) * ZH / 2; return [x, ZY + ZH / 2 + (i % 2 ? -1 : 1) * amp * (0.5 + 0.5 * C.rand(i + 3))]; });
+    const path = C.s('path', { d: 'M' + pts.map((q) => q.join(' ')).join(' L'), fill: 'none', stroke: '#ff9f1c', 'stroke-width': 6, 'stroke-linejoin': 'round', style: 'filter:drop-shadow(0 0 10px rgba(255,159,28,.8))' }, svg);
+    const len = pts.reduce((a, q, i) => i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0, 0);
+    path.setAttribute('stroke-dasharray', len); path.setAttribute('stroke-dashoffset', len);
+    const vol = pillEl(stage, p.volLabel || 'Volatilität ↑', '#ff9f1c', '#2b1600', 34, { right: '30px', top: ZY - 26 + 'px', boxShadow: '0 10px 26px rgba(255,159,28,.5)' });
+    const calAt = 0.25, zAt = p.zigAt ?? 2.6, vAt = zAt + 1.0;
+    ctx.cue('whoosh', calAt, 0.45); ctx.cue('pop', calAt + 0.3, 0.45);
+    ctx.cue('riser', zAt, 0.35); for (let i = 0; i < 6; i++) ctx.cue('tick', zAt + i * 0.15, 0.22); ctx.cue('alert', vAt, 0.45);
+    F.cues(vAt + 0.6, vAt + 1.15);
+    return (t) => {
+      T.enter(F.card, t);
+      const kc = C.k(t, calAt, 0.45, 'back');
+      cal.style.opacity = C.k(t, calAt, 0.1); cal.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, kc))) * -60}px) rotate(${-4 + Math.sin(t * 2) * 1.5}deg)`;
+      tiles.forEach((o) => {
+        const k = C.k(t, o.at, 0.35, 'back');
+        o.el.style.opacity = C.k(t, o.at, 0.1); o.el.style.transform = `translateX(${(1 - Math.min(1, Math.max(0, k))) * 80}px)`;
+        const ks = C.k(t, o.at + 0.3, 0.2);
+        o.strike.style.width = (o.nm.offsetWidth + 8) * ks + 'px';
+        o.nm.style.color = ks > 0.5 ? '#8b9099' : '#fff';
+        const km = C.k(t, o.at + 0.4, 0.25, 'back'); o.mk.style.opacity = C.k(t, o.at + 0.4, 0.08); o.mk.style.transform = `rotate(-6deg) scale(${Math.max(0, km) * (1 + 0.5 * (1 - Math.min(1, km)))})`;
+      });
+      path.setAttribute('stroke-dashoffset', len * (1 - C.k(t, zAt, 1.0, 'inOut')));
+      popIn(vol, t, vAt, 3); if (t > vAt + 0.3) vol.style.transform += ` scale(${1 + 0.05 * Math.sin(t * 7)})`;
+      F.fin(t);
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.
