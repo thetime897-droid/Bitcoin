@@ -181,6 +181,8 @@
     "items": [
      {
       "name": "Monat 1–4",
+      "icon": "👶",
+      "iconBg": "#e3f5ea",
       "value": 80,
       "label": "80 % vom Netto",
       "at": 0.8,
@@ -189,6 +191,7 @@
      },
      {
       "name": "danach bisher",
+      "icon": "⏳",
       "value": 65,
       "label": "65 %",
       "at": 1.8,
@@ -197,6 +200,8 @@
      },
      {
       "name": "danach neu",
+      "icon": "📉",
+      "iconBg": "#fde4e2",
       "value": 50,
       "label": "nur noch 50 %",
       "at": 2.8,

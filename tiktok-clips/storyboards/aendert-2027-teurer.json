@@ -45,6 +45,7 @@
     "items": [
      {
       "name": "bisher max.",
+      "icon": "💊",
       "value": 10,
       "label": "5–10 €",
       "at": 0.8,
@@ -53,6 +54,8 @@
      },
      {
       "name": "ab 2027 max.",
+      "icon": "💊",
+      "iconBg": "#fde4e2",
       "value": 15,
       "label": "7,50–15 €",
       "at": 1.8,

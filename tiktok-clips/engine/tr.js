@@ -283,7 +283,8 @@
     const mx = p.max || Math.max(...items.map((i) => i.value));
     const rows = items.map((it, i) => {
       const r = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '18px', marginTop: i ? '20px' : 0 } }, card);
-      C.chip(it.brand || it.name, 64, r);
+      if (it.icon) C.h('div', { class: 'ctr', style: { width: '64px', height: '64px', flex: '0 0 64px', borderRadius: '50%', background: (it.iconBg || '#eef0f3'), fontSize: '36px', justifyContent: 'center' } }, r, it.icon);
+      else C.chip(it.brand || it.name, 64, r);
       const col = C.h('div', { style: { flex: 1 } }, r);
       const top = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', fontSize: '32px', fontWeight: 800, color: INK } }, col);
       C.h('span', {}, top, it.name);
@@ -4141,6 +4142,103 @@
       when.style.opacity = C.k(t, 0.8, 0.2);
       popIn(mag, t, magAt, -3); if (t > magAt + 0.3) mag.style.transform += ` scale(${1 + 0.05 * Math.sin(t * 7)})`;
       F.extraShake = q > 0 && t < quakeAt + 0.6 ? Math.sin(t * 90) * 6 * (1 - (t - quakeAt) / 0.6) : 0;
+      F.fin(t);
+    };
+  };
+
+  // ----------------------------------------------------------- trNewYear ---
+  // Series hook "Das ändert sich 2027": a big year odometer rolls 2026 ->
+  // 2027 with fireworks bursts, then the most important change flies in as
+  // a white tile (#1 ribbon, icon, counting value, shine sweep); below it
+  // two dark locked tiles ("Änderung 2/3", lock + "???") wiggle to tease.
+  S.trNewYear = (st, p, ctx) => {
+    const acc = p.accent || '#1fae5b';
+    const F = hookFrame(st, { right: p.part, ...p }, ctx, { tag: p.tag || 'DAS ÄNDERT SICH 2027', SH: 610, tagBg: INK, dot: '#ffd34d', pulse: '255,211,77', bg: 'radial-gradient(circle at 50% 18%, #2a2f45, #141722 60%, #0e1017)' });
+    const { stage, W } = F;
+    const from = String(p.from ?? 2026), to = String(p.to ?? 2027);
+    // year odometer
+    const yr = C.h('div', { class: 'ctr', style: { position: 'absolute', left: 0, right: 0, top: '22px', gap: '6px', zIndex: 3, opacity: 0 } }, stage);
+    const DH = 170;
+    const digits = [...to].map((d, i) => {
+      const box = C.h('div', { style: { position: 'relative', width: '128px', height: DH + 'px', borderRadius: '22px', background: 'linear-gradient(180deg,#2b3040,#1b1f2b)', overflow: 'hidden', boxShadow: 'inset 0 -8px 0 rgba(0,0,0,.25), 0 10px 30px rgba(0,0,0,.4)' } }, yr);
+      C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: '50%', height: '3px', background: 'rgba(0,0,0,.35)', zIndex: 2 } }, box);
+      const mk = (txt) => C.h('div', { style: { position: 'absolute', left: 0, right: 0, textAlign: 'center', fontSize: '140px', fontWeight: 900, lineHeight: DH + 'px', color: '#fff', letterSpacing: '-4px' } }, box, txt);
+      const a = mk(from[i]), b = from[i] === d ? null : mk(d);
+      return { box, a, b };
+    });
+    const glow = C.h('div', { style: { position: 'absolute', left: '50%', top: 22 + DH / 2 + 'px', width: '620px', height: '260px', marginLeft: '-310px', marginTop: '-130px', borderRadius: '50%', background: 'radial-gradient(ellipse, rgba(255,211,77,.45), rgba(255,211,77,0) 70%)', zIndex: 1, opacity: 0 } }, stage);
+    // fireworks
+    const cols = ['#ffd34d', acc, '#ff5b8a', '#5bc8ff', '#ffffff'];
+    const bursts = [[140, 70, 0], [W - 140, 90, 0.25], [W / 2, 30, 0.5]].map(([x, y, dt], bi) => [...Array(18)].map((_, i) => {
+      const ang = (i / 18) * Math.PI * 2, sp = 120 + C.rand(i + bi * 31) * 70;
+      return { el: C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: '9px', height: '9px', borderRadius: '50%', background: cols[(i + bi) % cols.length], boxShadow: `0 0 10px ${cols[(i + bi) % cols.length]}`, opacity: 0, zIndex: 2 } }, stage), vx: Math.cos(ang) * sp, vy: Math.sin(ang) * sp, dt };
+    }));
+    // change tile
+    const ch = p.change || {};
+    const tone = ch.tone === 'red' ? RD : ch.tone === 'blue' ? BL : '#1fae5b';
+    const TY = 228, TH = 190;
+    const tile = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '34px', right: '34px', top: TY + 'px', height: TH + 'px', borderRadius: '28px', background: '#fff', padding: '0 30px', boxSizing: 'border-box', gap: '24px', justifyContent: 'flex-start', zIndex: 4, opacity: 0, overflow: 'hidden', boxShadow: `0 0 0 5px ${tone}, 0 18px 40px rgba(0,0,0,.45)` } }, stage);
+    const ic = C.h('div', { class: 'ctr', style: { width: '116px', height: '116px', flex: '0 0 116px', borderRadius: '50%', background: tone + '22', fontSize: '66px', justifyContent: 'center' } }, tile, ch.icon || '📈');
+    const tx = C.h('div', { style: { minWidth: 0 } }, tile);
+    C.h('div', { style: { fontSize: '28px', fontWeight: 800, color: GR, whiteSpace: 'nowrap' } }, tx, ch.label || '');
+    const val = C.h('div', { style: { fontSize: (ch.size || 92) + 'px', fontWeight: 900, color: tone, letterSpacing: '-3px', whiteSpace: 'nowrap', lineHeight: 1.05, fontVariantNumeric: 'tabular-nums' } }, tx, '');
+    const shine = C.h('div', { style: { position: 'absolute', top: 0, bottom: 0, width: '110px', left: '-160px', background: 'linear-gradient(90deg,rgba(255,255,255,0),rgba(255,255,255,.8),rgba(255,255,255,0))', transform: 'skewX(-20deg)' } }, tile);
+    const rib = pillEl(stage, p.ribbon || '#1 · WICHTIGSTE ÄNDERUNG', '#ffd34d', '#2b2100', 28, { left: '60px', top: TY - 24 + 'px', zIndex: 5, boxShadow: '0 6px 20px rgba(255,211,77,.5)' });
+    const vs = String(ch.value || ''), m = vs.match(/\d[\d.]*(,\d+)?/), num = m ? parseFloat(m[0].replace(/\./g, '').replace(',', '.')) : null;
+    const dec = m && m[1] ? m[1].length - 1 : 0;
+    // locked tiles
+    const LY = TY + TH + 34, LW = (W - 68 - 24) / 2;
+    const locks = (p.locked || ['Änderung 2', 'Änderung 3']).slice(0, 2).map((lab, i) => {
+      const el = C.h('div', { class: 'ctr', style: { position: 'absolute', left: 34 + i * (LW + 24) + 'px', top: LY + 'px', width: LW + 'px', height: '124px', borderRadius: '24px', background: 'rgba(255,255,255,.07)', border: '3px dashed rgba(255,255,255,.28)', boxSizing: 'border-box', gap: '16px', justifyContent: 'center', zIndex: 3, opacity: 0 } }, stage);
+      const lk = C.h('div', { style: { fontSize: '50px' } }, el, '🔒');
+      const tt = C.h('div', {}, el);
+      C.h('div', { style: { fontSize: '26px', fontWeight: 800, color: 'rgba(255,255,255,.6)', whiteSpace: 'nowrap' } }, tt, lab);
+      const q = C.h('div', { style: { fontSize: '48px', fontWeight: 900, color: '#fff', letterSpacing: '4px', lineHeight: 1 } }, tt, '???');
+      return { el, lk, q, at: (p.lockAt ?? 3.3) + i * 0.3 };
+    });
+    const yAt = 0.25, rollAt = p.rollAt ?? 0.75, fwAt = rollAt + 0.35, tAt = p.tileAt ?? 1.8, wigAt = (p.lockAt ?? 3.3) + 0.9;
+    ctx.cue('whoosh', yAt, 0.4); ctx.cue('tick', yAt + 0.15, 0.4);
+    ctx.cue('riser', rollAt - 0.3, 0.3); ctx.cue('whoosh', rollAt, 0.45); ctx.cue('impact', rollAt + 0.3, 0.55);
+    [0, 0.25, 0.5].forEach((d) => ctx.cue('pop', fwAt + d, 0.5)); ctx.cue('shine', fwAt + 0.1, 0.4);
+    ctx.cue('whoosh', tAt - 0.1, 0.45); ctx.cue('stamp', tAt + 0.15, 0.5);
+    if (num != null) T.countSfx(ctx, vs, tAt + 0.3, 0.9);
+    ctx.cue(ch.tone === 'red' ? 'alert' : 'success', tAt + 1.25, 0.45);
+    locks.forEach((l) => { ctx.cue('lock', l.at, 0.45); });
+    ctx.cue('blip', wigAt, 0.35);
+    F.cues(p.subAt ?? 4.7, p.stampAt ?? 5.4);
+    return (t) => {
+      T.enter(F.card, t);
+      yr.style.opacity = C.k(t, yAt, 0.15); yr.style.transform = `scale(${0.85 + 0.15 * C.k(t, yAt, 0.35, 'back')})`;
+      const kr = C.k(t, rollAt, 0.45, 'back');
+      digits.forEach((d, i) => {
+        if (!d.b) return;
+        d.a.style.transform = `translateY(${-Math.min(1.2, kr) * DH}px)`; d.b.style.transform = `translateY(${(1 - kr) * DH}px)`;
+        d.b.style.color = t > rollAt + 0.3 ? '#ffd34d' : '#fff';
+        d.box.style.boxShadow = t > rollAt + 0.3 ? `0 0 ${30 + 12 * Math.sin(t * 5)}px rgba(255,211,77,.7), inset 0 -8px 0 rgba(0,0,0,.25)` : '';
+      });
+      glow.style.opacity = C.k(t, rollAt + 0.25, 0.3) * (0.75 + 0.25 * Math.sin(t * 4));
+      bursts.forEach((b) => b.forEach((q) => {
+        const tt = t - fwAt - q.dt; if (tt < 0 || tt > 1.6) { q.el.style.opacity = 0; return; }
+        const e = 1 - Math.pow(1 - Math.min(1, tt / 0.9), 3);
+        q.el.style.opacity = Math.max(0, 1 - tt / 1.6);
+        q.el.style.transform = `translate(${q.vx * e}px, ${q.vy * e + 40 * tt * tt}px)`;
+      }));
+      const kt = C.k(t, tAt, 0.4, 'back');
+      tile.style.opacity = C.k(t, tAt, 0.1);
+      tile.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, kt))) * 120}px) scale(${0.7 + 0.3 * Math.max(0, kt)}) rotate(${(1 - Math.min(1, Math.max(0, kt))) * -6}deg)`;
+      popIn(rib, t, tAt + 0.35, -3);
+      if (num != null) { const v = num * C.k(t, tAt + 0.3, 0.9, 'out'); val.textContent = vs.replace(m[0], v.toLocaleString('de-DE', { minimumFractionDigits: dec, maximumFractionDigits: dec })); } else val.textContent = vs;
+      val.style.transform = `scale(${1 + 0.1 * Math.sin(Math.PI * C.k(t, tAt + 1.2, 0.3))})`; val.style.transformOrigin = '0 50%';
+      shine.style.left = (t > tAt + 1.3 ? ((t - tAt - 1.3) * 700) % 1900 - 160 : -160) + 'px';
+      ic.style.transform = `scale(${1 + 0.06 * Math.sin(t * 5)})`;
+      locks.forEach((l, i) => {
+        const k = C.k(t, l.at, 0.35, 'back');
+        l.el.style.opacity = C.k(t, l.at, 0.1);
+        const wig = t > wigAt && t < wigAt + 0.5 ? Math.sin((t - wigAt) * 60) * 5 * (wigAt + 0.5 - t) / 0.5 : 0;
+        l.el.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, k))) * 40}px) rotate(${wig * (i ? -1 : 1)}deg)`;
+        l.lk.style.transform = `rotate(${Math.sin(t * 6 + i) * 8}deg)`;
+        l.q.style.opacity = 0.55 + 0.45 * Math.abs(Math.sin(t * 3 + i));
+      });
       F.fin(t);
     };
   };
