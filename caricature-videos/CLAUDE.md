@@ -311,3 +311,21 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   - 3D-Icons (`stickers`, Fluent 3D, `toonfin/emoji3d/`, u. a. credit_card, phone, gem, coin, euro, airplane, globe, car,
     coffee, stop) ploppen links/rechts neben dem Kopf auf, `bursts` = Münzregen bei Geldbeträgen; leiser Pop/Münz-Sound.
   - Untertitel als Ebene nach der Kamera (Panel-Innenfeld), bleiben bei Zooms an derselben Stelle.
+- **v3 mit Remotion (Nutzer: Remotion, Emojis an den Seiten raus, besserer Mund, mehr Mimik/Gestik, bessere Zooms):**
+  `demo/tr_karte_saveback_panda_desk_v3.mp4`. **Keine kleinen 3D-Emoji-Sticker und keinen Münzregen mehr.**
+  - Ablauf: `python3 tools/prep_remotion.py examples/tr_karte_saveback_remotion.json` (Stimme, Ton-Mix, Panda-Bilder,
+    Tisch, Zeitachse → `remotion/public/<name>/` + `remotion/src/generated/<name>.json`), dann in `remotion/`:
+    `npx remotion render src/index.ts DeskShort out.mp4 --browser-executable=/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell --concurrency=4 --crf=17`
+    (`npm install` einmalig; public/, generated/ und node_modules sind nicht im Repo).
+  - Stimme: `tools/voice_bright.py raw.wav voice.wav` (dumpfe Handy-Aufnahme: Match-EQ 14, −9 dB @400 Hz, Exciter für Luft,
+    De-Esser, Kompressor 2,5:1).
+  - Mund (`toonfin/pandarig.py`): Mundform je Laut aus dem Text (deutsche Buchstaben→Viseme, Zahlen ausgeschrieben:
+    A, E, I, O, U, MBP, FV, Konsonant, Ruhe), Öffnung aus der Lautheit, Zähne + Zunge, Mund 12 % größer.
+    Mimik: Augenbrauen hoch bei Zahlen/positiven Wörtern, zusammengezogen + Kopf schräg bei „aber/kein/nur/Nachteile“,
+    Blinzeln über 4 Frames (nur Posen mit erkannten Brauen/Augen: mikrofon, selbstbewusst, kaffee, zeigestock).
+    Blickrichtung (Pupillen verschieben) ist **nicht** sauber machbar → nicht verwenden.
+  - Gestik: Posenwechsel spätestens alle 2,4 s (`max_hold`), Squash + Hüpfer + nachfedernde Drehung, Nicken auf Akzente.
+  - Kamera: `wide` / `news` 1,17× / `panda` 1,24× / `close` 1,5× (Halbnah wie Referenz, leichte Drift, kleine Punch-Zooms
+    auf betonte Silben). Beim Zoom wird das Untertitelfeld zur durchgehenden dunklen Bauchbinde.
+  - Karten (Remotion): federnder 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang.
+  - Untertitel: Wort-für-Wort (gesprochene Wörter weiß, kommende gedimmt, aktives gelb mit Feder-Pop).

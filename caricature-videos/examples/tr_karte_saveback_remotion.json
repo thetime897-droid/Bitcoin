@@ -1,0 +1,354 @@
+{
+ "_doc": "Trade-Republic-Karte (Saveback/Round up), eigene Stimme des Nutzers. v3 mit Remotion: Karten mit 3D-Auftritt, Lichtwisch, Mikro-Punch auf jeden Listenpunkt, Schrumpf-Abgang; Panda mit Mundformen je Laut (Viseme + Zähne), Augenbrauen (Staunen/Skepsis), Blinzeln, mehr Posenwechsel; Kamera wide/news/panda/close. Keine Emoji-Sticker.",
+ "storyboard": "tr_karte_saveback_storyboard.json",
+ "clips": "/tmp/claude-0/tt/tiktok-clips/out/tr-karte-saveback-user",
+ "voice": "/tmp/claude-0/tt/user1/voice2.wav",
+ "words": "/tmp/claude-0/tt/user1/words.json",
+ "ticker": "PANDA_INVESTIERT  ●  FINANZ-NEWS  ●  TRADE REPUBLIC KARTE  ●  SAVEBACK  ●  ROUND UP  ●  KARTE IM CHECK",
+ "panda": {
+  "x": 540,
+  "feet": 1700,
+  "h": 760
+ },
+ "cards": {
+  "center": 515,
+  "top": 110,
+  "bottom": 915,
+  "max_w": 960
+ },
+ "cap_words": 3,
+ "cap_chars": 22,
+ "sfx_db": -9,
+ "poses": [
+  {
+   "at": 0,
+   "pose": "selbstbewusst"
+  },
+  {
+   "at": 1.82,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 4.64,
+   "pose": "zeigen"
+  },
+  {
+   "at": 6.22,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 8.54,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 11.22,
+   "pose": "entspannt"
+  },
+  {
+   "at": 12.84,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 17.88,
+   "pose": "cool"
+  },
+  {
+   "at": 20.18,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 21.68,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 24.32,
+   "pose": "selbstbewusst"
+  },
+  {
+   "at": 26.76,
+   "pose": "zeigen"
+  },
+  {
+   "at": 29.24,
+   "pose": "entspannt"
+  },
+  {
+   "at": 32.3,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 33.66,
+   "pose": "zeigen"
+  },
+  {
+   "at": 35.6,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 37.0,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 38.48,
+   "pose": "zeigen"
+  },
+  {
+   "at": 41.56,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 43.24,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 47.26,
+   "pose": "kaffee"
+  },
+  {
+   "at": 48.62,
+   "pose": "entspannt"
+  },
+  {
+   "at": 51.26,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 53.68,
+   "pose": "selbstbewusst"
+  },
+  {
+   "at": 55.24,
+   "pose": "zeigen"
+  },
+  {
+   "at": 57.74,
+   "pose": "zeigestock"
+  },
+  {
+   "at": 59.42,
+   "pose": "mikrofon"
+  },
+  {
+   "at": 60.78,
+   "pose": "zeigen"
+  }
+ ],
+ "zooms": [
+  {
+   "word": "180",
+   "scale": 1.08,
+   "hold": 1.0,
+   "focus": [
+    0.75,
+    0.72
+   ]
+  },
+  {
+   "word": "visa",
+   "scale": 1.07,
+   "hold": 1.0,
+   "focus": [
+    0.3,
+    0.8
+   ]
+  },
+  {
+   "word": "mirror",
+   "scale": 1.08,
+   "hold": 1.2,
+   "focus": [
+    0.83,
+    0.6
+   ]
+  },
+  {
+   "word": "1",
+   "scale": 1.08,
+   "hold": 1.2,
+   "focus": [
+    0.35,
+    0.45
+   ]
+  },
+  {
+   "word": "180",
+   "n": 2,
+   "scale": 1.08,
+   "hold": 1.0,
+   "focus": [
+    0.5,
+    0.75
+   ]
+  },
+  {
+   "word": "ab",
+   "scale": 1.08,
+   "hold": 1.2,
+   "focus": [
+    0.35,
+    0.5
+   ]
+  },
+  {
+   "word": "aufgerundet",
+   "scale": 1.08,
+   "hold": 1.2,
+   "focus": [
+    0.35,
+    0.45
+   ]
+  },
+  {
+   "word": "fremdwährungsgebühren",
+   "scale": 1.08,
+   "hold": 1.0,
+   "focus": [
+    0.35,
+    0.45
+   ]
+  },
+  {
+   "word": "paypal",
+   "scale": 1.08,
+   "hold": 1.0,
+   "focus": [
+    0.35,
+    0.45
+   ]
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "mode": "wide"
+  },
+  {
+   "at": 1.82,
+   "mode": "news"
+  },
+  {
+   "at": 4.64,
+   "mode": "close"
+  },
+  {
+   "at": 6.1,
+   "mode": "wide"
+  },
+  {
+   "at": 7.54,
+   "mode": "news"
+  },
+  {
+   "at": 10.0,
+   "mode": "wide"
+  },
+  {
+   "at": 11.3,
+   "mode": "news"
+  },
+  {
+   "at": 12.9,
+   "mode": "panda"
+  },
+  {
+   "at": 14.6,
+   "mode": "news"
+  },
+  {
+   "at": 16.2,
+   "mode": "close"
+  },
+  {
+   "at": 18.3,
+   "mode": "news"
+  },
+  {
+   "at": 20.0,
+   "mode": "panda"
+  },
+  {
+   "at": 21.6,
+   "mode": "news"
+  },
+  {
+   "at": 24.32,
+   "mode": "wide"
+  },
+  {
+   "at": 26.76,
+   "mode": "news"
+  },
+  {
+   "at": 29.24,
+   "mode": "wide"
+  },
+  {
+   "at": 32.25,
+   "mode": "news"
+  },
+  {
+   "at": 33.6,
+   "mode": "close"
+  },
+  {
+   "at": 35.0,
+   "mode": "news"
+  },
+  {
+   "at": 38.48,
+   "mode": "panda"
+  },
+  {
+   "at": 40.3,
+   "mode": "wide"
+  },
+  {
+   "at": 41.5,
+   "mode": "news"
+  },
+  {
+   "at": 44.6,
+   "mode": "close"
+  },
+  {
+   "at": 45.6,
+   "mode": "wide"
+  },
+  {
+   "at": 47.26,
+   "mode": "close"
+  },
+  {
+   "at": 48.62,
+   "mode": "news"
+  },
+  {
+   "at": 53.68,
+   "mode": "wide"
+  },
+  {
+   "at": 55.2,
+   "mode": "close"
+  },
+  {
+   "at": 56.1,
+   "mode": "news"
+  },
+  {
+   "at": 59.42,
+   "mode": "wide"
+  },
+  {
+   "at": 60.78,
+   "mode": "news"
+  },
+  {
+   "at": 62.3,
+   "mode": "wide"
+  }
+ ],
+ "swish_gain": 0.3,
+ "name": "saveback",
+ "raw_voice": "/tmp/claude-0/tt/user1/raw.wav",
+ "max_hold": 2.4
+}
