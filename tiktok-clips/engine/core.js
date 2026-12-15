@@ -160,6 +160,7 @@
     MSTAN: { name: 'MORGAN STANLEY', color: '#002d72', glyph: 'MS' },
     SCOT: { name: 'SCOTIABANK', color: '#ec111a', glyph: 'S' },
     ANT: { name: 'ANTHROPIC', color: '#c96442', glyph: 'A' },
+    BA: { name: 'BOEING', color: '#0033a1', glyph: 'B' },
     ALNY: { name: 'ALNYLAM', color: '#0a5fa8', glyph: 'ALNY' },
     PFE: { name: 'PFIZER', color: '#0093d0', glyph: 'Pfizer' },
     BBIO: { name: 'BRIDGEBIO', color: '#1d2a5a', glyph: 'BBIO' },

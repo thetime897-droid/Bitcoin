@@ -1,0 +1,339 @@
+{
+ "name": "indien-deal-500mrd",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDeal",
+   "duration": 8.5,
+   "script": "0:00 · Trump nennt es einen der größten Deals aller Zeiten: 500 Milliarden Dollar mit Indien. Einzelne Aktien springen bis zu 16 Prozent. Doch die Zahl ist nicht das, wonach sie klingt.",
+   "params": {
+    "tag": "MEGA-DEAL",
+    "right": "G20 · Florida",
+    "title": "USA × Indien: *500-Mrd.-$-Deal*",
+    "accent": "#b8860b",
+    "flagL": "US",
+    "flagR": "IN",
+    "doc": "HANDELSABKOMMEN USA × INDIEN",
+    "value": "500 Mrd. $",
+    "valueLabel": "laut Trump",
+    "green": "Aktien bis +16 %",
+    "red": "Aber: der Haken …",
+    "sub": "Was steckt *wirklich* dahinter?",
+    "subAccent": "#b8860b",
+    "stamp": "DEAL",
+    "stampColor": "#b8860b",
+    "stampSize": 64
+   }
+  },
+  {
+   "id": "02",
+   "type": "trTariffDrop",
+   "duration": 8.9,
+   "script": "0:08 · Die Vorgeschichte: Bis Februar zahlten indische Waren in den USA 50 Prozent Zoll – die Hälfte als Strafe für russisches Öl. Dann 18. Jetzt laut Berichten nur noch 17 Prozent.",
+   "params": {
+    "tag": "US-ZÖLLE",
+    "right": "auf Waren aus Indien",
+    "title": "Zoll *stürzt ab*",
+    "accent": "#1fae5b",
+    "flag": "IN",
+    "steps": [
+     {
+      "date": "bis Februar 2026",
+      "value": 50,
+      "label": "50 %",
+      "sub": "davon 25 % Russland-Öl-Strafe",
+      "tone": "red",
+      "at": 0.8
+     },
+     {
+      "date": "Februar 2026",
+      "value": 18,
+      "label": "18 %",
+      "sub": "erster Rahmen-Deal",
+      "tone": "orange",
+      "at": 5.2
+     },
+     {
+      "date": "Dezember 2026",
+      "value": 17,
+      "label": "17 %",
+      "sub": "laut Berichten, noch nicht final",
+      "tone": "green",
+      "at": 6.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trRace",
+   "duration": 6.9,
+   "script": "0:17 · Und das ist der eigentliche Clou: China und Vietnam zahlen 20 Prozent, Bangladesch und Indonesien 18. Indien ist damit günstiger als die Konkurrenz.",
+   "params": {
+    "tag": "ZOLL-RENNEN",
+    "right": "US-Zoll je Land",
+    "title": "Indien *schlägt* die Konkurrenz",
+    "accent": "#b8860b",
+    "rows": [
+     {
+      "flag": "CN",
+      "name": "China",
+      "value": 20,
+      "at": 0.9
+     },
+     {
+      "flag": "VN",
+      "name": "Vietnam",
+      "value": 20,
+      "at": 1.6
+     },
+     {
+      "flag": "BD",
+      "name": "Bangladesch",
+      "value": 18,
+      "at": 3.3
+     },
+     {
+      "flag": "ID",
+      "name": "Indonesien",
+      "value": 18,
+      "at": 4.0
+     },
+     {
+      "flag": "IN",
+      "name": "Indien",
+      "value": 17,
+      "hi": true,
+      "at": 5.6
+     }
+    ],
+    "max": 24,
+    "badgeAt": 6.4
+   }
+  },
+  {
+   "id": "04",
+   "type": "trMovers",
+   "duration": 6.0,
+   "script": "0:24 · Genau deshalb springen Indiens Exporteure: Vaibhav Global fast 15 Prozent, Raymond Lifestyle rund 10. Auch Textil- und Garnelen-Exporteure legen zu.",
+   "params": {
+    "tag": "TOP-GEWINNER",
+    "right": "Indien · 15.12.",
+    "title": "Exporteure *heben ab*",
+    "accent": "#1fae5b",
+    "tiles": [
+     {
+      "name": "Vaibhav Global",
+      "sub": "Schmuck & Retail",
+      "icon": "💎",
+      "value": "+14,9 %",
+      "at": 0.8
+     },
+     {
+      "name": "Raymond Lifestyle",
+      "sub": "Mode",
+      "icon": "👔",
+      "value": "≈ +10 %",
+      "nameSize": 27,
+      "at": 2.4
+     },
+     {
+      "name": "Textil-Exporteure",
+      "sub": "z. B. Gokaldas",
+      "icon": "🧵",
+      "value": "bis +16 %",
+      "nameSize": 27,
+      "at": 4.0
+     },
+     {
+      "name": "Garnelen-Exporteure",
+      "sub": "z. B. Avanti Feeds",
+      "icon": "🦐",
+      "value": "im Plus",
+      "nameSize": 25,
+      "at": 5.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trHeadline",
+   "duration": 2.8,
+   "script": "0:30 · Aber jetzt kommt der Haken.",
+   "params": {
+    "context": "Aber …",
+    "text": "Jetzt kommt der *Haken*",
+    "accent": "#e5392f",
+    "size": 88
+   }
+  },
+  {
+   "id": "06",
+   "type": "trGoal",
+   "duration": 7.7,
+   "script": "0:33 · Die 500 Milliarden sind kein Einkauf auf einen Schlag. Es ist ein Ziel: Bis 2030 soll der gesamte Handel beider Länder auf 500 Milliarden Dollar wachsen.",
+   "params": {
+    "tag": "FAKTENCHECK",
+    "right": "500 Mrd. $",
+    "title": "Kein Einkauf – ein *Ziel*",
+    "accent": "#2f6bff",
+    "soundsLabel": "Klingt wie",
+    "sounds": "500 Mrd. $ auf einen Schlag",
+    "goal": "500 Mrd. $",
+    "goalSub": "Handel pro Jahr",
+    "to": "2030",
+    "is": "Handelsziel bis 2030",
+    "isAt": 3.6,
+    "catch": "Verdopplung nötig",
+    "progress": 0.45
+   }
+  },
+  {
+   "id": "07",
+   "type": "trWarn",
+   "duration": 5.8,
+   "script": "0:40 · Und fertig ist der Deal auch noch nicht: Die rechtliche Prüfung dauert laut Indiens Regierung noch rund zwei Monate.",
+   "params": {
+    "tag": "Noch nicht final",
+    "live": true,
+    "text": "Vertrag noch *nicht final*",
+    "size": 60,
+    "sub": "rechtliche Prüfung: *≈ 2 Monate*",
+    "pills": [
+     "US-Zölle noch nicht festgelegt"
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMovers",
+   "duration": 6.0,
+   "script": "0:46 · Auf US-Seite soll Boeing profitieren – Indien will Flugzeuge kaufen. Trotzdem fiel die Boeing-Aktie am Montag um über 5 Prozent.",
+   "params": {
+    "tag": "US-SEITE",
+    "right": "Boeing",
+    "title": "Boeing: *trotzdem* Minus",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Boeing-Jets",
+      "sub": "Indien will kaufen",
+      "icon": "✈️",
+      "value": "Kaufplan",
+      "nameSize": 28,
+      "at": 0.6,
+      "spark": [
+       2,
+       3,
+       3,
+       4,
+       4,
+       5,
+       5,
+       6,
+       7,
+       7,
+       8
+      ]
+     },
+     {
+      "name": "Boeing-Aktie",
+      "sub": "Montag, 14.12.",
+      "icon": "📉",
+      "value": "−5 %",
+      "tone": "red",
+      "at": 2.4,
+      "spark": [
+       9,
+       9,
+       8,
+       9,
+       8,
+       7,
+       6,
+       6,
+       5,
+       4,
+       3
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trVersus",
+   "duration": 6.3,
+   "script": "0:52 · Und der Gesamtmarkt? Der Nifty 50 rutschte sogar leicht ins Minus. Kritiker sagen: Indien senkt seine Zölle stärker als die USA.",
+   "params": {
+    "title": "Gewinner *und* Verlierer",
+    "titleAccent": "#e5392f",
+    "left": {
+     "icon": "🧵",
+     "name": "Exporteure",
+     "sub": "Textil, Schmuck, Garnelen",
+     "value": "bis +16 %"
+    },
+    "right": {
+     "icon": "📉",
+     "name": "Nifty 50",
+     "sub": "Gesamtmarkt Indien",
+     "value": "leicht im Minus",
+     "tone": "red"
+    },
+    "at": [
+     0.8,
+     2.4
+    ],
+    "vsAt": 3.0
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 7.4,
+   "script": "0:58 · Mein Fazit: Für Indiens Exporteure ein echter Vorteil – für den Gesamtmarkt bisher kaum. Und die 500 Milliarden sind ein Ziel, kein Vertrag. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Gewinner",
+     "title": "Exporteure",
+     "result": "17 % < Konkurrenz",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Vorsicht",
+     "title": "500 Mrd. $",
+     "result": "nur ein Ziel bis 2030",
+     "good": false,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 3.2,
+   "script": "1:06 · Würdest du jetzt in Indien investieren? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Jetzt in *Indien* investieren?",
+    "options": [
+     "Ja, Indien-ETF 📈",
+     "Nur Einzelaktien",
+     "Nein, zu riskant"
+    ],
+    "note": "Keine Anlageberatung · Stand: 15.12.2026"
+   }
+  }
+ ]
+}
