@@ -1,0 +1,282 @@
+{
+ "name": "buffett-testament",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trWill",
+   "duration": 9.0,
+   "script": "0:00 · Warren Buffett hinterlässt rund 160 Milliarden Dollar. Seine Kinder bekommen je 20 Millionen – nicht mal ein Tausendstel. Und wohin der Rest geht, überrascht viele.",
+   "params": {
+    "tag": "TESTAMENT",
+    "right": "Omaha · Dezember 2026",
+    "title": "Wer bekommt *Buffetts Milliarden*?",
+    "accent": "#b8860b",
+    "value": "160 Mrd. $",
+    "big": "≈ 160 Mrd. $ → ???",
+    "small": "Kinder: je 20 Mio. $",
+    "extra": "je Kind: 0,0125 %",
+    "donutAt": 2.6,
+    "bigPct": "99,9 %",
+    "bigLabel": "geht weg",
+    "sub": "Das *Testament* ist öffentlich",
+    "subAccent": "#b8860b",
+    "stamp": "ENTHÜLLT",
+    "stampColor": "#b8860b",
+    "stampSize": 60
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMovers",
+   "duration": 5.2,
+   "script": "0:09 · Buffett starb am 1. Dezember mit 96 Jahren. Jetzt hat ein Gericht in Omaha sein Testament veröffentlicht.",
+   "params": {
+    "tag": "OMAHA",
+    "right": "Douglas County Court",
+    "title": "Das Testament ist *öffentlich*",
+    "accent": "#b8860b",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Warren Buffett",
+      "sub": "† 1. Dezember 2026",
+      "icon": "🕯️",
+      "value": "96 Jahre",
+      "tone": "gold",
+      "spark": false,
+      "big": "🕊️",
+      "nameSize": 28,
+      "at": 0.6
+     },
+     {
+      "name": "Testament",
+      "sub": "Gericht in Omaha",
+      "icon": "⚖️",
+      "value": "öffentlich",
+      "tone": "gold",
+      "spark": false,
+      "big": "📜",
+      "nameSize": 28,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trIndex",
+   "duration": 7.2,
+   "script": "0:14 · Seine Frau Astrid bekommt 100 Millionen – angelegt in einem Indexfonds. Genau das, was Buffett Privatanlegern immer geraten hat. Plus das Haus in Omaha.",
+   "params": {
+    "tag": "EHEFRAU",
+    "right": "Astrid Menks Buffett",
+    "title": "100 Mio. in den *Indexfonds*",
+    "accent": "#1fae5b",
+    "value": "100 Mio. $",
+    "who": "Astrid Buffett",
+    "fund": "Indexfonds-Trust",
+    "not": "Einzelaktien",
+    "notAt": 3.0,
+    "quote": "„90 % in einen *günstigen S&P-500-Indexfonds*“",
+    "quoteBy": "Buffett, Brief 2013",
+    "quoteAt": 4.3
+   }
+  },
+  {
+   "id": "04",
+   "type": "trHeirs",
+   "duration": 6.3,
+   "script": "0:21 · Die drei Kinder Howard, Susie und Peter: je 20 Millionen. Die neun Enkel: je 500.000. Seine Assistentin Debbie Bosanek: 3 Millionen.",
+   "params": {
+    "tag": "FAMILIE",
+    "right": "Erben laut Testament",
+    "title": "So viel bekommt die *Familie*",
+    "accent": "#b8860b",
+    "heirs": [
+     {
+      "icon": "👨‍👩‍👦",
+      "name": "3 Kinder",
+      "count": "Howard, Susie, Peter",
+      "value": "20 Mio. $",
+      "each": "je",
+      "at": 0.9,
+      "hi": true
+     },
+     {
+      "icon": "🧒",
+      "name": "9 Enkel",
+      "count": "Enkelkinder",
+      "value": "500.000 $",
+      "size": 36,
+      "each": "je",
+      "at": 3.0
+     },
+     {
+      "icon": "💼",
+      "name": "Assistentin",
+      "count": "Debbie Bosanek",
+      "value": "3 Mio. $",
+      "at": 5.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trCrowd",
+   "duration": 4.9,
+   "script": "0:27 · Und jeder Mitarbeiter in der Berkshire-Zentrale, der mindestens sechs Monate dabei ist, bekommt mindestens 100.000 Dollar.",
+   "params": {
+    "tag": "MITARBEITER",
+    "right": "Berkshire-Zentrale",
+    "title": "Jeder bekommt *100.000 $*",
+    "accent": "#1fae5b",
+    "count": 24,
+    "value": "100.000 $",
+    "bigLabel": "mindestens – pro Mitarbeiter",
+    "cond": "ab 6 Monaten im Job ✓",
+    "startAt": 0.6,
+    "step": 0.1
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSliver",
+   "duration": 4.1,
+   "script": "0:32 · Klingt nach viel? All das zusammen ist nur rund ein Tausendstel seines Vermögens.",
+   "params": {
+    "tag": "GRÖSSENVERHÄLTNIS",
+    "right": "Klingt nach viel?",
+    "title": "Alles zusammen: nur *≈ 0,1 %*",
+    "accent": "#e5392f",
+    "total": "160 Mrd. $",
+    "totalLabel": "Gesamtvermögen",
+    "small": "≈ 190 Mio. $",
+    "smallLabel": "Familie + Mitarbeiter",
+    "badge": "nur ≈ 0,1 %",
+    "badgeSub": "ein *Tausendstel*",
+    "lensAt": 1.9,
+    "badgeAt": 2.9
+   }
+  },
+  {
+   "id": "07",
+   "type": "trFlow",
+   "duration": 6.9,
+   "script": "0:36 · Der Rest – Berkshire-Aktien im Wert von rund 157 bis 160 Milliarden Dollar – geht an eine neue Stiftung: die Buffett Family Foundation.",
+   "params": {
+    "tag": "DER REST",
+    "right": "Testament",
+    "title": "Der Rest geht an die *Stiftung*",
+    "accent": "#2f6bff",
+    "value": "160 Mrd. $",
+    "from": "Berkshire-Aktien",
+    "fromSub": "≈ 157–160 Mrd. $",
+    "to": "Buffett Family Foundation",
+    "toSub": "neue Stiftung",
+    "label": "≈ 99,9 % des Vermögens",
+    "flowDur": 2.4
+   }
+  },
+  {
+   "id": "08",
+   "type": "trGoal",
+   "duration": 6.9,
+   "script": "0:43 · Und jetzt der Clou: Seine Kinder verwalten sie – müssen aber alles bis Ende 2034 verschenken. Das sind rund 20 Milliarden pro Jahr.",
+   "params": {
+    "tag": "DIE REGEL",
+    "right": "für die Kinder",
+    "title": "Alles *verschenken* – bis 2034",
+    "accent": "#2f6bff",
+    "soundsLabel": "Klingt wie",
+    "sounds": "Die Kinder erben Milliarden",
+    "goal": "0 $ übrig",
+    "goalSub": "alles gespendet",
+    "to": "2034",
+    "is": "≈ 20 Mrd. $ pro Jahr",
+    "isAt": 3.4,
+    "catch": "nur 8 Jahre Zeit",
+    "vehicle": "🎁",
+    "progress": 0.1
+   }
+  },
+  {
+   "id": "09",
+   "type": "trMovers",
+   "duration": 6.0,
+   "script": "0:50 · Und noch eine Überraschung: Die Gates Foundation bekommt nichts mehr. Dabei hat sie von Buffett schon über 47 Milliarden erhalten.",
+   "params": {
+    "tag": "ÜBERRASCHUNG",
+    "right": "Gates Foundation",
+    "title": "Gates Foundation *geht leer aus*",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Bisher erhalten",
+      "sub": "seit 2006",
+      "icon": "🌍",
+      "value": "> 47 Mrd. $",
+      "nameSize": 28,
+      "at": 2.0
+     },
+     {
+      "name": "Aus dem Erbe",
+      "sub": "laut Testament",
+      "icon": "🚫",
+      "value": "0 $",
+      "tone": "red",
+      "nameSize": 28,
+      "at": 0.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 7.2,
+   "script": "0:56 · Mein Fazit: Buffett lebt sein Prinzip bis zum Schluss – genug, um alles zu tun, aber nicht genug, um nichts zu tun. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Familie",
+     "title": "≈ 0,1 %",
+     "result": "genug, um alles zu tun",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Stiftung",
+     "title": "≈ 99,9 %",
+     "result": "bis 2034 verschenken",
+     "good": true,
+     "at": 2.6
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.3,
+   "script": "1:03 · Und du? Würdest du deinen Kindern auch so wenig vererben? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Würdest du deinen Kindern *so wenig* vererben?",
+    "options": [
+     "Ja, genau richtig 👏",
+     "Nein, Familie zuerst",
+     "Ich hätte gern 20 Mio. 😅"
+    ],
+    "note": "Keine Anlageberatung · Stand: 15.12.2026"
+   }
+  }
+ ]
+}

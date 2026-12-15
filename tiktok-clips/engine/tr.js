@@ -4477,7 +4477,7 @@
     const tiles = (p.tiles || []).slice(0, 4), NR = Math.ceil(tiles.length / 2), GW = (W - 30 * 2 - 22) / 2, GH = (SH - 30 * 2 - 22 * (NR - 1)) / NR;
     const T4 = tiles.map((q, i) => {
       const x = 30 + (i % 2) * (GW + 22), y = 30 + Math.floor(i / 2) * (GH + 22);
-      const red = q.tone === 'red', col = red ? '#ff5b4f' : '#2fd17f';
+      const red = q.tone === 'red', col = red ? '#ff5b4f' : q.tone === 'gold' ? '#ffd34d' : q.tone === 'blue' ? '#6f9bff' : '#2fd17f';
       const el = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: GW + 'px', height: GH + 'px', borderRadius: '26px', background: 'rgba(255,255,255,.06)', border: `3px solid ${col}55`, boxSizing: 'border-box', padding: '18px 20px', opacity: 0, zIndex: 2, overflow: 'hidden' } }, stage);
       const hd = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '12px' } }, el);
       if (q.flag) { const f = C.h('div', {}, hd); f.innerHTML = flagIcon(q.flag, 54, 36); }
@@ -4486,8 +4486,9 @@
       C.h('div', { style: { fontSize: (q.nameSize || 30) + 'px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap', lineHeight: 1.05 } }, tt, q.name);
       if (q.sub) C.h('div', { style: { fontSize: '21px', fontWeight: 700, color: 'rgba(255,255,255,.55)', whiteSpace: 'nowrap' } }, tt, q.sub);
       const SW = GW - 40, SHh = 70;
-      const sv = C.s('svg', { width: SW, height: SHh, viewBox: `0 0 ${SW} ${SHh}`, style: 'position:absolute;left:20px;bottom:74px;overflow:visible' }, el);
-      const data = q.spark || (red ? [6, 7, 6, 8, 6, 5, 6, 4, 3, 4, 2] : [2, 3, 2, 4, 3, 5, 6, 5, 8, 9, 11]);
+      const sv = C.s('svg', { width: SW, height: SHh, viewBox: `0 0 ${SW} ${SHh}`, style: 'position:absolute;left:20px;bottom:74px;overflow:visible' + (q.spark === false ? ';display:none' : '') }, el);
+      if (q.spark === false && q.big) C.h('div', { style: { position: 'absolute', right: '22px', top: '70px', fontSize: '84px', opacity: 0.9 } }, el, q.big);
+      const data = (q.spark !== false && q.spark) || (red ? [6, 7, 6, 8, 6, 5, 6, 4, 3, 4, 2] : [2, 3, 2, 4, 3, 5, 6, 5, 8, 9, 11]);
       const mn = Math.min(...data), mx = Math.max(...data);
       const pts = data.map((v, j) => [j / (data.length - 1) * SW, SHh - 6 - (v - mn) / (mx - mn || 1) * (SHh - 12)]);
       const d = 'M' + pts.map((q2) => q2.map((z) => z.toFixed(1)).join(' ')).join(' L');
@@ -4558,6 +4559,290 @@
       try { const L = path.getTotalLength(); const pt = path.getPointAtLength(L * k); x = pt.x; y = pt.y; } catch (e) { x = X0 + (X1 - X0) * k; }
       ship.style.opacity = C.k(t, shAt, 0.15); ship.style.transform = `translate(${x - 32}px, ${RY - 60 + y - 70 + Math.sin(t * 5) * 3}px) rotate(${Math.sin(t * 4) * 4}deg)`;
       if (pg) popIn(pg, t, iAt, -2); if (pr) popIn(pr, t, cAt, 2);
+      F.fin(t);
+    };
+  };
+
+  // ---------------------------------------------------------------- trWill ---
+  // Inheritance hook: a parchment will unrolls with a wax seal, the estate
+  // value counts up in gold, then a donut fills almost completely with the
+  // charity colour while a tiny gold sliver ("Familie") is zoomed out with a
+  // callout; a red stamp closes.
+  S.trWill = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'TESTAMENT', SH: 600, tagBg: '#6b4f1d', dot: '#ffe27a', pulse: '255,226,122', bg: 'radial-gradient(circle at 30% 40%, #2e2615, #15151a 62%, #0e0e12)' });
+    const { stage, W } = F;
+    // avatar + will
+    const av = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '40px', top: '30px', width: '120px', height: '120px', borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #ffe8a3, #b8860b)', color: '#2b2100', fontSize: '46px', fontWeight: 900, justifyContent: 'center', boxShadow: '0 0 0 6px rgba(255,255,255,.15), 0 10px 30px rgba(0,0,0,.5)', zIndex: 3, opacity: 0 } }, stage, p.initials || 'WB');
+    const avn = C.h('div', { style: { position: 'absolute', left: '20px', top: '160px', width: '160px', textAlign: 'center', fontSize: '24px', fontWeight: 900, color: '#fff', lineHeight: 1.15, opacity: 0, zIndex: 3 } }, stage, p.person || 'Warren Buffett');
+    const avs = C.h('div', { style: { position: 'absolute', left: '20px', top: '218px', width: '160px', textAlign: 'center', fontSize: '22px', fontWeight: 700, color: 'rgba(255,255,255,.55)', opacity: 0, zIndex: 3 } }, stage, p.personSub || '1930 – 2026');
+    const PX = 210, PW = W - PX - 36, PH = 250;
+    const paper = C.h('div', { style: { position: 'absolute', left: PX + 'px', top: '30px', width: PW + 'px', height: PH + 'px', borderRadius: '10px', background: 'linear-gradient(180deg,#fbf3dc,#efe1b8)', boxShadow: '0 16px 40px rgba(0,0,0,.5)', overflow: 'hidden', zIndex: 2, padding: '18px 26px', boxSizing: 'border-box', transformOrigin: '50% 0' } }, stage);
+    C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: '#5a4310', letterSpacing: '4px', fontFamily: 'Georgia, serif', textAlign: 'center' } }, paper, p.doc || 'LAST WILL & TESTAMENT');
+    const lines = [0, 1, 2, 3, 4].map((i) => C.h('div', { style: { height: '7px', borderRadius: '4px', background: '#d8c690', marginTop: '14px', width: '0%' } }, paper));
+    const val = C.h('div', { style: { position: 'absolute', left: 0, right: 0, bottom: '14px', textAlign: 'center', fontSize: '64px', fontWeight: 900, color: '#8a6410', letterSpacing: '-2px', fontVariantNumeric: 'tabular-nums' } }, paper, '');
+    const seal = C.h('div', { class: 'ctr', style: { position: 'absolute', right: '14px', top: '70px', width: '84px', height: '84px', borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%, #e04a3a, #8e1a12)', color: '#ffd9cf', fontSize: '30px', fontWeight: 900, justifyContent: 'center', boxShadow: '0 6px 14px rgba(0,0,0,.4)', opacity: 0 } }, paper, '✦');
+    // donut
+    const DX = 60, DY = 310, DR = 120, DS = 34;
+    const dsvg = C.s('svg', { width: 2 * DR + DS, height: 2 * DR + DS, viewBox: `0 0 ${2 * DR + DS} ${2 * DR + DS}`, style: `position:absolute;left:${DX}px;top:${DY - 30}px;z-index:2;opacity:0;transform:rotate(-90deg)` }, stage);
+    const cx = DR + DS / 2, CIRC = 2 * Math.PI * DR;
+    C.s('circle', { cx, cy: cx, r: DR, fill: 'none', stroke: 'rgba(255,255,255,.08)', 'stroke-width': DS }, dsvg);
+    const big = C.s('circle', { cx, cy: cx, r: DR, fill: 'none', stroke: p.bigColor || '#2f6bff', 'stroke-width': DS, 'stroke-dasharray': `0 ${CIRC}` }, dsvg);
+    const small = C.s('circle', { cx, cy: cx, r: DR, fill: 'none', stroke: '#ffd34d', 'stroke-width': DS + 10, 'stroke-dasharray': `0 ${CIRC}` }, dsvg);
+    const dl = C.h('div', { style: { position: 'absolute', left: DX + DS / 2 + 'px', top: DY - 30 + DS / 2 + DR - 34 + 'px', width: 2 * DR + 'px', textAlign: 'center', fontSize: '44px', fontWeight: 900, color: '#fff', zIndex: 3, opacity: 0, lineHeight: 1 } }, stage);
+    dl.innerHTML = `${p.bigPct || '99,9 %'}<div style="font-size:22px;color:rgba(255,255,255,.6);margin-top:6px">${p.bigLabel || 'Stiftung'}</div>`;
+    const L1 = pillEl(stage, p.big || '≈ 160 Mrd. $ → Stiftung', '#2f6bff', '#fff', 30, { left: DX + 2 * DR + DS + 40 + 'px', top: DY + 20 + 'px', boxShadow: '0 0 24px rgba(47,107,255,.5)' });
+    const L2 = pillEl(stage, p.small || 'Familie: ≈ 0,1 %', '#ffd34d', '#2b2100', 30, { left: DX + 2 * DR + DS + 40 + 'px', top: DY + 100 + 'px', boxShadow: '0 0 24px rgba(255,211,77,.5)' });
+    const L3 = p.extra ? pillEl(stage, p.extra, RD, '#fff', 28, { left: DX + 2 * DR + DS + 40 + 'px', top: DY + 180 + 'px', boxShadow: '0 0 24px rgba(229,57,47,.5)' }) : null;
+    const aAt = 0.2, pAt = 0.45, vAt = 1.1, sAt = 1.9, dAt = p.donutAt ?? 2.4, l1At = dAt + 0.5, l2At = dAt + 1.2, l3At = dAt + 1.9;
+    ctx.cue('whoosh', aAt, 0.4); ctx.cue('whoosh', pAt, 0.4); for (let s = 0; s < 0.5; s += 0.1) ctx.cue('tick', pAt + 0.2 + s, 0.2);
+    T.countSfx(ctx, p.value || '160 Mrd. $', vAt, 0.8); ctx.cue('stamp', sAt, 0.5);
+    ctx.cue('riser', dAt, 0.3); ctx.cue('pop', l1At, 0.45); ctx.cue('alert', l2At, 0.5); if (L3) ctx.cue('downer', l3At, 0.45);
+    F.cues((L3 ? l3At : l2At) + 0.8, (L3 ? l3At : l2At) + 1.35);
+    return (t) => {
+      T.enter(F.card, t);
+      popIn(av, t, aAt, 0); avn.style.opacity = C.k(t, aAt + 0.2, 0.2); avs.style.opacity = C.k(t, aAt + 0.3, 0.2);
+      paper.style.transform = `scaleY(${Math.max(0.02, C.k(t, pAt, 0.5, 'out'))})`;
+      lines.forEach((l, i) => { l.style.width = C.k(t, pAt + 0.3 + i * 0.08, 0.3, 'out') * [100, 94, 88, 96, 70][i] + '%'; });
+      val.textContent = t < vAt ? '' : C.count(p.value || '160 Mrd. $', C.k(t, vAt, 0.8, 'out'));
+      popIn(seal, t, sAt, -12);
+      dsvg.style.opacity = C.k(t, dAt, 0.15);
+      const kb = C.k(t, dAt, 1.0, 'out'), share = p.share ?? 0.985;
+      big.setAttribute('stroke-dasharray', `${CIRC * share * kb} ${CIRC}`);
+      const ks = C.k(t, l2At - 0.2, 0.4, 'out');
+      small.setAttribute('stroke-dasharray', `${CIRC * (1 - share) * ks} ${CIRC}`);
+      small.setAttribute('stroke-dashoffset', -CIRC * share);
+      dl.style.opacity = C.k(t, dAt + 0.6, 0.2);
+      popIn(L1, t, l1At, -2); popIn(L2, t, l2At, 2); if (L3) popIn(L3, t, l3At, -2);
+      if (t > l2At) small.setAttribute('stroke-width', DS + 10 + 4 * Math.sin(t * 8));
+      F.fin(t);
+    };
+  };
+
+  // --------------------------------------------------------------- trIndex ---
+  // "Index fund" card: a money bag with the amount drops into a glowing
+  // fund box; from it an index line draws upward with a ticker label;
+  // a struck "single stocks" chip contrasts; a quote note pops in.
+  S.trIndex = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'ERBE', SH: 560, tagBg: '#1fae5b', dot: '#c8ffe0', pulse: '200,255,224', bg: 'radial-gradient(circle at 70% 30%, #133022, #121619 65%)' });
+    const { stage, W, SH } = F;
+    const bag = C.h('div', { style: { position: 'absolute', left: '50px', top: '30px', textAlign: 'center', zIndex: 4, opacity: 0 } }, stage);
+    C.h('div', { style: { fontSize: '120px', lineHeight: 1 } }, bag, '💰');
+    const bv = C.h('div', { style: { fontSize: '40px', fontWeight: 900, color: '#ffd34d', textShadow: '0 0 18px rgba(255,211,77,.6)', whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } }, bag, '');
+    const who = p.who ? C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: 'rgba(255,255,255,.7)', whiteSpace: 'nowrap' } }, bag, p.who) : null;
+    const box = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '40px', top: '300px', width: '260px', height: '120px', borderRadius: '22px', background: 'linear-gradient(135deg,#1fae5b,#0d6b38)', color: '#fff', fontSize: '30px', fontWeight: 900, justifyContent: 'center', textAlign: 'center', lineHeight: 1.1, boxShadow: '0 0 40px rgba(31,174,91,.45)', zIndex: 3, opacity: 0, padding: '0 10px', boxSizing: 'border-box' } }, stage, p.fund || 'Indexfonds');
+    const not = p.not ? pillEl(stage, p.not, 'rgba(255,255,255,.12)', 'rgba(255,255,255,.7)', 26, { left: '50px', top: '450px', zIndex: 3 }) : null;
+    const nStrike = not ? C.h('div', { style: { position: 'absolute', left: '-4px', right: '-4px', top: '50%', height: '5px', background: RD, transform: 'scaleX(0) rotate(-4deg)', transformOrigin: '0 50%' } }, not) : null;
+    // index chart
+    const CX = 340, CW = W - CX - 30, CY = 50, CH = SH - 210;
+    const svg = C.s('svg', { width: CW, height: CH, viewBox: `0 0 ${CW} ${CH}`, style: `position:absolute;left:${CX}px;top:${CY}px;z-index:2;overflow:visible` }, stage);
+    for (let g = 1; g < 4; g++) C.s('line', { x1: 0, x2: CW, y1: CH * g / 4, y2: CH * g / 4, stroke: 'rgba(255,255,255,.07)', 'stroke-width': 2 }, svg);
+    const data = p.data || [10, 12, 11, 15, 14, 18, 17, 22, 20, 26, 25, 31, 29, 36, 40];
+    const mn = Math.min(...data), mx = Math.max(...data);
+    const pts = data.map((v, i) => [i / (data.length - 1) * CW, CH - 10 - (v - mn) / (mx - mn) * (CH - 30)]);
+    const d = 'M' + pts.map((q) => q.map((z) => z.toFixed(1)).join(' ')).join(' L');
+    const area = C.s('path', { d: d + ` L${CW} ${CH} L0 ${CH} Z`, fill: '#2fd17f', opacity: 0 }, svg);
+    const line = C.s('path', { d, fill: 'none', stroke: '#2fd17f', 'stroke-width': 7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 8px #2fd17f)' }, svg);
+    const LL = pts.reduce((a, q, i) => i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0, 0);
+    line.setAttribute('stroke-dasharray', LL); line.setAttribute('stroke-dashoffset', LL);
+    const tk = pillEl(stage, p.ticker || 'S&P 500', '#2fd17f', '#06331d', 30, { left: CX + CW - 170 + 'px', top: CY - 6 + 'px', zIndex: 4 });
+    const q = p.quote ? C.h('div', { style: { position: 'absolute', left: CX + 'px', right: '30px', bottom: '24px', borderRadius: '18px', background: '#fff', padding: '12px 18px', boxSizing: 'border-box', fontSize: '26px', fontWeight: 800, color: INK, lineHeight: 1.2, zIndex: 4, opacity: 0, borderLeft: '8px solid #1fae5b' } }, stage) : null;
+    if (q) q.innerHTML = T.rich(p.quote, '#1fae5b') + (p.quoteBy ? `<div style="font-size:20px;color:${GR};margin-top:4px">— ${p.quoteBy}</div>` : '');
+    const bAt = 0.3, dropAt = p.dropAt ?? 1.4, cAt = dropAt + 0.5, nAt = p.notAt ?? 3.0, qAt = p.quoteAt ?? 4.2;
+    ctx.cue('whoosh', bAt, 0.4); T.countSfx(ctx, p.value || '100 Mio. $', bAt + 0.2, 0.7); ctx.cue('cash', bAt + 0.9, 0.45);
+    ctx.cue('whoosh', dropAt, 0.4); ctx.cue('impact', dropAt + 0.4, 0.45); ctx.cue('riser', cAt, 0.3); ctx.cue('success', cAt + 1.1, 0.4);
+    if (not) { ctx.cue('pop', nAt, 0.4); ctx.cue('crack', nAt + 0.35, 0.4); } if (q) ctx.cue('pop', qAt, 0.45);
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t);
+      bag.style.opacity = C.k(t, bAt, 0.12);
+      const kd = C.k(t, dropAt, 0.45, 'in');
+      bag.style.transform = `translateY(${kd * 150}px) scale(${1 - kd * 0.45})`;
+      if (t > dropAt + 0.45) bag.style.opacity = Math.max(0, 1 - (t - dropAt - 0.45) * 5);
+      bv.textContent = C.count(p.value || '100 Mio. $', C.k(t, bAt + 0.2, 0.7, 'out'));
+      box.style.opacity = C.k(t, bAt + 0.3, 0.2);
+      box.style.transform = `scale(${1 + 0.12 * Math.sin(Math.PI * C.k(t, dropAt + 0.4, 0.3))})`;
+      line.setAttribute('stroke-dashoffset', LL * (1 - C.k(t, cAt, 1.3, 'inOut'))); area.setAttribute('opacity', 0.14 * C.k(t, cAt + 0.6, 0.6));
+      popIn(tk, t, cAt + 1.1, -2);
+      if (not) { not.style.opacity = C.k(t, nAt, 0.1); nStrike.style.transform = `scaleX(${C.k(t, nAt + 0.35, 0.25, 'out')}) rotate(-4deg)`; }
+      if (q) { q.style.opacity = C.k(t, qAt, 0.12); q.style.transform = `translateY(${(1 - C.k(t, qAt, 0.35, 'back')) * 30}px)`; }
+      F.fin(t);
+    };
+  };
+
+  // --------------------------------------------------------------- trHeirs ---
+  // Family tree: avatar on top, animated connector lines grow to heir tiles
+  // (portrait circle with emoji, label, count, amount counting up); each tile
+  // pops in at its own time.
+  S.trHeirs = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'ERBEN', SH: p.stageH || 580, tagBg: '#6b4f1d', dot: '#ffe27a', pulse: '255,226,122', bg: 'radial-gradient(circle at 50% 10%, #2e2615, #15151a 62%)' });
+    const { stage, W, SH } = F;
+    const av = C.h('div', { class: 'ctr', style: { position: 'absolute', left: W / 2 - 55 + 'px', top: '22px', width: '110px', height: '110px', borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #ffe8a3, #b8860b)', color: '#2b2100', fontSize: '42px', fontWeight: 900, justifyContent: 'center', zIndex: 3, boxShadow: '0 0 0 6px rgba(255,255,255,.15)', opacity: 0 } }, stage, p.initials || 'WB');
+    const hs = p.heirs || [], n = hs.length, TW = (W - 40 - (n - 1) * 14) / n, TY = 230;
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:1' }, stage);
+    const H = hs.map((h, i) => {
+      const x = 20 + i * (TW + 14), cxm = x + TW / 2;
+      const ln = C.s('path', { d: `M${W / 2} 132 C ${W / 2} 180, ${cxm} 170, ${cxm} ${TY}`, fill: 'none', stroke: '#ffd34d', 'stroke-width': 5, opacity: 0.85 }, svg);
+      const L = 400; ln.setAttribute('stroke-dasharray', L); ln.setAttribute('stroke-dashoffset', L);
+      const el = C.h('div', { style: { position: 'absolute', left: x + 'px', top: TY + 'px', width: TW + 'px', height: SH - TY - 20 + 'px', borderRadius: '22px', background: h.hi ? 'rgba(255,211,77,.14)' : 'rgba(255,255,255,.07)', border: `3px solid ${h.hi ? '#ffd34d' : 'rgba(255,255,255,.15)'}`, boxSizing: 'border-box', textAlign: 'center', padding: '16px 6px', opacity: 0, zIndex: 2 } }, stage);
+      C.h('div', { class: 'ctr', style: { width: '84px', height: '84px', margin: '0 auto', borderRadius: '50%', background: 'rgba(255,255,255,.12)', fontSize: '48px', justifyContent: 'center' } }, el, h.icon || '👤');
+      C.h('div', { style: { fontSize: (h.nameSize || 26) + 'px', fontWeight: 900, color: '#fff', marginTop: '10px', lineHeight: 1.1 } }, el, h.name);
+      if (h.count) C.h('div', { style: { fontSize: '22px', fontWeight: 800, color: 'rgba(255,255,255,.55)', marginTop: '4px' } }, el, h.count);
+      const v = C.h('div', { style: { fontSize: (h.size || 40) + 'px', fontWeight: 900, color: '#ffd34d', marginTop: '10px', letterSpacing: '-1px', lineHeight: 1.05, textShadow: '0 0 16px rgba(255,211,77,.45)', fontVariantNumeric: 'tabular-nums' } }, el, '');
+      if (h.each) C.h('div', { style: { fontSize: '22px', fontWeight: 800, color: '#ffd34d', opacity: 0.8 } }, el, h.each);
+      const at = h.at ?? 0.7 + i * 0.9;
+      ctx.cue('whoosh', at - 0.2, 0.3); ctx.cue('pop', at, 0.45); T.countSfx(ctx, h.value, at + 0.15, 0.6); ctx.cue('coins', at + 0.75, 0.35);
+      return { ln, L, el, v, h, at };
+    });
+    ctx.cue('whoosh', 0.2, 0.4);
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t);
+      popIn(av, t, 0.2, 0); if (t > 0.5) av.style.transform += ` scale(${1 + 0.04 * Math.sin(t * 4)})`;
+      H.forEach((z) => {
+        z.ln.setAttribute('stroke-dashoffset', z.L * (1 - C.k(t, z.at - 0.35, 0.35, 'out')));
+        z.el.style.opacity = C.k(t, z.at, 0.1); z.el.style.transform = `translateY(${(1 - Math.min(1, Math.max(0, C.k(t, z.at, 0.35, 'back')))) * 40}px)`;
+        z.v.textContent = C.count(z.h.value, C.k(t, z.at + 0.15, 0.6, 'out'));
+        if (z.h.hi && t > z.at + 0.8) z.el.style.boxShadow = `0 0 ${16 + 10 * Math.sin(t * 5)}px rgba(255,211,77,.4)`;
+      });
+      F.fin(t);
+    };
+  };
+
+  // --------------------------------------------------------------- trCrowd ---
+  // Staff payout: a grid of little people (CSS head + body) light up gold
+  // one after another, each with a "+100k" pop; a big counter shows the
+  // per-person amount and a condition pill appears.
+  S.trCrowd = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'MITARBEITER', SH: 560, tagBg: '#1fae5b', dot: '#c8ffe0', pulse: '200,255,224', bg: 'radial-gradient(circle at 50% 30%, #17301f, #121619 65%)' });
+    const { stage, W } = F;
+    const N = p.count || 24, COLS = 8, CW = (W - 60) / COLS, RH = 108;
+    const ppl = [...Array(N)].map((_, i) => {
+      const x = 30 + (i % COLS) * CW, y = 24 + Math.floor(i / COLS) * RH;
+      const g = C.h('div', { style: { position: 'absolute', left: x + CW / 2 - 28 + 'px', top: y + 'px', width: '56px', height: '92px', zIndex: 2, opacity: 0 } }, stage);
+      const head = C.h('div', { style: { position: 'absolute', left: '14px', top: 0, width: '28px', height: '28px', borderRadius: '50%', background: '#5b636e' } }, g);
+      const body = C.h('div', { style: { position: 'absolute', left: '4px', top: '32px', width: '48px', height: '52px', borderRadius: '24px 24px 10px 10px', background: '#5b636e' } }, g);
+      const tag = C.h('div', { style: { position: 'absolute', left: '-14px', top: '-28px', width: '84px', textAlign: 'center', fontSize: '20px', fontWeight: 900, color: '#2fd17f', opacity: 0, whiteSpace: 'nowrap' } }, g, p.tagText || '+100k $');
+      return { g, head, body, tag, at: (p.startAt ?? 0.6) + (i * (p.step ?? 0.09)) };
+    });
+    const big = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: 24 + Math.ceil(N / COLS) * RH + 6 + 'px', textAlign: 'center', fontSize: '84px', fontWeight: 900, color: '#ffd34d', letterSpacing: '-2px', textShadow: '0 0 24px rgba(255,211,77,.5)', opacity: 0, zIndex: 3, fontVariantNumeric: 'tabular-nums' } }, stage, '');
+    const bl = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: 24 + Math.ceil(N / COLS) * RH + 104 + 'px', textAlign: 'center', fontSize: '28px', fontWeight: 800, color: 'rgba(255,255,255,.75)', opacity: 0, zIndex: 3 } }, stage, p.bigLabel || 'pro Mitarbeiter');
+    const cond = p.cond ? pillEl(stage, p.cond, '#2fd17f', '#06331d', 28, { left: W / 2 - 160 + 'px', bottom: '22px', boxShadow: '0 0 24px rgba(47,209,127,.5)' }) : null;
+    const last = ppl.length ? ppl[ppl.length - 1].at : 1, bAt = p.bigAt ?? last + 0.3, cAt = bAt + 1.1;
+    ppl.forEach((q, i) => { if (i % 3 === 0) ctx.cue('coins', q.at, 0.25); else ctx.cue('tick', q.at, 0.2); });
+    T.countSfx(ctx, p.value || '100.000 $', bAt, 0.7); ctx.cue('cash', bAt + 0.75, 0.5); if (cond) ctx.cue('success', cAt, 0.4);
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t);
+      ppl.forEach((q) => {
+        q.g.style.opacity = C.k(t, 0.2, 0.3);
+        const on = t > q.at, col = on ? '#ffd34d' : '#5b636e';
+        q.head.style.background = col; q.body.style.background = col;
+        q.g.style.transform = `translateY(${on ? -8 * Math.sin(Math.PI * C.k(t, q.at, 0.3)) : 0}px)`;
+        q.g.style.filter = on ? 'drop-shadow(0 0 8px rgba(255,211,77,.6))' : 'none';
+        const tt = t - q.at; q.tag.style.opacity = tt < 0 ? 0 : Math.max(0, 1 - tt / 1.2); q.tag.style.transform = `translateY(${tt < 0 ? 0 : -tt * 20}px)`;
+      });
+      big.style.opacity = C.k(t, bAt, 0.12); big.textContent = C.count(p.value || '100.000 $', C.k(t, bAt, 0.7, 'out'));
+      big.style.transform = `scale(${0.8 + 0.2 * C.k(t, bAt, 0.4, 'back')})`;
+      bl.style.opacity = C.k(t, bAt + 0.3, 0.2);
+      if (cond) popIn(cond, t, cAt, -2);
+      F.fin(t);
+    };
+  };
+
+  // -------------------------------------------------------------- trSliver ---
+  // Proportion re-hook: a huge bar (whole fortune) fills; a tiny gold sliver
+  // at its start is then magnified by a lens that zooms in and reveals the
+  // small amount; percent badge slams in.
+  S.trSliver = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'GRÖSSENVERHÄLTNIS', SH: 520, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'radial-gradient(circle at 30% 70%, #301818, #15151a 62%)' });
+    const { stage, W } = F;
+    const BX = 36, BW = W - 72, BY = 70, BH = 110;
+    const bl = C.h('div', { style: { position: 'absolute', left: BX + 'px', top: BY - 50 + 'px', fontSize: '28px', fontWeight: 900, color: 'rgba(255,255,255,.8)', opacity: 0 } }, stage, p.totalLabel || 'Gesamtvermögen');
+    const track = C.h('div', { style: { position: 'absolute', left: BX + 'px', top: BY + 'px', width: BW + 'px', height: BH + 'px', borderRadius: '18px', background: 'rgba(255,255,255,.07)', overflow: 'hidden', zIndex: 2 } }, stage);
+    const fill = C.h('div', { style: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '0%', background: `linear-gradient(90deg, ${p.bigColor || '#2f6bff'}, #6f9bff)` } }, track);
+    const tv = C.h('div', { style: { position: 'absolute', right: '22px', top: '22px', fontSize: '60px', fontWeight: 900, color: '#fff', letterSpacing: '-2px', fontVariantNumeric: 'tabular-nums', zIndex: 3 } }, track, '');
+    const sl = C.h('div', { style: { position: 'absolute', left: BX + 'px', top: BY + 'px', width: '3px', height: BH + 'px', background: '#ffd34d', zIndex: 3, opacity: 0, boxShadow: '0 0 10px #ffd34d' } }, stage);
+    // lens
+    const LR = 118, LX = 130, LY = 212;
+    const lens = C.h('div', { style: { position: 'absolute', left: LX + 'px', top: LY + 'px', width: 2 * LR + 'px', height: 2 * LR + 'px', borderRadius: '50%', border: '10px solid #e7e9ee', boxSizing: 'border-box', background: 'radial-gradient(circle, #2a2410, #15130b)', overflow: 'hidden', zIndex: 4, opacity: 0, boxShadow: '0 16px 40px rgba(0,0,0,.6), inset 0 0 30px rgba(255,255,255,.08)' } }, stage);
+    const lgold = C.h('div', { style: { position: 'absolute', left: 0, top: '40px', bottom: '40px', width: '0px', background: 'linear-gradient(90deg,#ffd34d,#f0b400)', boxShadow: '0 0 20px #ffd34d' } }, lens);
+    C.h('div', { style: { position: 'absolute', left: '150px', top: '40px', bottom: '40px', right: 0, background: 'linear-gradient(90deg,#2f6bff,#3d76ff)' } }, lens);
+    const lv = C.h('div', { class: 'ctr', style: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, justifyContent: 'center', flexDirection: 'column', fontSize: '38px', fontWeight: 900, color: '#fff', textShadow: '0 2px 10px rgba(0,0,0,.8)', textAlign: 'center', lineHeight: 1.05, opacity: 0 } }, lens);
+    lv.style.background = 'rgba(10,10,14,.55)';
+    lv.innerHTML = `<div style="color:#ffd34d">${p.small || '≈ 190 Mio. $'}</div><div style="font-size:22px;color:#fff;margin-top:6px">${p.smallLabel || 'Familie + Mitarbeiter'}</div>`;
+    const handle = C.h('div', { style: { position: 'absolute', left: LX + 2 * LR - 30 + 'px', top: LY + 2 * LR - 30 + 'px', width: '30px', height: '70px', borderRadius: '17px', background: 'linear-gradient(90deg,#8a8f99,#c9ccd3)', transform: 'rotate(-45deg)', transformOrigin: '50% 0', zIndex: 3, opacity: 0 } }, stage);
+    const link = C.s('svg', { width: W, height: 520, style: 'position:absolute;left:0;top:0;z-index:3;pointer-events:none' }, stage);
+    const ln = C.s('path', { d: `M${BX + 2} ${BY + BH} L${LX + LR - 60} ${LY + 12}`, stroke: '#ffd34d', 'stroke-width': 3, 'stroke-dasharray': '8 8', fill: 'none', opacity: 0 }, link);
+    const badge = pillEl(stage, p.badge || 'nur ≈ 0,1 %', RD, '#fff', 64, { left: LX + 2 * LR + 70 + 'px', top: LY + 50 + 'px', boxShadow: '0 12px 34px rgba(229,57,47,.55)', padding: '12px 26px' });
+    const bsub = C.h('div', { style: { position: 'absolute', left: LX + 2 * LR + 74 + 'px', top: LY + 160 + 'px', fontSize: '28px', fontWeight: 800, color: 'rgba(255,255,255,.75)', lineHeight: 1.25, opacity: 0, width: W - (LX + 2 * LR + 74) - 30 + 'px' } }, stage);
+    bsub.innerHTML = T.rich(p.badgeSub || 'des *Vermögens*', '#ffd34d');
+    const fAt = 0.3, sAt = 1.6, lAt = p.lensAt ?? 2.0, bAt = p.badgeAt ?? 3.0;
+    ctx.cue('riser', fAt, 0.3); T.countSfx(ctx, p.total || '160 Mrd. $', fAt, 1.0); ctx.cue('blip', sAt, 0.4);
+    ctx.cue('whoosh', lAt, 0.45); ctx.cue('shine', lAt + 0.5, 0.4); ctx.cue('impact', bAt, 0.5); ctx.cue('downer', bAt + 0.3, 0.4);
+    F.cues(bAt + 1.0, bAt + 1.6);
+    return (t) => {
+      T.enter(F.card, t);
+      bl.style.opacity = C.k(t, fAt, 0.2);
+      fill.style.width = C.k(t, fAt, 1.1, 'inOut') * 100 + '%';
+      tv.textContent = C.count(p.total || '160 Mrd. $', C.k(t, fAt, 1.0, 'out'));
+      sl.style.opacity = t > sAt ? 0.6 + 0.4 * Math.sin(t * 9) : 0;
+      if (t > sAt) fill.style.left = '3px';
+      const kl = C.k(t, lAt, 0.45, 'back');
+      lens.style.opacity = C.k(t, lAt, 0.1); handle.style.opacity = C.k(t, lAt, 0.1);
+      lens.style.transform = `scale(${Math.max(0, kl)})`; handle.style.transform = `rotate(-45deg) scale(${Math.max(0, kl)})`;
+      ln.setAttribute('opacity', C.k(t, lAt + 0.2, 0.2) * 0.9);
+      lgold.style.width = C.k(t, lAt + 0.4, 0.5, 'out') * 150 + 'px';
+      lv.style.opacity = C.k(t, lAt + 0.7, 0.2);
+      popIn(badge, t, bAt, -3); bsub.style.opacity = C.k(t, bAt + 0.35, 0.2);
+      F.fin(t);
+    };
+  };
+
+  // ---------------------------------------------------------------- trFlow ---
+  // Money flow: source box (shares) counts its value, a stream of coins /
+  // share icons travels along an arc into a glowing foundation building;
+  // the foundation's counter fills; label pill.
+  S.trFlow = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'STIFTUNG', SH: 540, tagBg: '#2f6bff', dot: '#cfe0ff', pulse: '207,224,255', bg: 'radial-gradient(circle at 75% 40%, #16224a, #121521 65%)' });
+    const { stage, W } = F;
+    const box = (x, icon, name, sub, col) => {
+      const el = C.h('div', { style: { position: 'absolute', left: x + 'px', top: '40px', width: '300px', height: '330px', borderRadius: '26px', background: 'rgba(255,255,255,.07)', border: `3px solid ${col}`, textAlign: 'center', boxSizing: 'border-box', padding: '22px 10px', zIndex: 2, opacity: 0 } }, stage);
+      C.h('div', { style: { fontSize: '100px', lineHeight: 1.05 } }, el, icon);
+      C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: '#fff', marginTop: '10px', lineHeight: 1.1 } }, el, name);
+      C.h('div', { style: { fontSize: '22px', fontWeight: 800, color: 'rgba(255,255,255,.55)', marginTop: '4px' } }, el, sub);
+      const v = C.h('div', { style: { fontSize: '44px', fontWeight: 900, color: col, marginTop: '12px', letterSpacing: '-1px', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } }, el, '');
+      return { el, v };
+    };
+    const A = box(30, p.fromIcon || '📜', p.from || 'Berkshire-Aktien', p.fromSub || 'Klasse A & B', '#ffd34d');
+    const Bx = box(W - 330, p.toIcon || '🏛️', p.to || 'Buffett Family Foundation', p.toSub || 'neue Stiftung', '#6f9bff');
+    const x0 = 330, x1 = W - 330, yA = 190;
+    const svg = C.s('svg', { width: W, height: 540, style: 'position:absolute;left:0;top:0;z-index:1' }, stage);
+    const path = C.s('path', { d: `M${x0} ${yA} Q ${W / 2} ${yA - 160} ${x1} ${yA}`, fill: 'none', stroke: 'rgba(111,155,255,.35)', 'stroke-width': 6, 'stroke-dasharray': '10 12' }, svg);
+    const NC = 9;
+    const coins = [...Array(NC)].map(() => C.h('div', { style: { position: 'absolute', left: 0, top: 0, fontSize: '40px', zIndex: 3, opacity: 0 } }, stage, p.coin || '💵'));
+    const lab = pillEl(stage, p.label || '≈ 99,9 % des Vermögens', '#2f6bff', '#fff', 36, { left: W / 2 - 220 + 'px', top: '400px', boxShadow: '0 0 30px rgba(47,107,255,.6)', padding: '10px 24px' });
+    const lab2 = p.label2 ? pillEl(stage, p.label2, 'rgba(255,255,255,.12)', '#fff', 26, { left: W / 2 - 200 + 'px', top: '475px' }) : null;
+    const aAt = 0.3, flowAt = 1.4, flowDur = p.flowDur ?? 2.2, lAt = flowAt + flowDur + 0.2;
+    ctx.cue('whoosh', aAt, 0.4); T.countSfx(ctx, p.value || '160 Mrd. $', aAt + 0.2, 0.8); ctx.cue('whoosh', aAt + 0.4, 0.4);
+    for (let i = 0; i < NC; i++) ctx.cue(i % 2 ? 'coins' : 'tick', flowAt + i * flowDur / NC + 0.6, 0.25);
+    ctx.cue('success', lAt - 0.1, 0.45); ctx.cue('pop', lAt, 0.45); if (lab2) ctx.cue('pop', lAt + 0.7, 0.4);
+    F.cues(99, 99);
+    const q = (u) => { const a = 1 - u; return [a * a * x0 + 2 * a * u * W / 2 + u * u * x1, a * a * yA + 2 * a * u * (yA - 160) + u * u * yA]; };
+    return (t) => {
+      T.enter(F.card, t);
+      A.el.style.opacity = C.k(t, aAt, 0.15); Bx.el.style.opacity = C.k(t, aAt + 0.4, 0.15);
+      const drain = C.k(t, flowAt, flowDur + 0.6, 'linear');
+      A.v.textContent = drain >= 1 ? (p.fromEnd || '→ Stiftung') : C.count(p.value || '160 Mrd. $', C.k(t, aAt + 0.2, 0.8, 'out') * (1 - drain));
+      Bx.v.textContent = C.count(p.value || '160 Mrd. $', drain);
+      path.setAttribute('stroke-dashoffset', -t * 40);
+      coins.forEach((c, i) => {
+        const u = (t - flowAt - i * flowDur / NC) / 0.8;
+        if (u < 0 || u > 1 || t > flowAt + flowDur + 0.8) { c.style.opacity = 0; return; }
+        const [x, y] = q(u); c.style.opacity = 1; c.style.transform = `translate(${x - 20}px, ${y - 24}px) rotate(${u * 360}deg)`;
+      });
+      const glow = C.k(t, flowAt + 0.6, flowDur);
+      Bx.el.style.boxShadow = `0 0 ${glow * (30 + 8 * Math.sin(t * 6))}px rgba(111,155,255,.7)`;
+      popIn(lab, t, lAt, -2); if (lab2) popIn(lab2, t, lAt + 0.7, 1);
       F.fin(t);
     };
   };
