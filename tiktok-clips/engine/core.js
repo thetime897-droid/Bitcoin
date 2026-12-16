@@ -228,6 +228,7 @@
     SPX: { name: 'S&P 500', color: '#c8102e', glyph: '500' },
     NDX: { name: 'NASDAQ', color: '#0096d6', glyph: 'NQ' },
     DAX: { name: 'DAX', color: '#1a1a1a', glyph: 'DAX' },
+    FTSEAW: { name: 'FTSE ALL-WORLD', color: '#96151d', glyph: 'AW' },
     AI: { name: 'AI', color: '#3fd0ff', glyph: 'AI' },
   };
   C.brand = (b) => {

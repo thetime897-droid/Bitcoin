@@ -1,0 +1,418 @@
+{
+ "name": "etf-ranking",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDiverge",
+   "duration": 5.8,
+   "script": "0:00 · Der Markt fällt zehn Prozent und steigt dann wieder auf null. Und dein ETF? Hat trotzdem sieben Prozent verloren.",
+   "params": {
+    "tag": "ETF-FALLE",
+    "right": "Gleicher Markt",
+    "title": "Gleicher Markt – *−7 %*?",
+    "accent": "#e5392f",
+    "sideL": {
+     "brand": {
+      "name": "Markt",
+      "glyph": "1×",
+      "color": "#1fae5b"
+     },
+     "name": "Markt",
+     "sub": "−10 %, dann zurück",
+     "value": "±0 %",
+     "data": [
+      100,
+      97,
+      94,
+      90,
+      92,
+      95,
+      97,
+      100
+     ]
+    },
+    "sideR": {
+     "brand": {
+      "name": "Hebel",
+      "glyph": "3×",
+      "color": "#e5392f"
+     },
+     "name": "Hebel-ETF 3×",
+     "sub": "gleicher Markt",
+     "value": "−7 %",
+     "data": [
+      100,
+      91,
+      82,
+      70,
+      76,
+      84,
+      89,
+      93
+     ]
+    },
+    "leftAt": 0.4,
+    "rightAt": 2.0,
+    "question": "WIE KANN DAS SEIN?",
+    "qW": 210,
+    "sub": "Platz 1 kostet *fast nichts*",
+    "subAccent": "#1fae5b",
+    "stamp": "ETF-FALLE"
+   }
+  },
+  {
+   "id": "02",
+   "type": "trRank",
+   "duration": 6.3,
+   "script": "0:05 · Kein Witz. Ich ranke dir jetzt sechs ETFs – vom Geldvernichter bis Platz eins. Und Platz eins kostet dich fast nichts.",
+   "params": {
+    "tag": "ETF-RANKING",
+    "right": "Platz 6 → 1",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "FTSE All-World",
+      "sub": "≈ 3.600 Aktien · 0,14 %",
+      "brand": "FTSEAW",
+      "tone": "top",
+      "verdict": "PLATZ 1 👑"
+     },
+     {
+      "rank": 2,
+      "name": "MSCI World",
+      "sub": "23 Länder · ≈ 72 % USA",
+      "brand": "MSCI",
+      "tone": "green",
+      "verdict": "FAST PERFEKT"
+     },
+     {
+      "rank": 3,
+      "name": "S&P 500",
+      "sub": "nur 1 Land: USA",
+      "brand": "SPX",
+      "tone": "blue",
+      "verdict": "KLUMPEN"
+     },
+     {
+      "rank": 4,
+      "name": "DAX",
+      "sub": "nur 40 Firmen",
+      "brand": "DAX",
+      "tone": "gold",
+      "verdict": "ZU KLEIN"
+     },
+     {
+      "rank": 5,
+      "name": "Clean Energy",
+      "sub": "Themen-ETF · 0,65 %",
+      "icon": "🌱",
+      "tone": "orange",
+      "verdict": "HYPE-FALLE"
+     },
+     {
+      "rank": 6,
+      "name": "Hebel-ETF 3×",
+      "sub": "täglich dreifach",
+      "icon": "🎰",
+      "tone": "red",
+      "verdict": "GELDVERNICHTER"
+     }
+    ],
+    "land": 0,
+    "shown": [],
+    "title": "Welcher ETF ist *der beste*?",
+    "accent": "#b8860b",
+    "build": true,
+    "buildAt": 0.5,
+    "buildStep": 0.32,
+    "tease": 1,
+    "teaseText": "kostet fast nichts"
+   }
+  },
+  {
+   "id": "04",
+   "type": "trDuel",
+   "duration": 5.2,
+   "script": "0:18 · Der Markt erholt sich komplett – dein Hebel-ETF steht bei dreiundneunzig. Zum Zocken gemacht, nicht zum Sparen.",
+   "params": {
+    "tag": "PLATZ 6",
+    "right": "Hebel-ETF 3×",
+    "title": "Markt erholt – Hebel *nicht*",
+    "accent": "#e5392f",
+    "left": {
+     "icon": "🌍",
+     "name": "Markt (1×)",
+     "value": "100 €",
+     "sub": "komplett erholt"
+    },
+    "right2": {
+     "icon": "🎰",
+     "name": "Hebel-ETF (3×)",
+     "value": "93 €",
+     "sub": "−7 % trotz Erholung"
+    },
+    "badge": "zum Zocken, nicht zum Sparen",
+    "sub": "Platz 6: *Geldvernichter*",
+    "subAccent": "#e5392f"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trRank",
+   "duration": 6.0,
+   "script": "0:34 · Platz vier: der DAX. Nur vierzig deutsche Firmen. Viele kaufen ihn, weil sie ihn kennen. Aber Kennen bringt keine Rendite.",
+   "params": {
+    "tag": "ETF-RANKING",
+    "right": "Platz 6 → 1",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "FTSE All-World",
+      "sub": "≈ 3.600 Aktien · 0,14 %",
+      "brand": "FTSEAW",
+      "tone": "top",
+      "verdict": "PLATZ 1 👑"
+     },
+     {
+      "rank": 2,
+      "name": "MSCI World",
+      "sub": "23 Länder · ≈ 72 % USA",
+      "brand": "MSCI",
+      "tone": "green",
+      "verdict": "FAST PERFEKT"
+     },
+     {
+      "rank": 3,
+      "name": "S&P 500",
+      "sub": "nur 1 Land: USA",
+      "brand": "SPX",
+      "tone": "blue",
+      "verdict": "KLUMPEN"
+     },
+     {
+      "rank": 4,
+      "name": "DAX",
+      "sub": "nur 40 Firmen",
+      "brand": "DAX",
+      "tone": "gold",
+      "verdict": "ZU KLEIN"
+     },
+     {
+      "rank": 5,
+      "name": "Clean Energy",
+      "sub": "Themen-ETF · 0,65 %",
+      "icon": "🌱",
+      "tone": "orange",
+      "verdict": "HYPE-FALLE"
+     },
+     {
+      "rank": 6,
+      "name": "Hebel-ETF 3×",
+      "sub": "täglich dreifach",
+      "icon": "🎰",
+      "tone": "red",
+      "verdict": "GELDVERNICHTER"
+     }
+    ],
+    "land": 4,
+    "shown": [
+     6,
+     5
+    ],
+    "title": "Platz 4: *der DAX*",
+    "accent": "#b8860b",
+    "landAt": 0.6,
+    "sub": "Kennen bringt *keine Rendite*",
+    "subAccent": "#e5392f"
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSpot",
+   "duration": 7.2,
+   "script": "0:40 · Platz drei: der S&P 500. Seit Jahren stark – aber du setzt alles auf ein einziges Land. Wenn Amerika hustet, liegt dein Depot flach.",
+   "params": {
+    "tag": "PLATZ 3",
+    "right": "S&P 500",
+    "title": "Alles auf *ein Land*",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "shake",
+    "brand": "SPX",
+    "label": "500 US-Firmen – 1 Land",
+    "value": "100 % USA",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "seit Jahren stark",
+      "tone": "green",
+      "at": 2.6
+     },
+     {
+      "text": "Klumpenrisiko",
+      "tone": "red",
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trRank",
+   "duration": 6.3,
+   "script": "0:47 · Platz zwei: MSCI World. Dreiundzwanzig Industrieländer, über tausendzweihundert Firmen. Aber: rund 72 Prozent davon sind USA. Und China, Indien? Fehlen komplett.",
+   "params": {
+    "tag": "ETF-RANKING",
+    "right": "Platz 6 → 1",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "FTSE All-World",
+      "sub": "≈ 3.600 Aktien · 0,14 %",
+      "brand": "FTSEAW",
+      "tone": "top",
+      "verdict": "PLATZ 1 👑"
+     },
+     {
+      "rank": 2,
+      "name": "MSCI World",
+      "sub": "23 Länder · ≈ 72 % USA",
+      "brand": "MSCI",
+      "tone": "green",
+      "verdict": "FAST PERFEKT"
+     },
+     {
+      "rank": 3,
+      "name": "S&P 500",
+      "sub": "nur 1 Land: USA",
+      "brand": "SPX",
+      "tone": "blue",
+      "verdict": "KLUMPEN"
+     },
+     {
+      "rank": 4,
+      "name": "DAX",
+      "sub": "nur 40 Firmen",
+      "brand": "DAX",
+      "tone": "gold",
+      "verdict": "ZU KLEIN"
+     },
+     {
+      "rank": 5,
+      "name": "Clean Energy",
+      "sub": "Themen-ETF · 0,65 %",
+      "icon": "🌱",
+      "tone": "orange",
+      "verdict": "HYPE-FALLE"
+     },
+     {
+      "rank": 6,
+      "name": "Hebel-ETF 3×",
+      "sub": "täglich dreifach",
+      "icon": "🎰",
+      "tone": "red",
+      "verdict": "GELDVERNICHTER"
+     }
+    ],
+    "land": 2,
+    "shown": [
+     6,
+     5,
+     4,
+     3
+    ],
+    "title": "Platz 2: *MSCI World*",
+    "accent": "#1fae5b",
+    "landAt": 0.6,
+    "sub": "China & Indien? *Fehlen.*",
+    "subAccent": "#e5392f",
+    "subAt": 5.6
+   }
+  },
+  {
+   "id": "11",
+   "type": "trRank",
+   "duration": 8.0,
+   "script": "0:59 · Und seit Juli kostet er nur noch 0,14 Prozent im Jahr. Speicher dir das Ranking – und schreib mir: Welcher ETF steckt in deinem Depot? Keine Anlageberatung.",
+   "params": {
+    "tag": "ETF-RANKING",
+    "right": "Platz 6 → 1",
+    "rows": [
+     {
+      "rank": 1,
+      "name": "FTSE All-World",
+      "sub": "≈ 3.600 Aktien · 0,14 %",
+      "brand": "FTSEAW",
+      "tone": "top",
+      "verdict": "PLATZ 1 👑"
+     },
+     {
+      "rank": 2,
+      "name": "MSCI World",
+      "sub": "23 Länder · ≈ 72 % USA",
+      "brand": "MSCI",
+      "tone": "green",
+      "verdict": "FAST PERFEKT"
+     },
+     {
+      "rank": 3,
+      "name": "S&P 500",
+      "sub": "nur 1 Land: USA",
+      "brand": "SPX",
+      "tone": "blue",
+      "verdict": "KLUMPEN"
+     },
+     {
+      "rank": 4,
+      "name": "DAX",
+      "sub": "nur 40 Firmen",
+      "brand": "DAX",
+      "tone": "gold",
+      "verdict": "ZU KLEIN"
+     },
+     {
+      "rank": 5,
+      "name": "Clean Energy",
+      "sub": "Themen-ETF · 0,65 %",
+      "icon": "🌱",
+      "tone": "orange",
+      "verdict": "HYPE-FALLE"
+     },
+     {
+      "rank": 6,
+      "name": "Hebel-ETF 3×",
+      "sub": "täglich dreifach",
+      "icon": "🎰",
+      "tone": "red",
+      "verdict": "GELDVERNICHTER"
+     }
+    ],
+    "land": 1,
+    "shown": [
+     6,
+     5,
+     4,
+     3,
+     2
+    ],
+    "title": "Platz 1: *FTSE All-World*",
+    "accent": "#b8860b",
+    "landAt": 0.6,
+    "final": true,
+    "sub": "nur *0,14 %* im Jahr",
+    "subAccent": "#1fae5b",
+    "stamp": "PLATZ 1",
+    "stampColor": "#1fae5b",
+    "note": "Keine Anlageberatung · Stand: 16.12.2026"
+   }
+  }
+ ]
+}
