@@ -4900,6 +4900,7 @@
         z.line.setAttribute('stroke-dashoffset', z.L * (1 - C.k(t, z.at + 0.2, 1.2, 'inOut')));
         z.dot.setAttribute('opacity', t > z.at + 1.4 ? 0.6 + 0.4 * Math.sin(t * 8) : 0);
         z.v.textContent = C.count(z.sd.value, C.k(t, z.at + 0.5, 0.8, 'out'));
+        z.v.style.opacity = C.k(t, z.at + 0.5, 0.1);
         if (z.lvl) {
           z.lvl.style.opacity = C.k(t, z.at, 0.2);
           popIn(z.lvlLab, t, z.at + 0.1, 0);
@@ -5087,6 +5088,127 @@
       popIn(Bd.dl, t, brk, 3);
       vign.style.opacity = (t > gAt ? 0.6 + 0.4 * Math.sin(t * 6) : C.k(t, aAt, 0.5) * 0.4);
       F.extraShake = (t > gAt && t < gAt + 0.35) || (t > brk && t < brk + 0.35) ? Math.sin(t * 90) * 9 : 0;
+      F.fin(t);
+    };
+  };
+
+  // -------------------------------------------------------------- trTeaser ---
+  // "N catches" hook: a big golden rate counts up and sparkles, then a row
+  // of locked "HAKEN #i" tiles drops in one by one; the last one glows red
+  // ("der größte").
+  S.trTeaser = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'AKTION', SH: p.stageH || 520, tagBg: '#b8860b', dot: '#ffe27a', pulse: '255,226,122', bg: 'radial-gradient(circle at 50% 30%, #3a2f10, #15151a 65%)' });
+    const { stage, W, SH } = F;
+    const v = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: '30px', textAlign: 'center', fontSize: '170px', fontWeight: 900, color: '#ffd34d', letterSpacing: '-6px', lineHeight: 1, textShadow: '0 0 40px rgba(255,211,77,.7)', fontVariantNumeric: 'tabular-nums', zIndex: 2 } }, stage, '');
+    const vl = pillEl(stage, p.valueLabel || 'p. a.', 'rgba(255,255,255,.14)', '#fff', 30, { left: W / 2 - 150 + 'px', top: '214px' });
+    const sp = [...Array(14)].map((_, i) => C.h('div', { style: { position: 'absolute', left: W / 2 + (C.rand(i * 7 + 1) - 0.5) * 640 + 'px', top: 30 + C.rand(i * 3 + 2) * 190 + 'px', fontSize: 18 + C.rand(i + 9) * 22 + 'px', opacity: 0, zIndex: 3 } }, stage, '✨'));
+    const N = p.hooks || 5, TW = (W - 60 - (N - 1) * 14) / N;
+    const tiles = [...Array(N)].map((_, i) => {
+      const last = i === N - 1;
+      const el = C.h('div', { style: { position: 'absolute', left: 30 + i * (TW + 14) + 'px', top: SH - 220 + 'px', width: TW + 'px', height: '190px', borderRadius: '22px', background: last ? 'rgba(229,57,47,.2)' : 'rgba(255,255,255,.07)', border: `3px solid ${last ? '#ff5b4f' : 'rgba(255,255,255,.18)'}`, textAlign: 'center', boxSizing: 'border-box', paddingTop: '18px', opacity: 0, zIndex: 2 } }, stage);
+      C.h('div', { style: { fontSize: '62px', lineHeight: 1 } }, el, last ? '🪝' : '🔒');
+      C.h('div', { style: { fontSize: '24px', fontWeight: 900, color: '#fff', marginTop: '10px' } }, el, 'HAKEN #' + (i + 1));
+      C.h('div', { style: { fontSize: last ? '20px' : '34px', fontWeight: 900, color: last ? '#ff5b4f' : 'rgba(255,255,255,.45)', marginTop: '6px', whiteSpace: 'nowrap' } }, el, last ? (p.lastLabel || 'der größte') : '?');
+      return { el, last, at: (p.tilesAt ?? 2.6) + i * 0.45 };
+    });
+    const vAt = 0.3;
+    ctx.cue('riser', vAt, 0.35); T.countSfx(ctx, p.value || '5,00 %', vAt + 0.1, 1.0); ctx.cue('shine', vAt + 1.2, 0.5); ctx.cue('cash', vAt + 1.25, 0.4);
+    tiles.forEach((q) => { ctx.cue(q.last ? 'alert' : 'lock', q.at, q.last ? 0.5 : 0.4); });
+    const lastAt = tiles[N - 1].at;
+    F.cues(lastAt + 0.8, lastAt + 1.4);
+    return (t) => {
+      T.enter(F.card, t);
+      v.textContent = C.count(p.value || '5,00 %', C.k(t, vAt + 0.1, 1.0, 'out'));
+      v.style.transform = `scale(${0.7 + 0.3 * C.k(t, vAt, 0.5, 'back') + (t > vAt + 1.2 ? 0.03 * Math.sin(t * 4) : 0)})`;
+      popIn(vl, t, vAt + 1.2, 0);
+      sp.forEach((s, i) => { const ph = ((t - vAt - 1.1) * 0.8 + i / 14) % 1; s.style.opacity = t > vAt + 1.1 ? Math.sin(ph * Math.PI) : 0; s.style.transform = `scale(${0.5 + ph})`; });
+      tiles.forEach((q) => {
+        q.el.style.opacity = C.k(t, q.at, 0.1);
+        q.el.style.transform = `translateY(${(1 - Math.min(1, C.k(t, q.at, 0.35, 'back'))) * -60}px)` + (q.last && t > q.at + 0.4 ? ` scale(${1 + 0.05 * Math.sin(t * 8)}) rotate(${Math.sin(t * 20) * 2}deg)` : '');
+        if (q.last && t > q.at + 0.4) q.el.style.boxShadow = `0 0 ${20 + 12 * Math.sin(t * 8)}px rgba(255,91,79,.7)`;
+      });
+      F.fin(t);
+    };
+  };
+
+  // ---------------------------------------------------------------- trFear ---
+  // Fear & greed gauge: a semicircle from red (panic) to green (greed); the
+  // needle starts near greed and swings hard into panic; red headline pills
+  // fall in like a news ticker; the stage pulses red.
+  S.trFear = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'STIMMUNG', SH: p.stageH || 560, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'radial-gradient(circle at 50% 60%, #2a1214, #121418 70%)' });
+    const { stage, W, SH } = F;
+    const cx = W / 2, cy = 300, R0 = 230;
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:2' }, stage);
+    const cols = ['#e5392f', '#f06a2b', '#f2b134', '#9acd4a', '#2fd17f'];
+    cols.forEach((c, i) => {
+      const a0 = Math.PI + i / 5 * Math.PI + 0.02, a1 = Math.PI + (i + 1) / 5 * Math.PI - 0.02;
+      C.s('path', { d: `M${cx + R0 * Math.cos(a0)} ${cy + R0 * Math.sin(a0)} A ${R0} ${R0} 0 0 1 ${cx + R0 * Math.cos(a1)} ${cy + R0 * Math.sin(a1)}`, fill: 'none', stroke: c, 'stroke-width': 46 }, svg);
+    });
+    C.s('text', { x: cx - R0 - 10, y: cy + 50, fill: '#ff5b4f', 'font-size': 28, 'font-weight': 900, 'text-anchor': 'start' }, svg).textContent = 'ANGST';
+    C.s('text', { x: cx + R0 + 10, y: cy + 50, fill: '#2fd17f', 'font-size': 28, 'font-weight': 900, 'text-anchor': 'end' }, svg).textContent = 'GIER';
+    const needle = C.s('line', { x1: cx, y1: cy, x2: cx, y2: cy - R0 + 30, stroke: '#fff', 'stroke-width': 10, 'stroke-linecap': 'round', style: 'filter:drop-shadow(0 0 8px rgba(255,255,255,.7))' }, svg);
+    C.s('circle', { cx, cy, r: 22, fill: '#fff' }, svg);
+    const zone = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: cy + 40 + 'px', textAlign: 'center', fontSize: '84px', fontWeight: 900, color: '#ff5b4f', letterSpacing: '4px', textShadow: '0 0 30px rgba(255,91,79,.7)', opacity: 0, zIndex: 3 } }, stage, p.zone || 'PANIK');
+    const news = (p.news || []).map((n, i) => pillEl(stage, '⚠ ' + n, RD, '#fff', 26, { left: [30, W - 400, W / 2 - 200][i % 3] + 'px', top: [20, 70, 120][i % 3] + 'px', boxShadow: '0 8px 20px rgba(0,0,0,.4)', zIndex: 4 }));
+    const sAt = 0.3, swAt = p.swingAt ?? 1.0, swDur = 1.3, zAt = swAt + swDur, nAt = zAt + 0.4;
+    ctx.cue('whoosh', sAt, 0.4); ctx.cue('downer', swAt, 0.5); for (let s = 0; s < swDur; s += 0.13) ctx.cue('tick', swAt + s, 0.25); ctx.cue('impact', zAt, 0.6); ctx.cue('alert', zAt + 0.1, 0.5);
+    news.forEach((n, i) => ctx.cue('pop', nAt + i * 0.45, 0.4));
+    const lastN = nAt + news.length * 0.45;
+    F.cues(lastN + 0.5, lastN + 1.1);
+    return (t) => {
+      T.enter(F.card, t);
+      const from = 0.85, to = p.needle ?? 0.1, k = C.k(t, swAt, swDur, 'inOut');
+      let v = from + (to - from) * k; if (t > zAt) v += Math.sin((t - zAt) * 25) * 0.02 * Math.max(0, 1 - (t - zAt) * 2) + 0.008 * Math.sin(t * 9);
+      const a = Math.PI + v * Math.PI;
+      needle.setAttribute('x2', cx + (R0 - 30) * Math.cos(a)); needle.setAttribute('y2', cy + (R0 - 30) * Math.sin(a));
+      svg.style.opacity = C.k(t, sAt, 0.2);
+      zone.style.opacity = C.k(t, zAt, 0.1); zone.style.transform = `scale(${0.7 + 0.3 * C.k(t, zAt, 0.35, 'back') + (t > zAt + 0.4 ? 0.03 * Math.sin(t * 8) : 0)})`;
+      news.forEach((n, i) => { const at = nAt + i * 0.45; n.style.opacity = C.k(t, at, 0.1); n.style.transform = `translateY(${(1 - Math.min(1, C.k(t, at, 0.35, 'back'))) * -50}px) rotate(${[-3, 2, -1][i % 3]}deg)`; });
+      stage.style.boxShadow = t > zAt ? `inset 0 0 ${80 + 40 * Math.sin(t * 6)}px rgba(255,40,40,.5)` : 'none';
+      F.extraShake = t > zAt && t < zAt + 0.3 ? Math.sin(t * 90) * 8 : 0;
+      F.fin(t);
+    };
+  };
+
+  // ---------------------------------------------------------------- trDuel ---
+  // Head-to-head race: two lanes (emoji avatar, name), bars race out, the
+  // winner pulls ahead in green, the other stalls in red; values count; a
+  // crown drops onto the winner; a source badge pops.
+  S.trDuel = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'DUELL', SH: p.stageH || 540, tagBg: '#1fae5b', dot: '#c8ffe0', pulse: '200,255,224', bg: 'radial-gradient(circle at 30% 30%, #10261a, #16181d 60%, #2a1214)' });
+    const { stage, W } = F;
+    const lane = (o, y, win) => {
+      const col = win ? '#2fd17f' : '#ff5b4f';
+      const av = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '30px', top: y + 'px', width: '130px', height: '130px', borderRadius: '50%', background: win ? 'radial-gradient(circle,#1f5a3a,#123222)' : 'radial-gradient(circle,#5a1f1f,#321212)', border: `4px solid ${col}`, justifyContent: 'center', fontSize: '84px', zIndex: 3, opacity: 0 } }, stage, o.icon);
+      const nm = C.h('div', { style: { position: 'absolute', left: '180px', top: y + 4 + 'px', fontSize: '36px', fontWeight: 900, color: '#fff', opacity: 0 } }, stage, o.name);
+      const trk = C.h('div', { style: { position: 'absolute', left: '180px', right: '30px', top: y + 56 + 'px', height: '56px', borderRadius: '14px', background: 'rgba(255,255,255,.07)', overflow: 'hidden', opacity: 0 } }, stage);
+      const bar = C.h('div', { style: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '0%', background: `linear-gradient(90deg, ${col}88, ${col})`, boxShadow: `0 0 20px ${col}` } }, trk);
+      const v = C.h('div', { style: { position: 'absolute', right: '44px', top: y - 2 + 'px', fontSize: '50px', fontWeight: 900, color: col, textShadow: `0 0 20px ${col}88`, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap', opacity: 0 } }, stage, '');
+      const sb = o.sub ? C.h('div', { style: { position: 'absolute', left: '180px', top: y + 118 + 'px', fontSize: '22px', fontWeight: 800, color: 'rgba(255,255,255,.55)', opacity: 0 } }, stage, o.sub) : null;
+      return { av, nm, trk, bar, v, sb, o, win };
+    };
+    const A = lane(p.left, 84, true), Bl = lane(p.right2, 274, false);
+    const crown = C.h('div', { style: { position: 'absolute', left: '55px', top: '-104px', fontSize: '76px', zIndex: 5, opacity: 0 } }, stage, '👑');
+    const badge = p.badge ? pillEl(stage, p.badge, 'rgba(255,255,255,.14)', '#fff', 26, { left: W / 2 - 160 + 'px', bottom: '24px' }) : null;
+    const aAt = 0.3, rAt = 0.9, rDur = 2.0, cAt = rAt + rDur + 0.2, bAt = cAt + 0.7;
+    ctx.cue('whoosh', aAt, 0.4); ctx.cue('whoosh', aAt + 0.2, 0.4); ctx.cue('riser', rAt, 0.4); for (let s = 0; s < rDur; s += 0.15) ctx.cue('tick', rAt + s, 0.2);
+    T.countSfx(ctx, p.left.value, rAt, rDur); ctx.cue('downer', rAt + 1.2, 0.35); ctx.cue('impact', cAt, 0.55); ctx.cue('success', cAt + 0.1, 0.5); if (badge) ctx.cue('pop', bAt, 0.4);
+    F.cues(bAt + 0.5, bAt + 1.1);
+    return (t) => {
+      T.enter(F.card, t);
+      [A, Bl].forEach((z, i) => {
+        const at = aAt + i * 0.2;
+        popIn(z.av, t, at, 0); z.nm.style.opacity = C.k(t, at + 0.1, 0.2); z.trk.style.opacity = C.k(t, at + 0.1, 0.2); z.v.style.opacity = C.k(t, rAt, 0.2); if (z.sb) z.sb.style.opacity = C.k(t, rAt + 0.4, 0.3);
+        const kk = z.win ? C.k(t, rAt, rDur, 'out') : Math.min(C.k(t, rAt, rDur * 0.5, 'out'), 1) * 0.42;
+        z.bar.style.width = (z.win ? 88 : 100) * kk + '%';
+        z.v.textContent = C.count(z.o.value, z.win ? C.k(t, rAt, rDur, 'out') : C.k(t, rAt, rDur * 0.5, 'out'));
+      });
+      const kc = C.k(t, cAt, 0.4, 'in'); crown.style.opacity = C.k(t, cAt, 0.1);
+      crown.style.transform = `translateY(${kc * 110 + (t > cAt + 0.4 ? Math.sin((t - cAt) * 20) * 6 * Math.max(0, 1 - (t - cAt - 0.4) * 3) : 0)}px) rotate(${-12 + kc * 12}deg)`;
+      if (t > cAt + 0.4) A.av.style.boxShadow = `0 0 ${24 + 14 * Math.sin(t * 6)}px rgba(255,211,77,.7)`;
+      if (badge) popIn(badge, t, bAt, 0);
+      F.extraShake = t > cAt + 0.4 && t < cAt + 0.65 ? Math.sin(t * 90) * 6 : 0;
       F.fin(t);
     };
   };

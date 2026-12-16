@@ -181,7 +181,7 @@
     "accent": "#e5392f",
     "tone": "red",
     "mode": "pulse",
-    "icon": "📅",
+    "icon": "⌛",
     "label": "10 beste Tage in 20 Jahren verpasst",
     "value": "≈ −50 %",
     "valueAt": 2.0,
