@@ -287,6 +287,7 @@ const Captions: React.FC<{ data: DeskData; t: number; fps: number; frame: number
               fontFamily: FONT, fontSize: size, lineHeight: 1, letterSpacing: 0.5,
               color: isAct ? "#ffd400" : "#ffffff", opacity: spoken ? 1 : 0.42,
               transform: `scale(${sc}) translateY(${isAct ? -2 * pk : 0}px)`, display: "inline-block", padding: `0 ${size * 0.05}px`,
+              margin: `0 ${((sc - 1) * textW(w.w, size)) / 2}px`,   // aktives Wort wächst → Nachbarn rücken mit, nie kleben
               textShadow: isAct ? "0 0 18px rgba(255,212,0,0.25)" : "none", whiteSpace: "nowrap",
             }}>{w.w}</span>
           );

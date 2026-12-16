@@ -236,7 +236,8 @@ def main():
         rs = lambda im: im.resize((max(1, round(im.width * sc_)), max(1, round(im.height * sc_))), Image.LANCZOS)
         al = src_a[..., 3]
         xs = np.where(al[int(al.shape[0] * 0.9):].max(0) > 40)[0]
-        b = rs(pp.body(bi, keep_head=(bi == dn))); b.save(pub / "panda" / f"body_{p}.png")
+        whole = cfg.get("whole_figure", False) and bi == dn       # v13: ganze 2D-Figur, nichts ausgeschnitten
+        b = rs(pp.body(bi, keep_head=(bi == dn), keep_arms=whole)); b.save(pub / "panda" / f"body_{p}.png")
         _, arm_ms, front_m, _ = pp.masks(bi)
         k, (dnx, dny), (tnx, tny) = pp.head_fit(p)
         _, hb = pp.part(Image.fromarray(pp._src(dn), "RGBA"), pp.masks(dn)[0])
@@ -247,13 +248,13 @@ def main():
                     head=dict(x=round(tnx * sc_ - (dnx - hb[0]) * f_, 1),
                               y=round(tny * sc_ - (dny - hb[1]) * f_, 1),
                               px=round((dnx - hb[0]) * f_, 1), py=round((dny - hb[1]) * f_, 1), f=f_), arms=[], front=None)
-        for j, (m, (_, (qx, qy), sg)) in enumerate(zip(arm_ms, pp.ARM.get(bi, []))):
+        for j, (m, (_, (qx, qy), sg)) in enumerate([] if whole else zip(arm_ms, pp.ARM.get(bi, []))):
             im, bb = pp.part(src, m)
             im = rs(im); im.save(pub / "panda" / f"arm{j}_{p}.png")
             info["arms"].append(dict(src=f"{name}/panda/arm{j}_{p}.png", w=im.width, h=im.height, x=round(bb[0] * sc_, 1),
                                      y=round(bb[1] * sc_, 1), px=round((qx - bb[0]) * sc_, 1),
                                      py=round((qy - bb[1]) * sc_, 1), sg=sg))
-        if front_m.any():
+        if front_m.any() and not whole:
             im, bb = pp.part(src, front_m)
             im = rs(im); im.save(pub / "panda" / f"front_{p}.png")
             qx, qy = pp.FRONT[bi][1]
@@ -403,7 +404,10 @@ def main():
             if bp_ == "jubel" and u > 0.3:                           # Fäuste pumpen
                 aang -= 10 * abs(math.sin(math.pi * 2.6 * (u - 0.3))) * math.exp(-max(0, u - 1.4) * 1.5)
         fdy = -3.0 * lv if bp_ in pp.FRONT else 0.0
-        if bp_ in ("zeigen",):                                   # fester Zeige-Arm: Betonung über den ganzen Körper
+        WHOLE = cfg.get("whole_figure", False)
+        if WHOLE and bp_ == "winken" and u < 2.0:                 # ganze Figur: Winken = leichtes Wiegen
+            bang += 1.1 * math.sin(2 * math.pi * 1.6 * u) * math.exp(-0.8 * u)
+        if bp_ in ("zeigen",) or WHOLE:                          # Betonung über den ganzen Körper (nichts ausgeschnitten)
             for b_ in beats + card_in:
                 if -0.12 < t - b_ < 0.5:
                     bdx += 5 * bump(t - b_ + 0.12, 0.35); bang -= 1.2 * bump(t - b_ + 0.12, 0.35)

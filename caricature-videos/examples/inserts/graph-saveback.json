@@ -1,0 +1,62 @@
+{
+ "title": "Bis zu 180 € im Jahr",
+ "subtitle": "Saveback max. 15 € pro Monat, aufsummiert",
+ "data": [
+  [
+   "Jan",
+   15
+  ],
+  [
+   "Feb",
+   30
+  ],
+  [
+   "Mär",
+   45
+  ],
+  [
+   "Apr",
+   60
+  ],
+  [
+   "Mai",
+   75
+  ],
+  [
+   "Jun",
+   90
+  ],
+  [
+   "Jul",
+   105
+  ],
+  [
+   "Aug",
+   120
+  ],
+  [
+   "Sep",
+   135
+  ],
+  [
+   "Okt",
+   150
+  ],
+  [
+   "Nov",
+   165
+  ],
+  [
+   "Dez",
+   180
+  ]
+ ],
+ "type": "bar",
+ "suffix": " €",
+ "callout": null,
+ "highlight": "last",
+ "theme": "mint",
+ "size": "1080x1080",
+ "duration": 4.65,
+ "fps": 30
+}

@@ -210,5 +210,6 @@
    "gain": 0.18
   }
  ],
- "voice_lufs": -15.0
+ "voice_lufs": -15.0,
+ "whole_figure": true
 }

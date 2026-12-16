@@ -197,7 +197,7 @@ def _soft(m, r=2.0):
 
 
 @lru_cache(maxsize=None)
-def body(img, keep_head=False):
+def body(img, keep_head=False, keep_arms=False):
     """Körper ohne Arm-Kerne (Rand am Drehpunkt bleibt → keine Naht). keep_head: Kopf bleibt im Körperbild
     (der sprechende Kopf liegt deckungsgleich darüber → Kopf und Hals sind immer eins)."""
     a = _src(img)
@@ -210,7 +210,7 @@ def body(img, keep_head=False):
         out[neck, :3] = fur_col                     # Hals einfarbig im Fellton (kein alter Mund sichtbar)
         out[neck, 3] = 255
     yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]]
-    for m, (_, (px, py), _) in zip(arms, ARM.get(img, [])):
+    for m, (_, (px, py), _) in ([] if keep_arms else zip(arms, ARM.get(img, []))):
         core = ndimage.binary_dilation(m, iterations=3) & (np.hypot(xx - px, yy - py) > 34)
         out[..., 3] *= 1 - _soft(core, 1.5)
     lab, n = ndimage.label(out[..., 3] > 20)               # Krümel (Glanzstrich-Reste) entfernen

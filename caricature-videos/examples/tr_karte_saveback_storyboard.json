@@ -107,7 +107,7 @@
   {
    "id": "05",
    "type": "trBars",
-   "duration": 6.95,
+   "duration": 2.3,
    "script": "0:24 · Gedeckelt bei 15 Euro im Monat. Heißt: Gibst du 1.500 Euro mit der Karte aus, sind das bis zu 180 Euro im Jahr.",
    "params": {
     "title": "So viel *bringt's*",
@@ -134,6 +134,24 @@
     ],
     "max": 200,
     "note": "bei 1.500 € Kartenumsatz im Monat · laut Konditionen"
+   }
+  },
+  {
+   "id": "05b",
+   "type": "skillGraph",
+   "duration": 4.65,
+   "script": "0:29 · Heißt: Gibst du 1.500 Euro mit der Karte aus, sind das bis zu 180 Euro im Jahr.",
+   "source": "graph-Skill: examples/inserts/graph-saveback.json (12 Balken, max. 15 € × Monat, aufsummiert)",
+   "params": {
+    "accent": "#0d7d4d",
+    "items": [
+     {
+      "at": 0.6
+     },
+     {
+      "at": 3.3
+     }
+    ]
    }
   },
   {

@@ -402,3 +402,15 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     deckungsgleich darüber; kein Kopf-Versatz, keine eigene Kopfdrehung. Nicken/Schütteln/Neigen läuft über den ganzen
     Körper (`bdx/bdy/bang`). Nur Hände/Stock drehen noch am Ellbogen.
   - Gesten-Köpfe (tipp_geben, daumen): Brauen ja (`BROWS`), Blinzeln nein (Lid-Maske passt nicht); winken weder noch.
+- **v13 (Nutzer: cleaner, Panda 2D „wie er dasteht“, nichts aus dem Panda rausgenommen, Mund sitzt immer, News
+  professionell, neue Skills nutzen):** `demo/tr_karte_saveback_panda_desk_v13.mp4`.
+  - **Ganze 2D-Figur** (`"whole_figure": true` im Config): jede Pose ist das komplette Original-Bild, keine Arm-/Stock-
+    Ebenen mehr (`pandaparts.body(img, keep_head=True, keep_arms=True)`). Nur Mund/Brauen werden auf dem eigenen Gesicht
+    gezeichnet; alle Bewegung (Atmen, Wiegen, Nicken, Betonung zum Clip) läuft über die ganze Figur.
+  - **Skill-Einblendungen** (Plugins `graph`, `minimal-graphics`, `breakdown` …): mit
+    `tools/make_skill_insert.py` als Karten-Clip mit Alpha + Retention-Pop bauen und als Szene ins Storyboard setzen
+    (hier `05b`: graph-Chart „Bis zu 180 € im Jahr“, 12 Balken à max. 15 €, Theme `mint`, Spec `examples/inserts/`).
+    Python-Playwright 1.63.0 passend zum vorinstallierten Chromium (`pip install playwright==1.63.0`).
+    `breakdown` braucht three.js von cdn.jsdelivr.net (im Netz gesperrt) → per `page.route` aus dem npm-Paket `three`
+    bedienen. minimal-graphics `flow` wirkt im Karten-Format zu leer → für TR-Clips nicht verwenden.
+  - Untertitel: aktives Wort wächst mit Rand (`margin`), Wörter kleben nie aneinander.
