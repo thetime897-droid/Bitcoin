@@ -16,8 +16,8 @@ from pathlib import Path
 import numpy as np
 
 GSENT = Path(os.environ.get("GSENT_DIR", "/tmp/claude-0/models/gsent"))
-WARN = {"aber", "achtung", "kein", "keine", "keinen", "nicht", "nachteile", "probleme", "haken", "regel",
-        "vorsicht", "kostet"}
+WARN = {"aber", "achtung", "kein", "keine", "keinen", "nicht", "nichts", "nachteile", "probleme", "haken", "regel",
+        "vorsicht", "kostet", "stoppt", "gestoppt", "schließen", "schließung", "droht", "gefahr", "sperre"}
 HYPE = {"kostenlos", "gratis", "automatisch", "herzstück", "zurück", "180", "bis"}
 
 
@@ -62,7 +62,8 @@ def _pitch(x, sr):
     return float(np.median(f)) if f else np.nan
 
 
-def phrases(words, voice, sr):
+def phrases(words, voice, sr, tone=None):
+    """tone="ernst": ernstes Thema → nie begeistert/positiv (keine Hüpfer, kein Daumen)."""
     voice = np.asarray(voice, dtype=np.float32)
     if voice.ndim > 1:
         voice = voice.mean(1)
@@ -73,7 +74,8 @@ def phrases(words, voice, sr):
     for i, w in enumerate(words):
         cur.append(w)
         gap = words[i + 1]["s"] - w["e"] if i + 1 < len(words) else 9
-        if re.search(r"[.,:;!?–]$", w["w"]) or gap > 0.35:
+        ordinal = re.fullmatch(r"\d+\.", w["w"]) is not None      # „1. Januar“ ist kein Satzende
+        if (re.search(r"[.,:;!?–]$", w["w"]) and not ordinal) or gap > 0.35:
             ph.append(cur); cur = []
     if cur:
         ph.append(cur)
@@ -105,6 +107,8 @@ def phrases(words, voice, sr):
         elif ez[k] < -0.9:
             mood = "ruhig"
         else:
+            mood = "neutral"
+        if tone == "ernst" and mood in ("begeistert", "positiv"):
             mood = "neutral"
         res.append(dict(s=p[0]["s"], e=p[-1]["e"], text=tx, sent=lab, p=round(conf, 2),
                         energy=round(float(ez[k]), 2), pitch=round(float(pz[k]), 2), mood=mood))

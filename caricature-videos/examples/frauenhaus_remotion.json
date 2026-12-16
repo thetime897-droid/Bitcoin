@@ -1,0 +1,97 @@
+{
+ "_doc": "Frauenhäuser Sachsen-Anhalt / Haushaltssperre, ~29 s, Stimmklon des Nutzers (tools/voice_clone.py, 2 Sätze mit anderem Seed neu erzeugt, lange Pausen auf 0,42 s gekürzt). Posen automatisch nach Stimmung (v14).",
+ "storyboard": "frauenhaus_storyboard.json",
+ "clips": "/tmp/claude-0/tt/tiktok-clips/out/frauenhaus-sachsen-anhalt",
+ "voice": "/tmp/claude-0/tt/fh/voice_final.wav",
+ "words": "/tmp/claude-0/tt/fh/words.json",
+ "ticker": "PANDA_INVESTIERT  ●  NEWS  ●  SACHSEN-ANHALT  ●  HAUSHALTSSPERRE  ●  FRAUENHÄUSER  ●  GEWALTHILFEGESETZ",
+ "panda": {
+  "x": 540,
+  "feet": 1700,
+  "h": 760
+ },
+ "cards": {
+  "center": 515,
+  "top": 110,
+  "bottom": 915,
+  "max_w": 960
+ },
+ "cap_words": 3,
+ "cap_chars": 22,
+ "sfx_db": -4,
+ "poses": [
+  {
+   "at": 0,
+   "pose": "zeigestock"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "mode": "wide"
+  },
+  {
+   "at": 0.9,
+   "mode": "news"
+  },
+  {
+   "at": 3.5,
+   "mode": "wide"
+  },
+  {
+   "at": 7.4,
+   "mode": "news"
+  },
+  {
+   "at": 10.0,
+   "mode": "wide"
+  },
+  {
+   "at": 13.5,
+   "mode": "news"
+  },
+  {
+   "at": 17.2,
+   "mode": "wide"
+  },
+  {
+   "at": 21.4,
+   "mode": "news"
+  },
+  {
+   "at": 23.7,
+   "mode": "wide"
+  },
+  {
+   "at": 26.7,
+   "mode": "news"
+  },
+  {
+   "at": 29.0,
+   "mode": "wide"
+  }
+ ],
+ "swish_gain": 0.06,
+ "name": "frauenhaus",
+ "max_hold": 3.2,
+ "fx": [
+  {
+   "name": "riser",
+   "end": 0.45,
+   "dur": 0.45,
+   "gain": 0.1
+  },
+  {
+   "name": "riser",
+   "end": 17.5,
+   "dur": 1.2,
+   "gain": 0.14
+  }
+ ],
+ "voice_lufs": -15.0,
+ "whole_figure": true,
+ "auto_poses": true,
+ "first_pose": "zeigestock",
+ "min_pose_gap": 1.6,
+ "tone": "ernst"
+}

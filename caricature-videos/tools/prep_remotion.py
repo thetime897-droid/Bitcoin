@@ -67,7 +67,9 @@ def auto_poses(phr, card_in, total, cfg):
             q = c[used.setdefault(m, 0) % len(c)]; used[m] += 1
             if pp.base_pose(q) not in avoid:
                 return q
-        return c[0]
+        # alles schon kürzlich benutzt: wenigstens nicht dieselbe Pose wie gerade eben
+        last = pp.base_pose(track[-1][1])
+        return next((q for q in c if pp.base_pose(q) != last), c[0])
 
     for p_ in phr:
         t0 = max(0.0, p_["s"] - 0.15)                       # Geste kommt kurz vor dem Wort
@@ -227,7 +229,7 @@ def main():
 
     # ---------------- Stimmung je Satzteil (Text-Sentiment + Lautheit/Tonhöhe der Stimme) ----------------------
     from toonfin import mood as moodmod
-    phr = moodmod.phrases(words, v, SR)
+    phr = moodmod.phrases(words, v, SR, cfg.get("tone"))
     (pub / "mood.json").write_text(json.dumps(phr, ensure_ascii=False, indent=1))
     for p_ in phr:
         print(f"  {p_['s']:5.1f}s {p_['mood']:10s} {p_['text'][:60]}")

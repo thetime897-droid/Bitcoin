@@ -442,3 +442,14 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - Gleicher Panda (Brille, schwarzer Anzug, Krawatte) → Vorlage für neue Sprech-Posen. Bögen haben dunkelgrünen Grund mit
   Glow: zum Nutzen freistellen (Glow entfernen), hochskalieren, Mund/Kopf vermessen wie in v14 (MOUTH/ERASE/HEAD).
   Regeln bleiben: Augen offen (kein Zwinkern/Schlafen/Sonnenbrille als Sprech-Pose), immer Anzug, Weißer Video-Hintergrund.
+
+## News-Short mit Stimmklon (Nutzer: Video eines anderen Creators als Themen-Vorlage, „ca. 30 s mit Clips und Panda“)
+- **Fremde Videos nur als Themen-Vorlage:** nicht deren Stimme/Bild/Wortlaut übernehmen. Transkribieren, Fakten im Netz
+  prüfen (Stand + Quellen im Storyboard-`_doc`), eigenes neutrales Skript (~70 Wörter ≈ 30 s), Stimmklon des Nutzers.
+- Beispiel `examples/frauenhaus_storyboard.json` + `examples/frauenhaus_remotion.json` →
+  `demo/frauenhaus_sachsen_anhalt_panda_30s.mp4` (Composition `DeskShort-frauenhaus` in `remotion/src/Root.tsx`).
+- Stimmklon: Sätze, die Whisper falsch versteht („Bohne Ausnahme“, „geht“ statt „gilt“), einzeln mit anderem `--seed`
+  neu erzeugen und einsetzen; Pausen > 0,55 s anhand der Wortzeiten auf 0,42 s kürzen (Klon macht ~1,3 s Pausen).
+  `words.json` für prep_remotion = `{"words": [...]}`.
+- Ernste Themen: `"tone": "ernst"` im Config → nie begeistert/positiv (keine Hüpfer, kein Daumen hoch).
+  Ordnungszahlen („1. Januar“) beenden keinen Satzteil mehr.

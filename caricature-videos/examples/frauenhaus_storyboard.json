@@ -1,0 +1,30 @@
+{
+ "name": "frauenhaus-sachsen-anhalt",
+ "fps": 30, "theme": "tr", "layout": "full", "exit": false, "sfxGap": 0.5, "sfxVolume": 0.3, "sfxOnly": ["pop-intro"],
+ "_doc": "Frauenhäuser Sachsen-Anhalt / Haushaltssperre (Stand 16.12.2026). Quellen: frauenhauskoordinierung.de, zdfheute, tagesspiegel, ms-aktuell, landtag.sachsen-anhalt.de. Stimme = Stimmklon des Nutzers (tools/voice_clone.py).",
+ "scenes": [
+  {"id": "01", "type": "trHeadline", "duration": 3.72,
+   "script": "Neunzehn Frauenhäuser in Sachsen-Anhalt bangen um ihr Geld.",
+   "params": {"brand": "Sachsen-Anhalt", "context": "Eilmeldung", "text": "Frauenhäuser *bangen* um ihr Geld", "accent": "#e5392f", "size": 70,
+              "big": "19", "bigColor": "#e5392f", "bigSide": "Frauenhäuser\nim ganzen Land", "bigAt": 0.15, "countDur": 0.7}},
+  {"id": "02", "type": "trWarn", "duration": 6.54,
+   "script": "Der Grund ist eine Haushaltssperre. Finanzminister Peter Kurth stoppt alle Ausgaben, die nicht Pflicht sind.",
+   "params": {"brand": "Sachsen-Anhalt", "context": "Landeshaushalt", "tag": "HAUSHALTSSPERRE", "live": true,
+              "text": "Nur noch *Pflicht*-Ausgaben", "sub": "Erlass von Finanzminister Peter Kurth",
+              "pills": ["freiwillige Leistungen gestoppt"], "pillsAt": 3.9}},
+  {"id": "03", "type": "trList", "duration": 7.22,
+   "script": "Betroffen sind auch Frauenhäuser und Beratungsstellen. Ohne eine Ausnahme könnten erste Häuser am ersten Januar schließen.",
+   "params": {"context": "Betroffen", "title": "Ohne Ausnahme *in Gefahr*", "accent": "#e5392f",
+              "items": [{"text": "*Frauenhäuser*", "sub": "19 Häuser im Land", "ok": false, "at": 0.96},
+                        {"text": "*Beratungsstellen*", "sub": "für Frauen in Not", "ok": false, "at": 2.0},
+                        {"text": "Aus ab *1. Januar*?", "sub": "erste Häuser droht die Schließung", "ok": false, "at": 3.22}]}},
+  {"id": "04", "type": "trHeadline", "duration": 6.46,
+   "script": "Aber ab Januar gilt das Gewalthilfegesetz des Bundes. Dann wird Schutz vor Gewalt zur Pflicht.",
+   "params": {"brand": "Bund", "context": "Aber", "text": "Ab Januar gilt das *Gewalthilfegesetz*", "accent": "#0d7d4d", "size": 72,
+              "pills": ["Schutz vor Gewalt", "wird Pflicht"], "pillsAt": 4.42}},
+  {"id": "05", "type": "trHeadline", "duration": 5.6,
+   "script": "Der Sozialminister deutet an, dass weiter gezahlt wird. Entschieden ist aber noch nichts.",
+   "params": {"brand": "Sachsen-Anhalt", "context": "Stand heute", "text": "Weiterzahlung *angedeutet*", "accent": "#d18a00", "size": 76,
+              "pills": ["Entschieden?", "noch nichts"], "pillsAt": 2.74}}
+ ]
+}
