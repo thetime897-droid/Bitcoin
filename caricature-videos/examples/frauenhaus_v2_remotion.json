@@ -1,0 +1,97 @@
+{
+ "_doc": "v2: auffällige Clips (Zeitung, Akte, Häuser, Durchstreichen, graph-Skill, Jahr), Posen aus den Referenzbögen, Stimmklon wie v1.",
+ "storyboard": "frauenhaus_v2_storyboard.json",
+ "clips": "/tmp/claude-0/tt/tiktok-clips/out/frauenhaus-v2",
+ "voice": "/tmp/claude-0/tt/fh/voice_final.wav",
+ "words": "/tmp/claude-0/tt/fh/words.json",
+ "ticker": "PANDA_INVESTIERT  ●  NEWS  ●  SACHSEN-ANHALT  ●  HAUSHALTSSPERRE  ●  FRAUENHÄUSER  ●  GEWALTHILFEGESETZ",
+ "panda": {
+  "x": 540,
+  "feet": 1700,
+  "h": 760
+ },
+ "cards": {
+  "center": 515,
+  "top": 110,
+  "bottom": 915,
+  "max_w": 960
+ },
+ "cap_words": 3,
+ "cap_chars": 22,
+ "sfx_db": -4,
+ "poses": [
+  {
+   "at": 0,
+   "pose": "zeigestock"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "mode": "wide"
+  },
+  {
+   "at": 1.0,
+   "mode": "news"
+  },
+  {
+   "at": 3.5,
+   "mode": "wide"
+  },
+  {
+   "at": 8.6,
+   "mode": "news"
+  },
+  {
+   "at": 10.0,
+   "mode": "wide"
+  },
+  {
+   "at": 14.8,
+   "mode": "news"
+  },
+  {
+   "at": 17.2,
+   "mode": "wide"
+  },
+  {
+   "at": 21.0,
+   "mode": "news"
+  },
+  {
+   "at": 23.7,
+   "mode": "wide"
+  },
+  {
+   "at": 26.7,
+   "mode": "news"
+  },
+  {
+   "at": 29.2,
+   "mode": "wide"
+  }
+ ],
+ "swish_gain": 0.06,
+ "name": "frauenhaus2",
+ "max_hold": 3.2,
+ "fx": [
+  {
+   "name": "riser",
+   "end": 0.45,
+   "dur": 0.45,
+   "gain": 0.1
+  },
+  {
+   "name": "riser",
+   "end": 17.5,
+   "dur": 1.2,
+   "gain": 0.14
+  }
+ ],
+ "voice_lufs": -15.0,
+ "whole_figure": true,
+ "auto_poses": true,
+ "first_pose": "schockiert",
+ "min_pose_gap": 1.6,
+ "tone": "ernst"
+}

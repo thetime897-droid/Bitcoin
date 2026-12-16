@@ -3,11 +3,13 @@ import { Composition } from "remotion";
 import { DeskShort, DeskData } from "./DeskShort";
 import saveback from "./generated/saveback.json";
 import frauenhaus from "./generated/frauenhaus.json";
+import frauenhaus2 from "./generated/frauenhaus2.json";
 
 // Daten kommen aus tools/prep_remotion.py (src/generated/<name>.json)
 const DATA: Record<string, DeskData> = {
   saveback: saveback as unknown as DeskData,
   frauenhaus: frauenhaus as unknown as DeskData,
+  frauenhaus2: frauenhaus2 as unknown as DeskData,
 };
 
 export const Root: React.FC = () => (

@@ -1,0 +1,153 @@
+{
+ "name": "frauenhaus-v2",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "sfxOnly": [
+  "pop-intro"
+ ],
+ "_doc": "v2 (Nutzer: Clips viel auffälliger, Zeitung, Charts, Skills). Fakten Stand 16.12.2026 (frauenhauskoordinierung.de, zdfheute, tagesspiegel, ms-aktuell, landtag.sachsen-anhalt.de). Plätze 7.700 vs. 21.000 (Istanbul-Konvention): Frauenhaus-Statistik via Statista. Neue Typen trNewspaper/trHouses: tiktok-clips/engine/news.js (Kopie in caricature-videos/clips_extra/news.js).",
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trNewspaper",
+   "duration": 3.72,
+   "script": "Neunzehn Frauenhäuser in Sachsen-Anhalt bangen um ihr Geld.",
+   "params": {
+    "edition": "AUSGABE SACHSEN-ANHALT",
+    "date": "16. DEZEMBER 2026",
+    "tag": "EILMELDUNG",
+    "headline": "*19 Frauenhäuser* bangen um ihr Geld",
+    "size": 74,
+    "sub": "Haushaltssperre trifft Hilfe für Frauen in Not",
+    "caption": "Symbolbild",
+    "spinDur": 0.85,
+    "hlAt": 0.95,
+    "stampAt": 2.25,
+    "stamp": "EILT",
+    "h": 860
+   }
+  },
+  {
+   "id": "02",
+   "type": "trDossier",
+   "duration": 6.54,
+   "script": "Der Grund ist eine Haushaltssperre. Finanzminister Peter Kurth stoppt alle Ausgaben, die nicht Pflicht sind.",
+   "params": {
+    "tag": "HAUSHALTSSPERRE",
+    "title": "Der *Erlass* aus dem Finanzministerium",
+    "size": 56,
+    "secret": "ERLASS",
+    "stageH": 420,
+    "docTitle": "HAUSHALTSSPERRE · SACHSEN-ANHALT",
+    "rows": [
+     {
+      "l": "Rechtliche Pflichten",
+      "r": "✓ laufen weiter"
+     },
+     {
+      "l": "Freiwillige Leistungen",
+      "r": "✕ gestoppt",
+      "red": true,
+      "hl": true
+     },
+     {
+      "l": "Neue Bewilligungen",
+      "r": "✕ keine",
+      "red": true
+     }
+    ],
+    "openAt": 0.55,
+    "rowAt": 1.15,
+    "rowStep": 0.45,
+    "hlAt": 5.0,
+    "value": "Peter Kurth",
+    "valueColor": "#111317",
+    "valueSize": 72,
+    "valueAt": 2.95,
+    "sub": "Finanzminister von Sachsen-Anhalt",
+    "stamp": "GESTOPPT",
+    "stampAt": 5.55,
+    "stampSize": 58,
+    "stampBottom": 250
+   }
+  },
+  {
+   "id": "03",
+   "type": "trHouses",
+   "duration": 7.22,
+   "script": "Betroffen sind auch Frauenhäuser und Beratungsstellen. Ohne eine Ausnahme könnten erste Häuser am ersten Januar schließen.",
+   "params": {
+    "brand": "Sachsen-Anhalt",
+    "context": "Betroffen",
+    "title": "Ohne Ausnahme: *Aus* zum 1. Januar?",
+    "size": 56,
+    "count": 19,
+    "cols": 7,
+    "inAt": 0.3,
+    "pills": [
+     "Frauenhäuser",
+     "Beratungsstellen"
+    ],
+    "pillsAt": 0.95,
+    "out": 6,
+    "outAt": 4.85,
+    "outStep": 0.2,
+    "stamp": "1. JANUAR?",
+    "stampAt": 6.3
+   }
+  },
+  {
+   "id": "04",
+   "type": "trStrike",
+   "duration": 3.32,
+   "script": "Aber ab Januar gilt das Gewalthilfegesetz des Bundes.",
+   "params": {
+    "brand": "Bund",
+    "context": "Aber",
+    "title": "Ab Januar: *Gewalthilfegesetz*",
+    "accent": "#0d7d4d",
+    "size": 60,
+    "old": "Schutz = freiwillige Leistung",
+    "new": "Schutz vor Gewalt = Pflicht",
+    "strikeAt": 0.9,
+    "newAt": 1.6,
+    "sub": "Länder müssen ein bedarfsgerechtes Hilfenetz sichern"
+   }
+  },
+  {
+   "id": "04b",
+   "type": "skillGraph",
+   "duration": 3.14,
+   "script": "Dann wird Schutz vor Gewalt zur Pflicht.",
+   "source": "graph-Skill: examples/inserts/graph-frauenhausplaetze.json",
+   "params": {}
+  },
+  {
+   "id": "05",
+   "type": "trYear",
+   "duration": 5.6,
+   "script": "Der Sozialminister deutet an, dass weiter gezahlt wird. Entschieden ist aber noch nichts.",
+   "params": {
+    "title": "Weiterzahlung *angedeutet*",
+    "label": "FINANZIERUNG DER FRAUENHÄUSER",
+    "from": 2026,
+    "to": 2027,
+    "rollAt": 0.7,
+    "progress": 0.5,
+    "sub": "Entschieden ist *noch nichts*",
+    "sticker": {
+     "text": "NOCH OFFEN",
+     "color": "#e5392f",
+     "at": 2.85,
+     "x": 800,
+     "y": 690,
+     "size": 44
+    }
+   }
+  }
+ ]
+}

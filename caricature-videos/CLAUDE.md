@@ -453,3 +453,22 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   `words.json` für prep_remotion = `{"words": [...]}`.
 - Ernste Themen: `"tone": "ernst"` im Config → nie begeistert/positiv (keine Hüpfer, kein Daumen hoch).
   Ordnungszahlen („1. Januar“) beenden keinen Satzteil mehr.
+
+## Auffällige News-Clips + Referenz-Posen (Nutzer: Clips viel auffälliger, Zeitungsartikel, Charts, Skills, Posen aus den Bögen)
+- `demo/frauenhaus_sachsen_anhalt_panda_30s_v2.mp4`, Storyboard `examples/frauenhaus_v2_storyboard.json`, Config
+  `examples/frauenhaus_v2_remotion.json` (Composition `DeskShort-frauenhaus2`).
+- **Neue Clip-Typen** `clips_extra/news.js` → nach `tiktok-clips/engine/news.js` kopieren und in `engine/player.html` (+ Vorschau
+  in `render.cjs`) nach `tr.js` laden: `trNewspaper` (Zeitung wirbelt rein, Schlüsselwort gelb markiert, Foto-Illustration,
+  Spalten, EILT-Stempel; Kopf „Panda News“, keine echten Zeitungsmarken) und `trHouses` (n Häuser, Lichter gehen aus, ✕, Stempel).
+- Starke vorhandene Typen dazu: `trDossier` (Akte/Erlass mit Stempel), `trStrike` (alt durchgestrichen → neu), `trYear`
+  (Jahr rollt, Balken bleibt halb), Sticker als Stempel unter der Karte.
+- **graph-Skill auf Deutsch:** Skill-Ordner kopieren (nicht das Plugin ändern) und in `assets/template.html`
+  `toLocaleString('de-DE')`, `'Quelle: '`, linker Rand `W * 0.15` setzen; `"good": "down"` = Lücke/Anstieg in Rot.
+  Nur echte Zahlen (hier 7.700 vorhandene vs. 21.000 nötige Frauenhaus-Plätze, Istanbul-Konvention, Statista).
+  Einblendung ≥ 3 s, sonst sind die Balken nicht fertig.
+- **Posen aus den Referenzbögen** (`toonfin/panda/`): `stopp`, `haende_huefte`, `laessig`, `schockiert`, `zeigen_hand`,
+  `skeptisch`, `analyse` – aus `panda_ref/sheet2_beschriftet.png` ausgeschnitten (Grün-Grund weg, Grün-Saum entfärbt),
+  Real-ESRGAN anime_6B (Gewichte von github.com/xinntao/Real-ESRGAN, `tools/esrgan_np.py`), Kopf auf 490 px skaliert.
+  Offene gezeichnete Münder hängen an der Nase → vorher mit Fellfarbe übermalen (sonst bleibt Rot/Schmiere), dann
+  MOUTH/ERASE/HEAD eintragen. In `POSE_BY_MOOD`: warnend → stopp/schockiert, ernst → haende_huefte/skeptisch,
+  frage → skeptisch/analyse, ruhig → laessig, neutral/Zeigen → zeigen_hand/analyse.

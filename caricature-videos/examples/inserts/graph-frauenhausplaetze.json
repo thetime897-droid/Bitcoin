@@ -1,0 +1,23 @@
+{
+ "title": "Frauenhaus-Plätze|in Deutschland",
+ "subtitle": "vorhanden vs. nötig laut Istanbul-Konvention",
+ "data": [
+  [
+   "Vorhanden",
+   7700
+  ],
+  [
+   "Nötig",
+   21000
+  ]
+ ],
+ "type": "bar",
+ "compact": false,
+ "callout": "13.300 fehlen",
+ "highlight": "max",
+ "theme": "light",
+ "source": "Frauenhaus-Statistik / Statista",
+ "size": "1080x1080",
+ "duration": 3.14,
+ "good": "down"
+}

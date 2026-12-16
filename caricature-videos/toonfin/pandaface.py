@@ -42,6 +42,10 @@ ERASE = {"hoodie_daumen": (-0.05, 0.1, 1.0, 0.45), "cool": (0, 0.12, 1.05, 0.5),
          "zeigen_tablet": (-0.05, 0.05, 1.35, 0.62), "mikrofon": (0, 0.15, 1.2, 0.6)}
 
 
+# Posen aus den Referenzbögen des Nutzers (toonfin/panda_ref/, freigestellt + Real-ESRGAN, Kopf auf 490 px skaliert)
+MOUTH.update({"stopp": (320, 362, 58), "haende_huefte": (378, 327, 58), "laessig": (362, 373, 58), "schockiert": (319, 370, 58), "zeigen_hand": (354, 362, 58), "skeptisch": (318, 322, 58), "analyse": (332, 349, 58)})
+ERASE.update({"stopp": (0.0, 0.0, 0.7, 0.4), "haende_huefte": (0.0, 0.05, 1.1, 0.89), "laessig": (0.0, 0.05, 1.1, 0.8), "schockiert": (0.0, 0.0, 0.7, 0.4), "zeigen_hand": (0.0, 0.0, 0.7, 0.4), "skeptisch": (0.0, 0.05, 1.1, 0.66), "analyse": (0.0, 0.0, 0.7, 0.4)})
+
 @lru_cache(maxsize=None)
 def clean_face(pose):
     """Pose image with its drawn mouth painted out, plus the x of the nose-to-mouth line."""

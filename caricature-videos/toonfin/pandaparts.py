@@ -40,6 +40,14 @@ HEAD = {
     "arme_verschraenkt": ((295, 240, 300, 245), (345, 470)),
     "laptop": ((228, 200, 232, 200), (295, 395)),
     "zeigen_tablet": ((275, 235, 280, 240), (320, 470)),
+    # Referenzbögen des Nutzers (toonfin/panda_ref/): stopp, haende_huefte, laessig, schockiert, zeigen_hand, skeptisch, analyse
+    "stopp": ((313, 220, 245, 207), (308, 445)),
+    "haende_huefte": ((315, 234, 245, 205), (336, 457)),
+    "laessig": ((303, 247, 245, 201), (347, 466)),
+    "schockiert": ((275, 222, 245, 204), (329, 452)),
+    "zeigen_hand": ((271, 232, 245, 205), (309, 458)),
+    "skeptisch": ((265, 216, 245, 211), (302, 437)),
+    "analyse": ((254, 210, 245, 201), (303, 421)),
 }
 # Arme: Liste von (Polygon, Drehpunkt, Richtung) je Körperbild. Richtung: +1 = Winkel wie berechnet, −1 = gespiegelt
 ARM = {

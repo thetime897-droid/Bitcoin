@@ -29,7 +29,9 @@ from toonfin import pandaparts as pp  # noqa: E402
 from toonfin.cine import SR  # noqa: E402
 
 TALK = ["mikrofon", "zeigen", "selbstbewusst", "cool", "kaffee", "entspannt", "zeigestock",
-        "finger", "daumen", "winken", "jubel", "nachdenklich", "arme_verschraenkt", "laptop", "zeigen_tablet"]          # Gesten-Posen: Körper mit Hand-Geste + sprechender Spender-Kopf
+        "finger", "daumen", "winken", "jubel", "nachdenklich", "arme_verschraenkt", "laptop", "zeigen_tablet",
+        # Referenzbögen des Nutzers (toonfin/panda_ref/)
+        "stopp", "haende_huefte", "laessig", "schockiert", "zeigen_hand", "skeptisch", "analyse"]          # Gesten-Posen: Körper mit Hand-Geste + sprechender Spender-Kopf
 BLINK = {"mikrofon", "selbstbewusst", "kaffee", "zeigestock"}
 BROWS = {"tipp_geben", "daumen", "nachdenklich", "laptop", "zeigen_tablet"}                       # eigene Köpfe der Gesten-Posen: Brauen ja, Blinzeln nicht
 LEAN = {"zeigestock": -2.4, "zeigen": -1.8, "cool": 1.4, "kaffee": 0.9, "entspannt": 1.2, "mikrofon": 0.3}
@@ -45,14 +47,15 @@ CAMS = {"wide": (1.0, None), "news": (1.10, "card")}   # Nutzer: nur noch ruhige
 POSE_BY_MOOD = {
     "begeistert": ["daumen", "selbstbewusst", "daumen_l", "zeigen_tablet"],
     "positiv": ["daumen", "laptop", "entspannt", "daumen_l", "selbstbewusst"],
-    "warnend": ["finger", "arme_verschraenkt", "finger_l"],
-    "ernst": ["arme_verschraenkt", "nachdenklich", "finger_l"],
-    "frage": ["nachdenklich"],
-    "ruhig": ["entspannt", "laptop", "cool"],
-    "neutral": ["zeigestock", "zeigen_tablet", "zeigen_l", "laptop", "zeigestock_l", "zeigen", "zeigen_tablet_l",
-                "selbstbewusst"],
+    "warnend": ["stopp", "finger", "schockiert", "arme_verschraenkt", "stopp_l", "finger_l"],
+    "ernst": ["haende_huefte", "arme_verschraenkt", "skeptisch", "nachdenklich", "finger_l"],
+    "frage": ["skeptisch", "nachdenklich", "analyse"],
+    "ruhig": ["laessig", "entspannt", "laptop", "cool"],
+    "neutral": ["zeigestock", "zeigen_hand", "zeigen_tablet", "analyse", "zeigen_l", "laptop", "zeigestock_l",
+                "zeigen_hand_l", "zeigen", "zeigen_tablet_l", "selbstbewusst"],
 }
-POINTING = ["zeigestock", "zeigen_tablet", "zeigen_l", "zeigestock_l", "zeigen", "zeigen_tablet_l"]
+POINTING = ["zeigestock", "zeigen_hand", "zeigen_tablet", "zeigen_l", "zeigestock_l", "zeigen_hand_l", "zeigen",
+            "zeigen_tablet_l"]
 
 
 def auto_poses(phr, card_in, total, cfg):
