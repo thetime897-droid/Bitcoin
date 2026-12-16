@@ -29,9 +29,9 @@ from toonfin import pandaparts as pp  # noqa: E402
 from toonfin.cine import SR  # noqa: E402
 
 TALK = ["mikrofon", "zeigen", "selbstbewusst", "cool", "kaffee", "entspannt", "zeigestock",
-        "finger", "daumen", "winken", "jubel"]          # Gesten-Posen: Körper mit Hand-Geste + sprechender Spender-Kopf
+        "finger", "daumen", "winken", "jubel", "nachdenklich", "arme_verschraenkt", "laptop", "zeigen_tablet"]          # Gesten-Posen: Körper mit Hand-Geste + sprechender Spender-Kopf
 BLINK = {"mikrofon", "selbstbewusst", "kaffee", "zeigestock"}
-BROWS = {"tipp_geben", "daumen"}                       # eigene Köpfe der Gesten-Posen: Brauen ja, Blinzeln nicht
+BROWS = {"tipp_geben", "daumen", "nachdenklich", "laptop", "zeigen_tablet"}                       # eigene Köpfe der Gesten-Posen: Brauen ja, Blinzeln nicht
 LEAN = {"zeigestock": -2.4, "zeigen": -1.8, "cool": 1.4, "kaffee": 0.9, "entspannt": 1.2, "mikrofon": 0.3}
 # Wörter, bei denen der Panda skeptisch guckt (Brauen zusammen) bzw. staunt (Brauen hoch)
 FROWN = {"aber", "kein", "keine", "keinen", "nicht", "nachteile", "nachteil", "haken", "achtung", "pausiert", "pausierst",
@@ -39,6 +39,55 @@ FROWN = {"aber", "kein", "keine", "keinen", "nicht", "nachteile", "nachteil", "h
 RAISE = {"zahlt", "geld", "zurück", "gratis", "automatisch", "kostenlos", "herzstück", "maximal", "jeden", "jeder",
          "vervielfacht", "mirror", "metallkarte", "spannend", "drei", "1", "15", "180", "50", "100"}
 CAMS = {"wide": (1.0, None), "news": (1.10, "card")}   # Nutzer: nur noch ruhige Zooms auf die Clips, nie auf den Panda
+
+
+# Posen je Stimmung (Abwechslung: reihum, nie zweimal dieselbe hintereinander; `_l` = andere Seite/Hand)
+POSE_BY_MOOD = {
+    "begeistert": ["daumen", "selbstbewusst", "daumen_l", "zeigen_tablet"],
+    "positiv": ["daumen", "laptop", "entspannt", "daumen_l", "selbstbewusst"],
+    "warnend": ["finger", "arme_verschraenkt", "finger_l"],
+    "ernst": ["arme_verschraenkt", "nachdenklich", "finger_l"],
+    "frage": ["nachdenklich"],
+    "ruhig": ["entspannt", "laptop", "cool"],
+    "neutral": ["zeigestock", "zeigen_tablet", "zeigen_l", "laptop", "zeigestock_l", "zeigen", "zeigen_tablet_l",
+                "selbstbewusst"],
+}
+POINTING = ["zeigestock", "zeigen_tablet", "zeigen_l", "zeigestock_l", "zeigen", "zeigen_tablet_l"]
+
+
+def auto_poses(phr, card_in, total, cfg):
+    """Pose je Satzteil aus der Stimmung; neuer Clip → Zeigegeste; lange Satzteile bekommen eine zweite Geste."""
+    min_gap = cfg.get("min_pose_gap", 1.6)
+    track = [(0.0, cfg.get("first_pose", "winken"))]
+    used = {m: 0 for m in POSE_BY_MOOD}
+
+    def pick(m, avoid):
+        c = POSE_BY_MOOD.get(m, POSE_BY_MOOD["neutral"])
+        for _ in range(len(c)):
+            q = c[used.setdefault(m, 0) % len(c)]; used[m] += 1
+            if pp.base_pose(q) not in avoid:
+                return q
+        return c[0]
+
+    for p_ in phr:
+        t0 = max(0.0, p_["s"] - 0.15)                       # Geste kommt kurz vor dem Wort
+        if t0 - track[-1][0] < min_gap:
+            continue
+        m = p_["mood"]
+        newcard = any(-0.4 < t0 - c < 1.2 for c in card_in)
+        avoid = {pp.base_pose(track[-1][1])} | ({pp.base_pose(track[-2][1])} if len(track) > 1 else set())
+        if newcard and m in ("neutral", "positiv"):
+            q = POINTING[used.setdefault("_pt", 0) % len(POINTING)]; used["_pt"] += 1
+            if pp.base_pose(q) in avoid:
+                q = POINTING[used["_pt"] % len(POINTING)]; used["_pt"] += 1
+        else:
+            q = pick(m, avoid)
+        track.append((t0, q))
+        if p_["e"] - p_["s"] > 3.4:                         # langer Satzteil: zweite Geste in der Mitte
+            tm = (p_["s"] + p_["e"]) / 2
+            avoid = {pp.base_pose(q), pp.base_pose(track[-2][1])}
+            track.append((tm, pick("neutral" if m in ("frage",) else m, avoid)))
+    return sorted(track)
 
 
 def norm(w):
@@ -176,8 +225,19 @@ def main():
         s *= 1 + 0.004 * min(max(0.0, t - ts - dur), 3.0)
         cam.append([round(s, 4), round(px, 1), round(py, 1)])
 
+    # ---------------- Stimmung je Satzteil (Text-Sentiment + Lautheit/Tonhöhe der Stimme) ----------------------
+    from toonfin import mood as moodmod
+    phr = moodmod.phrases(words, v, SR)
+    (pub / "mood.json").write_text(json.dumps(phr, ensure_ascii=False, indent=1))
+    for p_ in phr:
+        print(f"  {p_['s']:5.1f}s {p_['mood']:10s} {p_['text'][:60]}")
+
     # ---------------- Panda: Posen, Gestik, Mimik --------------------------------------------------------------
-    track = sorted((word_time(words, p), p["pose"]) for p in cfg["poses"])
+    if cfg.get("auto_poses"):
+        track = auto_poses(phr, [c["start"] for c in cards], total, cfg)
+        (pub / "poses_auto.json").write_text(json.dumps([dict(at=round(a, 2), pose=b) for a, b in track], indent=1))
+    else:
+        track = sorted((word_time(words, p), p["pose"]) for p in cfg["poses"])
     for _, p in track:
         if pp.base_pose(p) not in TALK:
             raise SystemExit(f"Pose '{p}' kann nicht sprechen (nur {TALK}).")
@@ -188,7 +248,7 @@ def main():
            "winken": "entspannt", "jubel": "selbstbewusst", "zeigestock_l": "zeigen_l", "zeigen_l": "selbstbewusst",
            "finger_l": "zeigen_l", "daumen_l": "entspannt"}
     ext = list(track)
-    for (ta, pa), (tb, _) in zip(track, track[1:] + [(total, None)]):
+    for (ta, pa), (tb, _) in ([] if cfg.get("auto_poses") else zip(track, track[1:] + [(total, None)])):
         if tb - ta > cfg.get("max_hold", 2.9) and pa in alt:
             mid = [w["s"] for w in words if ta + 1.1 < w["s"] < tb - 1.1]
             if mid:
@@ -210,6 +270,19 @@ def main():
         f0 = int(a_ * FPS)
         seg = brow[max(0, f0 - 2):f0 + 8]
         brow[max(0, f0 - 2):f0 + 8] = np.where(seg == 0, 0.5, seg)
+    # Stimmung → Gewichte je Frame (weich ein-/ausgeblendet) und Grund-Mimik
+    MOODS = ("begeistert", "positiv", "warnend", "ernst", "frage", "ruhig")
+    mw = {m: np.zeros(nfr) for m in MOODS}
+    for k_, p_ in enumerate(phr):
+        e_ = phr[k_ + 1]["s"] if k_ + 1 < len(phr) else total
+        if p_["mood"] in mw:
+            mw[p_["mood"]][int(max(0, p_["s"] - 0.2) * FPS):int(min(e_, p_["e"] + 0.5) * FPS)] = 1
+    ker = np.hanning(15); ker /= ker.sum()
+    for m in MOODS:
+        mw[m] = np.convolve(mw[m], ker, mode="same")
+    BROW_M = {"begeistert": 1.0, "positiv": 0.5, "warnend": -1.0, "ernst": -0.5, "frage": 1.0}
+    base_b = sum(mw[m] * b for m, b in BROW_M.items())
+    brow = np.where(brow != 0, brow, np.round(base_b * 2) / 2)
     # weiche Übergänge, auf 0,5er-Schritte
     sm = np.convolve(brow, np.ones(5) / 5, mode="same")
     brow_q = np.round(sm * 2) / 2
@@ -227,12 +300,22 @@ def main():
     # ---------------- Panda-Rig: Körper / Kopf / Arm getrennt (natürliche Bewegung, Reaktionen auf Inhalte) -------
     PH = cfg["panda"]["h"]
     poses_used = sorted({p for _, p in track})
-    pinfo, pidx = [], {}
+    pinfo, pidx, pinfo_ref = [], {}, {}
     for p in poses_used:
         bi, dn = pp.body_image(p), pp.head_donor(p)
         src_a = pp._src(bi)
         src = Image.fromarray(src_a, "RGBA")
         sc_ = PH / src.height
+        # v14: gleiche Kopfgröße und Halshöhe in allen Posen (Bilder sind unterschiedlich gerahmt)
+        def _hw(img):
+            hm = pp.masks(img)[0]; xs_ = np.nonzero(hm.any(0))[0]
+            return xs_[-1] - xs_[0]
+        if "_ref" not in pinfo_ref:
+            rimg = cfg.get("ref_pose", "zeigestock"); rh = Image.open(pp.HERE / "panda" / f"{rimg}.png").height
+            pinfo_ref["_ref"] = (_hw(rimg) * PH / rh, (rh - pp.HEAD[rimg][1][1]) * PH / rh)
+        ref_w, ref_nb = pinfo_ref["_ref"]
+        sc_ = float(np.clip(ref_w / _hw(bi), sc_ * 0.75, sc_ * 1.3))
+        oy_ = (src.height - pp.HEAD[bi][1][1]) * sc_ - ref_nb
         rs = lambda im: im.resize((max(1, round(im.width * sc_)), max(1, round(im.height * sc_))), Image.LANCZOS)
         al = src_a[..., 3]
         xs = np.where(al[int(al.shape[0] * 0.9):].max(0) > 40)[0]
@@ -242,7 +325,7 @@ def main():
         k, (dnx, dny), (tnx, tny) = pp.head_fit(p)
         _, hb = pp.part(Image.fromarray(pp._src(dn), "RGBA"), pp.masks(dn)[0])
         f_ = sc_ * k                                           # Spender-Kopf → Zielgröße
-        info = dict(mirror=p.endswith("_l"),
+        info = dict(mirror=p.endswith("_l"), oy=round(oy_, 1),
                     body=dict(src=f"{name}/panda/body_{p}.png", w=b.width, h=b.height), fx=round((xs[0] + xs[-1]) / 2 * sc_, 1),
                     # Spender-Kopf etwas tiefer ansetzen → Kinn überlappt den Kragen, nie ein Spalt zum Körper
                     head=dict(x=round(tnx * sc_ - (dnx - hb[0]) * f_, 1),
@@ -327,6 +410,11 @@ def main():
         pose = prev if u < 0.09 else cur                        # Antizipation: erst ducken, dann wechseln
         vi = vis[fr]
         ok = 10 if vi in ("X", "MBP") else (5 if opn[fr] < 0.55 else 7 if opn[fr] < 0.8 else 10)
+        if vi not in ("X", "MBP"):                               # begeistert: Mund weiter auf, ernst/ruhig: etwas kleiner
+            if mw["begeistert"][fr] > 0.5 and ok < 10:
+                ok = 7 if ok == 5 else 10
+            elif (mw["ernst"][fr] > 0.5 or mw["ruhig"][fr] > 0.5) and ok == 10 and opn[fr] < 0.9:
+                ok = 7
         hd_ = pp.head_donor(pose)
         bq = float(brow_q[fr]) if hd_ in BLINK | BROWS else 0.0
         lq = float(lid[fr]) if hd_ in BLINK and hd_ != "kaffee" else 0.0   # kaffee: Augen schon lachend zu
@@ -369,6 +457,18 @@ def main():
                 k = bump(t - c_ + 0.15, 1.15)
                 hdy -= 6 * k; hang -= 1.5 * k
         hang += -1.6 * float(sm[fr]) if hd_ in BLINK else 0      # Skepsis: Kopf schief (mit Brauen)
+        # Moves nach Stimmung (ganze Figur, nichts wird abgetrennt)
+        wb, wp, ww, we, wq, wr = (float(mw[m][fr]) for m in MOODS)
+        calm = 1 - 0.55 * max(we, wr)                            # ernst/ruhig: weniger Gewackel
+        bdx *= calm; bang = bang * calm + 0.8 * we - 0.6 * ww    # ernst: leicht zurück, warnend: nach vorn
+        bdy += 4.0 * ww; bsy += 0.008 * ww                       # warnend: reinlehnen
+        bang += 2.6 * wq * math.sin(min(1.0, wq) * math.pi / 2)   # Frage: Kopf/Körper schief
+        for a_ in acc:
+            if wb > 0.3 and -0.05 < t - a_ < 0.4:                # begeistert: kleine Hüpfer auf betonte Silben
+                bdy -= 9 * wb * bump(t - a_ + 0.05, 0.36); bsy += 0.015 * wb * bump(t - a_ + 0.05, 0.36)
+            if wp > 0.3 and -0.05 < t - a_ < 0.4:                # positiv: federndes Nicken
+                hdy += 3 * wp * bump(t - a_ + 0.05, 0.3)
+        bdx += 3.5 * wb * noise(t, 15, 1.3)                       # begeistert: mehr Wiegen
         # Posenwechsel: ducken → wechseln → Überschwingen, Kopf hängt nach
         if -0.1 < u < 0.09:
             d = bump(u + 0.1, 0.19)

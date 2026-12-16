@@ -211,5 +211,8 @@
   }
  ],
  "voice_lufs": -15.0,
- "whole_figure": true
+ "whole_figure": true,
+ "auto_poses": true,
+ "first_pose": "winken",
+ "min_pose_gap": 1.6
 }

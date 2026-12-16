@@ -414,3 +414,23 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     `breakdown` braucht three.js von cdn.jsdelivr.net (im Netz gesperrt) → per `page.route` aus dem npm-Paket `three`
     bedienen. minimal-graphics `flow` wirkt im Karten-Format zu leer → für TR-Clips nicht verwenden.
   - Untertitel: aktives Wort wächst mit Rand (`margin`), Wörter kleben nie aneinander.
+- **v14 (Nutzer: mehr Moves, Mimik und Gestik je nach Ton und Skript, nicht immer nur Stock/Finger, echter wirken):**
+  `demo/tr_karte_saveback_panda_desk_v14.mp4`.
+  - **Stimmung pro Satzteil** (`toonfin/mood.py`): Text-Sentiment mit german-sentiment-bert (Oliver Guhr, MIT) als ONNX
+    (`onnx/model.onnx` + `vocab.txt` von huggingface nach `/tmp/claude-0/models/gsent`, `GSENT_DIR`; `pip install
+    onnxruntime tokenizers`, kein torch nötig) + Stimme (Lautheit/Tonhöhe, z-Werte pro Satzteil) + Signalwörter →
+    begeistert / positiv / ernst / warnend / frage / ruhig / neutral. Ausgabe `public/<name>/mood.json`.
+  - **Posen automatisch nach Stimmung** (`"auto_poses": true`, `first_pose`, `min_pose_gap` 1,6 s; `POSE_BY_MOOD` in
+    prep_remotion): Geste 0,15 s vor dem Satzteil, neuer Clip + neutraler Satz → Zeige-Pose, nie dieselbe Pose zweimal
+    hintereinander, lange Satzteile bekommen eine zweite Geste. Ergebnis `poses_auto.json`.
+  - **Neue Sprech-Posen** mit eigenem Kopf (MOUTH/ERASE/HEAD vermessen, 0 Mund-Pixel außerhalb des Kopfes):
+    `nachdenklich` (Frage), `arme_verschraenkt` (ernst/Warnung), `laptop` (ruhig/positiv), `zeigen_tablet` (Fakten).
+    Weiter gesperrt: `begeistert` (Mund schmiert), `ueberrascht` (Hand am Mund), `traurig`/`wuetend` (keine Brille),
+    `augenzwinkern`/`kaffee` (Auge zu), `mikrofon`.
+  - **Mimik/Bewegung nach Stimmung:** Brauen (hoch bei begeistert/frage, zusammen bei warnend/ernst), Mund weiter bei
+    begeistert, kleiner bei ernst/ruhig; begeistert hüpft auf Akzente, positiv nickt federnd, warnend lehnt sich vor,
+    ernst lehnt sich zurück, frage neigt sich schräg, ernst/ruhig wiegt weniger.
+  - **Kopfgröße/Halshöhe angeglichen:** jede Pose wird auf die Kopfbreite von `zeigestock` skaliert (0,75–1,3×) und über
+    `oy` so verschoben, dass der Hals immer gleich hoch sitzt (DeskShort `P.oy`).
+  - Recherche: Rhubarb Lip Sync (nur Mundformen, Englisch), LivePortrait (Tier-Modus nicht kommerziell, GPU),
+    Audio2Face (nur 3D) → nicht genutzt.

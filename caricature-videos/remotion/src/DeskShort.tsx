@@ -21,7 +21,7 @@ export type CardD = {
 type PartD = { src: string; w: number; h: number; x: number; y: number; px: number; py: number; sg?: number };
 export type PoseD = {
   mirror?: boolean;
-  body: { src: string; w: number; h: number }; fx: number;
+  body: { src: string; w: number; h: number }; fx: number; oy?: number;
   head: { x: number; y: number; px: number; py: number }; arms: PartD[]; front: PartD | null;
 };
 export type Word = { w: string; s: number; e: number };
@@ -227,7 +227,7 @@ const Panda: React.FC<{ data: DeskData; frame: number }> = ({ data, frame }) => 
   return (
     <div
       style={{
-        position: "absolute", left: data.panda.x - P.fx + bdx, top: data.panda.feet - B.h + bdy, width: B.w, height: B.h,
+        position: "absolute", left: data.panda.x - P.fx + bdx, top: data.panda.feet - B.h + bdy + (P.oy ?? 0), width: B.w, height: B.h,
         transformOrigin: `${P.fx}px ${B.h * 0.8}px`, transform: `rotate(${-bang}deg)${P.mirror ? " scaleX(-1)" : ""}`,
       }}
     >

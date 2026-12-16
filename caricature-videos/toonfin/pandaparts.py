@@ -35,6 +35,11 @@ HEAD = {
     "daumen": ((225, 200, 232, 200), (250, 390)),
     "winken": ((220, 185, 228, 186), (255, 360)),
     "begeistert": ((285, 190, 205, 186), (295, 360)),
+    # v14: weitere Posen im Anzug (sprechen mit eigenem Kopf, ganze Figur)
+    "nachdenklich": ((210, 185, 215, 180), (230, 350)),
+    "arme_verschraenkt": ((295, 240, 300, 245), (345, 470)),
+    "laptop": ((228, 200, 232, 200), (295, 395)),
+    "zeigen_tablet": ((275, 235, 280, 240), (320, 470)),
 }
 # Arme: Liste von (Polygon, Drehpunkt, Richtung) je Körperbild. Richtung: +1 = Winkel wie berechnet, −1 = gespiegelt
 ARM = {
