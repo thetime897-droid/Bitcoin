@@ -434,3 +434,11 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
     `oy` so verschoben, dass der Hals immer gleich hoch sitzt (DeskShort `P.oy`).
   - Recherche: Rhubarb Lip Sync (nur Mundformen, Englisch), LivePortrait (Tier-Modus nicht kommerziell, GPU),
     Audio2Face (nur 3D) → nicht genutzt.
+
+## Panda-Referenzbögen für spätere Posen (vom Nutzer, „für später zum Nutzen“)
+- `toonfin/panda_ref/sheet1_aktionen_mimiken_finanz.png` (Aktionen & Gestiken, Mimiken & Emotionen, Finanz-Actions) und
+  `toonfin/panda_ref/sheet2_beschriftet.png` (gleiche Figur, jede Pose beschriftet: Lächeln … Beten, Zeigen … Entspannen,
+  Aktien kaufen/verkaufen, Chart analysieren, To the Moon, Buy the Dip, HODL, Dividende, Rendite, Short, All In …).
+- Gleicher Panda (Brille, schwarzer Anzug, Krawatte) → Vorlage für neue Sprech-Posen. Bögen haben dunkelgrünen Grund mit
+  Glow: zum Nutzen freistellen (Glow entfernen), hochskalieren, Mund/Kopf vermessen wie in v14 (MOUTH/ERASE/HEAD).
+  Regeln bleiben: Augen offen (kein Zwinkern/Schlafen/Sonnenbrille als Sprech-Pose), immer Anzug, Weißer Video-Hintergrund.
