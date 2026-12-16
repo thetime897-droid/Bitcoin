@@ -1,0 +1,282 @@
+{
+ "name": "trade-republic-5-prozent",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trTeaser",
+   "duration": 8.0,
+   "script": "0:00 · 5 Prozent Zinsen bei Trade Republic – doppelt so viel wie der EZB-Satz. Klingt nach Gratisgeld. Aber es gibt fünf Haken. Und der letzte ist der größte.",
+   "params": {
+    "tag": "ZINS-AKTION",
+    "right": "Trade Republic",
+    "title": "*5 % Zinsen* – mit 5 Haken",
+    "accent": "#b8860b",
+    "value": "5,00 %",
+    "valueLabel": "p. a. aufs Guthaben",
+    "hooks": 5,
+    "lastLabel": "der größte",
+    "sub": "Lohnt sich das *wirklich*?",
+    "subAccent": "#b8860b",
+    "stamp": "HAKEN?",
+    "stampColor": "#e5392f"
+   }
+  },
+  {
+   "id": "02",
+   "type": "trSpot",
+   "duration": 6.9,
+   "script": "0:08 · Haken eins: Die 5 Prozent gibt's nur für Neukunden mit Konto ab dem 1. Dezember. Bestandskunden bekommen sie nur, wenn sie Freunde werben.",
+   "params": {
+    "tag": "HAKEN #1",
+    "right": "Wer bekommt's?",
+    "title": "Nur für *Neukunden*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "bounce",
+    "icon": "🆕",
+    "label": "Konto eröffnet ab",
+    "value": "1.12.2026",
+    "countUp": false,
+    "valueSize": 88,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "Bestandskunden: nur per Empfehlung",
+      "tone": "red"
+     },
+     {
+      "text": "je Freund 2 Monate 5 %"
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMovers",
+   "duration": 5.8,
+   "script": "0:14 · Haken zwei: Die 5 Prozent gelten nur bis 20.000 Euro. Alles darüber bekommt den normalen Satz von 2,5 Prozent.",
+   "params": {
+    "tag": "HAKEN #2",
+    "right": "Obergrenze",
+    "title": "Nur bis *20.000 €*",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "bis 20.000 €",
+      "sub": "Aktionszins",
+      "icon": "✅",
+      "value": "5 %",
+      "spark": false,
+      "big": "💶",
+      "at": 0.8
+     },
+     {
+      "name": "alles darüber",
+      "sub": "normaler Satz",
+      "icon": "⛔",
+      "value": "2,5 %",
+      "tone": "red",
+      "spark": false,
+      "big": "📉",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 4.6,
+   "script": "0:20 · Haken drei: Die Aktion endet am 1. Februar 2027. Das sind gerade mal zwei Monate.",
+   "params": {
+    "tag": "HAKEN #3",
+    "right": "Laufzeit",
+    "title": "Nur *2 Monate*",
+    "accent": "#e5392f",
+    "tone": "gold",
+    "mode": "clock",
+    "icon": "⏳",
+    "label": "Aktion endet am",
+    "value": "1.2.2027",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 1.2
+   }
+  },
+  {
+   "id": "05",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "0:25 · Haken vier: Du musst die Zinsen in der App aktivieren. Und sie gelten erst ab dann – nicht rückwirkend.",
+   "params": {
+    "tag": "HAKEN #4",
+    "right": "in der App",
+    "title": "Erst *aktivieren*",
+    "accent": "#e5392f",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "📲",
+    "label": "Zinsen gelten ab",
+    "value": "Aktivierung",
+    "countUp": false,
+    "valueSize": 86,
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "nicht rückwirkend",
+      "tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 3.5,
+   "script": "0:31 · Und jetzt kommt der größte Haken – den verstehen die wenigsten.",
+   "params": {
+    "tag": "HAKEN #5",
+    "right": "der größte",
+    "title": "Der *größte* Haken",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "🪝",
+    "label": "Den verstehen die wenigsten"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trSliver",
+   "duration": 8.9,
+   "script": "0:34 · 5 Prozent ist ein Jahreszins. Bei 20.000 Euro bekommst du in zwei Monaten rund 167 Euro. Das sind auf dein Geld gerechnet nur 0,83 Prozent. Klingt plötzlich ganz anders, oder?",
+   "params": {
+    "tag": "NACHGERECHNET",
+    "right": "20.000 € · 2 Monate",
+    "title": "5 % heißt *nicht* 5 %",
+    "accent": "#e5392f",
+    "total": "20.000 €",
+    "totalLabel": "Dein Guthaben",
+    "small": "≈ 167 €",
+    "smallLabel": "Zinsen in 2 Monaten",
+    "badge": "= 0,83 %",
+    "badgeSub": "nicht *5 %*",
+    "lensAt": 2.4,
+    "badgeAt": 4.6
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMovers",
+   "duration": 6.3,
+   "script": "0:43 · Mit dem normalen Satz wären es rund 83 Euro gewesen. Der echte Bonus sind also etwa 83 Euro – vor Steuern.",
+   "params": {
+    "tag": "DER ECHTE BONUS",
+    "right": "20.000 € · 2 Monate",
+    "title": "Der Bonus: *≈ 83 €*",
+    "accent": "#1fae5b",
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Normal 2,5 %",
+      "sub": "2 Monate",
+      "icon": "🏦",
+      "value": "≈ 83 €",
+      "tone": "gold",
+      "spark": false,
+      "big": "😐",
+      "at": 0.6
+     },
+     {
+      "name": "Aktion 5 %",
+      "sub": "2 Monate",
+      "icon": "🎁",
+      "value": "≈ 167 €",
+      "spark": false,
+      "big": "🙂",
+      "at": 1.8
+     },
+     {
+      "name": "Extra",
+      "sub": "vor Steuern",
+      "icon": "➕",
+      "value": "≈ +83 €",
+      "spark": false,
+      "big": "💸",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trSpot",
+   "duration": 4.6,
+   "script": "0:49 · Und über deinem Freibetrag von 1.000 Euro gehen davon noch gut ein Viertel Steuern ab.",
+   "params": {
+    "tag": "STEUER",
+    "right": "Abgeltungsteuer",
+    "title": "Und dann: *Steuern*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🧾",
+    "label": "über 1.000 € Freibetrag",
+    "value": "≈ −26 %",
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "Freistellungsauftrag nutzen!",
+      "tone": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 7.2,
+   "script": "0:54 · Mein Fazit: Mitnehmen kann man's – aber wegen 83 Euro würde ich nicht den Broker wechseln. Und langfristig schlagen Zinsen keine Aktien. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Mitnehmen",
+     "title": "≈ +83 €",
+     "result": "nette Prämie",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Aber",
+     "title": "nur 2 Monate",
+     "result": "kein Grund zum Wechseln",
+     "good": false,
+     "at": 2.6
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.9,
+   "script": "1:01 · Holst du dir die 5 Prozent – oder ist das nur Marketing? Schreib's in die Kommentare.",
+   "params": {
+    "question": "5 % holen – oder *nur Marketing*?",
+    "options": [
+     "Ich hol's mir 💶",
+     "Nur Marketing 🙄",
+     "Lieber ETF 📈"
+    ],
+    "note": "Keine Anlageberatung · Stand: 16.12.2026"
+   }
+  }
+ ]
+}

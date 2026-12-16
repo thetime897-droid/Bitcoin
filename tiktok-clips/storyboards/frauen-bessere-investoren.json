@@ -1,0 +1,297 @@
+{
+ "name": "frauen-bessere-investoren",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDuel",
+   "duration": 7.4,
+   "script": "0:00 · Frauen sind die besseren Investoren. Das ist keine Meinung – das zeigen gleich mehrere Studien. Und der Grund ist fast schon peinlich für die Männer.",
+   "params": {
+    "tag": "STUDIEN",
+    "right": "Frauen vs. Männer",
+    "title": "Frauen sind die *besseren Investoren*",
+    "accent": "#1fae5b",
+    "left": {
+     "icon": "👩",
+     "name": "Frauen",
+     "value": "+1,8 %",
+     "sub": "über Index / Jahr"
+    },
+    "right2": {
+     "icon": "👨",
+     "name": "Männer",
+     "value": "−0,1 %",
+     "sub": "unter Index / Jahr"
+    },
+    "badge": "Warwick-Studie, UK",
+    "sub": "Und der Grund ist *peinlich*",
+    "subAccent": "#e5392f",
+    "stamp": "BELEGT",
+    "stampColor": "#1fae5b"
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMovers",
+   "duration": 9.4,
+   "script": "0:07 · Eine große US-Studie mit über 35.000 Depots zeigt: Männer handeln 45 Prozent häufiger als Frauen. Und genau das kostet sie Rendite – laut Studie fast einen Prozentpunkt mehr pro Jahr als Frauen.",
+   "params": {
+    "tag": "STUDIE #1",
+    "right": "Barber & Odean",
+    "title": "Männer handeln *45 % mehr*",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Männer",
+      "sub": "Rendite-Verlust durch Handel",
+      "icon": "👨",
+      "value": "−2,65 %",
+      "tone": "red",
+      "nameSize": 30,
+      "spark": false,
+      "big": "📉",
+      "at": 0.8
+     },
+     {
+      "name": "Frauen",
+      "sub": "Rendite-Verlust durch Handel",
+      "icon": "👩",
+      "value": "−1,72 %",
+      "tone": "gold",
+      "nameSize": 30,
+      "spark": false,
+      "big": "🙂",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "0:16 · Der US-Broker Fidelity hat über 5 Millionen Konten ausgewertet. Ergebnis: Frauen lagen im Schnitt 0,4 Prozentpunkte pro Jahr vorne.",
+   "params": {
+    "tag": "STUDIE #2",
+    "right": "Fidelity",
+    "title": "5 Millionen Konten: *Frauen vorn*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "📊",
+    "label": "Vorsprung der Frauen pro Jahr",
+    "value": "+0,4 %",
+    "valueAt": 1.8,
+    "pills": [
+     {
+      "text": "über 5 Mio. Konten",
+      "tone": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 5.2,
+   "script": "0:22 · Und in Großbritannien schlugen Frauen den Leitindex um 1,8 Prozent pro Jahr. Männer lagen sogar leicht darunter.",
+   "params": {
+    "tag": "STUDIE #3",
+    "right": "Warwick Business School",
+    "title": "Frauen schlagen den *Index*",
+    "accent": "#1fae5b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "👑",
+    "label": "Frauen vs. FTSE 100, pro Jahr",
+    "value": "+1,8 %",
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "Männer: −0,14 %",
+      "tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trSpot",
+   "duration": 5.2,
+   "script": "0:27 · Aber warum ist das so? Die Antwort hat nichts mit Wissen zu tun – eher im Gegenteil.",
+   "params": {
+    "tag": "DAS WARUM",
+    "right": "",
+    "title": "Aber *warum*?",
+    "accent": "#e5392f",
+    "tone": "gold",
+    "mode": "clock",
+    "icon": "🧠",
+    "label": "Es ist *nicht* das Wissen"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 6.9,
+   "script": "0:33 · Sie schauen seltener ins Depot. Sie verkaufen nicht bei jedem Rücksetzer. Sie fragen einfach: Ist das ein gutes Unternehmen? Und dann halten sie.",
+   "params": {
+    "tag": "DAS GEHEIMNIS",
+    "right": "Verhalten",
+    "title": "Weniger machen, *mehr verdienen*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "pulse",
+    "icon": "🧘‍♀️",
+    "label": "Das machen sie anders:",
+    "pills": [
+     {
+      "text": "👀 seltener ins Depot",
+      "tone": "green",
+      "at": 1.0
+     },
+     {
+      "text": "✋ kein Panikverkauf",
+      "tone": "green",
+      "at": 2.4
+     },
+     {
+      "text": "🏢 gutes Unternehmen? → halten",
+      "tone": "green",
+      "at": 4.2
+     }
+    ],
+    "pillsBottom": 30
+   }
+  },
+  {
+   "id": "07",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "0:39 · Und die Börsenprofis? Machen sich verrückt mit Charts, Statistiken und News – und handeln aus Selbstüberschätzung viel zu oft.",
+   "params": {
+    "tag": "DAS PROBLEM",
+    "right": "Selbstüberschätzung",
+    "title": "Die Börsen-Nerds *verlieren*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🤯",
+    "label": "Charts, Statistiken, News …",
+    "pills": [
+     {
+      "text": "zu viel Handel = zu viel Kosten",
+      "tone": "red",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "0:45 · Es gibt sogar die Legende, die besten Depots bei Fidelity gehörten Toten. Fidelity sagt: Mythos. Aber der Kern stimmt.",
+   "params": {
+    "tag": "LEGENDE",
+    "right": "Mythos oder Wahrheit?",
+    "title": "Die besten Anleger sind … *tot*?",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "bounce",
+    "icon": "👻",
+    "label": "Fidelity sagt:",
+    "value": "Mythos",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 2.2,
+    "pills": [
+     {
+      "text": "aber der Kern stimmt …",
+      "tone": "gold",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trSpot",
+   "duration": 7.2,
+   "script": "0:51 · Wer weniger macht, verdient oft mehr. Jeder Trade kostet Gebühren, Steuern – und meistens Nerven. Und während andere traden, wächst ihr Depot einfach weiter.",
+   "params": {
+    "tag": "DER KERN",
+    "right": "weniger ist mehr",
+    "title": "Weniger machen = *mehr Rendite*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "pulse",
+    "icon": "💤",
+    "label": "Jeder Trade kostet:",
+    "pills": [
+     {
+      "text": "Gebühren",
+      "tone": "red",
+      "at": 1.2
+     },
+     {
+      "text": "Steuern",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "text": "Nerven",
+      "tone": "red",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 6.3,
+   "script": "0:58 · Mein Fazit: Nicht das Geschlecht macht dich zum besseren Investor, sondern Geduld. Kauf gute Unternehmen und lass sie arbeiten. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Zu viel",
+     "title": "Handeln",
+     "result": "kostet Rendite",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Besser",
+     "title": "Geduld",
+     "result": "kaufen & halten",
+     "good": true,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.3,
+   "script": "1:05 · Wer investiert bei euch zuhause besser – er oder sie? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Wer investiert bei euch *besser*?",
+    "options": [
+     "Sie 👩",
+     "Er 👨",
+     "Wir beide gleich 🤝"
+    ],
+    "note": "Keine Anlageberatung · Stand: 16.12.2026"
+   }
+  }
+ ]
+}

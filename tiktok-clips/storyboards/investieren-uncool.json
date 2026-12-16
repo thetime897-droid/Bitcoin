@@ -1,0 +1,313 @@
+{
+ "name": "investieren-uncool",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trFear",
+   "duration": 8.9,
+   "script": "0:00 · Gerade hören alle auf zu investieren. Der Dow hat sein ganzes Jahr verloren, die Zinsen steigen, alle haben Angst. Und genau das könnte die größte Chance der nächsten Jahre sein.",
+   "params": {
+    "tag": "STIMMUNG",
+    "right": "Dezember 2026",
+    "title": "Alle haben *Angst*",
+    "accent": "#e5392f",
+    "needle": 0.1,
+    "zone": "PANIK",
+    "sub": "Und genau *das* ist die Chance?",
+    "subAccent": "#1fae5b",
+    "stamp": "CHANCE?",
+    "stampColor": "#1fae5b",
+    "news": [
+     "Dow: alle Jahresgewinne weg",
+     "Zinsen steigen weiter",
+     "DAX unter 25.000"
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMovers",
+   "duration": 7.4,
+   "script": "0:08 · Schau dir die Stimmung an: Der DAX liegt rund 8 Prozent unter seinem Rekord. SAP 14 Prozent im Minus. Rheinmetall hat sich dieses Jahr halbiert.",
+   "params": {
+    "tag": "DIE LAGE",
+    "right": "Stand 16.12.",
+    "title": "Überall *rot*",
+    "accent": "#e5392f",
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "DAX",
+      "sub": "vom Rekordhoch",
+      "icon": "🇩🇪",
+      "value": "≈ −8 %",
+      "tone": "red",
+      "at": 0.6
+     },
+     {
+      "name": "SAP",
+      "sub": "seit Jahresbeginn",
+      "icon": "💻",
+      "value": "≈ −14 %",
+      "tone": "red",
+      "at": 2.2
+     },
+     {
+      "name": "Rheinmetall",
+      "sub": "2026",
+      "icon": "🛡️",
+      "value": "≈ −50 %",
+      "tone": "red",
+      "at": 3.6
+     },
+     {
+      "name": "Nvidia",
+      "sub": "tiefster Stand seit Mai 2025",
+      "icon": "🟩",
+      "value": "−3,6 %",
+      "tone": "red",
+      "nameSize": 28,
+      "at": 4.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "0:16 · Plötzlich ist Investieren wieder uncool. Keiner prahlt mehr mit seinem Depot. Und genau hier machen die meisten den teuersten Fehler.",
+   "params": {
+    "tag": "PLÖTZLICH UNCOOL",
+    "right": "Social Media",
+    "title": "Investieren ist *uncool*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "bounce",
+    "icon": "🥱",
+    "label": "Keiner zeigt mehr sein Depot",
+    "pills": [
+     {
+      "text": "der teuerste Fehler kommt jetzt",
+      "tone": "red",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 4.9,
+   "script": "0:22 · Sie wollen schnelles Geld. Hebel, Memecoins, Optionen. Und wenn's nach drei Wochen nicht klappt, wird verkauft.",
+   "params": {
+    "tag": "FEHLER",
+    "right": "Zocken statt Investieren",
+    "title": "Zocken statt *Investieren*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🎰",
+    "label": "Das schnelle Geld",
+    "pills": [
+     {
+      "text": "Hebel",
+      "tone": "red",
+      "at": 1.4
+     },
+     {
+      "text": "Memecoins",
+      "tone": "red",
+      "at": 2.0
+     },
+     {
+      "text": "Optionen",
+      "tone": "red",
+      "at": 2.6
+     },
+     {
+      "text": "nach 3 Wochen: Verkauf",
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMovers",
+   "duration": 6.9,
+   "script": "0:27 · Das Ergebnis: Laut der Dalbar-Studie verdienten US-Fondsanleger 2024 über 8 Prozentpunkte weniger als der S&P 500. Sie kaufen teuer und verkaufen in Panik.",
+   "params": {
+    "tag": "DIE STUDIE",
+    "right": "Dalbar · 2024",
+    "title": "Anleger schlagen *sich selbst*",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "S&P 500",
+      "sub": "2024",
+      "icon": "📈",
+      "value": "≈ +25 %",
+      "at": 0.8
+     },
+     {
+      "name": "Ø Anleger",
+      "sub": "Aktienfonds, 2024",
+      "icon": "😰",
+      "value": "+16,5 %",
+      "tone": "red",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 6.9,
+   "script": "0:34 · Und das Brutalste: Wer in 20 Jahren nur die 10 besten Börsentage verpasst hat, hat laut JPMorgan rund die Hälfte seines Vermögenszuwachses verloren.",
+   "params": {
+    "tag": "DAS BRUTALSTE",
+    "right": "JPMorgan",
+    "title": "10 Tage verpasst = *halbes Ergebnis*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "pulse",
+    "icon": "📅",
+    "label": "10 beste Tage in 20 Jahren verpasst",
+    "value": "≈ −50 %",
+    "valueAt": 2.0,
+    "pills": [
+     {
+      "text": "die besten Tage kommen oft direkt nach den schlimmsten",
+      "tone": "dark",
+      "size": 26
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trSpot",
+   "duration": 5.5,
+   "script": "0:41 · Und jetzt pass auf: In keinem 20-Jahres-Zeitraum seit 1950 hat der S&P 500 Geld verloren. In keinem einzigen.",
+   "params": {
+    "tag": "GESCHICHTE",
+    "right": "S&P 500 seit 1950",
+    "title": "In *keinem* 20-Jahres-Zeitraum",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🛡️",
+    "label": "20-Jahres-Zeiträume im Minus:",
+    "value": "0",
+    "valueSize": 140,
+    "valueAt": 2.0,
+    "pills": [
+     {
+      "text": "in keinem einzigen",
+      "tone": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSpot",
+   "duration": 7.4,
+   "script": "0:46 · Wer jetzt drei bis fünf Jahre denkt statt drei Wochen, kauft genau dann, wenn andere verkaufen. Buffett nennt das: gierig sein, wenn andere ängstlich sind.",
+   "params": {
+    "tag": "DER TRICK",
+    "right": "Warren Buffett",
+    "title": "*Gierig* sein, wenn andere Angst haben",
+    "accent": "#1fae5b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "🔭",
+    "label": "Dein Horizont:",
+    "value": "3–5 Jahre",
+    "countUp": false,
+    "valueSize": 100,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "nicht 3 Wochen",
+      "tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trSpot",
+   "duration": 6.6,
+   "script": "0:53 · Heißt das, es geht morgen hoch? Nein. Es kann noch tiefer fallen. Aber auf Jahre gesehen waren Angstphasen oft die besten Einstiege.",
+   "params": {
+    "tag": "EHRLICH",
+    "right": "keine Garantie",
+    "title": "Geht's *morgen* hoch?",
+    "accent": "#b8860b",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "🤷",
+    "label": "Kurzfristig: niemand weiß es",
+    "value": "Langfristig?",
+    "countUp": false,
+    "valueSize": 84,
+    "valueAt": 2.4,
+    "pills": [
+     {
+      "text": "Angstphasen = oft beste Einstiege",
+      "tone": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 5.2,
+   "script": "1:00 · Mein Fazit: Zocken ist laut, Investieren ist langweilig. Und genau das macht auf Dauer reich. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Zocken",
+     "title": "laut & schnell",
+     "result": "verkauft in Panik",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Investieren",
+     "title": "langweilig",
+     "result": "3–5 Jahre Geduld",
+     "good": true,
+     "at": 2.4
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.1,
+   "script": "1:05 · Investierst du gerade weiter – oder hast du aufgehört? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Investierst du *gerade weiter*?",
+    "options": [
+     "Ja, Sparplan läuft 📈",
+     "Kaufe sogar mehr 🛒",
+     "Pause, zu viel Angst 😰"
+    ],
+    "note": "Keine Anlageberatung · Stand: 16.12.2026"
+   }
+  }
+ ]
+}
