@@ -1,0 +1,300 @@
+{
+ "name": "sap-oracle-knall",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDiverge",
+   "duration": 6.9,
+   "script": "0:00 · Oracle springt nach Rekordzahlen fast zehn Prozent. Und SAP? Rutscht heute unter 180 Euro. Doch genau hier könnte es noch vor Weihnachten knallen.",
+   "params": {
+    "tag": "DIVERGENZ",
+    "right": "15./16.12.",
+    "title": "Oracle *explodiert* – SAP fällt",
+    "accent": "#e5392f",
+    "sideL": {
+     "brand": "ORCL",
+     "name": "Oracle",
+     "sub": "nach Zahlen",
+     "value": "+9,9 %"
+    },
+    "sideR": {
+     "brand": "SAP",
+     "name": "SAP",
+     "sub": "heute, Xetra",
+     "value": "179 €",
+     "level": "180 €"
+    },
+    "rightAt": 2.0,
+    "question": "Knallt's vor Weihnachten?",
+    "qW": 250,
+    "questionAt": 4.6
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMovers",
+   "duration": 7.7,
+   "script": "0:06 · Oracle liefert brutal: Umsatz plus 38 Prozent auf 22 Milliarden Dollar. Der Gewinn je Aktie schlägt die Erwartungen deutlich – und auch der Ausblick liegt darüber.",
+   "params": {
+    "tag": "ORACLE-ZAHLEN",
+    "right": "Q2 · Dezember",
+    "title": "Oracle *liefert brutal*",
+    "accent": "#1fae5b",
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Umsatz",
+      "sub": "≈ 22,1 Mrd. $",
+      "icon": "💰",
+      "value": "+38 %",
+      "at": 0.6
+     },
+     {
+      "name": "Gewinn je Aktie",
+      "sub": "erwartet: 1,89 $",
+      "icon": "🎯",
+      "value": "2,04 $",
+      "nameSize": 27,
+      "at": 2.4
+     },
+     {
+      "name": "Ausblick Q3",
+      "sub": "23,4–24,1 Mrd. $",
+      "icon": "🔭",
+      "value": "über Konsens",
+      "size": 44,
+      "at": 4.0
+     },
+     {
+      "name": "Aktie",
+      "sub": "nach den Zahlen",
+      "icon": "🚀",
+      "value": "+9,9 %",
+      "at": 5.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 8.9,
+   "script": "0:14 · Und SAP bekommt davon nichts ab. Die Angst der Anleger: KI könnte klassische Unternehmenssoftware ersetzen – obwohl SAPs Cloud-Geschäft wächst. Seit Jahresbeginn liegt die Aktie rund 14 Prozent im Minus.",
+   "params": {
+    "tag": "KI-ANGST",
+    "right": "SAP",
+    "title": "Und SAP? *Nichts.*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🤖",
+    "label": "Die Angst: KI ersetzt *Software*",
+    "value": "−14 %",
+    "valueAt": 3.6,
+    "pills": [
+     {
+      "text": "seit Jahresbeginn",
+      "tone": "red"
+     },
+     {
+      "text": "tiefster Stand seit September"
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 2.9,
+   "script": "0:23 · Jetzt wird's spannend: Alles hängt an einer einzigen Marke.",
+   "params": {
+    "tag": "ACHTUNG",
+    "right": "SAP-Chart",
+    "title": "Alles hängt an *einer Marke*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "clock",
+    "icon": "🎯",
+    "label": "Die wichtigste Zahl im Chart:",
+    "value": "??? €",
+    "countUp": false,
+    "valueAt": 1.2
+   }
+  },
+  {
+   "id": "05",
+   "type": "trLevel",
+   "duration": 7.7,
+   "script": "0:26 · 180 Euro. Analysten nennen sie die wichtigste Unterstützung. Hält sie, ist ein Rebound bis rund 190 Euro drin. Bricht sie, sehen Chartanalysten 170 bis 165 Euro.",
+   "params": {
+    "tag": "CHART",
+    "right": "SAP · Xetra",
+    "title": "Die *180-Euro*-Linie",
+    "accent": "#b8860b",
+    "level": 180,
+    "levelLabel": "180 € Unterstützung",
+    "lo": 160,
+    "hi": 200,
+    "grid": [
+     170,
+     190
+    ],
+    "now": "heute ≈ 179 €",
+    "up": {
+     "value": 190,
+     "label": "≈ 190 €",
+     "sub": "erster Widerstand"
+    },
+    "down": {
+     "value": 167,
+     "label": "170–165 €",
+     "sub": "nächstes Ziel"
+    },
+    "upAt": 2.8,
+    "downAt": 4.6
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 7.4,
+   "script": "0:34 · Und jetzt kommt das Detail, das viele übersehen: Eine SAP-Vorständin hat im November selbst gekauft – für 229.000 Euro, zu rund 185 Euro pro Aktie.",
+   "params": {
+    "tag": "INSIDER",
+    "right": "Directors' Dealings",
+    "title": "Vorständin kauft *selbst*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🧾",
+    "label": "Kauf im November 2026",
+    "value": "229.000 €",
+    "valueAt": 2.6,
+    "pills": [
+     {
+      "text": "1.238 Aktien à ≈ 185 €",
+      "tone": "green"
+     },
+     {
+      "text": "+ SAP kauft eigene Aktien zurück"
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMovers",
+   "duration": 7.7,
+   "script": "0:41 · Dazu raten 24 von 29 Analysten zum Kauf, im Schnitt mit Kursziel 244 Euro. JPMorgan sieht sogar 275. Nur die DZ Bank sagt: verkaufen, Ziel 170.",
+   "params": {
+    "tag": "ANALYSTEN",
+    "right": "Kursziele",
+    "title": "Analysten: *24 von 29* sagen Kauf",
+    "accent": "#1fae5b",
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Kauf-Ratings",
+      "sub": "von 29 Analysten",
+      "icon": "👍",
+      "value": "24",
+      "at": 0.6
+     },
+     {
+      "name": "Ø Kursziel",
+      "sub": "Konsens",
+      "icon": "🎯",
+      "value": "244 €",
+      "at": 2.4
+     },
+     {
+      "name": "JPMorgan",
+      "sub": "Overweight",
+      "icon": "🏦",
+      "value": "275 €",
+      "at": 3.6
+     },
+     {
+      "name": "DZ Bank",
+      "sub": "Verkaufen",
+      "icon": "⚠️",
+      "value": "170 €",
+      "tone": "red",
+      "at": 5.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSpot",
+   "duration": 9.1,
+   "script": "0:49 · Und der Funke könnte schon morgen kommen: Um 14:15 Uhr entscheidet die EZB über die Zinsen. Erwartet wird eine Erhöhung auf 2,75 Prozent – danach bewegt sich oft der ganze Markt.",
+   "params": {
+    "tag": "MORGEN",
+    "right": "17.12. · 14:15 Uhr",
+    "title": "Der *Funke*: EZB-Entscheid",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "clock",
+    "brand": "EZB",
+    "label": "Einlagensatz erwartet:",
+    "value": "2,75 %",
+    "valueAt": 3.2,
+    "pills": [
+     {
+      "text": "+0,25 Punkte erwartet",
+      "tone": "blue"
+     },
+     {
+      "text": "danach bewegt sich der Markt"
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trRule",
+   "duration": 5.8,
+   "script": "0:58 · Mein Fazit: 180 Euro ist die Linie. Hält sie, ist SAP ein Rebound-Kandidat. Fällt sie, wird's ungemütlich. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Hält 180 €",
+     "title": "Rebound?",
+     "result": "Ziel ≈ 190 €",
+     "good": true,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Bricht 180 €",
+     "title": "Vorsicht",
+     "result": "170–165 € möglich",
+     "good": false,
+     "at": 2.6
+    }
+   }
+  },
+  {
+   "id": "10",
+   "type": "trPoll",
+   "duration": 4.3,
+   "script": "1:04 · Kaufst du SAP bei 180 Euro – oder wartest du? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Kaufst du *SAP* bei 180 €?",
+    "options": [
+     "Ja, Nachkauf 🛒",
+     "Erst über 190 €",
+     "Nein, KI-Risiko zu hoch"
+    ],
+    "note": "Keine Anlageberatung · Stand: 16.12.2026"
+   }
+  }
+ ]
+}

@@ -1,0 +1,346 @@
+{
+ "name": "boersentag-16-12",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trCrash",
+   "duration": 8.0,
+   "script": "0:00 · 786 Punkte an einem Tag: Der Dow Jones hat alle Gewinne des Jahres ausgelöscht. Und heute rutscht auch der DAX unter 25.000 Punkte. Was ist da los?",
+   "params": {
+    "tag": "ABVERKAUF",
+    "right": "15./16.12.",
+    "title": "Dow *löscht* sein ganzes Jahr",
+    "accent": "#e5392f",
+    "a": {
+     "brand": "DJI",
+     "name": "Dow Jones",
+     "sub": "Dienstag, Schluss",
+     "from": 48499,
+     "to": 47714,
+     "delta": "−786"
+    },
+    "b": {
+     "brand": "DAX",
+     "name": "DAX",
+     "sub": "heute, Xetra",
+     "from": 25142,
+     "to": 24894,
+     "delta": "−1 %"
+    },
+    "ytdFrom": 0.9,
+    "ytdTo": -0.7,
+    "ytdLabel": "Dow: Gewinn seit Jahresbeginn",
+    "threshold": "25.000",
+    "bAt": 3.4
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMovers",
+   "duration": 7.4,
+   "script": "0:08 · Auslöser Nummer eins: die US-Erzeugerpreise. Die Kernrate stieg im November um 0,4 Prozent – doppelt so stark wie erwartet. Die Inflation will einfach nicht weg.",
+   "params": {
+    "tag": "AUSLÖSER #1",
+    "right": "US-Erzeugerpreise",
+    "title": "Inflation *doppelt* so hoch",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Erwartet",
+      "sub": "Kernrate, November",
+      "icon": "📋",
+      "value": "+0,2 %",
+      "tone": "gold",
+      "spark": false,
+      "big": "🤔",
+      "at": 0.8
+     },
+     {
+      "name": "Tatsächlich",
+      "sub": "Kernrate, November",
+      "icon": "🔥",
+      "value": "+0,4 %",
+      "tone": "red",
+      "spark": false,
+      "big": "😱",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 6.6,
+   "script": "0:15 · Und dann legt die Fed nach: New-York-Fed-Chef John Williams hält weitere Zinserhöhungen im nächsten Jahr für wahrscheinlich. Händler wetten schon auf Januar.",
+   "params": {
+    "tag": "AUSLÖSER #2",
+    "right": "US-Notenbank",
+    "title": "Die Fed *legt nach*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "brand": "FED",
+    "label": "New-York-Fed-Chef John Williams:",
+    "value": "mehr Zinserhöhungen",
+    "countUp": false,
+    "valueSize": 72,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "2027 „wahrscheinlich angemessen“",
+      "tone": "red"
+     },
+     {
+      "text": "Wetten auf Januar"
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trMovers",
+   "duration": 7.4,
+   "script": "0:22 · Das trifft die KI-Lieblinge: Nvidia fällt 3,6 Prozent auf den tiefsten Schlusskurs seit Mai 2025. Am Dienstag schließen alle Sektoren im S&P 500 im Minus.",
+   "params": {
+    "tag": "WALL STREET",
+    "right": "Dienstag",
+    "title": "KI-Lieblinge *unter Druck*",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Nvidia",
+      "sub": "tiefster Schluss seit Mai 2025",
+      "icon": "🟩",
+      "value": "−3,6 %",
+      "tone": "red",
+      "nameSize": 28,
+      "at": 0.6
+     },
+     {
+      "name": "S&P 500",
+      "sub": "alle Sektoren",
+      "icon": "📉",
+      "value": "alle rot",
+      "tone": "red",
+      "nameSize": 28,
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMovers",
+   "duration": 6.0,
+   "script": "0:29 · Und heute in Frankfurt: Rheinmetall minus 4 Prozent, BMW und VW fast minus 4. Und SAP rutscht unter 180 Euro.",
+   "params": {
+    "tag": "DAX-VERLIERER",
+    "right": "heute, Nachmittag",
+    "title": "Rot in *Frankfurt*",
+    "accent": "#e5392f",
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Rheinmetall",
+      "sub": "≈ 800 €",
+      "icon": "🛡️",
+      "value": "−4,1 %",
+      "tone": "red",
+      "at": 0.5
+     },
+     {
+      "name": "BMW",
+      "sub": "≈ 58 €",
+      "icon": "🚗",
+      "value": "−3,8 %",
+      "tone": "red",
+      "at": 1.6
+     },
+     {
+      "name": "VW Vz.",
+      "sub": "≈ 64 €",
+      "icon": "🚙",
+      "value": "−3,5 %",
+      "tone": "red",
+      "at": 2.2
+     },
+     {
+      "name": "SAP",
+      "sub": "unter 180 €",
+      "icon": "💻",
+      "value": "−2,3 %",
+      "tone": "red",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 3.0,
+   "script": "0:35 · Aber die größte Angst kommt erst morgen.",
+   "params": {
+    "tag": "COUNTDOWN",
+    "right": "Donnerstag",
+    "title": "Die größte Angst kommt *morgen*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "clock",
+    "icon": "⏰",
+    "label": "Morgen, 14:15 Uhr",
+    "labelSize": 44
+   }
+  },
+  {
+   "id": "07",
+   "type": "trTariffDrop",
+   "duration": 7.2,
+   "script": "0:38 · Die EZB entscheidet. Alle 71 befragten Ökonomen erwarten die dritte Zinserhöhung in diesem Jahr – auf 2,75 Prozent. Die Inflation liegt bei 3,7 Prozent.",
+   "params": {
+    "tag": "EZB",
+    "right": "Einlagensatz",
+    "title": "EZB: *dritte* Erhöhung 2026?",
+    "accent": "#e5392f",
+    "flag": "EU",
+    "max": 3,
+    "decimals": 2,
+    "steps": [
+     {
+      "date": "Anfang 2026",
+      "value": 2.0,
+      "label": "2,00 %",
+      "sub": "Startpunkt",
+      "tone": "green",
+      "at": 0.8
+     },
+     {
+      "date": "nach 2 Erhöhungen",
+      "value": 2.5,
+      "label": "2,50 %",
+      "sub": "aktuell",
+      "tone": "orange",
+      "at": 2.6
+     },
+     {
+      "date": "morgen, 14:15 Uhr?",
+      "value": 2.75,
+      "label": "2,75 %",
+      "sub": "71 von 71 Ökonomen erwarten das",
+      "tone": "red",
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMovers",
+   "duration": 7.4,
+   "script": "0:45 · Doch es gibt Lichtblicke: Infineon steigt heute über 3 Prozent, Oracle sprang nach starken Zahlen fast 10 Prozent, und die Nasdaq startet heute im Plus.",
+   "params": {
+    "tag": "LICHTBLICKE",
+    "right": "Gewinner",
+    "title": "Aber es gibt *Lichtblicke*",
+    "accent": "#1fae5b",
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Infineon",
+      "sub": "heute, DAX",
+      "icon": "🔌",
+      "value": "+3,6 %",
+      "at": 0.6
+     },
+     {
+      "name": "Oracle",
+      "sub": "nach Zahlen",
+      "icon": "☁️",
+      "value": "+9,9 %",
+      "at": 2.4
+     },
+     {
+      "name": "Nasdaq",
+      "sub": "heute zum Start",
+      "icon": "📈",
+      "value": "+0,5 %",
+      "at": 4.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trSpot",
+   "duration": 4.9,
+   "script": "0:53 · Und vielleicht der wichtigste: Zwei Drittel der Ökonomen glauben, mit 2,75 Prozent ist der Zinsgipfel erreicht.",
+   "params": {
+    "tag": "HOFFNUNG",
+    "right": "Reuters-Umfrage",
+    "title": "Ist der *Gipfel* erreicht?",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "⛰️",
+    "label": "Zinsgipfel bei",
+    "value": "2,75 %",
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "46 von 71 Ökonomen sagen: ja",
+      "tone": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trRule",
+   "duration": 6.3,
+   "script": "0:57 · Mein Fazit: Die Angst heißt Zinsen. Bis morgen 14:15 Uhr bleibt es wackelig – danach könnte die Richtung kommen. Keine Anlageberatung.",
+   "params": {
+    "title": "Mein *Fazit*",
+    "left": {
+     "label": "Die Angst",
+     "title": "Zinsen",
+     "result": "Fed + EZB erhöhen",
+     "good": false,
+     "at": 0.8
+    },
+    "right": {
+     "label": "Die Hoffnung",
+     "title": "Zinsgipfel?",
+     "result": "Chips & Oracle stark",
+     "good": true,
+     "at": 2.6
+    }
+   }
+  },
+  {
+   "id": "11",
+   "type": "trPoll",
+   "duration": 4.9,
+   "script": "1:04 · Kaufst du jetzt den Dip – oder wartest du die EZB ab? Schreib's in die Kommentare.",
+   "params": {
+    "question": "Dip kaufen oder *EZB abwarten*?",
+    "options": [
+     "Jetzt kaufen 🛒",
+     "EZB abwarten ⏳",
+     "Cash halten 💶"
+    ],
+    "note": "Keine Anlageberatung · Stand: 16.12.2026, Nachmittag"
+   }
+  }
+ ]
+}

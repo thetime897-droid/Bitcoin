@@ -4424,7 +4424,7 @@
       });
       liq.style.height = (lv / max) * (TH - 8) + 'px'; liq.style.background = col;
       bub.style.opacity = t > (cards[0]?.at ?? 99) ? 1 : 0; bub.style.background = col;
-      bub.style.top = Y(lv) - 26 + 'px'; bub.textContent = (Math.round(lv * 10) / 10).toString().replace('.', ',') + ' %';
+      bub.style.top = Y(lv) - 26 + 'px'; bub.textContent = (p.decimals ? lv.toFixed(p.decimals) : (Math.round(lv * 10) / 10).toString()).replace('.', ',') + ' %';
       F.fin(t);
     };
   };
@@ -4843,6 +4843,250 @@
       const glow = C.k(t, flowAt + 0.6, flowDur);
       Bx.el.style.boxShadow = `0 0 ${glow * (30 + 8 * Math.sin(t * 6))}px rgba(111,155,255,.7)`;
       popIn(lab, t, lAt, -2); if (lab2) popIn(lab2, t, lAt + 0.7, 1);
+      F.fin(t);
+    };
+  };
+
+  // -------------------------------------------------------------- trDiverge ---
+  // Divergence hook: two dark panels side by side. Left stock rockets (green
+  // line draws up, value counts), right stock slides down and pierces a
+  // dashed support level that flashes; a lightning "VS" sits between them.
+  S.trDiverge = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'DIVERGENZ', SH: p.stageH || 560, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'linear-gradient(90deg,#10261a 0%,#16181d 50%,#2a1214 100%)' });
+    const { stage, W, SH } = F;
+    const PW = (W - 90) / 2;
+    const side = (sd, x, at, up) => {
+      const col = up ? '#2fd17f' : '#ff5b4f';
+      const g = C.h('div', { style: { position: 'absolute', left: x + 'px', top: '24px', width: PW + 'px', height: SH - 48 + 'px', opacity: 0, zIndex: 2 } }, g0);
+      const hd = C.h('div', { class: 'ctr', style: { gap: '14px', justifyContent: 'flex-start' } }, g);
+      C.chip(sd.brand, 64, hd);
+      const tt = C.h('div', {}, hd);
+      C.h('div', { style: { fontSize: '32px', fontWeight: 900, color: '#fff', lineHeight: 1 } }, tt, sd.name);
+      C.h('div', { style: { fontSize: '21px', fontWeight: 700, color: 'rgba(255,255,255,.55)', marginTop: '4px', whiteSpace: 'nowrap' } }, tt, sd.sub || '');
+      const CH = SH - 250, CY = 100;
+      const svg = C.s('svg', { width: PW, height: CH, viewBox: `0 0 ${PW} ${CH}`, style: `position:absolute;left:0;top:${CY}px;overflow:visible` }, g);
+      const data = sd.data || (up ? [5, 6, 5, 7, 6, 7, 6, 8, 12, 15, 17] : [15, 14, 15, 13, 12, 13, 11, 10, 9, 7, 5]);
+      const mn = Math.min(...data), mx = Math.max(...data);
+      const pts = data.map((v, i) => [i / (data.length - 1) * (PW - 10), CH - 8 - (v - mn) / (mx - mn) * (CH - 16)]);
+      const d = 'M' + pts.map((q) => q.map((z) => z.toFixed(1)).join(' ')).join(' L');
+      C.s('path', { d: d + ` L${PW - 10} ${CH} L0 ${CH} Z`, fill: col, opacity: 0.12 }, svg);
+      const line = C.s('path', { d, fill: 'none', stroke: col, 'stroke-width': 7, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', style: `filter:drop-shadow(0 0 8px ${col})` }, svg);
+      const L = pts.reduce((a, q, i) => i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0, 0);
+      line.setAttribute('stroke-dasharray', L); line.setAttribute('stroke-dashoffset', L);
+      const last = pts[pts.length - 1];
+      const dot = C.s('circle', { cx: last[0], cy: last[1], r: 11, fill: col, opacity: 0 }, svg);
+      let lvl = null, lvlLab = null;
+      if (sd.level) {
+        const ly = CY + CH * (sd.levelY ?? 0.62);
+        lvl = C.h('div', { style: { position: 'absolute', left: 0, right: '6px', top: ly + 'px', borderTop: '4px dashed #ffd34d', opacity: 0 } }, g);
+        lvlLab = pillEl(g, sd.level, '#ffd34d', '#2b2100', 24, { right: '6px', top: ly - 46 + 'px' });
+      }
+      const v = C.h('div', { style: { position: 'absolute', left: 0, bottom: '6px', fontSize: (sd.size || 64) + 'px', fontWeight: 900, color: col, letterSpacing: '-2px', textShadow: `0 0 24px ${col}99`, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } }, g, '');
+      ctx.cue('whoosh', at, 0.4); ctx.cue(up ? 'riser' : 'downer', at + 0.3, 0.4); T.countSfx(ctx, sd.value, at + 0.5, 0.8); ctx.cue(up ? 'success' : 'alert', at + 1.4, 0.45);
+      if (lvl) { ctx.cue('crack', at + 1.25, 0.5); ctx.cue('impact', at + 1.3, 0.5); }
+      return { g, line, L, dot, v, sd, at, lvl, lvlLab, up };
+    };
+    const g0 = stage;
+    const A = side(p.sideL, 30, p.leftAt ?? 0.4, true), Bs = side(p.sideR, W - 30 - PW, p.rightAt ?? 2.2, false);
+    const vs = C.h('div', { class: 'ctr', style: { position: 'absolute', left: W / 2 - 40 + 'px', top: SH / 2 - 60 + 'px', width: '80px', height: '120px', justifyContent: 'center', fontSize: '84px', zIndex: 3, opacity: 0, filter: 'drop-shadow(0 0 18px #ffd34d)' } }, stage, '⚡');
+    const vsAt = (p.rightAt ?? 2.2) - 0.3; ctx.cue('shine', vsAt, 0.4);
+    const q = p.question ? pillEl(stage, p.question, '#ffd34d', '#2b2100', 36, { left: W / 2 - (p.qW ?? 220) + 'px', top: SH / 2 - 30 + 'px', zIndex: 5, boxShadow: '0 0 40px rgba(255,211,77,.7)', padding: '10px 24px' }) : null;
+    const qAt = p.questionAt ?? Bs.at + 2.2; if (q) { ctx.cue('impact', qAt, 0.5); }
+    F.cues(qAt + 0.7, qAt + 1.3);
+    return (t) => {
+      T.enter(F.card, t);
+      [A, Bs].forEach((z) => {
+        z.g.style.opacity = C.k(t, z.at, 0.15);
+        z.line.setAttribute('stroke-dashoffset', z.L * (1 - C.k(t, z.at + 0.2, 1.2, 'inOut')));
+        z.dot.setAttribute('opacity', t > z.at + 1.4 ? 0.6 + 0.4 * Math.sin(t * 8) : 0);
+        z.v.textContent = C.count(z.sd.value, C.k(t, z.at + 0.5, 0.8, 'out'));
+        if (z.lvl) {
+          z.lvl.style.opacity = C.k(t, z.at, 0.2);
+          popIn(z.lvlLab, t, z.at + 0.1, 0);
+          if (t > z.at + 1.25) { const fl = Math.sin(t * 14) > 0; z.lvl.style.borderTopColor = fl ? '#ff5b4f' : '#ffd34d'; }
+        }
+      });
+      vs.style.opacity = C.k(t, vsAt, 0.12); vs.style.transform = `scale(${0.8 + 0.25 * Math.abs(Math.sin(t * 5))})`;
+      if (q) { popIn(q, t, qAt, -3); if (t > qAt) q.style.transform += ` scale(${1 + 0.03 * Math.sin(t * 7)})`; }
+      F.extraShake = t > Bs.at + 1.25 && t < Bs.at + 1.6 ? Math.sin(t * 90) * 7 : 0;
+      F.fin(t);
+    };
+  };
+
+  // --------------------------------------------------------------- trLevel ---
+  // Support level drama: a price line draws down onto a glowing horizontal
+  // level; the price dot sits on it pulsing; then the path forks: a green
+  // arrow up to the resistance, a red arrow down to the next target.
+  S.trLevel = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'CHART', SH: p.stageH || 560, tagBg: '#ffb000', dot: '#fff3c4', pulse: '255,243,196', bg: 'radial-gradient(circle at 50% 50%, #2a2410, #15151a 65%)' });
+    const { stage, W, SH } = F;
+    const lo = p.lo ?? 160, hi = p.hi ?? 200, X0 = 100, X1 = p.forkX ?? 520;
+    const Y = (v) => 30 + (hi - v) / (hi - lo) * (SH - 60);
+    (p.grid || []).forEach((g) => {
+      C.h('div', { style: { position: 'absolute', left: '90px', right: '20px', top: Y(g) + 'px', height: '2px', background: 'rgba(255,255,255,.06)' } }, stage);
+      C.h('div', { style: { position: 'absolute', left: '16px', top: Y(g) - 15 + 'px', fontSize: '24px', fontWeight: 800, color: '#6a7079' } }, stage, g + ' €');
+    });
+    const ly = Y(p.level);
+    const band = C.h('div', { style: { position: 'absolute', left: '90px', right: '20px', top: ly - 14 + 'px', height: '28px', background: 'linear-gradient(180deg,transparent,rgba(255,211,77,.25),transparent)', opacity: 0 } }, stage);
+    const lvl = C.h('div', { style: { position: 'absolute', left: '90px', right: '20px', top: ly + 'px', borderTop: '5px solid #ffd34d', boxShadow: '0 0 18px #ffd34d', opacity: 0, transformOrigin: '0 0', zIndex: 2 } }, stage);
+    const lvlLab = pillEl(stage, p.levelLabel || p.level + ' €', '#ffd34d', '#2b2100', 34, { left: '100px', top: ly + 14 + 'px', boxShadow: '0 0 24px rgba(255,211,77,.5)' });
+    const data = p.data || [196, 192, 194, 189, 190, 186, 188, 184, 185, 181, p.level];
+    const pts = data.map((v, i) => [X0 + i / (data.length - 1) * (X1 - X0), Y(v)]);
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:3;overflow:visible' }, stage);
+    const d = 'M' + pts.map((q) => q.map((z) => z.toFixed(1)).join(' ')).join(' L');
+    const line = C.s('path', { d, fill: 'none', stroke: '#e7e9ee', 'stroke-width': 6, 'stroke-linejoin': 'round', 'stroke-linecap': 'round' }, svg);
+    const L = pts.reduce((a, q, i) => i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0, 0);
+    line.setAttribute('stroke-dasharray', L); line.setAttribute('stroke-dashoffset', L);
+    const [ex, ey] = pts[pts.length - 1];
+    const dot = C.s('circle', { cx: ex, cy: ey, r: 14, fill: '#fff', opacity: 0 }, svg);
+    const ring = C.s('circle', { cx: ex, cy: ey, r: 14, fill: 'none', stroke: '#ffd34d', 'stroke-width': 4, opacity: 0 }, svg);
+    const now = p.now ? pillEl(stage, p.now, '#fff', INK, 30, { left: ex - 90 + 'px', top: ey - 80 + 'px' }) : null;
+    const arrow = (to, col) => {
+      const tx = W - 150, ty = Y(to);
+      const path = C.s('path', { d: `M${ex + 16} ${ey} C ${ex + 120} ${ey}, ${tx - 120} ${ty}, ${tx} ${ty}`, fill: 'none', stroke: col, 'stroke-width': 9, 'stroke-linecap': 'round', style: `filter:drop-shadow(0 0 10px ${col})` }, svg);
+      const PL = 500; path.setAttribute('stroke-dasharray', PL); path.setAttribute('stroke-dashoffset', PL);
+      const hd = C.s('circle', { cx: tx, cy: ty, r: 12, fill: col, opacity: 0 }, svg);
+      return { path, PL, hd, tx, ty };
+    };
+    const U = arrow(p.up.value, '#2fd17f'), Dn = arrow(p.down.value, '#ff5b4f');
+    const lab = (o, A, col, fg) => {
+      const el = C.h('div', { style: { position: 'absolute', right: '20px', top: (A.ty < ly ? A.ty - 96 : A.ty + 18) + 'px', textAlign: 'right', zIndex: 4, opacity: 0 } }, stage);
+      C.h('div', { style: { display: 'inline-block', padding: '6px 16px', borderRadius: '12px', background: col, color: fg, fontSize: '34px', fontWeight: 900, whiteSpace: 'nowrap' } }, el, o.label);
+      if (o.sub) C.h('div', { style: { fontSize: '22px', fontWeight: 800, color: 'rgba(255,255,255,.75)', marginTop: '4px', whiteSpace: 'nowrap' } }, el, o.sub);
+      return el;
+    };
+    const UL = lab(p.up, U, '#2fd17f', '#06331d'), DL = lab(p.down, Dn, '#ff5b4f', '#fff');
+    const lAt = 0.3, dAt = 0.6, hitAt = dAt + 1.4, uAt = p.upAt ?? 3.0, dnAt = p.downAt ?? 4.4;
+    ctx.cue('whoosh', lAt, 0.4); ctx.cue('downer', dAt, 0.4); for (let s = 0; s < 1.3; s += 0.15) ctx.cue('tick', dAt + s, 0.2); ctx.cue('impact', hitAt, 0.55); ctx.cue('alert', hitAt + 0.3, 0.4);
+    if (now) ctx.cue('pop', hitAt + 0.5, 0.4);
+    ctx.cue('riser', uAt, 0.35); ctx.cue('success', uAt + 0.6, 0.45); ctx.cue('downer', dnAt, 0.45); ctx.cue('crack', dnAt + 0.6, 0.45);
+    F.cues(dnAt + 1.2, dnAt + 1.8);
+    return (t) => {
+      T.enter(F.card, t);
+      lvl.style.opacity = C.k(t, lAt, 0.1); lvl.style.transform = `scaleX(${C.k(t, lAt, 0.5, 'out')})`; band.style.opacity = C.k(t, lAt + 0.3, 0.3) * (0.7 + 0.3 * Math.sin(t * 6));
+      popIn(lvlLab, t, lAt + 0.3, -2);
+      line.setAttribute('stroke-dashoffset', L * (1 - C.k(t, dAt, 1.4, 'inOut')));
+      dot.setAttribute('opacity', C.k(t, hitAt, 0.1));
+      const ph = ((t - hitAt) * 1.5) % 1; ring.setAttribute('opacity', t > hitAt ? 1 - ph : 0); ring.setAttribute('r', 14 + ph * 34);
+      if (now) popIn(now, t, hitAt + 0.5, 0);
+      U.path.setAttribute('stroke-dashoffset', U.PL * (1 - C.k(t, uAt, 0.6, 'out'))); U.hd.setAttribute('opacity', C.k(t, uAt + 0.5, 0.1)); UL.style.opacity = C.k(t, uAt + 0.55, 0.15);
+      Dn.path.setAttribute('stroke-dashoffset', Dn.PL * (1 - C.k(t, dnAt, 0.6, 'out'))); Dn.hd.setAttribute('opacity', C.k(t, dnAt + 0.5, 0.1)); DL.style.opacity = C.k(t, dnAt + 0.55, 0.15);
+      F.extraShake = t > hitAt && t < hitAt + 0.25 ? Math.sin(t * 90) * 6 : 0;
+      F.fin(t);
+    };
+  };
+
+  // ---------------------------------------------------------------- trSpot ---
+  // Flexible spotlight card: big animated icon (emoji or brand chip) with
+  // rings, a label, a big counting value and pills that pop in. Modes:
+  // pulse, shake, bounce, siren (red flashing stage), clock (ticking).
+  S.trSpot = (st, p, ctx) => {
+    const tone = p.tone || 'red', TC = { red: ['#ff5b4f', '#2a1214', RD], green: ['#2fd17f', '#10261a', '#1fae5b'], gold: ['#ffd34d', '#2a2410', '#b8860b'], blue: ['#6f9bff', '#16224a', '#2f6bff'] }[tone];
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'ACHTUNG', SH: p.stageH || 520, tagBg: TC[2], dot: '#fff', pulse: '255,255,255', bg: `radial-gradient(circle at 50% 35%, ${TC[1]}, #121418 70%)` });
+    const { stage, W, SH } = F;
+    const flash = C.h('div', { style: { position: 'absolute', inset: 0, background: `radial-gradient(circle at 50% 35%, ${TC[0]}55, transparent 60%)`, opacity: 0 } }, stage);
+    const IY = p.iconY ?? 40, IS = p.iconSize ?? 170;
+    const rings = [0, 1, 2].map(() => C.h('div', { style: { position: 'absolute', left: W / 2 - IS / 2 + 'px', top: IY + 'px', width: IS + 'px', height: IS + 'px', borderRadius: '50%', border: `4px solid ${TC[0]}`, opacity: 0 } }, stage));
+    const ic = C.h('div', { class: 'ctr', style: { position: 'absolute', left: W / 2 - IS / 2 + 'px', top: IY + 'px', width: IS + 'px', height: IS + 'px', justifyContent: 'center', fontSize: IS * 0.78 + 'px', lineHeight: 1, zIndex: 2, opacity: 0 } }, stage);
+    if (p.brand) { const c = C.chip(p.brand, IS * 0.9, ic); } else ic.textContent = p.icon || '⚠️';
+    const lb = p.label ? C.h('div', { style: { position: 'absolute', left: '20px', right: '20px', top: IY + IS + 16 + 'px', textAlign: 'center', fontSize: (p.labelSize || 32) + 'px', fontWeight: 800, color: 'rgba(255,255,255,.8)', opacity: 0, zIndex: 2 } }, stage) : null;
+    if (lb) lb.innerHTML = T.rich(p.label, TC[0]);
+    const vv = p.value ? C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: IY + IS + (p.label ? 62 : 16) + 'px', textAlign: 'center', fontSize: (p.valueSize || 104) + 'px', fontWeight: 900, color: TC[0], letterSpacing: '-3px', lineHeight: 1, textShadow: `0 0 30px ${TC[0]}88`, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', zIndex: 2, opacity: 0 } }, stage, '') : null;
+    const pills = (p.pills || []).map((q, i) => {
+      const o = typeof q === 'string' ? { text: q } : q;
+      const pc = { red: [RD, '#fff'], green: ['#2fd17f', '#06331d'], gold: ['#ffd34d', '#2b2100'], blue: ['#2f6bff', '#fff'], dark: ['rgba(255,255,255,.14)', '#fff'] }[o.tone || 'dark'];
+      return { el: pillEl(stage, o.text, pc[0], pc[1], o.size || 30, { position: 'relative', display: 'inline-block', margin: '6px 8px' }), at: o.at };
+    });
+    const row = C.h('div', { style: { position: 'absolute', left: '16px', right: '16px', bottom: (p.pillsBottom ?? 22) + 'px', textAlign: 'center', zIndex: 3 } }, stage);
+    pills.forEach((q) => row.appendChild(q.el));
+    const iAt = 0.2, lAt = p.labelAt ?? 0.7, vAt = p.valueAt ?? 1.0;
+    const mode = p.mode || 'pulse';
+    ctx.cue(mode === 'siren' ? 'alert' : 'whoosh', iAt, 0.45); ctx.cue('impact', iAt + 0.2, 0.4);
+    if (mode === 'siren') for (let s = 0.8; s < 3; s += 0.8) ctx.cue('alert', iAt + s, 0.25);
+    if (mode === 'clock') for (let s = 0.6; s < 4; s += 0.5) ctx.cue('tick', iAt + s, 0.35);
+    if (lb) ctx.cue('pop', lAt, 0.35);
+    if (vv) { if (p.countUp !== false) T.countSfx(ctx, p.value, vAt, 0.7); else ctx.cue('impact', vAt, 0.45); ctx.cue(tone === 'green' ? 'success' : tone === 'red' ? 'downer' : 'shine', vAt + 0.75, 0.45); }
+    pills.forEach((q, i) => { q.at = q.at ?? (p.pillsAt ?? vAt + 1.0) + i * 0.6; ctx.cue('pop', q.at, 0.4); });
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t);
+      const k = C.k(t, iAt, 0.4, 'back'); ic.style.opacity = C.k(t, iAt, 0.1);
+      let tr = `scale(${Math.max(0, k)})`;
+      if (t > iAt + 0.4) {
+        if (mode === 'shake' || mode === 'siren') tr += ` rotate(${Math.sin(t * 30) * 6}deg)`;
+        else if (mode === 'bounce') tr += ` translateY(${-Math.abs(Math.sin(t * 5)) * 18}px)`;
+        else if (mode === 'clock') tr += ` rotate(${Math.sin(t * 12) * 4}deg) scale(${1 + 0.04 * Math.sin(t * 12)})`;
+        else tr += ` scale(${1 + 0.05 * Math.sin(t * 5)})`;
+      }
+      ic.style.transform = tr;
+      rings.forEach((r, i) => { const ph = ((t - iAt) * 0.9 + i / 3) % 1; r.style.opacity = t > iAt + 0.3 ? 0.6 * (1 - ph) : 0; r.style.transform = `scale(${1 + ph * 1.1})`; });
+      flash.style.opacity = mode === 'siren' ? (Math.sin(t * 8) > 0 ? 0.9 : 0.2) * C.k(t, iAt, 0.2) : 0.5 * C.k(t, iAt, 0.4);
+      if (lb) { lb.style.opacity = C.k(t, lAt, 0.15); lb.style.transform = `translateY(${(1 - C.k(t, lAt, 0.3, 'out')) * 16}px)`; }
+      if (vv) { vv.style.opacity = C.k(t, vAt, 0.1); vv.textContent = p.countUp === false ? p.value : C.count(p.value, C.k(t, vAt, 0.7, 'out')); vv.style.transform = `scale(${0.85 + 0.15 * C.k(t, vAt, 0.4, 'back')})`; }
+      pills.forEach((q) => popIn(q.el, t, q.at, 0));
+      F.fin(t);
+    };
+  };
+
+  // --------------------------------------------------------------- trCrash ---
+  // Market crash hook: index board 1 counts down with a red delta, a
+  // year-to-date bar shrinks through zero into red; index board 2 breaks a
+  // round-number line that cracks; red vignette + shake.
+  S.trCrash = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'CRASH', SH: p.stageH || 700, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'radial-gradient(circle at 50% 40%, #2a1214, #121418 70%)' });
+    const { stage, W, SH } = F;
+    const vign = C.h('div', { style: { position: 'absolute', inset: 0, boxShadow: 'inset 0 0 140px rgba(255,40,40,.65)', opacity: 0, zIndex: 1 } }, stage);
+    const board = (o, y) => {
+      const el = C.h('div', { style: { position: 'absolute', left: '26px', right: '26px', top: y + 'px', height: '172px', borderRadius: '24px', background: 'rgba(255,255,255,.06)', border: '3px solid rgba(255,91,79,.4)', opacity: 0, zIndex: 2 } }, stage);
+      const c = C.chip(o.brand, 84, el); Object.assign(c.style, { position: 'absolute', left: '22px', top: '44px' });
+      C.h('div', { style: { position: 'absolute', left: '124px', top: '24px', fontSize: '30px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap' } }, el, o.name);
+      if (o.sub) C.h('div', { style: { position: 'absolute', left: '124px', top: '64px', fontSize: '22px', fontWeight: 700, color: 'rgba(255,255,255,.55)', whiteSpace: 'nowrap' } }, el, o.sub);
+      const v = C.h('div', { style: { position: 'absolute', left: '124px', bottom: '12px', fontSize: '48px', fontWeight: 900, color: '#fff', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } }, el, '');
+      const dl = pillEl(el, o.delta, RD, '#fff', 48, { right: '22px', top: '52px', boxShadow: '0 0 30px rgba(229,57,47,.6)' });
+      return { el, v, dl, o };
+    };
+    const A = board(p.a, 22), Bd = board(p.b, SH - 194);
+    // YTD bar between
+    const YY = 226, BX = 60, BW = W - 120, ZX = BX + BW * (p.zeroAt ?? 0.55);
+    const yl = C.h('div', { style: { position: 'absolute', left: BX + 'px', top: YY + 'px', fontSize: '26px', fontWeight: 800, color: 'rgba(255,255,255,.8)', opacity: 0, zIndex: 2 } }, stage, p.ytdLabel || 'Gewinn seit Jahresbeginn');
+    const track = C.h('div', { style: { position: 'absolute', left: BX + 'px', top: YY + 44 + 'px', width: BW + 'px', height: '60px', borderRadius: '14px', background: 'rgba(255,255,255,.07)', opacity: 0, zIndex: 2 } }, stage);
+    const zero = C.h('div', { style: { position: 'absolute', left: ZX - 2 + 'px', top: YY + 34 + 'px', width: '4px', height: '80px', background: '#fff', opacity: 0, zIndex: 3 } }, stage);
+    C.h('div', { style: { position: 'absolute', left: '-14px', top: '84px', fontSize: '20px', fontWeight: 800, color: '#fff' } }, zero, '0 %');
+    const bar = C.h('div', { style: { position: 'absolute', top: YY + 50 + 'px', height: '48px', borderRadius: '10px', zIndex: 2 } }, stage);
+    const ytdV = C.h('div', { style: { position: 'absolute', top: YY + 54 + 'px', fontSize: '36px', fontWeight: 900, color: '#fff', zIndex: 4, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } }, stage, '');
+    const gone = pillEl(stage, p.gone || 'ALLE JAHRESGEWINNE WEG', RD, '#fff', 34, { left: W / 2 - 230 + 'px', top: YY + 128 + 'px', boxShadow: '0 0 34px rgba(229,57,47,.7)', zIndex: 5 });
+    // threshold line inside board B
+    const thr = C.h('div', { style: { position: 'absolute', left: '26px', right: '26px', top: SH - 214 + 'px', borderTop: '4px dashed #ffd34d', opacity: 0, zIndex: 3 } }, stage);
+    const thrL = pillEl(stage, p.threshold || '25.000', '#ffd34d', '#2b2100', 24, { right: '40px', top: SH - 254 + 'px' });
+    const aAt = 0.3, cdAt = 0.7, cdDur = 1.4, yAt = cdAt + 0.2, gAt = cdAt + cdDur + 0.2, bAt = p.bAt ?? gAt + 0.9, brk = bAt + 1.1;
+    const y0 = p.ytdFrom ?? 0.9, y1 = p.ytdTo ?? -0.7, sc = BW * (1 - (p.zeroAt ?? 0.55)) / Math.max(Math.abs(y0), Math.abs(y1), 0.01) * 0.85;
+    ctx.cue('alert', aAt, 0.45); ctx.cue('downer', cdAt, 0.5); for (let s = 0; s < cdDur; s += 0.12) ctx.cue('tick', cdAt + s, 0.25);
+    ctx.cue('impact', gAt, 0.6); ctx.cue('crack', gAt + 0.05, 0.5); ctx.cue('whoosh', bAt, 0.4); ctx.cue('downer', bAt + 0.3, 0.4); ctx.cue('crack', brk, 0.55); ctx.cue('impact', brk, 0.55);
+    F.cues(brk + 0.6, brk + 1.2);
+    const fmtN = (v) => Math.round(v).toLocaleString('de-DE');
+    return (t) => {
+      T.enter(F.card, t);
+      A.el.style.opacity = C.k(t, aAt, 0.15);
+      const kc = C.k(t, cdAt, cdDur, 'inOut');
+      A.v.textContent = fmtN(p.a.from + (p.a.to - p.a.from) * kc) + (p.a.unit || ' Pkt.'); A.v.style.color = kc > 0.05 ? '#ff5b4f' : '#fff';
+      popIn(A.dl, t, cdAt + cdDur - 0.2, -3);
+      [yl, track, zero].forEach((e) => e.style.opacity = C.k(t, yAt - 0.4, 0.2));
+      const yv = y0 + (y1 - y0) * C.k(t, yAt, cdDur, 'inOut');
+      const w = Math.abs(yv) * sc;
+      bar.style.left = (yv >= 0 ? ZX : ZX - w) + 'px'; bar.style.width = w + 'px';
+      bar.style.background = yv >= 0 ? 'linear-gradient(90deg,#1fae5b,#2fd17f)' : 'linear-gradient(90deg,#ff5b4f,#e5392f)';
+      bar.style.opacity = C.k(t, yAt - 0.3, 0.2);
+      ytdV.textContent = (yv >= 0 ? '+' : '−') + Math.abs(yv).toFixed(1).replace('.', ',') + ' %';
+      ytdV.style.left = (yv >= 0 ? ZX + w + 14 : ZX - w - 150) + 'px'; ytdV.style.opacity = C.k(t, yAt - 0.3, 0.2); ytdV.style.color = yv >= 0 ? '#2fd17f' : '#ff5b4f';
+      popIn(gone, t, gAt, -3);
+      Bd.el.style.opacity = C.k(t, bAt, 0.15);
+      const kb = C.k(t, bAt + 0.2, 1.0, 'inOut');
+      Bd.v.textContent = fmtN(p.b.from + (p.b.to - p.b.from) * kb) + (p.b.unit || ' Pkt.'); Bd.v.style.color = t > brk ? '#ff5b4f' : '#fff';
+      thr.style.opacity = C.k(t, bAt, 0.2); popIn(thrL, t, bAt + 0.1, 0);
+      if (t > brk) thr.style.borderTopColor = Math.sin(t * 14) > 0 ? '#ff5b4f' : '#ffd34d';
+      popIn(Bd.dl, t, brk, 3);
+      vign.style.opacity = (t > gAt ? 0.6 + 0.4 * Math.sin(t * 6) : C.k(t, aAt, 0.5) * 0.4);
+      F.extraShake = (t > gAt && t < gAt + 0.35) || (t > brk && t < brk + 0.35) ? Math.sin(t * 90) * 9 : 0;
       F.fin(t);
     };
   };
