@@ -1,0 +1,363 @@
+{
+ "name": "wolfspeed-micron-deal",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trReveal",
+   "duration": 8.3,
+   "script": "0:00 · Plus 30 Prozent an einem einzigen Tag. Rund 60 Prozent in einer Woche. Und das bei einer Firma, die vor gut einem Jahr pleite war. Was steckt dahinter?",
+   "params": {
+    "tag": "KURSEXPLOSION",
+    "right": "Do. 17.12.",
+    "title": "Von der Pleite zu *+30 %*",
+    "accent": "#1fae5b",
+    "brand": "WOLF",
+    "name": "Wolfspeed",
+    "value": "+30 %",
+    "index": "≈ +60 % in 1 Woche",
+    "label": "HEUTE:",
+    "timerText": "🔥 1 TAG",
+    "revealAt": 2.0,
+    "data": [
+     30,
+     28,
+     25,
+     22,
+     20,
+     21,
+     19,
+     24,
+     30,
+     34,
+     38,
+     46,
+     58,
+     72
+    ],
+    "sub": "Was steckt *dahinter*?",
+    "subAccent": "#1fae5b",
+    "stamp": "COMEBACK?",
+    "stampColor": "#1fae5b",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trDeal",
+   "duration": 5.5,
+   "script": "0:08 · Die Aktie heißt Wolfspeed. Und der Grund ist ein Deal mit einem KI-Giganten: Micron. Volumen: 600 Millionen Dollar.",
+   "params": {
+    "tag": "DER DEAL",
+    "right": "Micron × Wolfspeed",
+    "title": "Micron × Wolfspeed: *600 Mio. $*",
+    "accent": "#b8860b",
+    "brandL": {
+     "brand": "MU",
+     "name": "Micron"
+    },
+    "brandR": {
+     "brand": "WOLF",
+     "name": "Wolfspeed"
+    },
+    "doc": "KOOPERATION MICRON × WOLFSPEED",
+    "value": "600 Mio. $",
+    "valueLabel": "Gesamtvolumen",
+    "green": "Aktie bis +37 %",
+    "red": "Aber: der Haken …"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 6.6,
+   "script": "0:13 · Wolfspeed ist Spezialist für Siliziumkarbid – ein Material, das Hitze extrem gut ableitet. Und Hitze ist eines der größten Probleme in KI-Rechenzentren.",
+   "params": {
+    "tag": "WER IST DAS?",
+    "right": "Wolfspeed",
+    "title": "Das Material gegen *Hitze*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "🔥",
+    "label": "Siliziumkarbid (SiC)",
+    "labelSize": 38,
+    "pills": [
+     {
+      "text": "leitet Hitze extrem gut",
+      "tone": "green",
+      "at": 1.8
+     },
+     {
+      "text": "KI-Rechenzentren: zu heiß",
+      "tone": "red",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 5.5,
+   "script": "0:20 · Micron baut Speicherchips für KI, sogenanntes HBM. Diese Chipstapel werden immer heißer – genau da soll Siliziumkarbid helfen.",
+   "params": {
+    "tag": "WARUM MICRON?",
+    "right": "HBM-Speicher",
+    "title": "KI-Speicher wird *zu heiß*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "pulse",
+    "brand": "MU",
+    "label": "HBM-Chipstapel für KI",
+    "value": "🌡️ HEISS",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "Lösung: 300-mm-SiC",
+      "tone": "green",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMovers",
+   "duration": 5.8,
+   "script": "0:25 · Der Deal im Detail: Micron kauft Wolfspeed-Aktien für 200 Millionen – mit 20 Prozent Aufschlag. Dazu Entwicklungsgeld und Fabrik-Miete.",
+   "params": {
+    "tag": "IM DETAIL",
+    "right": "600 Mio. $",
+    "title": "Woraus die *600 Mio.* bestehen",
+    "accent": "#b8860b",
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Aktienkauf",
+      "sub": "23,25 $ · +20 % Aufschlag",
+      "icon": "📈",
+      "value": "200 Mio $",
+      "tone": "gold",
+      "spark": false,
+      "big": "💰",
+      "nameSize": 30,
+      "at": 0.8
+     },
+     {
+      "name": "Entwicklung",
+      "sub": "Vorauszahlung",
+      "icon": "🧪",
+      "value": "125 Mio $",
+      "spark": false,
+      "big": "🔬",
+      "nameSize": 30,
+      "at": 2.6
+     },
+     {
+      "name": "Fabrik-Miete",
+      "sub": "Reinraum + Gelände",
+      "icon": "🏭",
+      "value": "Rest",
+      "tone": "blue",
+      "spark": false,
+      "big": "🏗️",
+      "nameSize": 30,
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 6.3,
+   "script": "0:31 · Und jetzt der Knaller: Mit dem Geld tilgt Wolfspeed teure Schulden. Das spart rund 100 Millionen Dollar Zinsen – jedes Jahr.",
+   "params": {
+    "tag": "DER KNALLER",
+    "right": "Schulden",
+    "title": "*100 Mio. $* weniger Zinsen",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🔓",
+    "label": "Zinsersparnis pro Jahr",
+    "value": "≈ 100 Mio $",
+    "valueSize": 104,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "teure Anleihen getilgt",
+      "tone": "green",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMovers",
+   "duration": 6.3,
+   "script": "0:38 · Ist das jetzt die große Wende? Nicht so schnell. Im letzten Quartal: 155 Millionen Umsatz – und 144 Millionen Dollar Verlust.",
+   "params": {
+    "tag": "DIE WAHRHEIT",
+    "right": "Q1 GJ 2027",
+    "title": "Die Zahlen sind *tiefrot*",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Umsatz",
+      "sub": "Vorjahr: 197 Mio $",
+      "icon": "💵",
+      "value": "155 Mio $",
+      "tone": "red",
+      "spark": false,
+      "big": "📉",
+      "at": 0.8
+     },
+     {
+      "name": "Verlust",
+      "sub": "ein Quartal",
+      "icon": "🩸",
+      "value": "−144 Mio $",
+      "tone": "red",
+      "spark": false,
+      "big": "🔥",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "0:44 · Dazu bekommt Micron rund 8,6 Millionen neue Aktien – das verwässert alle anderen Aktionäre. Und die Fabrik-Miete startet erst 2028.",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "Verwässerung",
+    "title": "Der *Haken* am Deal",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "✂️",
+    "label": "neue Aktien für Micron",
+    "value": "≈ 8,6 Mio",
+    "valueSize": 100,
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "Altaktionäre verwässert",
+      "tone": "red",
+      "at": 2.8
+     },
+     {
+      "text": "Miete erst ab 2028",
+      "tone": "gold",
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trFear",
+   "duration": 6.3,
+   "script": "0:50 · Und nach rund 60 Prozent in einer Woche steckt viel Hype im Kurs. Solche Sprünge kommen oft genauso schnell wieder zurück.",
+   "params": {
+    "tag": "VORSICHT",
+    "right": "Hype-Check",
+    "title": "Jetzt regiert die *Gier*",
+    "accent": "#e5392f",
+    "needle": 0.92,
+    "zone": "GIER",
+    "news": [
+     "+30 % an 1 Tag",
+     "≈ +60 % in 1 Woche",
+     "Rücksetzer-Gefahr"
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 6.9,
+   "script": "0:56 · Mein Fazit: Der Deal rettet nicht das Geschäft – aber die Bilanz. Und mit Micron hat Wolfspeed jetzt einen mächtigen Partner im KI-Boom.",
+   "params": {
+    "tag": "MEIN FAZIT",
+    "right": "Einordnung",
+    "title": "Rettet die *Bilanz*",
+    "accent": "#1fae5b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "⚖️",
+    "label": "Bilanz: besser – Geschäft: noch rot",
+    "labelSize": 30,
+    "value": "Partner Micron",
+    "countUp": false,
+    "valueSize": 84,
+    "valueAt": 2.0,
+    "pills": [
+     {
+      "text": "weniger Schulden",
+      "tone": "green",
+      "at": 1.0
+     },
+     {
+      "text": "weiter Verluste",
+      "tone": "red",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trSpot",
+   "duration": 5.2,
+   "script": "1:03 · Würdest du jetzt noch einsteigen – oder ist der Zug abgefahren? Schreib's in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Noch einsteigen – *oder zu spät*?",
+    "accent": "#e5392f",
+    "tone": "blue",
+    "mode": "bounce",
+    "icon": "🚂",
+    "label": "Was machst du?",
+    "pills": [
+     {
+      "text": "🚀 Ich steig ein",
+      "tone": "green",
+      "at": 1.4
+     },
+     {
+      "text": "🚂 Zug abgefahren",
+      "tone": "red",
+      "at": 2.0
+     },
+     {
+      "text": "⏳ Abwarten",
+      "tone": "gold",
+      "at": 2.6
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 17.12.2026",
+      "tone": "dark",
+      "size": 22,
+      "at": 3.4
+     }
+    ]
+   }
+  }
+ ]
+}

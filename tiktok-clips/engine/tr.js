@@ -4330,10 +4330,15 @@
       const w = C.h('div', { style: { position: 'absolute', top: '34px', [side]: '40px', width: FW + 'px', height: FH + 20 + 'px', zIndex: 3, opacity: 0 } }, stage);
       C.h('div', { style: { position: 'absolute', [side === 'left' ? 'left' : 'right']: '-8px', top: '-10px', width: '8px', height: FH + 60 + 'px', borderRadius: '4px', background: 'linear-gradient(90deg,#c9ccd2,#7d828b)' } }, w);
       const f = C.h('div', { style: { position: 'absolute', inset: 0, transformOrigin: side === 'left' ? '0 50%' : '100% 50%' } }, w);
-      f.innerHTML = flagIcon(code, FW, FH);
+      if (typeof code === 'object' && code.brand) {
+        w.firstChild.style.display = 'none';
+        const tile = C.h('div', { class: 'ctr', style: { position: 'absolute', inset: '0 0 20px 0', flexDirection: 'column', justifyContent: 'center', gap: '10px', borderRadius: '28px', background: '#fff', border: `5px solid ${C.color(code.color || C.brand(code.brand).color)}`, boxShadow: '0 12px 30px rgba(0,0,0,.45)' } }, f);
+        C.chip(code.brand, 92, tile);
+        C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: INK, whiteSpace: 'nowrap' } }, tile, code.name || C.brand(code.brand).name);
+      } else f.innerHTML = flagIcon(code, FW, FH);
       return { w, f };
     };
-    const fl = mkFlag(p.flagL || 'US', 'left'), fr = mkFlag(p.flagR || 'IN', 'right');
+    const fl = mkFlag(p.brandL || p.flagL || 'US', 'left'), fr = mkFlag(p.brandR || p.flagR || 'IN', 'right');
     const hs = C.h('div', { style: { position: 'absolute', left: W / 2 - 70 + 'px', top: '40px', width: '140px', height: '140px', fontSize: '110px', textAlign: 'center', lineHeight: '140px', zIndex: 5, opacity: 0 } }, stage, '🤝');
     const rings = [0, 1, 2].map(() => C.h('div', { style: { position: 'absolute', left: W / 2 + 'px', top: '110px', width: '10px', height: '10px', marginLeft: '-5px', marginTop: '-5px', borderRadius: '50%', border: '4px solid #ffd34d', opacity: 0, zIndex: 4 } }, stage));
     // contract
@@ -5302,7 +5307,7 @@
     const L = pts.reduce((a, q, i) => i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0, 0);
     line.setAttribute('stroke-dasharray', L); line.setAttribute('stroke-dashoffset', L);
     const idx = p.index ? pillEl(stage, p.index, 'rgba(47,209,127,.18)', '#bff5d8', 28, { left: '24px', top: '22px', border: '2px solid rgba(47,209,127,.6)' }) : null;
-    const timer = C.h('div', { class: 'ctr', style: { position: 'absolute', right: '22px', top: '22px', gap: '10px', padding: '8px 18px', borderRadius: '14px', background: '#fff', color: INK, fontSize: '30px', fontWeight: 900, zIndex: 6, opacity: 0, fontVariantNumeric: 'tabular-nums' } }, stage);
+    const timer = C.h('div', { class: 'ctr', style: { position: 'absolute', right: '22px', top: '22px', gap: '10px', padding: '8px 18px', borderRadius: '14px', background: '#fff', color: INK, fontSize: '30px', fontWeight: 900, zIndex: 6, opacity: 0, display: p.timer === false ? 'none' : 'flex', fontVariantNumeric: 'tabular-nums' } }, stage);
     const tNum = C.h('span', {}, timer, '');
     const CX = W / 2, CY = SH / 2 - 20, TS = p.tileSize || 250;
     const rays = C.h('div', { style: { position: 'absolute', left: CX - 330 + 'px', top: CY - 330 + 'px', width: '660px', height: '660px', borderRadius: '50%', background: 'repeating-conic-gradient(rgba(255,230,140,.22) 0deg 9deg, transparent 9deg 24deg)', WebkitMaskImage: 'radial-gradient(circle, #000 20%, transparent 68%)', maskImage: 'radial-gradient(circle, #000 20%, transparent 68%)', opacity: 0, zIndex: 2 } }, stage);
@@ -5326,7 +5331,7 @@
       T.enter(F.card, t);
       line.setAttribute('stroke-dashoffset', L * (1 - C.k(t, lAt, 1.6, 'inOut'))); area.setAttribute('opacity', 0.12 * C.k(t, lAt + 0.8, 0.8));
       if (idx) popIn(idx, t, lAt + 0.5, 0);
-      timer.style.opacity = C.k(t, 0.4, 0.2); tNum.textContent = '⏱ ' + Math.max(0, Math.ceil(TT - t)) + ' SEK';
+      timer.style.opacity = C.k(t, 0.4, 0.2); tNum.textContent = p.timerText || ('⏱ ' + Math.max(0, Math.ceil(TT - t)) + ' SEK');
       timer.style.transform = `scale(${1 + 0.06 * Math.max(0, Math.sin(t * Math.PI * 2))})`;
       popIn(lab, t, wAt + 0.2, -3, 'translateX(-50%)');
       wrap.style.opacity = C.k(t, wAt, 0.15);
