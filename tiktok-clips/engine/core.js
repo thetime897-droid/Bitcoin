@@ -188,6 +188,7 @@
     ORCL: { name: 'ORACLE', color: '#c74634', glyph: 'O' },
     MRVL: { name: 'MARVELL', color: '#c8102e', glyph: 'M' },
     MU: { name: 'MICRON', color: '#1d58a8', glyph: 'MU' },
+    JBL: { name: 'JABIL', color: '#0067b1', glyph: 'JBL' },
     NKE: { name: 'NIKE', color: '#111111', glyph: '✓' },
     SHOP: { name: 'SHOPIFY', color: '#5e8e3e', glyph: 'S' },
     TSM: { name: 'TSMC', color: '#c4161c', glyph: 'TS' },

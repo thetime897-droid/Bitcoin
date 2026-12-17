@@ -1,0 +1,354 @@
+{
+ "name": "markt-steigt-jabil",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trReveal",
+   "duration": 7.2,
+   "script": "0:00 · Die Börse dreht plötzlich nach oben – und der Grund ist eine Firma, die fast keiner kennt. Ich erklär dir alles in 60 Sekunden.",
+   "params": {
+    "tag": "WARUM STEIGT DER MARKT?",
+    "right": "Wall Street",
+    "title": "Darum steigt *der Markt*",
+    "accent": "#1fae5b",
+    "brand": "JBL",
+    "name": "Jabil",
+    "value": "+21 %",
+    "index": "S&P 500 · Nasdaq ↑",
+    "label": "DER GRUND:",
+    "revealAt": 2.2,
+    "sub": "Alles in *60 Sekunden*",
+    "subAccent": "#1fae5b",
+    "stamp": "KI IST ZURÜCK",
+    "stampColor": "#1fae5b",
+    "stampSize": 54
+   }
+  },
+  {
+   "id": "02",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "0:07 · Die Firma heißt Jabil. Ihre Aktie ist gestern um 21 Prozent explodiert – bester Wert im ganzen S&P 500.",
+   "params": {
+    "tag": "DER AUSLÖSER",
+    "right": "Mi. 16.12.",
+    "title": "Jabil: *+21 %* an einem Tag",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "brand": "JBL",
+    "label": "Schlusskurs 287,42 $",
+    "value": "+21 %",
+    "valueAt": 1.2,
+    "pills": [
+     {
+      "text": "Nr. 1 im S&P 500",
+      "tone": "gold",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 5.2,
+   "script": "0:13 · Wer ist Jabil? Ein Auftragsfertiger. Die bauen die Technik, die in KI-Rechenzentren steckt – Server, Kühlung, Stromversorgung.",
+   "params": {
+    "tag": "WER IST DAS?",
+    "right": "Jabil",
+    "title": "Die Firma *hinter* der KI",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "🏭",
+    "label": "Auftragsfertiger für KI-Rechenzentren",
+    "labelSize": 34,
+    "pills": [
+     {
+      "text": "Server",
+      "tone": "blue",
+      "at": 1.8
+     },
+     {
+      "text": "Kühlung",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Strom",
+      "tone": "blue",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trMovers",
+   "duration": 5.8,
+   "script": "0:18 · Und die Zahlen sind brutal: Umsatz plus 51 Prozent. Gewinn pro Aktie 4,96 Dollar – erwartet waren nur 4,05.",
+   "params": {
+    "tag": "DIE ZAHLEN",
+    "right": "Q1 · Geschäftsjahr 2027",
+    "title": "Die Zahlen sind *brutal*",
+    "accent": "#1fae5b",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Umsatz",
+      "sub": "12,5 Mrd. $",
+      "icon": "💵",
+      "value": "+51 %",
+      "spark": false,
+      "big": "📈",
+      "at": 0.8
+     },
+     {
+      "name": "Gewinn/Aktie",
+      "sub": "erwartet: 4,05 $",
+      "icon": "🎯",
+      "value": "4,96 $",
+      "tone": "gold",
+      "spark": false,
+      "big": "🔥",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trSpot",
+   "duration": 6.9,
+   "script": "0:24 · Aber das eigentlich Krasse: Jabil erwartet dieses Jahr 27,6 Milliarden Dollar Umsatz nur mit KI – fast doppelt so viel wie im Vorjahr.",
+   "params": {
+    "tag": "DAS KRASSESTE",
+    "right": "Prognose GJ 2027",
+    "title": "*27,6 Mrd. $* nur mit KI",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "🤖",
+    "label": "KI-Umsatz, Prognose",
+    "value": "27,6 Mrd $",
+    "valueSize": 104,
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "+92 % zum Vorjahr",
+      "tone": "green",
+      "at": 3.0
+     },
+     {
+      "text": "≈ 55 % vom Umsatz",
+      "tone": "dark",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trFear",
+   "duration": 7.7,
+   "script": "0:30 · Und genau das wollte der Markt hören. Wochenlang ging es bei Tech nur nach unten: Angst vor einer KI-Blase, vor Zinserhöhungen, dazu der Skandal um Nvidia.",
+   "params": {
+    "tag": "DIE ANGST",
+    "right": "die letzten Wochen",
+    "title": "Wochenlang nur *Angst*",
+    "accent": "#e5392f",
+    "needle": 0.12,
+    "zone": "ANGST",
+    "news": [
+     "KI-Blase?",
+     "Zinserhöhungen?",
+     "Nvidia-Skandal"
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMovers",
+   "duration": 6.9,
+   "script": "0:38 · Jabil liefert den Gegenbeweis: Die Firmen geben nicht weniger für KI aus, sondern mehr. Gestern: S&P 500 plus 1,2 Prozent, Nasdaq plus 1,5.",
+   "params": {
+    "tag": "GESTERN",
+    "right": "Schluss Mi. 16.12.",
+    "title": "KI-Angst *weggeblasen*",
+    "accent": "#1fae5b",
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "S&P 500",
+      "sub": "6.974 Punkte",
+      "icon": "🇺🇸",
+      "value": "+1,2 %",
+      "at": 0.8
+     },
+     {
+      "name": "Nasdaq",
+      "sub": "23.449 Punkte",
+      "icon": "💻",
+      "value": "+1,5 %",
+      "at": 1.8
+     },
+     {
+      "name": "Jabil",
+      "sub": "bester S&P-Wert",
+      "icon": "🏭",
+      "value": "+21 %",
+      "tone": "gold",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMovers",
+   "duration": 4.9,
+   "script": "0:45 · Und heute geht's weiter: Die Nasdaq-Futures steigen vorbörslich fast 2 Prozent. Chip-Aktien wie Nvidia ziehen mit.",
+   "params": {
+    "tag": "HEUTE",
+    "right": "vorbörslich",
+    "title": "Tag 2: *Futures schießen hoch*",
+    "accent": "#1fae5b",
+    "rocket": true,
+    "tiles": [
+     {
+      "name": "Nasdaq-100",
+      "sub": "Future",
+      "icon": "🚀",
+      "value": "+1,9 %",
+      "at": 0.8
+     },
+     {
+      "name": "S&P 500",
+      "sub": "Future",
+      "icon": "📈",
+      "value": "+1,2 %",
+      "at": 1.6
+     },
+     {
+      "name": "Dow Jones",
+      "sub": "Future",
+      "icon": "🏛️",
+      "value": "+0,6 %",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trSpot",
+   "duration": 7.4,
+   "script": "0:50 · Aber geht das so weiter? Der echte Test kommt heute Abend: Micron legt nach Börsenschluss Zahlen vor. Enttäuschen die, kann die Party schnell vorbei sein.",
+   "params": {
+    "tag": "DER TEST",
+    "right": "heute Abend",
+    "title": "Der echte Test: *Micron*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "clock",
+    "brand": "MU",
+    "label": "Zahlen nach US-Börsenschluss",
+    "value": "HEUTE",
+    "countUp": false,
+    "valueSize": 100,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "stark → Rallye läuft",
+      "tone": "green",
+      "at": 3.4
+     },
+     {
+      "text": "schwach → Party vorbei",
+      "tone": "red",
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 5.5,
+   "script": "0:57 · Mein Fazit: Die KI-Story lebt – aber ein starker Tag macht noch keinen Trend. Rücksetzer sind jederzeit möglich.",
+   "params": {
+    "tag": "MEIN FAZIT",
+    "right": "Einordnung",
+    "title": "Die KI-Story *lebt*",
+    "accent": "#1fae5b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "⚖️",
+    "label": "KI-Nachfrage ist real – aber:",
+    "value": "1 Tag ≠ Trend",
+    "countUp": false,
+    "valueSize": 88,
+    "valueAt": 2.2,
+    "pills": [
+     {
+      "text": "Jabil: +92 % KI-Umsatz",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "Rücksetzer jederzeit möglich",
+      "tone": "red",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trSpot",
+   "duration": 5.5,
+   "script": "1:03 · Und du? Glaubst du an die Rallye – oder an die Blase? Schreib's in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Rallye *oder* Blase?",
+    "accent": "#e5392f",
+    "tone": "blue",
+    "mode": "bounce",
+    "icon": "🤔",
+    "label": "Was glaubst du?",
+    "pills": [
+     {
+      "text": "🚀 Rallye läuft",
+      "tone": "green",
+      "at": 1.4
+     },
+     {
+      "text": "🫧 Blase",
+      "tone": "red",
+      "at": 2.0
+     },
+     {
+      "text": "⏳ erst Micron",
+      "tone": "gold",
+      "at": 2.6
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 17.12.2026, vorbörslich",
+      "tone": "dark",
+      "size": 22,
+      "at": 3.4
+     }
+    ]
+   }
+  }
+ ]
+}

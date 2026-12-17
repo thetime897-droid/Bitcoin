@@ -5283,6 +5283,69 @@
     };
   };
 
+  // -------------------------------------------------------------- trReveal ---
+  // "Der Grund ist …" hook: a green index line rockets across the stage, a
+  // spinning "?" tile in the middle flips to reveal the brand, light rays
+  // rotate behind it, sparks burst, the move counts up and a "60 SEK" timer
+  // pill ticks down in the corner. Everything stays inside the stage.
+  S.trReveal = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'LIVE', SH: p.stageH || 600, tagBg: '#1fae5b', dot: '#c8ffe0', pulse: '200,255,224', bg: 'radial-gradient(circle at 50% 45%, #123a24, #101215 70%)' });
+    const { stage, W, SH } = F;
+    const G = '#2fd17f';
+    const data = p.data || [40, 38, 35, 33, 30, 32, 29, 34, 41, 47, 55, 62, 70, 80];
+    const mn = Math.min(...data), mx = Math.max(...data);
+    const pts = data.map((v, i) => [20 + i / (data.length - 1) * (W - 40), SH - 40 - (v - mn) / (mx - mn) * (SH - 140)]);
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:1' }, stage);
+    const d = 'M' + pts.map((q) => q.map((z) => z.toFixed(1)).join(' ')).join(' L');
+    const area = C.s('path', { d: d + ` L${W - 20} ${SH} L20 ${SH} Z`, fill: G, opacity: 0 }, svg);
+    const line = C.s('path', { d, fill: 'none', stroke: G, 'stroke-width': 8, 'stroke-linejoin': 'round', 'stroke-linecap': 'round', opacity: 0.55, style: `filter:drop-shadow(0 0 10px ${G})` }, svg);
+    const L = pts.reduce((a, q, i) => i ? a + Math.hypot(q[0] - pts[i - 1][0], q[1] - pts[i - 1][1]) : 0, 0);
+    line.setAttribute('stroke-dasharray', L); line.setAttribute('stroke-dashoffset', L);
+    const idx = p.index ? pillEl(stage, p.index, 'rgba(47,209,127,.18)', '#bff5d8', 28, { left: '24px', top: '22px', border: '2px solid rgba(47,209,127,.6)' }) : null;
+    const timer = C.h('div', { class: 'ctr', style: { position: 'absolute', right: '22px', top: '22px', gap: '10px', padding: '8px 18px', borderRadius: '14px', background: '#fff', color: INK, fontSize: '30px', fontWeight: 900, zIndex: 6, opacity: 0, fontVariantNumeric: 'tabular-nums' } }, stage);
+    const tNum = C.h('span', {}, timer, '');
+    const CX = W / 2, CY = SH / 2 - 20, TS = p.tileSize || 250;
+    const rays = C.h('div', { style: { position: 'absolute', left: CX - 330 + 'px', top: CY - 330 + 'px', width: '660px', height: '660px', borderRadius: '50%', background: 'repeating-conic-gradient(rgba(255,230,140,.22) 0deg 9deg, transparent 9deg 24deg)', WebkitMaskImage: 'radial-gradient(circle, #000 20%, transparent 68%)', maskImage: 'radial-gradient(circle, #000 20%, transparent 68%)', opacity: 0, zIndex: 2 } }, stage);
+    const lab = pillEl(stage, p.label || 'DER GRUND:', '#ffd34d', '#2b2100', 32, { left: CX + 'px', top: CY - TS / 2 - 62 + 'px', zIndex: 6 });
+    const wrap = C.h('div', { style: { position: 'absolute', left: CX - TS / 2 + 'px', top: CY - TS / 2 + 'px', width: TS + 'px', height: TS + 'px', perspective: '900px', zIndex: 4, opacity: 0 } }, stage);
+    const inner = C.h('div', { style: { position: 'absolute', inset: 0, transformStyle: 'preserve-3d' } }, wrap);
+    const face = (back) => C.h('div', { class: 'ctr', style: { position: 'absolute', inset: 0, flexDirection: 'column', justifyContent: 'center', gap: '10px', borderRadius: '36px', backfaceVisibility: 'hidden', WebkitBackfaceVisibility: 'hidden', transform: back ? 'rotateY(180deg)' : 'none',
+      background: back ? '#fff' : 'linear-gradient(160deg,#2a2e36,#0c0d10)', border: back ? `6px solid ${G}` : '4px solid rgba(255,255,255,.2)', boxShadow: '0 20px 50px rgba(0,0,0,.5)' } }, inner);
+    const fr = face(false), bk = face(true);
+    C.h('div', { style: { fontSize: '170px', fontWeight: 900, color: '#fff', lineHeight: 1 } }, fr, '?');
+    C.chip(p.brand, p.chipSize || 130, bk);
+    C.h('div', { style: { fontSize: '34px', fontWeight: 900, color: INK, whiteSpace: 'nowrap' } }, bk, p.name || '');
+    const val = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: CY + TS / 2 + 18 + 'px', textAlign: 'center', fontSize: (p.valueSize || 104) + 'px', fontWeight: 900, color: G, letterSpacing: '-3px', lineHeight: 1, textShadow: `0 0 30px ${G}aa`, zIndex: 5, opacity: 0, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } }, stage, '');
+    const sp = C.h('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 3, pointerEvents: 'none' } }, stage);
+    const sparks = [...Array(20)].map((_, i) => ({ el: C.h('div', { style: { position: 'absolute', left: CX + 'px', top: CY + 'px', fontSize: 22 + C.rand(i + 9) * 30 + 'px', color: i % 3 ? '#ffd84d' : '#fff', textShadow: '0 0 14px rgba(255,216,77,.9)', opacity: 0 } }, sp, i % 2 ? '✦' : '✧'), a: i / 20 * Math.PI * 2 + C.rand(i) * 0.3, d: 190 + C.rand(i * 3) * 170, ph: C.rand(i * 7) }));
+    const lAt = 0.15, wAt = 0.6, rAt = p.revealAt ?? 2.0, vAt = rAt + 0.35, TT = p.timer ?? 60;
+    ctx.cue('riser', lAt, 0.4); ctx.cue('whoosh', wAt, 0.5); ctx.cue('tick', 1.0, 0.3); ctx.cue('tick', 1.4, 0.3); ctx.cue('tick', 1.8, 0.3);
+    ctx.cue('whoosh', rAt - 0.15, 0.5); ctx.cue('impact', rAt + 0.2, 0.6); ctx.cue('shine', rAt + 0.25, 0.5); T.countSfx(ctx, p.value, vAt, 0.9); ctx.cue('success', vAt + 1.0, 0.5);
+    F.cues(vAt + 1.3, vAt + 1.9);
+    return (t) => {
+      T.enter(F.card, t);
+      line.setAttribute('stroke-dashoffset', L * (1 - C.k(t, lAt, 1.6, 'inOut'))); area.setAttribute('opacity', 0.12 * C.k(t, lAt + 0.8, 0.8));
+      if (idx) popIn(idx, t, lAt + 0.5, 0);
+      timer.style.opacity = C.k(t, 0.4, 0.2); tNum.textContent = '⏱ ' + Math.max(0, Math.ceil(TT - t)) + ' SEK';
+      timer.style.transform = `scale(${1 + 0.06 * Math.max(0, Math.sin(t * Math.PI * 2))})`;
+      popIn(lab, t, wAt + 0.2, -3, 'translateX(-50%)');
+      wrap.style.opacity = C.k(t, wAt, 0.15);
+      const kIn = C.k(t, wAt, 0.45, 'back'), kF = C.k(t, rAt, 0.55, 'inOut');
+      const spin = t < rAt ? Math.sin((t - wAt) * 5) * 14 : 0;
+      inner.style.transform = `scale(${Math.max(0, kIn) * (1 + 0.1 * Math.sin(Math.PI * C.k(t, rAt + 0.3, 0.4)))}) rotateY(${spin + kF * 180}deg)`;
+      rays.style.opacity = 0.9 * C.k(t, rAt + 0.2, 0.4); rays.style.transform = `rotate(${t * 22}deg)`;
+      val.style.opacity = C.k(t, vAt, 0.1); val.textContent = C.count(p.value, C.k(t, vAt, 0.9, 'out'));
+      val.style.transform = `scale(${1 + 0.08 * Math.sin(Math.PI * C.k(t, vAt + 0.85, 0.35))})`;
+      sparks.forEach((o) => {
+        const kb = C.k(t, rAt + 0.2, 0.9, 'out'), tw = 0.5 + 0.5 * Math.sin(t * 6 + o.ph * 10);
+        o.el.style.opacity = t < rAt + 0.2 ? 0 : (1 - C.k(t, rAt + 0.8, 0.6)) * 0.95 + 0.35 * tw * C.k(t, rAt + 1.1, 0.3);
+        o.el.style.transform = `translate(-50%,-50%) translate(${Math.cos(o.a) * o.d * kb}px, ${Math.sin(o.a) * o.d * 0.6 * kb}px) scale(${(0.4 + kb * 0.7) * (0.7 + 0.5 * tw)}) rotate(${t * 90 + o.ph * 360}deg)`;
+      });
+      F.extraShake = t > rAt + 0.2 && t < rAt + 0.45 ? Math.sin(t * 90) * 6 : 0;
+      F.fin(t);
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.
