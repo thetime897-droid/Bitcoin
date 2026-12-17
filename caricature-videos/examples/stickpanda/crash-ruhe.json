@@ -1,0 +1,21 @@
+{
+  "title": "Warum verkaufen Anfänger im Crash?",
+  "answer": "Angst schlägt den Plan –|der Panda bleibt ruhig",
+  "scene": "office",
+  "props": [{"type": "desk", "x": 0.3}, {"type": "plant", "x": 0.92}],
+  "figures": [
+    {"id": "panda", "x": 1.2, "label": "Panda", "panda": true, "glasses": true, "tie": "#2B2B33"},
+    {"id": "neu", "x": 0.3, "label": "Anfänger", "hat": "hair", "hatColor": "#6B4423"}
+  ],
+  "beats": [
+    {"who": "neu", "do": "look", "at": 0.0, "for": 1.0, "to": 0.3},
+    {"who": "neu", "do": "surprised", "at": 1.0, "for": 1.0, "say": "Minus 20 %!"},
+    {"who": "panda", "do": "walk", "at": 1.2, "for": 1.3, "to": 0.7},
+    {"who": "neu", "do": "sad", "at": 2.1, "for": 1.0},
+    {"who": "panda", "do": "talk", "at": 2.6, "for": 1.4, "to": "neu", "say": "Ruhig. Plan halten."},
+    {"who": "neu", "do": "idea", "at": 4.1, "for": 1.0},
+    {"who": "panda", "do": "wave", "at": 4.3, "for": 0.9},
+    {"who": "panda", "do": "cheer", "at": 5.2, "for": 1.2},
+    {"who": "neu", "do": "cheer", "at": 5.3, "for": 1.2}
+  ]
+}

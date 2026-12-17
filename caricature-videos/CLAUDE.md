@@ -480,3 +480,11 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Ein schwarzes Wort** (Versalien, ohne Satzzeichen) direkt über dem Kopf; folgt der Kopfhöhe der jeweiligen Pose.
 - **Harte Schnitte Totale/Nah** (1,2×, Ursprung `clean.origin`) je Satzteil + minimaler Push – nur auf der Panda-Ebene,
   Clips bleiben ruhig. Dunkle Retention-Pille oben (`clean.pills`: „GLEICH: …“), „Keine Anlageberatung“ klein darunter.
+
+## Panda-Stickman (Nutzer: „Panda Stickman aus dem Ausgangs-Panda“)
+- Gepatchte Kopie des stick-figure-Skills (MIT) in `tools/stickpanda/` (Plugin selbst nicht ändern). Figur mit
+  `"panda": true, "glasses": true` = Strichmännchen-Panda: schwarze Ohren, Augenflecken mit weißen Augen, Nase, graue runde
+  Brille, schwarzes Sakko um die Strich-Wirbelsäule, weißes Hemd-V, dunkle Krawatte, dicke Ärmel mit schwarzen Pfoten,
+  Schultern außen (sonst verdecken die Arme das Hemd). Alle Aktionen des Skills funktionieren (talk, point, cheer …).
+- `python3 tools/stickpanda/scripts/render.py examples/stickpanda/<spec>.json --out demo/<name>.mp4` (`--still 2.5` zum Prüfen).
+  Beispiel: `examples/stickpanda/crash-ruhe.json` → `demo/panda_stickman_crash_ruhe.mp4` (7,8 s, ohne Ton).
