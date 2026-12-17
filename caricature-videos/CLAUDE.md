@@ -472,3 +472,11 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   Offene gezeichnete Münder hängen an der Nase → vorher mit Fellfarbe übermalen (sonst bleibt Rot/Schmiere), dann
   MOUTH/ERASE/HEAD eintragen. In `POSE_BY_MOOD`: warnend → stopp/schockiert, ernst → haende_huefte/skeptisch,
   frage → skeptisch/analyse, ruhig → laessig, neutral/Zeigen → zeigen_hand/analyse.
+
+## Clean-Stil nach Referenzvideo (Nutzer: „nur mit der cleanen Figur, so wie in dem Video“)
+- `"style": "clean"` im Remotion-Config (`examples/frauenhaus_clean_remotion.json`, Composition `DeskShort-frauenhaus3`)
+  → `demo/frauenhaus_sachsen_anhalt_panda_clean.mp4`. Kein Tisch, keine Tasse, kein Laufband.
+- Panda groß unten (Füße unter dem Bildrand, `feet` 2230, `h` 1120), Clips oben (y 170–900, ohne Farbschein).
+- **Ein schwarzes Wort** (Versalien, ohne Satzzeichen) direkt über dem Kopf; folgt der Kopfhöhe der jeweiligen Pose.
+- **Harte Schnitte Totale/Nah** (1,2×, Ursprung `clean.origin`) je Satzteil + minimaler Push – nur auf der Panda-Ebene,
+  Clips bleiben ruhig. Dunkle Retention-Pille oben (`clean.pills`: „GLEICH: …“), „Keine Anlageberatung“ klein darunter.

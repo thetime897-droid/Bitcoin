@@ -594,6 +594,12 @@ def main():
                 caps=caps, ticker=dict(src=f"{name}/ticker.png", w=uw),
                 desk=f"{name}/desk.png", audio=f"{name}/audio.wav", font=f"{name}/font.otf",
                 geo=dict(top_front=TOP_FRONT, panel_bot=PANEL_BOT, dx0=DX0, dx1=DX1))
+    if cfg.get("style") == "clean":                       # Referenz-Stil: nur Figur, harte Schnitte Totale/Nah je Satzteil
+        cl = cfg.get("clean", {})
+        close = cl.get("close", 1.22)
+        cuts = [[round(max(0.0, p_["s"] - 0.04), 3), 1.0 if i % 2 == 0 else close] for i, p_ in enumerate(phr)]
+        data["clean"] = dict(cuts=cuts, origin=cl.get("origin", [540, 1250]), cap_y=cl.get("cap_y", 1010),
+                             pills=cl.get("pills", []), disclaimer=cl.get("disclaimer", "Keine Anlageberatung"))
     (gen / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":"), default=lambda o: o.item()))
     print("→", gen / f"{name}.json", f"{total:.2f}s {nfr} Frames")
 

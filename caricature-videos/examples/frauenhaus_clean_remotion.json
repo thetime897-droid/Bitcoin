@@ -1,0 +1,85 @@
+{
+ "_doc": "v3 Clean-Stil nach Referenzvideo: nur der Panda groß unten, kein Tisch, ein schwarzes Wort über dem Kopf, Retention-Pille oben, harte Schnitte Totale/Nah je Satzteil.",
+ "storyboard": "frauenhaus_v2_storyboard.json",
+ "clips": "/tmp/claude-0/tt/tiktok-clips/out/frauenhaus-v2",
+ "voice": "/tmp/claude-0/tt/fh/voice_final.wav",
+ "words": "/tmp/claude-0/tt/fh/words.json",
+ "ticker": "PANDA_INVESTIERT  ●  NEWS  ●  SACHSEN-ANHALT  ●  HAUSHALTSSPERRE  ●  FRAUENHÄUSER  ●  GEWALTHILFEGESETZ",
+ "panda": {
+  "x": 540,
+  "feet": 2230,
+  "h": 1120
+ },
+ "cards": {
+  "center": 540,
+  "top": 170,
+  "bottom": 900,
+  "max_w": 900
+ },
+ "cap_words": 1,
+ "cap_chars": 22,
+ "sfx_db": -4,
+ "poses": [
+  {
+   "at": 0,
+   "pose": "zeigestock"
+  }
+ ],
+ "shots": [
+  {
+   "at": 0,
+   "mode": "wide"
+  }
+ ],
+ "swish_gain": 0.06,
+ "name": "frauenhaus3",
+ "max_hold": 3.2,
+ "fx": [
+  {
+   "name": "riser",
+   "end": 0.45,
+   "dur": 0.45,
+   "gain": 0.1
+  },
+  {
+   "name": "riser",
+   "end": 17.5,
+   "dur": 1.2,
+   "gain": 0.14
+  }
+ ],
+ "voice_lufs": -15.0,
+ "whole_figure": true,
+ "auto_poses": true,
+ "first_pose": "schockiert",
+ "min_pose_gap": 1.6,
+ "tone": "ernst",
+ "style": "clean",
+ "clean": {
+  "close": 1.2,
+  "origin": [
+   540,
+   1300
+  ],
+  "cap_y": 1060,
+  "pills": [
+   {
+    "at": 0,
+    "text": "GLEICH: WAS JETZT DROHT"
+   },
+   {
+    "at": 10.3,
+    "text": "GLEICH: DIE WENDE"
+   },
+   {
+    "at": 17.5,
+    "text": "GLEICH: IST DAS GELD SICHER?"
+   },
+   {
+    "at": 26.7,
+    "text": "FOLG FÜR UPDATES"
+   }
+  ],
+  "disclaimer": "Keine Anlageberatung"
+ }
+}

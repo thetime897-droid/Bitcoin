@@ -35,6 +35,8 @@ export type DeskData = {
   ticker: { src: string; w: number };
   desk: string; audio: string; font: string;
   geo: { top_front: number; panel_bot: number; dx0: number; dx1: number };
+  clean?: { cuts: [number, number][]; origin: [number, number]; cap_y: number;
+            pills: { at: number; text: string }[]; disclaimer: string };
 };
 
 const TOP_BACK = 1398;
@@ -111,6 +113,7 @@ const Card: React.FC<{ c: CardD; last: boolean; data: DeskData; first: boolean }
         {/* weicher Akzent-Schein hinter der Karte (atmet langsam) – hebt helle Clips vom weißen Grund ab */}
         <div
           style={{
+            display: data.clean ? "none" : "block",
             position: "absolute", left: "6%", right: "6%", top: "10%", bottom: "4%", borderRadius: 60,
             background: `radial-gradient(ellipse at ${50 + 8 * Math.sin(t * 0.6)}% 55%, ${c.accent}33 0%, ${c.accent}14 45%, rgba(255,255,255,0) 72%)`,
             filter: "blur(38px)", opacity: 0.75 + 0.25 * Math.sin(t * 1.3),
@@ -315,6 +318,7 @@ export const DeskShort: React.FC<{ data: DeskData }> = ({ data }) => {
     ff.load().then((f) => { (document.fonts as any).add(f); continueRender(handle); }).catch(() => continueRender(handle));
   }, [data.font, handle]);
 
+  if (data.clean) return <CleanBody data={data} t={t} fps={fps} frame={frame} />;
   const [s, px, py] = data.cam[Math.min(frame, data.cam.length - 1)];
   const g = data.geo;
   return (
@@ -339,6 +343,68 @@ export const DeskShort: React.FC<{ data: DeskData }> = ({ data }) => {
         }} />
       </AbsoluteFill>
       <Captions data={data} t={t} fps={fps} frame={frame} camS={1} />
+    </AbsoluteFill>
+  );
+};
+
+// ---------------------------------------------------------------- Clean-Stil (Referenz: nur Figur, Wort über dem Kopf)
+const CleanBody: React.FC<{ data: DeskData; t: number; fps: number; frame: number }> = ({ data, t, fps, frame }) => {
+  const C = data.clean!;
+  // harter Schnitt Totale/Nah je Satzteil + minimaler Push innerhalb der Einstellung
+  let cs = 1, c0 = 0;
+  for (const [a, sc] of C.cuts) if (a <= t) { cs = sc; c0 = a; }
+  const S = cs * (1 + 0.012 * Math.min(1, (t - c0) / 3));
+  const [ox, oy] = C.origin;
+  // aktuelles Wort (einzeln, schwarz, Versalien) direkt über dem Kopf – wandert mit dem Schnitt
+  let cur: Word | null = null;
+  for (const c of data.caps) for (const w of c) if (w.s - 0.04 <= t && t < w.e + 0.25) cur = w;
+  // Kopf-Oberkante der aktuellen Pose (Posen haben unterschiedliche Kopfhöhen) → Wort sitzt immer knapp darüber
+  const pf = data.panda.frames[Math.min(frame, data.panda.frames.length - 1)];
+  const P = data.panda.poses[pf[0]];
+  const headTop = data.panda.feet - P.body.h + pf[3] + (P.oy ?? 0) + P.head.y;
+  const capY = Math.min(C.cap_y, oy + (headTop - 18 - oy) * S);
+  let pill: string | null = null; let pillAt = 0;
+  for (const p of C.pills) if (p.at <= t) { pill = p.text; pillAt = p.at; }
+  const pk = spring({ frame: frame - Math.round(pillAt * fps), fps, config: { damping: 14, stiffness: 200 } });
+  let word: React.ReactNode = null;
+  if (cur) {
+    const wk = spring({ frame: frame - Math.round((cur.s - 0.04) * fps), fps, config: { damping: 11, stiffness: 320, mass: 0.6 } });
+    let size = 92; const tw = textW(cur.w, size); if (tw > 900) size = Math.floor((size * 900) / tw);
+    word = (
+      <div style={{ position: "absolute", left: 0, right: 0, top: capY - size, textAlign: "center" }}>
+        <span style={{ fontFamily: FONT, fontSize: size, lineHeight: 1, color: "#0b0b0f", letterSpacing: 1,
+          display: "inline-block", transform: `scale(${0.82 + 0.18 * wk})`, opacity: clamp(wk * 2),
+          textShadow: "0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff, 0 0 3px #fff" }}>{cur.w.replace(/[.,!?;:]+$/, "")}</span>
+      </div>
+    );
+  }
+  return (
+    <AbsoluteFill style={{ background: "#ffffff" }}>
+      <Audio src={staticFile(data.audio)} />
+      <AbsoluteFill style={{ transformOrigin: `${ox}px ${oy}px`, transform: `scale(${S})` }}>
+        <Panda data={data} frame={frame} />
+      </AbsoluteFill>
+      {data.cards.map((c, i) => {
+        const from = Math.round(c.start * fps);
+        const to = i === data.cards.length - 1 ? data.frames : Math.round((c.start + c.dur) * fps);
+        return (
+          <Sequence key={i} from={from} durationInFrames={Math.max(1, to - from)} layout="none">
+            <Card c={c} last={i === data.cards.length - 1} first={i === 0} data={data} />
+          </Sequence>
+        );
+      })}
+      {word}
+      {pill && (
+        <div style={{ position: "absolute", left: 0, right: 0, top: 46, textAlign: "center" }}>
+          <span style={{ display: "inline-block", background: "#111419", color: "#fff", fontFamily: FONT, fontSize: 30,
+            letterSpacing: 1, padding: "12px 26px", borderRadius: 40, transform: `scale(${0.85 + 0.15 * pk})`, opacity: clamp(pk * 2) }}>
+            {pill}
+          </span>
+        </div>
+      )}
+      <div style={{ position: "absolute", right: 168, top: 112, fontFamily: FONT, fontSize: 17, color: "#9aa1ad", letterSpacing: 0.5 }}>
+        {C.disclaimer.toUpperCase()}
+      </div>
     </AbsoluteFill>
   );
 };
