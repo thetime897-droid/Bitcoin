@@ -1,0 +1,447 @@
+{
+ "name": "uber-alcoa-2027",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trMovers",
+   "duration": 7.4,
+   "script": "0:00 · Diese zwei Aktien sehen für 2027 richtig stark aus. Analysten sehen bis zu 69 Prozent Luft nach oben – und beide sind gerade im Ausverkauf.",
+   "params": {
+    "tag": "TOP-AKTIEN 2027",
+    "right": "Kurspotenzial laut Analysten",
+    "title": "Diese *2 Aktien* für 2027",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "tiles": [
+     {
+      "brand": {
+       "name": "Uber",
+       "glyph": "Uber",
+       "color": "#000000"
+      },
+      "name": "Uber",
+      "sub": "Ø-Kursziel 102 $",
+      "value": "+69 %",
+      "tone": "green",
+      "size": 72,
+      "at": 0.5
+     },
+     {
+      "brand": {
+       "name": "Alcoa",
+       "glyph": "AA",
+       "color": "#0b5aa6"
+      },
+      "name": "Alcoa",
+      "sub": "Ø-Kursziel 56 $",
+      "value": "+57 %",
+      "tone": "green",
+      "size": 72,
+      "at": 1.3
+     }
+    ],
+    "sub": "Beide gerade im *Ausverkauf*",
+    "subAccent": "#e5392f",
+    "stamp": "2027",
+    "stampSize": 64
+   }
+  },
+  {
+   "id": "02",
+   "type": "trNetwork",
+   "duration": 5.8,
+   "script": "0:07 · Das Finanzmagazin Barron's hat seine zehn Top-Picks für 2027 veröffentlicht. Und genau diese zwei Aktien stehen auf der Liste.",
+   "params": {
+    "tag": "BARRON'S TOP 10",
+    "right": "Picks für 2027",
+    "title": "Auf der *Top-Liste*",
+    "accent": "#1fae5b",
+    "tagBg": "#1fae5b",
+    "bg": "radial-gradient(circle at 50% 50%, #15301f, #111318 70%)",
+    "center": {
+     "icon": "📰",
+     "label": "Barron's 10 Picks 2027",
+     "labelSize": 20
+    },
+    "flow": "green",
+    "nodes": [
+     {
+      "brand": {
+       "name": "Uber",
+       "glyph": "Uber",
+       "color": "#000000"
+      },
+      "name": "Uber",
+      "sub": "Fahrdienst & Lieferung",
+      "fact": "✅ auf der Liste",
+      "tone": "green"
+     },
+     {
+      "brand": {
+       "name": "Alcoa",
+       "glyph": "AA",
+       "color": "#0b5aa6"
+      },
+      "name": "Alcoa",
+      "sub": "Aluminium",
+      "fact": "✅ auf der Liste",
+      "tone": "green"
+     },
+     {
+      "brand": "GOOGL",
+      "name": "Alphabet",
+      "sub": "auch dabei",
+      "fact": "+ 7 weitere",
+      "tone": "blue"
+     },
+     {
+      "brand": "AMZN",
+      "name": "Amazon",
+      "sub": "einzige Wiederholung",
+      "fact": "aus 2026",
+      "tone": "blue"
+     }
+    ],
+    "nodesAt": 0.6,
+    "nodeStep": 0.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 6.9,
+   "script": "0:13 · Ganz wichtig vorab: Keine Anlageberatung – ich zeig dir nur die Fakten. Und die erste Aktie hast du bestimmt schon auf dem Handy.",
+   "params": {
+    "tag": "WICHTIG",
+    "right": "bevor's losgeht",
+    "title": "Nur *Fakten* – keine Beratung",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "⚠️",
+    "label": "Ganz wichtig:",
+    "value": "Keine Anlageberatung",
+    "countUp": false,
+    "valueSize": 64,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "📱 Aktie Nr. 1 kennst du",
+      "tone": "blue",
+      "at": 2.8
+     },
+     {
+      "text": "wer ist es? 👀",
+      "tone": "dark",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 6.9,
+   "script": "0:20 · Aktie Nummer eins: Uber. Die Aktie ist seit Jahresbeginn rund 25 Prozent im Minus. Der Grund: Angst vor Robotaxis von Tesla und Waymo.",
+   "params": {
+    "tag": "AKTIE NR. 1",
+    "right": "Uber Technologies",
+    "title": "Uber im *Ausverkauf*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "brand": {
+     "name": "Uber",
+     "glyph": "Uber",
+     "color": "#000000"
+    },
+    "label": "Seit Jahresbeginn:",
+    "value": "−25 %",
+    "valueSize": 110,
+    "valueAt": 1.0,
+    "pills": [
+     {
+      "text": "🚕 Angst vor Robotaxis",
+      "tone": "red",
+      "at": 2.4
+     },
+     {
+      "text": "Tesla & Waymo",
+      "tone": "dark",
+      "at": 3.2
+     },
+     {
+      "text": "Wells Fargo stuft ab",
+      "tone": "red",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trMovers",
+   "duration": 6.0,
+   "script": "0:27 · Aber Barron's hält das für übertrieben: Für 2027 werden rund 20 Prozent mehr Umsatz und 25 Prozent mehr Gewinn erwartet.",
+   "params": {
+    "tag": "UBER WÄCHST",
+    "right": "Erwartung 2027",
+    "title": "Angst *übertrieben*?",
+    "accent": "#1fae5b",
+    "stageH": 400,
+    "tiles": [
+     {
+      "icon": "💵",
+      "name": "Umsatz",
+      "sub": "Erwartung 2027",
+      "value": "+20 %",
+      "tone": "green",
+      "at": 0.8
+     },
+     {
+      "icon": "💰",
+      "name": "Gewinn",
+      "sub": "Erwartung 2027",
+      "value": "+25 %",
+      "tone": "green",
+      "at": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trUpside",
+   "duration": 6.9,
+   "script": "0:33 · Das Kurs-Gewinn-Verhältnis für 2027 liegt nur noch bei rund 14. Das Kursziel der Analysten: 102 Dollar – fast 70 Prozent über dem Kurs.",
+   "params": {
+    "tag": "UBER-KURSZIEL",
+    "right": "KGV 2027 ≈ 14",
+    "title": "Fast *+70 %* Potenzial",
+    "accent": "#1fae5b",
+    "lo": 50,
+    "hi": 112,
+    "marks": [
+     {
+      "value": 102,
+      "text": "102 $",
+      "label": "Ø Kursziel",
+      "tone": "green",
+      "dashed": true,
+      "at": 1.6
+     },
+     {
+      "value": 64,
+      "text": "64 $",
+      "label": "Wells Fargo",
+      "tone": "gold",
+      "dashed": true,
+      "at": 2.6,
+      "labelX": 300
+     },
+     {
+      "value": 60.4,
+      "text": "60 $",
+      "label": "Kurs heute",
+      "tone": "red",
+      "now": true,
+      "below": true,
+      "at": 0.5
+     }
+    ],
+    "arrows": [
+     {
+      "from": 60.4,
+      "to": 102,
+      "text": "+69 %",
+      "tone": "green",
+      "at": 3.4,
+      "x": 700,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trSpot",
+   "duration": 5.2,
+   "script": "0:39 · Aktie Nummer zwei: Alcoa, einer der größten Aluminiumkonzerne der Welt. Seit Jahresbeginn über 30 Prozent im Minus.",
+   "params": {
+    "tag": "AKTIE NR. 2",
+    "right": "Alcoa Corp.",
+    "title": "Alcoa *abgestraft*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "brand": {
+     "name": "Alcoa",
+     "glyph": "AA",
+     "color": "#0b5aa6"
+    },
+    "label": "Seit Jahresbeginn:",
+    "value": "−31 %",
+    "valueSize": 110,
+    "valueAt": 1.0,
+    "pills": [
+     {
+      "text": "🏭 Aluminium-Riese",
+      "tone": "blue",
+      "at": 2.2
+     },
+     {
+      "text": "Aktie halbiert vom Hoch",
+      "tone": "red",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMovers",
+   "duration": 4.6,
+   "script": "0:45 · Dafür ist sie spottbillig: ein KGV von unter 7 für 2027. Dazu gibt's eine Dividende.",
+   "params": {
+    "tag": "SCHNÄPPCHEN?",
+    "right": "Alcoa · Bewertung",
+    "title": "Spott*billig*",
+    "accent": "#1fae5b",
+    "stageH": 400,
+    "rocket": false,
+    "tiles": [
+     {
+      "icon": "🏷️",
+      "name": "KGV 2027",
+      "sub": "Uber: ≈ 14",
+      "value": "6,8",
+      "tone": "green",
+      "size": 72,
+      "at": 0.6
+     },
+     {
+      "icon": "💸",
+      "name": "Dividende",
+      "sub": "Rendite p. a.",
+      "value": "1,1 %",
+      "tone": "gold",
+      "at": 1.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trSpot",
+   "duration": 6.9,
+   "script": "0:49 · Der Joker: Ein Deal mit South32 könnte die Produktion laut Jefferies um rund 30 Prozent steigern. Kursziel: 56 Dollar – plus 57 Prozent.",
+   "params": {
+    "tag": "DER JOKER",
+    "right": "Deal mit South32",
+    "title": "Mehr *Produktion*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🏭",
+    "label": "Kapazität laut Jefferies:",
+    "value": "+30 %",
+    "valueSize": 110,
+    "valueAt": 1.2,
+    "pills": [
+     {
+      "text": "🎯 Ø-Kursziel 56 $",
+      "tone": "green",
+      "at": 3.0
+     },
+     {
+      "text": "+57 % Potenzial",
+      "tone": "green",
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 6.6,
+   "script": "0:56 · Aber Achtung: Wells Fargo hat beide gerade abgestuft – Robotaxis bei Uber, fallende Aluminiumpreise bei Alcoa. Chance und Risiko liegen nah beieinander.",
+   "params": {
+    "tag": "ABER ACHTUNG",
+    "right": "Risiko-Check",
+    "title": "Chance *&* Risiko",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "siren",
+    "icon": "⚖️",
+    "label": "Wells Fargo stuft ab:",
+    "value": "beide!",
+    "countUp": false,
+    "valueSize": 100,
+    "valueAt": 1.2,
+    "pills": [
+     {
+      "text": "Uber: Robotaxis",
+      "tone": "red",
+      "at": 2.4
+     },
+     {
+      "text": "Alcoa: Aluminiumpreis",
+      "tone": "red",
+      "at": 3.2
+     },
+     {
+      "text": "Analysten-Mehrheit: Kaufen",
+      "tone": "green",
+      "at": 4.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trSpot",
+   "duration": 4.1,
+   "script": "1:03 · Welche würdest du für 2027 nehmen: Uber oder Alcoa? Schreib's in die Kommentare.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Uber *oder* Alcoa?",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "bounce",
+    "icon": "🤔",
+    "label": "Welche nimmst du für 2027?",
+    "pills": [
+     {
+      "text": "🚕 Uber",
+      "tone": "dark",
+      "at": 1.2
+     },
+     {
+      "text": "🏭 Alcoa",
+      "tone": "blue",
+      "at": 1.8
+     },
+     {
+      "text": "💯 beide",
+      "tone": "green",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 18.12.2026",
+      "tone": "dark",
+      "size": 22,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}

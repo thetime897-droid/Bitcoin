@@ -4489,6 +4489,7 @@
       const el = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: GW + 'px', height: GH + 'px', borderRadius: '26px', background: 'rgba(255,255,255,.06)', border: `3px solid ${col}55`, boxSizing: 'border-box', padding: '18px 20px', opacity: 0, zIndex: 2, overflow: 'hidden' } }, stage);
       const hd = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '12px' } }, el);
       if (q.flag) { const f = C.h('div', {}, hd); f.innerHTML = flagIcon(q.flag, 54, 36); }
+      else if (q.brand) C.chip(q.brand, q.chipSize || 52, hd);
       else C.h('div', { style: { fontSize: '40px' } }, hd, q.icon || '📈');
       const tt = C.h('div', { style: { minWidth: 0 } }, hd);
       C.h('div', { style: { fontSize: (q.nameSize || 30) + 'px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap', lineHeight: 1.05 } }, tt, q.name);
