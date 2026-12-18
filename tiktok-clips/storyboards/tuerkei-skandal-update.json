@@ -1,0 +1,382 @@
+{
+ "name": "tuerkei-skandal-update",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trFlag",
+   "duration": 6.9,
+   "script": "0:00 · Breaking News aus der Türkei: Der 20-Milliarden-Dollar-Skandal reicht jetzt bis in die Politik. Eine Ex-Ministerin, ein Ex-Notenbankchef – und die Börse blutet weiter.",
+   "params": {
+    "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCI+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZTMwYTE3Ii8+PGNpcmNsZSBjeD0iNDI1IiBjeT0iNDAwIiByPSIyMDAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NzUiIGN5PSI0MDAiIHI9IjE2MCIgZmlsbD0iI2UzMGExNyIvPjxwb2x5Z29uIHBvaW50cz0iNDk2LjAsNDAwLjAgNTY1LjEsMzc3LjUgNTY1LjEsMzA0LjkgNjA3LjgsMzYzLjcgNjc2LjksMzQxLjIgNjM0LjIsNDAwLjAgNjc2LjksNDU4LjggNjA3LjgsNDM2LjMgNTY1LjEsNDk1LjEgNTY1LjEsNDIyLjUiIGZpbGw9IiNmZmYiLz48L3N2Zz4=",
+    "tag": "BREAKING · UPDATE",
+    "title": "Korruptions-*Skandal* Türkei",
+    "value": "20 Mrd. $",
+    "size": 150,
+    "at": 1.6,
+    "countDur": 1.2,
+    "sub": "Spur führt in die *Politik*",
+    "stamp": "BIS GANZ OBEN",
+    "flagH": 430,
+    "padTop": 12,
+    "center": true
+   }
+  },
+  {
+   "id": "02",
+   "type": "trDrain",
+   "duration": 7.2,
+   "script": "0:06 · Kurz zur Erinnerung: Im September sind Fonds mit rund 20 Milliarden Dollar kollabiert. Fast eine halbe Million Anleger kamen nicht mehr an ihr Geld.",
+   "params": {
+    "brand": {
+     "name": "TÜRKEI",
+     "glyph": "TR",
+     "color": "#e30a17",
+     "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCI+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZTMwYTE3Ii8+PGNpcmNsZSBjeD0iNDI1IiBjeT0iNDAwIiByPSIyMDAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NzUiIGN5PSI0MDAiIHI9IjE2MCIgZmlsbD0iI2UzMGExNyIvPjxwb2x5Z29uIHBvaW50cz0iNDk2LjAsNDAwLjAgNTY1LjEsMzc3LjUgNTY1LjEsMzA0LjkgNjA3LjgsMzYzLjcgNjc2LjksMzQxLjIgNjM0LjIsNDAwLjAgNjc2LjksNDU4LjggNjA3LjgsNDM2LjMgNTY1LjEsNDk1LjEgNTY1LjEsNDIyLjUiIGZpbGw9IiNmZmYiLz48L3N2Zz4="
+    },
+    "name": "131 Fonds liquidiert",
+    "tag": "RÜCKBLICK",
+    "title": "So fing *alles* an",
+    "value": "≈ 20 Mrd. $",
+    "size": 150,
+    "at": 0.5,
+    "countDur": 1.4,
+    "barFrom": "Mitte September",
+    "barTo": "455.000 Anleger",
+    "drainTo": 0.8,
+    "sub": "Fonds *eingefroren* – Geld weg",
+    "stamp": "KOLLAPS"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 8.0,
+   "script": "0:14 · Jetzt der Hammer: Ex-Ministerin Fatma Betül Sayan Kaya, lange Erdoğan-Vertraute, soll Aktien einen Tag vor dem Crash verkauft haben. Sie bestreitet Insiderwissen – sitzt jetzt im Hausarrest.",
+   "params": {
+    "tag": "DER HAMMER",
+    "right": "Ex-Familienministerin",
+    "title": "Verkauft – *1 Tag vorher*?",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "👩‍💼",
+    "label": "Sayan Kaya · Ex-AKP-Vize:",
+    "value": "16.9. → 17.9.",
+    "countUp": false,
+    "valueSize": 84,
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "Vorwurf: Insiderhandel",
+      "tone": "red",
+      "at": 2.4
+     },
+     {
+      "text": "sie bestreitet",
+      "tone": "dark",
+      "at": 3.6
+     },
+     {
+      "text": "🏠 jetzt Hausarrest",
+      "tone": "gold",
+      "at": 5.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 7.7,
+   "script": "0:22 · Und es geht noch höher: Ermittler werfen Ex-Notenbankchef Şahap Kavcıoğlu vor, 20 Milliarden Lira Schmiergeld verlangt zu haben. Er bestreitet das – darf aber nicht ausreisen.",
+   "params": {
+    "tag": "NOCH HÖHER",
+    "right": "Ex-Notenbankchef",
+    "title": "Schmiergeld-*Vorwurf*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🏦",
+    "label": "Kavcıoğlu soll verlangt haben:",
+    "value": "20 Mrd. ₺",
+    "countUp": false,
+    "valueSize": 100,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "er bestreitet alles",
+      "tone": "dark",
+      "at": 3.0
+     },
+     {
+      "text": "✈️🚫 Ausreiseverbot",
+      "tone": "red",
+      "at": 4.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trNetwork",
+   "duration": 3.8,
+   "script": "0:29 · Die Anklage wird gerade geschrieben: 678 Verdächtige, rund 140 davon in U-Haft.",
+   "params": {
+    "tag": "ANKLAGE KOMMT",
+    "right": "Staatsanwaltschaft Istanbul",
+    "title": "*678* Verdächtige",
+    "accent": "#e5392f",
+    "tagBg": "#e5392f",
+    "bg": "radial-gradient(circle at 50% 50%, #3a1717, #111318 70%)",
+    "center": {
+     "flags": [
+      "TR"
+     ],
+     "label": "678 Verdächtige",
+     "labelSize": 22
+    },
+    "flow": "red",
+    "nodes": [
+     {
+      "icon": "🔒",
+      "name": "U-Haft",
+      "sub": "Stand Dezember",
+      "fact": "rund 140",
+      "tone": "red"
+     },
+     {
+      "icon": "👩‍💼",
+      "name": "Ex-Ministerin",
+      "sub": "Sayan Kaya",
+      "fact": "Hausarrest",
+      "tone": "gold"
+     },
+     {
+      "icon": "📉",
+      "name": "Börsenchef",
+      "sub": "Borsa Istanbul",
+      "fact": "U-Haft seit Nov.",
+      "tone": "red"
+     },
+     {
+      "icon": "🏦",
+      "name": "Ex-Notenbankchef",
+      "sub": "Kavcıoğlu",
+      "fact": "Ausreiseverbot",
+      "tone": "gold",
+      "nameSize": 26
+     }
+    ],
+    "nodesAt": 0.6,
+    "nodeStep": 0.5
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 4.6,
+   "script": "0:33 · 214 Personen und Firmen sollen 3,8 Milliarden Dollar abkassiert haben. Privatjets und Yachten wurden beschlagnahmt.",
+   "params": {
+    "tag": "DIE PROFITEURE",
+    "right": "laut Justizminister",
+    "title": "Wer *abkassiert* hat",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "🛥️",
+    "label": "141 Personen + 73 Firmen:",
+    "value": "3,8 Mrd. $",
+    "valueSize": 100,
+    "valueAt": 1.2,
+    "pills": [
+     {
+      "text": "✈️ Privatjets beschlagnahmt",
+      "tone": "red",
+      "at": 2.6
+     },
+     {
+      "text": "🛥️ Yachten beschlagnahmt",
+      "tone": "red",
+      "at": 3.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trUpside",
+   "duration": 6.6,
+   "script": "0:38 · Und die Börse? Der BIST 100 liegt immer noch rund 25 Prozent unter dem Stand vor dem Skandal. Keine Erholung in Sicht.",
+   "params": {
+    "tag": "BÖRSE BLUTET",
+    "right": "BIST 100",
+    "title": "Drei Monate – *keine Erholung*",
+    "accent": "#e5392f",
+    "lo": 10000,
+    "hi": 15000,
+    "marks": [
+     {
+      "value": 14467,
+      "text": "14.467",
+      "label": "vor dem Skandal (11.9.)",
+      "tone": "green",
+      "dashed": true,
+      "at": 0.5
+     },
+     {
+      "value": 10897,
+      "text": "10.897",
+      "label": "heute (15.12.)",
+      "tone": "red",
+      "now": true,
+      "below": true,
+      "at": 1.5
+     }
+    ],
+    "arrows": [
+     {
+      "from": 14467,
+      "to": 10897,
+      "text": "−25 %",
+      "tone": "red",
+      "at": 2.4,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "0:44 · Dazu schrumpften die Reserven der Zentralbank in nur einer Woche um 17 Milliarden Dollar. Der Leitzins bleibt bei 36 Prozent.",
+   "params": {
+    "tag": "ZENTRALBANK",
+    "right": "Woche bis 20.11.",
+    "title": "Reserven *schmelzen*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🏦",
+    "label": "Reserven in 1 Woche:",
+    "value": "−17 Mrd. $",
+    "valueSize": 100,
+    "valueAt": 1.2,
+    "pills": [
+     {
+      "text": "Leitzins bleibt 36 %",
+      "tone": "gold",
+      "at": 2.8
+     },
+     {
+      "text": "Druck auf die Lira",
+      "tone": "red",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trStrike",
+   "duration": 7.4,
+   "script": "0:50 · Und die Uhr tickt: Bis Juni 2027 muss die Türkei MSCI überzeugen – sonst droht die Herabstufung. Die Regierung plant jetzt härtere Strafen und KI-Überwachung.",
+   "params": {
+    "brand": "MSCI",
+    "context": "Frist läuft",
+    "title": "Türkei bei *MSCI*",
+    "accent": "#e5392f",
+    "old": "Emerging Market",
+    "new": "*Herabstufung* droht",
+    "newTone": "red",
+    "newSize": 60,
+    "strikeAt": 2.0,
+    "newAt": 2.8,
+    "sub": "Frist: *Juni 2027*",
+    "pills": [
+     "härtere Strafen",
+     "KI-Überwachung"
+    ],
+    "pillsAt": 4.6
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 4.6,
+   "script": "0:58 · Mein Fazit: Billig heißt nicht sicher. Solange Anklagen laufen, bleibt das Risiko hoch. Keine Anlageberatung.",
+   "params": {
+    "tag": "MEIN FAZIT",
+    "right": "Einordnung",
+    "title": "Billig ≠ *sicher*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "⚖️",
+    "label": "Solange Anklagen laufen:",
+    "value": "Risiko hoch",
+    "countUp": false,
+    "valueSize": 92,
+    "valueAt": 1.2,
+    "pills": [
+     {
+      "text": "BIST −25 %",
+      "tone": "red",
+      "at": 2.2
+     },
+     {
+      "text": "MSCI-Frist Juni 2027",
+      "tone": "dark",
+      "at": 2.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trSpot",
+   "duration": 3.8,
+   "script": "1:02 · Glaubst du, da kommt noch mehr ans Licht? Schreib's in die Kommentare.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Kommt noch *mehr* raus?",
+    "accent": "#e5392f",
+    "tone": "blue",
+    "mode": "bounce",
+    "icon": "🔎",
+    "label": "Was glaubst du?",
+    "pills": [
+     {
+      "text": "🔥 das war erst der Anfang",
+      "tone": "red",
+      "at": 1.2
+     },
+     {
+      "text": "🧹 wird aufgeräumt",
+      "tone": "green",
+      "at": 1.8
+     },
+     {
+      "text": "🤷 abwarten",
+      "tone": "gold",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Vorwürfe, keine Urteile · Stand: 18.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
