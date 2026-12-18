@@ -1,0 +1,436 @@
+{
+ "name": "musk-kongress-tesla",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trDiverge",
+   "duration": 8.0,
+   "script": "0:00 · Ab Januar gerät Elon Musk ins Visier des US-Kongresses – das könnte für Tesla und SpaceX gefährlich werden. Und die Tesla-Aktie? Steigt diese Woche fast zehn Prozent.",
+   "params": {
+    "tag": "MUSK IM VISIER",
+    "right": "ab Januar",
+    "title": "Kongress gegen *Musk*",
+    "accent": "#e5392f",
+    "sideL": {
+     "brand": "TSLA",
+     "name": "Tesla",
+     "sub": "Aktie, 5 Tage",
+     "value": "+9 %",
+     "data": [
+      40,
+      42,
+      41,
+      44,
+      43,
+      46,
+      48,
+      47,
+      50,
+      53,
+      55
+     ]
+    },
+    "sideR": {
+     "brand": {
+      "name": "Kongress",
+      "glyph": "🏛️",
+      "color": "#3b4a6b"
+     },
+     "name": "Kongress",
+     "sub": "Demokraten ab Jan.",
+     "value": "Risiko",
+     "data": [
+      50,
+      49,
+      47,
+      48,
+      45,
+      43,
+      44,
+      40,
+      37,
+      35,
+      32
+     ]
+    },
+    "leftAt": 0.4,
+    "rightAt": 2.2,
+    "question": "WIE PASST DAS?",
+    "qW": 200,
+    "sub": "Wie *gefährlich* wird's?",
+    "subAccent": "#e5392f",
+    "stamp": "UNTERSUCHUNG",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "0:08 · Der Grund: Ab Januar haben die Demokraten die Mehrheit im Repräsentantenhaus. Und sie wollen Musk genau unter die Lupe nehmen.",
+   "params": {
+    "tag": "MACHTWECHSEL",
+    "right": "Repräsentantenhaus",
+    "title": "Demokraten *übernehmen*",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "🏛️",
+    "label": "Mehrheit im Repräsentantenhaus ab",
+    "value": "Januar 2027",
+    "countUp": false,
+    "valueSize": 84,
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "Ziel Nr. 1: Elon Musk",
+      "tone": "red",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trNetwork",
+   "duration": 5.8,
+   "script": "0:14 · Im Fokus: die Staatsaufträge von SpaceX, Musks Rolle als Chef der Spar-Behörde DOGE unter Trump – und mögliche Interessenkonflikte.",
+   "params": {
+    "tag": "IM VISIER",
+    "right": "Untersuchungsfelder",
+    "title": "Das wollen sie *prüfen*",
+    "accent": "#e5392f",
+    "tagBg": "#e5392f",
+    "bg": "radial-gradient(circle at 50% 50%, #3a1717, #111318 70%)",
+    "center": {
+     "brand": {
+      "name": "Musk",
+      "glyph": "EM",
+      "color": "#111317"
+     },
+     "label": "Elon Musk"
+    },
+    "flow": "red",
+    "nodes": [
+     {
+      "brand": "SPACEX",
+      "name": "Staatsaufträge",
+      "sub": "SpaceX",
+      "fact": "Milliarden vom Staat",
+      "tone": "red",
+      "nameSize": 28
+     },
+     {
+      "icon": "✂️",
+      "name": "DOGE-Rolle",
+      "sub": "Trump-Sparbehörde",
+      "fact": "Chef bis 2025",
+      "tone": "red"
+     },
+     {
+      "icon": "⚖️",
+      "name": "Interessen-",
+      "sub": "konflikte",
+      "fact": "Staat & eigene Firmen",
+      "tone": "gold"
+     },
+     {
+      "icon": "🖥️",
+      "name": "Rechenzentren",
+      "sub": "Geheimhaltung",
+      "fact": "Raskin fragt nach",
+      "tone": "gold"
+     }
+    ],
+    "nodesAt": 0.9,
+    "nodeStep": 0.8
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "0:19 · Und es geht schon los: Jamie Raskin, wohl bald Chef des Justizausschusses, hat SpaceX bereits zu Geheimhaltungsverträgen bei Rechenzentren befragt.",
+   "params": {
+    "tag": "ES GEHT LOS",
+    "right": "Justizausschuss",
+    "title": "Erste Fragen *gestellt*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "🔍",
+    "label": "Raskin an SpaceX:",
+    "value": "NDAs?",
+    "countUp": false,
+    "valueSize": 100,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "Geheimhaltung bei Rechenzentren",
+      "tone": "red",
+      "at": 2.6
+     },
+     {
+      "text": "Musk will sich wehren",
+      "tone": "dark",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trSpot",
+   "duration": 4.9,
+   "script": "0:25 · Dazu wollen Demokraten per Gesetzentwurf neue Staatsgelder für SpaceX einfrieren – wegen Starlink in der Ukraine.",
+   "params": {
+    "tag": "GESETZENTWURF",
+    "right": "16.12.",
+    "title": "Staatsgeld für SpaceX *einfrieren*?",
+    "accent": "#e5392f",
+    "tone": "blue",
+    "mode": "shake",
+    "brand": "SPACEX",
+    "label": "Neue Aufträge & Gelder:",
+    "value": "❄️ FREEZE",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "Grund: Starlink in der Ukraine",
+      "tone": "red",
+      "at": 2.6
+     },
+     {
+      "text": "noch nicht beschlossen",
+      "tone": "dark",
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 6.3,
+   "script": "0:30 · Das größte Risiko laut Analyst: Gesetze gegen neue KI-Rechenzentren. SpaceX will bis 2027 zehn Gigawatt aufbauen – das kostet Hunderte Milliarden.",
+   "params": {
+    "tag": "GRÖSSTES RISIKO",
+    "right": "KI-Rechenzentren",
+    "title": "Die *Achillesferse*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "⚡",
+    "label": "SpaceX-Ziel bis 2027",
+    "value": "10 Gigawatt",
+    "valueSize": 100,
+    "valueAt": 1.6,
+    "pills": [
+     {
+      "text": "Ende 2026: ≈ 3 GW",
+      "tone": "blue",
+      "at": 2.6
+     },
+     {
+      "text": "Hunderte Mrd. $ + Genehmigungen",
+      "tone": "red",
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "0:37 · Aber: Solange Trump im Weißen Haus sitzt, können die Demokraten allein wenig durchsetzen. Gefährlich wird's erst, wenn Republikaner mitziehen.",
+   "params": {
+    "tag": "ABER",
+    "right": "Weißes Haus",
+    "title": "Trump als *Schutzschild*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🛡️",
+    "label": "Demokraten allein:",
+    "value": "wenig Macht",
+    "countUp": false,
+    "valueSize": 88,
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "Gefahr: wenn Republikaner mitziehen",
+      "tone": "red",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trMovers",
+   "duration": 6.9,
+   "script": "0:42 · Und Tesla selbst? Operativ eher mau: Im dritten Quartal stagnierte der Umsatz bei 28,1 Milliarden Dollar, der Gewinn brach um 43 Prozent ein.",
+   "params": {
+    "tag": "TESLA-ZAHLEN",
+    "right": "Q3 2026",
+    "title": "Operativ *eher mau*",
+    "accent": "#e5392f",
+    "stageH": 330,
+    "rocket": false,
+    "tiles": [
+     {
+      "name": "Umsatz",
+      "sub": "stagniert",
+      "icon": "💵",
+      "value": "28,1 Mrd $",
+      "tone": "gold",
+      "spark": false,
+      "big": "😐",
+      "at": 0.8
+     },
+     {
+      "name": "Nettogewinn",
+      "sub": "zum Vorjahr",
+      "icon": "📉",
+      "value": "−43 %",
+      "tone": "red",
+      "spark": false,
+      "big": "🩸",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trUpside",
+   "duration": 7.2,
+   "script": "0:49 · Trotzdem sehen Analysten das Kursziel im Schnitt bei rund 410 Dollar. Nach dem Aus der Fusionsgespräche mit SpaceX war die Aktie auf 350 abgestürzt.",
+   "params": {
+    "tag": "KURS-CHECK",
+    "right": "Tesla",
+    "title": "Absturz – und *Erholung*?",
+    "accent": "#1fae5b",
+    "lo": 320,
+    "hi": 440,
+    "marks": [
+     {
+      "value": 410,
+      "text": "410 $",
+      "label": "Ø Kursziel",
+      "tone": "green",
+      "dashed": true,
+      "at": 0.5
+     },
+     {
+      "value": 350,
+      "text": "350 $",
+      "label": "nach Fusions-Aus",
+      "tone": "red",
+      "below": true,
+      "at": 1.5
+     }
+    ],
+    "arrows": [
+     {
+      "from": 410,
+      "to": 350,
+      "text": "−15 %",
+      "tone": "red",
+      "at": 2.4,
+      "x": 520
+     },
+     {
+      "from": 350,
+      "to": 410,
+      "text": "Erholung",
+      "tone": "green",
+      "at": 3.4,
+      "x": 660,
+      "size": 28
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "0:56 · Mein Fazit: Kurzfristig liefern die Untersuchungen vor allem Schlagzeilen. Aber bei der hohen Bewertung bleibt wenig Puffer für Enttäuschungen.",
+   "params": {
+    "tag": "MEIN FAZIT",
+    "right": "Einordnung",
+    "title": "Viel Lärm – *wenig Puffer*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "⚖️",
+    "label": "Kurzfristig:",
+    "value": "Schlagzeilen",
+    "countUp": false,
+    "valueSize": 92,
+    "valueAt": 1.4,
+    "pills": [
+     {
+      "text": "Bewertung hoch",
+      "tone": "red",
+      "at": 2.4
+     },
+     {
+      "text": "Risiko: Rechenzentren & Aufträge",
+      "tone": "dark",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "1:02 · Wird der Kongress für Musk gefährlich – oder ist das alles nur Lärm? Schreib's in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Gefahr – *oder nur Lärm*?",
+    "accent": "#e5392f",
+    "tone": "blue",
+    "mode": "bounce",
+    "brand": "TSLA",
+    "label": "Was glaubst du?",
+    "pills": [
+     {
+      "text": "⚠️ echte Gefahr",
+      "tone": "red",
+      "at": 1.4
+     },
+     {
+      "text": "📢 nur Lärm",
+      "tone": "green",
+      "at": 2.0
+     },
+     {
+      "text": "🤷 abwarten",
+      "tone": "gold",
+      "at": 2.6
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 18.12.2026",
+      "tone": "dark",
+      "size": 22,
+      "at": 3.4
+     }
+    ]
+   }
+  }
+ ]
+}

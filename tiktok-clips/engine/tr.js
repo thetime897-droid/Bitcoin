@@ -3737,6 +3737,8 @@
       JP: `<rect width="60" height="40" fill="#fff"/><circle cx="30" cy="20" r="11" fill="#bc002d"/>`,
       US: `<rect width="60" height="40" fill="#b22234"/>${[1, 3, 5, 7, 9, 11].map((i) => `<rect y="${i * 40 / 13}" width="60" height="${40 / 13}" fill="#fff"/>`).join('')}<rect width="26" height="21.5" fill="#3c3b6e"/>`,
       IN: `<rect width="60" height="13.4" fill="#ff9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.2"/><circle cx="30" cy="20" r="1" fill="#000080"/>`,
+      UA: `<rect width="60" height="20" fill="#0057b7"/><rect y="20" width="60" height="20" fill="#ffd700"/>`,
+      SE: `<rect width="60" height="40" fill="#006aa7"/><rect x="18" width="8" height="40" fill="#fecc00"/><rect y="16" width="60" height="8" fill="#fecc00"/>`,
       CN: `<rect width="60" height="40" fill="#de2910"/><polygon points="10.00,4.00 11.41,8.06 15.71,8.15 12.28,10.74 13.53,14.85 10.00,12.40 6.47,14.85 7.72,10.74 4.29,8.15 8.59,8.06" fill="#ffde00"/><polygon points="20.00,2.20 20.42,3.42 21.71,3.44 20.68,4.22 21.06,5.46 20.00,4.72 18.94,5.46 19.32,4.22 18.29,3.44 19.58,3.42" fill="#ffde00"/><polygon points="23.00,6.20 23.42,7.42 24.71,7.44 23.68,8.22 24.06,9.46 23.00,8.72 21.94,9.46 22.32,8.22 21.29,7.44 22.58,7.42" fill="#ffde00"/><polygon points="23.00,11.20 23.42,12.42 24.71,12.44 23.68,13.22 24.06,14.46 23.00,13.72 21.94,14.46 22.32,13.22 21.29,12.44 22.58,12.42" fill="#ffde00"/><polygon points="20.00,15.20 20.42,16.42 21.71,16.44 20.68,17.22 21.06,18.46 20.00,17.72 18.94,18.46 19.32,17.22 18.29,16.44 19.58,16.42" fill="#ffde00"/>`,
       VN: `<rect width="60" height="40" fill="#da251d"/><polygon points="30.00,10.00 32.35,16.76 39.51,16.91 33.80,21.24 35.88,28.09 30.00,24.00 24.12,28.09 26.20,21.24 20.49,16.91 27.65,16.76" fill="#ffff00"/>`,
       BD: `<rect width="60" height="40" fill="#006a4e"/><circle cx="27" cy="20" r="10" fill="#f42a41"/>`,
@@ -5347,6 +5349,117 @@
         o.el.style.transform = `translate(-50%,-50%) translate(${Math.cos(o.a) * o.d * kb}px, ${Math.sin(o.a) * o.d * 0.6 * kb}px) scale(${(0.4 + kb * 0.7) * (0.7 + 0.5 * tw)}) rotate(${t * 90 + o.ph * 360}deg)`;
       });
       F.extraShake = t > rAt + 0.2 && t < rAt + 0.45 ? Math.sin(t * 90) * 6 : 0;
+      F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------- trNetwork ---
+  // Info network: a pulsing centre node (flags / icon / brand + label) with up
+  // to 4 satellite cards in the corners (logo, name, fact pill). Lines draw
+  // from the centre to each card, then glowing dots keep flowing along them.
+  S.trNetwork = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'NETZWERK', SH: p.stageH || 620, tagBg: p.tagBg || '#2f6bff', dot: '#cfe0ff', pulse: '207,224,255', bg: p.bg || 'radial-gradient(circle at 50% 50%, #17223a, #111318 70%)' });
+    const { stage, W, SH } = F;
+    const TONE = { red: '#ff5b4f', green: '#2fd17f', gold: '#ffd34d', blue: '#5b9dff' };
+    const flow = TONE[p.flow || 'gold'];
+    const BW = p.boxW || 340, BH = p.boxH || 168, CX = W / 2, CY = SH / 2, CR = p.centerR || 104;
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:1' }, stage);
+    const slots = [[18, 18], [W - BW - 18, 18], [18, SH - BH - 18], [W - BW - 18, SH - BH - 18]];
+    const nodes = (p.nodes || []).slice(0, 4).map((n, i) => {
+      const [x, y] = slots[i], col = TONE[n.tone || 'blue'];
+      const bx = x + BW / 2, by = y + BH / 2;
+      const line = C.s('line', { x1: CX, y1: CY, x2: bx, y2: by, stroke: col, 'stroke-width': 5, 'stroke-dasharray': '10 10', opacity: 0 }, svg);
+      const dots = [0, 1, 2].map(() => C.s('circle', { r: 8, fill: col, opacity: 0, style: `filter:drop-shadow(0 0 8px ${col})` }, svg));
+      const box = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: BW + 'px', height: BH + 'px', borderRadius: '24px', background: 'linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03)), #171a24', border: `3px solid ${col}`, boxShadow: `0 0 24px ${col}44`, zIndex: 3, opacity: 0, overflow: 'hidden' } }, stage);
+      const hd = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '16px', top: '14px', right: '12px', gap: '12px', justifyContent: 'flex-start' } }, box);
+      const ic = C.h('div', { class: 'ctr', style: { width: '62px', height: '62px', justifyContent: 'center', fontSize: '46px', flex: '0 0 auto' } }, hd);
+      if (n.brand) C.chip(n.brand, 60, ic); else if (n.flag) ic.innerHTML = flagIcon(n.flag, 62, 42); else ic.textContent = n.icon || '•';
+      const tt = C.h('div', { style: { minWidth: 0 } }, hd);
+      C.h('div', { style: { fontSize: (n.nameSize || 30) + 'px', fontWeight: 900, color: '#fff', lineHeight: 1.05, whiteSpace: 'nowrap' } }, tt, n.name);
+      if (n.sub) C.h('div', { style: { fontSize: '20px', fontWeight: 800, color: 'rgba(255,255,255,.6)', marginTop: '4px', whiteSpace: 'nowrap' } }, tt, n.sub);
+      const fact = C.h('div', { style: { position: 'absolute', left: '16px', right: '16px', bottom: '14px', padding: '8px 12px', borderRadius: '12px', background: col, color: n.tone === 'gold' || n.tone === 'green' ? '#1a1a1a' : '#fff', fontSize: (n.factSize || 23) + 'px', fontWeight: 900, textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', opacity: 0 } }, box, n.fact || '');
+      const at = n.at ?? (p.nodesAt ?? 1.0) + i * (p.nodeStep ?? 0.9);
+      ctx.cue('whoosh', at, 0.4); ctx.cue('pop', at + 0.3, 0.45); ctx.cue(n.tone === 'red' ? 'alert' : 'blip', at + 0.6, 0.35);
+      return { line, dots, box, fact, at, bx, by };
+    });
+    const ring = C.h('div', { style: { position: 'absolute', left: CX - CR + 'px', top: CY - CR + 'px', width: CR * 2 + 'px', height: CR * 2 + 'px', borderRadius: '50%', border: `4px solid ${flow}`, opacity: 0, zIndex: 4 } }, stage);
+    const ctr = C.h('div', { class: 'ctr', style: { position: 'absolute', left: CX - CR + 'px', top: CY - CR + 'px', width: CR * 2 + 'px', height: CR * 2 + 'px', borderRadius: '50%', flexDirection: 'column', justifyContent: 'center', gap: '6px', background: 'radial-gradient(circle at 40% 35%, #2c3450, #0f1220)', border: `5px solid ${flow}`, boxShadow: `0 0 40px ${flow}88`, zIndex: 5, opacity: 0 } }, stage);
+    const c = p.center || {};
+    const cIc = C.h('div', { class: 'ctr', style: { gap: '6px', justifyContent: 'center', fontSize: '64px' } }, ctr);
+    if (c.flags) c.flags.forEach((f) => { const d = C.h('div', {}, cIc); d.innerHTML = flagIcon(f, 64, 43); });
+    else if (c.brand) C.chip(c.brand, 86, cIc); else cIc.textContent = c.icon || '⚡';
+    if (c.label) C.h('div', { style: { fontSize: (c.labelSize || 24) + 'px', fontWeight: 900, color: '#fff', textAlign: 'center', lineHeight: 1.05, padding: '0 10px' } }, ctr, c.label);
+    const cAt = p.centerAt ?? 0.3;
+    ctx.cue('impact', cAt + 0.1, 0.5); ctx.cue('shine', cAt + 0.3, 0.35);
+    const last = nodes.length ? nodes[nodes.length - 1].at : cAt;
+    F.cues(last + 1.0, last + 1.6);
+    return (t) => {
+      T.enter(F.card, t);
+      popIn(ctr, t, cAt, 0);
+      const ph = ((t - cAt) * 0.9) % 1; ring.style.opacity = t > cAt + 0.3 ? 0.8 * (1 - ph) : 0; ring.style.transform = `scale(${1 + ph * 0.5})`;
+      nodes.forEach((n) => {
+        const kl = C.k(t, n.at, 0.4, 'out');
+        n.line.setAttribute('opacity', kl > 0 ? 0.85 : 0);
+        n.line.setAttribute('x2', CX + (n.bx - CX) * kl); n.line.setAttribute('y2', CY + (n.by - CY) * kl);
+        n.line.setAttribute('stroke-dashoffset', -t * 40);
+        n.dots.forEach((d, j) => {
+          const u = ((t - n.at - 0.4) * 0.7 + j / 3) % 1;
+          d.setAttribute('opacity', t > n.at + 0.5 ? Math.sin(Math.PI * u) : 0);
+          d.setAttribute('cx', CX + (n.bx - CX) * u); d.setAttribute('cy', CY + (n.by - CY) * u);
+        });
+        popIn(n.box, t, n.at + 0.3, 0);
+        n.fact.style.opacity = C.k(t, n.at + 0.6, 0.2); n.fact.style.transform = `translateY(${(1 - C.k(t, n.at + 0.6, 0.3, 'out')) * 16}px)`;
+      });
+      F.fin(t);
+    };
+  };
+
+  // -------------------------------------------------------------- trUpside ---
+  // Price ladder: a vertical price axis with labelled levels (e.g. 52-week
+  // high, analyst target, today). Lines sweep in, values count; arrows grow
+  // between levels with a % pill (red down from the high, green up to the
+  // target); the "today" level pulses.
+  S.trUpside = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'KURS-CHECK', SH: p.stageH || 600, tagBg: '#b8860b', dot: '#ffe9a8', pulse: '255,233,168', bg: 'radial-gradient(circle at 30% 50%, #22201a, #121317 70%)' });
+    const { stage, W, SH } = F;
+    const TONE = { red: '#ff5b4f', green: '#2fd17f', gold: '#ffd34d', blue: '#5b9dff', white: '#e7e9ee' };
+    const lo = p.lo, hi = p.hi, Y = (v) => 40 + (hi - v) / (hi - lo) * (SH - 80);
+    const LX = 40, RX = W - 40;
+    const marks = (p.marks || []).map((m, i) => {
+      const col = TONE[m.tone || 'white'], y = Y(m.value);
+      const ln = C.h('div', { style: { position: 'absolute', left: LX + 'px', width: (RX - LX) + 'px', top: y + 'px', borderTop: `${m.now ? 6 : 4}px ${m.dashed ? 'dashed' : 'solid'} ${col}`, boxShadow: m.now ? `0 0 18px ${col}` : 'none', transformOrigin: '0 0', opacity: 0, zIndex: 2 } }, stage);
+      const lab = C.h('div', { style: { position: 'absolute', left: (m.labelX ?? LX) + 'px', top: (m.below ? y + 12 : y - 62) + 'px', display: 'flex', alignItems: 'baseline', gap: '12px', opacity: 0, zIndex: 3, whiteSpace: 'nowrap' } }, stage);
+      C.h('span', { style: { fontSize: '26px', fontWeight: 900, color: 'rgba(255,255,255,.75)' } }, lab, m.label);
+      const v = C.h('span', { style: { fontSize: (m.size || 42) + 'px', fontWeight: 900, color: col, fontVariantNumeric: 'tabular-nums', textShadow: `0 0 16px ${col}66` } }, lab, '');
+      const at = m.at ?? 0.4 + i * 0.6;
+      ctx.cue('whoosh', at, 0.35); T.countSfx(ctx, m.text, at + 0.15, 0.6);
+      return { ln, lab, v, m, at, y, col };
+    });
+    const arrows = (p.arrows || []).map((a) => {
+      const col = TONE[a.tone || 'green'], y1 = Y(a.from), y2 = Y(a.to), x = a.x ?? W * 0.72;
+      const up = y2 < y1;
+      const shaft = C.h('div', { style: { position: 'absolute', left: x - 6 + 'px', width: '12px', top: Math.min(y1, y2) + 'px', height: Math.abs(y2 - y1) + 'px', background: col, borderRadius: '6px', boxShadow: `0 0 16px ${col}`, transformOrigin: up ? '50% 100%' : '50% 0', opacity: 0, zIndex: 4 } }, stage);
+      const head = C.h('div', { style: { position: 'absolute', left: x - 22 + 'px', top: (up ? y2 - 10 : y2 - 26) + 'px', width: 0, height: 0, borderLeft: '22px solid transparent', borderRight: '22px solid transparent', [up ? 'borderBottom' : 'borderTop']: `34px solid ${col}`, opacity: 0, zIndex: 4 } }, stage);
+      const pill = pillEl(stage, a.text, col, a.tone === 'red' ? '#fff' : '#06331d', a.size || 40, { left: x + 26 + 'px', top: (y1 + y2) / 2 - 30 + 'px', zIndex: 5, boxShadow: `0 0 26px ${col}99` });
+      const at = a.at ?? 3;
+      ctx.cue(up ? 'riser' : 'downer', at, 0.4); ctx.cue(up ? 'success' : 'impact', at + 0.6, 0.5);
+      return { shaft, head, pill, at };
+    });
+    const nowM = marks.find((m) => m.m.now);
+    const last = Math.max(0, ...arrows.map((a) => a.at), ...marks.map((m) => m.at));
+    F.cues(last + 1.0, last + 1.6);
+    return (t) => {
+      T.enter(F.card, t);
+      marks.forEach((o) => {
+        o.ln.style.opacity = C.k(t, o.at, 0.1); o.ln.style.transform = `scaleX(${C.k(t, o.at, 0.5, 'out')})`;
+        o.lab.style.opacity = C.k(t, o.at + 0.1, 0.2);
+        o.v.textContent = C.count(o.m.text, C.k(t, o.at + 0.15, 0.6, 'out'));
+        if (o === nowM && t > o.at + 0.6) o.ln.style.boxShadow = `0 0 ${12 + 14 * Math.abs(Math.sin(t * 4))}px ${o.col}`;
+      });
+      arrows.forEach((a) => {
+        const k = C.k(t, a.at, 0.6, 'out'); a.shaft.style.opacity = k > 0 ? 1 : 0; a.shaft.style.transform = `scaleY(${k})`;
+        a.head.style.opacity = C.k(t, a.at + 0.5, 0.1); popIn(a.pill, t, a.at + 0.6, -3);
+      });
       F.fin(t);
     };
   };
