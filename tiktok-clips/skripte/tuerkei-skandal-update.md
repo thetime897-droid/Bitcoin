@@ -19,14 +19,14 @@
 | Zeit | Karte | Text |
 |---|---|---|
 | 0:00 | `01-trFlag` | Breaking News aus der Türkei: Der 20-Milliarden-Dollar-Skandal reicht jetzt bis in die Politik. Eine Ex-Ministerin, ein Ex-Notenbankchef – und die Börse blutet weiter. |
-| 0:06 | `02-trDrain` | Kurz zur Erinnerung: Im September sind Fonds mit rund 20 Milliarden Dollar kollabiert. Fast eine halbe Million Anleger kamen nicht mehr an ihr Geld. |
+| 0:06 | `02-trSpot` | Kurz zur Erinnerung: Im September sind Fonds mit rund 20 Milliarden Dollar kollabiert. Fast eine halbe Million Anleger kamen nicht mehr an ihr Geld. |
 | 0:14 | `03-trSpot` | Jetzt der Hammer: Ex-Ministerin Fatma Betül Sayan Kaya, lange Erdoğan-Vertraute, soll Aktien einen Tag vor dem Crash verkauft haben. Sie bestreitet Insiderwissen – sitzt jetzt im Hausarrest. |
 | 0:22 | `04-trSpot` | Und es geht noch höher: Ermittler werfen Ex-Notenbankchef Şahap Kavcıoğlu vor, 20 Milliarden Lira Schmiergeld verlangt zu haben. Er bestreitet das – darf aber nicht ausreisen. |
 | 0:29 | `05-trNetwork` | Die Anklage wird gerade geschrieben: 678 Verdächtige, rund 140 davon in U-Haft. |
 | 0:33 | `06-trSpot` | 214 Personen und Firmen sollen 3,8 Milliarden Dollar abkassiert haben. Privatjets und Yachten wurden beschlagnahmt. |
 | 0:38 | `07-trUpside` | Und die Börse? Der BIST 100 liegt immer noch rund 25 Prozent unter dem Stand vor dem Skandal. Keine Erholung in Sicht. |
 | 0:44 | `08-trSpot` | Dazu schrumpften die Reserven der Zentralbank in nur einer Woche um 17 Milliarden Dollar. Der Leitzins bleibt bei 36 Prozent. |
-| 0:50 | `09-trStrike` | Und die Uhr tickt: Bis Juni 2027 muss die Türkei MSCI überzeugen – sonst droht die Herabstufung. Die Regierung plant jetzt härtere Strafen und KI-Überwachung. |
+| 0:50 | `09-trSpot` | Und die Uhr tickt: Bis Juni 2027 muss die Türkei MSCI überzeugen – sonst droht die Herabstufung. Die Regierung plant jetzt härtere Strafen und KI-Überwachung. |
 | 0:58 | `10-trSpot` | Mein Fazit: Billig heißt nicht sicher. Solange Anklagen laufen, bleibt das Risiko hoch. Keine Anlageberatung. |
 | 1:02 | `11-trSpot` | Glaubst du, da kommt noch mehr ans Licht? Schreib's in die Kommentare. |
 
@@ -35,14 +35,14 @@
 | Clip | Was passiert |
 |---|---|
 | 01 `trFlag` | Große türkische Flagge weht am Mast, Funken, „BREAKING · UPDATE“, **20 Mrd. $** zählt hoch, „Spur führt in die *Politik*“, Stempel **BIS GANZ OBEN** (gleicher Look wie das erste Türkei-Video). |
-| 02 `trDrain` | Türkei-Kachel, ≈ 20 Mrd. $ fließen ab, Balken „Mitte September“ bis „455.000 Anleger“, Stempel KOLLAPS. |
+| 02 `trSpot` (Shake) | 🧊 „131 Fonds eingefroren“, **≈ 20 Mrd. $**, Pills „455.000 Anleger betroffen“, „Geld nicht mehr abrufbar“. |
 | 03 `trSpot` (Sirene) | 👩‍💼 „Sayan Kaya · Ex-AKP-Vize“, **16.9. → 17.9.** (Verkauf am Tag vor dem Knall), Pills „Vorwurf: Insiderhandel“, „sie bestreitet“ und „🏠 jetzt Hausarrest“. |
-| 04 `trSpot` (Shake) | 🏦 Ex-Notenbankchef, **20 Mrd. ₺** als Schmiergeld-Vorwurf, Pills „er bestreitet alles“ und „✈️🚫 Ausreiseverbot“. |
+| 04 `trSpot` (Shake) | 🏦 Ex-Notenbankchef, **20 Mrd. ₺** als Schmiergeld-Vorwurf, Pills „er bestreitet alles“ und „Ausreiseverbot“. |
 | 05 `trNetwork` | In der Mitte die türkische Flagge mit „678 Verdächtige“, rote Linien mit fließenden Punkten zu: U-Haft ≈ 140, Ex-Ministerin (Hausarrest), Börsenchef (U-Haft), Ex-Notenbankchef (Ausreiseverbot). |
 | 06 `trSpot` | 🛥️ **3,8 Mrd. $**, „141 Personen + 73 Firmen“, Pills „Privatjets / Yachten beschlagnahmt“. |
 | 07 `trUpside` | BIST-100-Leiter: vor dem Skandal 14.467 (gestrichelt), heute 10.897 (rot pulsierend), roter Pfeil **−25 %**. |
 | 08 `trSpot` (Shake) | 🏦 **−17 Mrd. $** Reserven in 1 Woche, Pills „Leitzins bleibt 36 %“ und „Druck auf die Lira“. |
-| 09 `trStrike` | MSCI: „Emerging Market“ wird durchgestrichen, „*Herabstufung* droht“, Frist Juni 2027, Pills „härtere Strafen“ und „KI-Überwachung“. |
+| 09 `trSpot` (Sirene) | MSCI-Logo, Frist **Juni 2027**, Pills „sonst: raus aus Emerging Markets?“, „⚖️ härtere Strafen“, „🤖 KI-Überwachung“. |
 | 10 `trSpot` | ⚖️ Fazit „Risiko hoch“, Pills „BIST −25 %“ und „MSCI-Frist Juni 2027“. |
 | 11 `trSpot` | Umfrage: „das war erst der Anfang“, „wird aufgeräumt“ oder „abwarten“, dazu „Keine Anlageberatung · Vorwürfe, keine Urteile“. |
 

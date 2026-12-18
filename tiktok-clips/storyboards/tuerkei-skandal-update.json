@@ -29,28 +29,33 @@
   },
   {
    "id": "02",
-   "type": "trDrain",
+   "type": "trSpot",
    "duration": 7.2,
    "script": "0:06 · Kurz zur Erinnerung: Im September sind Fonds mit rund 20 Milliarden Dollar kollabiert. Fast eine halbe Million Anleger kamen nicht mehr an ihr Geld.",
    "params": {
-    "brand": {
-     "name": "TÜRKEI",
-     "glyph": "TR",
-     "color": "#e30a17",
-     "logo": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMjAwIDgwMCI+PHJlY3Qgd2lkdGg9IjEyMDAiIGhlaWdodD0iODAwIiBmaWxsPSIjZTMwYTE3Ii8+PGNpcmNsZSBjeD0iNDI1IiBjeT0iNDAwIiByPSIyMDAiIGZpbGw9IiNmZmYiLz48Y2lyY2xlIGN4PSI0NzUiIGN5PSI0MDAiIHI9IjE2MCIgZmlsbD0iI2UzMGExNyIvPjxwb2x5Z29uIHBvaW50cz0iNDk2LjAsNDAwLjAgNTY1LjEsMzc3LjUgNTY1LjEsMzA0LjkgNjA3LjgsMzYzLjcgNjc2LjksMzQxLjIgNjM0LjIsNDAwLjAgNjc2LjksNDU4LjggNjA3LjgsNDM2LjMgNTY1LjEsNDk1LjEgNTY1LjEsNDIyLjUiIGZpbGw9IiNmZmYiLz48L3N2Zz4="
-    },
-    "name": "131 Fonds liquidiert",
     "tag": "RÜCKBLICK",
+    "right": "seit Mitte September",
     "title": "So fing *alles* an",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🧊",
+    "label": "131 Fonds eingefroren:",
     "value": "≈ 20 Mrd. $",
-    "size": 150,
-    "at": 0.5,
-    "countDur": 1.4,
-    "barFrom": "Mitte September",
-    "barTo": "455.000 Anleger",
-    "drainTo": 0.8,
-    "sub": "Fonds *eingefroren* – Geld weg",
-    "stamp": "KOLLAPS"
+    "valueSize": 100,
+    "valueAt": 1.2,
+    "pills": [
+     {
+      "text": "455.000 Anleger betroffen",
+      "tone": "red",
+      "at": 2.6
+     },
+     {
+      "text": "Geld nicht mehr abrufbar",
+      "tone": "dark",
+      "at": 3.6
+     }
+    ]
    }
   },
   {
@@ -115,7 +120,7 @@
       "at": 3.0
      },
      {
-      "text": "✈️🚫 Ausreiseverbot",
+      "text": "Ausreiseverbot",
       "tone": "red",
       "at": 4.2
      }
@@ -285,26 +290,39 @@
   },
   {
    "id": "09",
-   "type": "trStrike",
+   "type": "trSpot",
    "duration": 7.4,
    "script": "0:50 · Und die Uhr tickt: Bis Juni 2027 muss die Türkei MSCI überzeugen – sonst droht die Herabstufung. Die Regierung plant jetzt härtere Strafen und KI-Überwachung.",
    "params": {
-    "brand": "MSCI",
-    "context": "Frist läuft",
-    "title": "Türkei bei *MSCI*",
+    "tag": "DIE UHR TICKT",
+    "right": "Indexanbieter MSCI",
+    "title": "Herabstufung *droht*",
     "accent": "#e5392f",
-    "old": "Emerging Market",
-    "new": "*Herabstufung* droht",
-    "newTone": "red",
-    "newSize": 60,
-    "strikeAt": 2.0,
-    "newAt": 2.8,
-    "sub": "Frist: *Juni 2027*",
+    "tone": "red",
+    "mode": "siren",
+    "brand": "MSCI",
+    "label": "Frist für die Türkei:",
+    "value": "Juni 2027",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 1.2,
     "pills": [
-     "härtere Strafen",
-     "KI-Überwachung"
-    ],
-    "pillsAt": 4.6
+     {
+      "text": "sonst: raus aus Emerging Markets?",
+      "tone": "red",
+      "at": 2.4
+     },
+     {
+      "text": "⚖️ härtere Strafen",
+      "tone": "gold",
+      "at": 4.2
+     },
+     {
+      "text": "🤖 KI-Überwachung",
+      "tone": "blue",
+      "at": 4.8
+     }
+    ]
    }
   },
   {
