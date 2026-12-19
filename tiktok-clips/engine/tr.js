@@ -3739,6 +3739,7 @@
       IN: `<rect width="60" height="13.4" fill="#ff9933"/><rect y="13.3" width="60" height="13.4" fill="#fff"/><rect y="26.6" width="60" height="13.4" fill="#138808"/><circle cx="30" cy="20" r="5" fill="none" stroke="#000080" stroke-width="1.2"/><circle cx="30" cy="20" r="1" fill="#000080"/>`,
       UA: `<rect width="60" height="20" fill="#0057b7"/><rect y="20" width="60" height="20" fill="#ffd700"/>`,
       TR: `<rect width="60" height="40" fill="#e30a17"/><circle cx="22.5" cy="20" r="10" fill="#fff"/><circle cx="25" cy="20" r="8" fill="#e30a17"/><polygon points="34.00,20.00 30.62,21.10 30.62,24.65 28.53,21.78 25.15,22.88 27.24,20.00 25.15,17.12 28.53,18.22 30.62,15.35 30.62,18.90" fill="#fff"/>`,
+      LI: `<rect width="60" height="20" fill="#002b7f"/><rect y="20" width="60" height="20" fill="#ce1126"/><path d="M9 12 L8 6.5 L11 8.6 L13 5.5 L15 8.6 L18 6.5 L17 12 Z" fill="#ffd83d"/><rect x="8.5" y="12" width="9" height="2" fill="#ffd83d"/>`,
       SE: `<rect width="60" height="40" fill="#006aa7"/><rect x="18" width="8" height="40" fill="#fecc00"/><rect y="16" width="60" height="8" fill="#fecc00"/>`,
       CN: `<rect width="60" height="40" fill="#de2910"/><polygon points="10.00,4.00 11.41,8.06 15.71,8.15 12.28,10.74 13.53,14.85 10.00,12.40 6.47,14.85 7.72,10.74 4.29,8.15 8.59,8.06" fill="#ffde00"/><polygon points="20.00,2.20 20.42,3.42 21.71,3.44 20.68,4.22 21.06,5.46 20.00,4.72 18.94,5.46 19.32,4.22 18.29,3.44 19.58,3.42" fill="#ffde00"/><polygon points="23.00,6.20 23.42,7.42 24.71,7.44 23.68,8.22 24.06,9.46 23.00,8.72 21.94,9.46 22.32,8.22 21.29,7.44 22.58,7.42" fill="#ffde00"/><polygon points="23.00,11.20 23.42,12.42 24.71,12.44 23.68,13.22 24.06,14.46 23.00,13.72 21.94,14.46 22.32,13.22 21.29,12.44 22.58,12.42" fill="#ffde00"/><polygon points="20.00,15.20 20.42,16.42 21.71,16.44 20.68,17.22 21.06,18.46 20.00,17.72 18.94,18.46 19.32,17.22 18.29,16.44 19.58,16.42" fill="#ffde00"/>`,
       VN: `<rect width="60" height="40" fill="#da251d"/><polygon points="30.00,10.00 32.35,16.76 39.51,16.91 33.80,21.24 35.88,28.09 30.00,24.00 24.12,28.09 26.20,21.24 20.49,16.91 27.65,16.76" fill="#ffff00"/>`,
@@ -5654,6 +5655,212 @@
       popIn(bl, t, brAt + 0.4);
       tiles.forEach((el, i) => { const at = tilesAt + i * tStep, win2 = i < WINS; el.style.opacity = C.k(t, at, 0.1); el.style.transform = `scale(${0.4 + 0.6 * spring(t, at, 0.5)})`; if (t > at + 0.1) { el.style.background = win2 ? 'rgba(47,209,127,.85)' : 'rgba(255,91,79,.25)'; el.style.borderColor = win2 ? G : 'rgba(255,91,79,.5)'; el.textContent = win2 ? '▲' : '▼'; el.style.color = win2 ? '#05331b' : RDL; } });
       [s1, s2].forEach((s, j) => { const at = statAt + j * 0.5; s.b.style.opacity = C.k(t, at, 0.15); s.b.style.transform = `translateY(${(1 - spring(t, at, 0.6)) * 30}px)`; s.v.textContent = C.count(j ? (p.stat2 || '+1,7 %') : (p.stat1 || '13 / 20'), C.k(t, at, 0.7, 'out')); });
+      F.fin(t);
+    };
+  };
+
+  // ---------------------------------------------------------- trPushWarn ---
+  // Broker-app warning hook: a phone shows the offer with green ticks, then
+  // a push notification drops in ("Verbraucherzentrale: Warnung …"), ticks
+  // flip to red warnings, a siren triangle pulses on the right.
+  S.trPushWarn = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'WARNUNG', SH: p.stageH || 620, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'radial-gradient(circle at 70% 45%, #2a1416, #121318 70%)' });
+    const { stage, W, SH } = F;
+    gridBg(stage, W, SH);
+    const glow = C.h('div', { style: { position: 'absolute', inset: 0, background: 'radial-gradient(circle at 50% 50%, rgba(229,57,47,.35), transparent 65%)', opacity: 0, zIndex: 1 } }, stage);
+    // phone
+    const PW = 380, PY = 150, PH = SH - PY - 20, PX = 40;
+    const ph = C.h('div', { style: { position: 'absolute', left: PX + 'px', top: PY + 'px', width: PW + 'px', height: PH + 'px', borderRadius: '44px', background: '#0b0c0f', border: '6px solid #2b2e36', boxShadow: '0 20px 50px rgba(0,0,0,.6)', overflow: 'hidden', zIndex: 2, opacity: 0, boxSizing: 'border-box' } }, stage);
+    C.h('div', { style: { position: 'absolute', left: '50%', top: '10px', width: '110px', height: '26px', marginLeft: '-55px', borderRadius: '14px', background: '#000' } }, ph);
+    const hdr = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '22px', right: '22px', top: '46px', justifyContent: 'flex-start', gap: '12px' } }, ph);
+    C.chip('TR', 54, hdr);
+    const ht = C.h('div', {}, hdr);
+    C.h('div', { style: { fontSize: '25px', fontWeight: 900, color: '#fff', lineHeight: 1 } }, ht, 'Trade Republic');
+    C.h('div', { style: { fontSize: '17px', fontWeight: 700, color: 'rgba(255,255,255,.5)', marginTop: '4px' } }, ht, p.appSub || 'Altersvorsorgedepot');
+    const rows = (p.rows || []).map((r, i) => {
+      const el = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '18px', right: '18px', top: 120 + i * 96 + 'px', height: '80px', justifyContent: 'flex-start', gap: '12px', padding: '0 14px', borderRadius: '20px', background: 'rgba(255,255,255,.06)', border: '2px solid rgba(255,255,255,.08)', opacity: 0, boxSizing: 'border-box' } }, ph);
+      C.h('div', { style: { fontSize: '34px' } }, el, r.icon || '•');
+      C.h('div', { style: { fontSize: '22px', fontWeight: 900, color: '#fff', flex: 1, minWidth: 0, whiteSpace: 'nowrap' } }, el, r.text);
+      const ck = C.h('div', { class: 'ctr', style: { width: '40px', height: '40px', borderRadius: '50%', background: '#1fae5b', color: '#fff', fontSize: '24px', fontWeight: 900, justifyContent: 'center', flex: 'none' } }, el, '✓');
+      return { el, ck };
+    });
+    // push notification
+    const push = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '24px', right: '24px', top: '22px', height: '112px', justifyContent: 'flex-start', gap: '18px', padding: '0 22px', borderRadius: '26px', background: 'rgba(32,34,40,.96)', border: '2px solid rgba(255,91,79,.6)', boxShadow: '0 16px 40px rgba(0,0,0,.55), 0 0 30px rgba(229,57,47,.35)', zIndex: 6, opacity: 0, boxSizing: 'border-box' } }, stage);
+    C.h('div', { class: 'ctr', style: { width: '68px', height: '68px', borderRadius: '18px', background: RD, fontSize: '38px', justifyContent: 'center', flex: 'none' } }, push, '⚠️');
+    const pt = C.h('div', { style: { flex: 1, minWidth: 0 } }, push);
+    const pr = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between' } }, pt);
+    C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: 'rgba(255,255,255,.6)' } }, pr, (p.pushFrom || 'Verbraucherzentrale').toUpperCase());
+    C.h('div', { style: { fontSize: '22px', fontWeight: 700, color: 'rgba(255,255,255,.45)' } }, pr, 'jetzt');
+    C.h('div', { style: { fontSize: '36px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap', marginTop: '2px' } }, pt, p.push || 'Warnung');
+    // siren triangle (right)
+    const TX = PX + PW + (W - PX - PW) / 2, TY = SH / 2 + 60;
+    const rings = [0, 1, 2].map(() => C.h('div', { style: { position: 'absolute', left: TX - 120 + 'px', top: TY - 120 + 'px', width: '240px', height: '240px', borderRadius: '50%', border: '5px solid #ff5b4f', opacity: 0, zIndex: 2 } }, stage));
+    const tri = C.h('div', { style: { position: 'absolute', left: TX - 130 + 'px', top: TY - 130 + 'px', width: '260px', height: '260px', zIndex: 3, opacity: 0 } }, stage);
+    tri.innerHTML = '<svg viewBox="0 0 100 100" width="260" height="260" style="filter:drop-shadow(0 0 22px rgba(255,91,79,.8))"><path d="M50 8 L94 88 L6 88 Z" fill="#e5392f" stroke="#fff" stroke-width="5" stroke-linejoin="round"/><rect x="45" y="34" width="10" height="30" rx="5" fill="#fff"/><circle cx="50" cy="75" r="6" fill="#fff"/></svg>';
+    const lab = pillEl(stage, p.triLabel || 'Verbraucherschützer', '#fff', '#b3211a', 26, { left: TX + 'px', top: TY + 136 + 'px' });
+    const appAt = p.appAt ?? 0.2, rowAt = p.rowAt ?? 0.5, pushAt = p.pushAt ?? 1.7, flipAt = pushAt + 0.6, triAt = pushAt + 0.4;
+    ctx.cue('whoosh', appAt, 0.35); rows.forEach((_, i) => ctx.cue('ding', rowAt + i * 0.25, 0.3));
+    ctx.cue('ping', pushAt, 0.6); ctx.cue('alert', triAt, 0.55); ctx.cue('impact', triAt + 0.05, 0.5);
+    rows.forEach((_, i) => ctx.cue('error', flipAt + i * 0.2, 0.35));
+    ctx.cue('pop', triAt + 0.6, 0.4);
+    F.cues(99, flipAt + 1.2);
+    return (t) => {
+      T.enter(F.card, t);
+      ph.style.opacity = C.k(t, appAt, 0.15); ph.style.transform = `translateY(${(1 - spring(t, appAt, 0.7)) * 60}px)`;
+      rows.forEach((r, i) => {
+        const at = rowAt + i * 0.25; r.el.style.opacity = C.k(t, at, 0.15); r.el.style.transform = `translateX(${(1 - spring(t, at, 0.6)) * -40}px)`;
+        const bad = t > flipAt + i * 0.2; r.ck.textContent = bad ? '!' : '✓'; r.ck.style.background = bad ? RD : '#1fae5b';
+        r.ck.style.transform = `scale(${bad ? 0.6 + 0.4 * spring(t, flipAt + i * 0.2, 0.5) : 1})`;
+        r.el.style.borderColor = bad ? 'rgba(255,91,79,.6)' : 'rgba(255,255,255,.08)'; r.el.style.background = bad ? 'rgba(229,57,47,.14)' : 'rgba(255,255,255,.06)';
+      });
+      push.style.opacity = C.k(t, pushAt, 0.1); push.style.transform = `translateY(${(1 - spring(t, pushAt, 0.7, 12, 2.2)) * -150}px)`;
+      const kt = spring(t, triAt, 0.6); tri.style.opacity = C.k(t, triAt, 0.1); tri.style.transform = `scale(${kt * (1 + 0.04 * Math.sin(t * 10) * (t > triAt + 0.5 ? 1 : 0))})`;
+      rings.forEach((r, i) => { if (t < triAt) { r.style.opacity = 0; return; } const q = ((t - triAt) * 0.8 + i / 3) % 1; r.style.opacity = 0.7 * (1 - q); r.style.transform = `scale(${0.8 + q * 0.6})`; });
+      popIn(lab, t, triAt + 0.6, 0, 'translateX(-50%)');
+      glow.style.opacity = t > pushAt ? 0.55 + 0.45 * Math.sin(t * 7) : 0;
+      F.extraShake = t > pushAt && t < pushAt + 0.35 ? Math.sin(t * 90) * 10 * (pushAt + 0.35 - t) / 0.35 : 0;
+      F.fin(t);
+    };
+  };
+
+  // --------------------------------------------------------- trFinePrint ---
+  // Contract page full of tiny print; a magnifier glides over it (live
+  // zoom via a scaled clone), stops on a clause that a red marker
+  // highlights, then a pill pops: "Hier steckt der Haken".
+  S.trFinePrint = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'WICHTIG', SH: p.stageH || 620, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'radial-gradient(circle at 50% 40%, #23262e, #111318 75%)' });
+    const { stage, W, SH } = F;
+    const DX = 80, DY = 30, DW = W - 160, DH = SH - 60;
+    const mkDoc = () => {
+      const d = C.h('div', { style: { position: 'absolute', left: 0, top: 0, width: DW + 'px', height: DH + 'px', borderRadius: '18px', background: '#f6f4ee', padding: '26px 34px', boxSizing: 'border-box', overflow: 'hidden' } });
+      C.h('div', { style: { fontSize: '26px', fontWeight: 900, color: '#1a1c20' } }, d, p.docTitle || 'Vertragsbedingungen · Altersvorsorge');
+      C.h('div', { style: { height: '3px', background: '#1a1c20', margin: '10px 0 12px', opacity: 0.8 } }, d);
+      const words = 'Der Versicherungsnehmer erkennt an dass die Beitragsgarantie sich ausschließlich auf die eingezahlten Beiträge abzüglich Kosten bezieht und erst zum vereinbarten Rentenbeginn gilt sofern keine abweichende Regelung getroffen wurde'.split(' ');
+      let k = 0; const clauseAt = p.clauseLine ?? 9;
+      for (let i = 0; i < 17; i++) {
+        if (i === clauseAt) { const c = C.h('div', { class: 'fp-clause', style: { position: 'relative', fontSize: '16px', fontWeight: 900, color: '#1a1c20', lineHeight: '26px', whiteSpace: 'nowrap' } }, d); C.h('div', { class: 'fp-mark', style: { position: 'absolute', left: '-6px', top: '2px', height: '22px', width: '0%', background: 'rgba(229,57,47,.45)', borderRadius: '4px' } }, c); C.h('span', { style: { position: 'relative' } }, c, p.clause || '§ 9 Versicherer: ████ AG, Sitz: ████'); continue; }
+        const line = []; for (let j = 0; j < 12; j++) line.push(words[(k++) % words.length]);
+        C.h('div', { style: { fontSize: '11px', fontWeight: 600, color: '#6b6e75', lineHeight: '26px', whiteSpace: 'nowrap', overflow: 'hidden' } }, d, (i % 5 === 0 ? `§ ${Math.floor(i / 5) + 3} ` : '') + line.join(' ') + ' …');
+      }
+      return d;
+    };
+    const doc = mkDoc(); stage.appendChild(doc); Object.assign(doc.style, { left: DX + 'px', top: DY + 'px', zIndex: 2, opacity: 0, boxShadow: '0 20px 50px rgba(0,0,0,.5)' });
+    const R = 150, Z = 1.6;
+    const lens = C.h('div', { style: { position: 'absolute', width: R * 2 + 'px', height: R * 2 + 'px', borderRadius: '50%', overflow: 'hidden', border: '10px solid #2b2e36', boxShadow: '0 16px 40px rgba(0,0,0,.6), inset 0 0 0 3px rgba(255,255,255,.4)', zIndex: 5, opacity: 0, boxSizing: 'content-box', background: '#f6f4ee' } }, stage);
+    const zd = mkDoc(); lens.appendChild(zd); zd.style.transformOrigin = '0 0'; zd.style.transform = `scale(${Z})`;
+    C.h('div', { style: { position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 45%)' } }, lens);
+    const handle = C.h('div', { style: { position: 'absolute', width: '34px', height: '130px', borderRadius: '17px', background: 'linear-gradient(90deg,#3a3d46,#1c1e24)', zIndex: 4, opacity: 0, transformOrigin: '50% 0' } }, stage);
+    const marks = [...doc.querySelectorAll('.fp-mark'), ...zd.querySelectorAll('.fp-mark')];
+    const clauseEl = doc.querySelector('.fp-clause');
+    const cy = () => clauseEl.offsetTop + 13, cx = p.lensX ?? 125;
+    const pill = pillEl(stage, p.flag || '⚠ Hier steckt der Haken', RD, '#fff', 36, { left: W / 2 + 'px', bottom: '30px', boxShadow: '0 10px 30px rgba(229,57,47,.55)', zIndex: 7 });
+    const docAt = 0.15, lensAt = 0.5, stopAt = p.stopAt ?? 2.1, markAt = stopAt + 0.2, pillAt = markAt + 0.8;
+    ctx.cue('whoosh', docAt, 0.35); ctx.cue('whoosh', lensAt, 0.3); ctx.cue('tick', 1.0, 0.2); ctx.cue('tick', 1.5, 0.2);
+    ctx.cue('marker', markAt, 0.6); ctx.cue('alert', pillAt, 0.5); ctx.cue('pop', pillAt, 0.4);
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t);
+      doc.style.opacity = C.k(t, docAt, 0.15); doc.style.transform = `translateY(${(1 - spring(t, docAt, 0.7)) * 40}px)`;
+      // lens path: zig-zag over lines, then settle on clause
+      const ty = cy();
+      const path = [[DW * 0.75, 90], [DW * 0.25, 170], [DW * 0.7, 250], [cx, ty]];
+      const u = C.k(t, lensAt, stopAt - lensAt, 'inOut') * (path.length - 1), i0 = Math.min(path.length - 2, Math.floor(u)), f = u - i0;
+      const e = f * f * (3 - 2 * f);
+      let lx = path[i0][0] + (path[i0 + 1][0] - path[i0][0]) * e, ly = path[i0][1] + (path[i0 + 1][1] - path[i0][1]) * e;
+      if (t > stopAt) { const w = Math.sin((t - stopAt) * 2) * 4; lx += w; }
+      const sx = DX + lx, sy = DY + ly;
+      lens.style.left = sx - R - 10 + 'px'; lens.style.top = sy - R - 10 + 'px';
+      zd.style.left = R - Z * lx + 'px'; zd.style.top = R - Z * ly + 'px';
+      const lo = C.k(t, lensAt, 0.15); lens.style.opacity = lo; handle.style.opacity = lo;
+      const ls = 0.6 + 0.4 * spring(t, lensAt, 0.6); lens.style.transform = `scale(${ls})`;
+      handle.style.left = sx + R * 0.62 * ls - 17 + 'px'; handle.style.top = sy + R * 0.62 * ls + 'px'; handle.style.transform = 'rotate(-45deg)';
+      const km = C.k(t, markAt, 0.6, 'out'); marks.forEach((m) => { m.style.width = 102 * km + '%'; });
+      popIn(pill, t, pillAt, -2, 'translateX(-50%)');
+      F.extraShake = t > pillAt && t < pillAt + 0.3 ? Math.sin(t * 80) * 7 * (pillAt + 0.3 - t) / 0.3 : 0;
+      F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------ trVersus ---
+  // Two insurers side by side: left shield glows green "Protektor ✓",
+  // right shield cracks, turns red "✗ kein Protektor".
+  S.trVersus = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'VERGLEICH', SH: p.stageH || 600, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'linear-gradient(90deg, #12251a 0%, #15171c 50%, #2a1416 100%)' });
+    const { stage, W, SH } = F;
+    const G = '#2fd17f', RR = '#ff5b4f';
+    const col = (x, d, good) => {
+      const box = C.h('div', { style: { position: 'absolute', left: x + 'px', top: '24px', width: '400px', height: SH - 48 + 'px', zIndex: 2, opacity: 0 } }, stage);
+      const hd = C.h('div', { class: 'ctr', style: { justifyContent: 'center', gap: '14px', flexDirection: 'column' } }, box);
+      const fl = C.h('div', {}, hd); fl.innerHTML = flagIcon(d.flag, 96, 64);
+      C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap' } }, hd, d.name);
+      const sh = C.h('div', { style: { position: 'absolute', left: '90px', top: '150px', width: '220px', height: '250px' } }, box);
+      const c = good ? G : RR;
+      sh.innerHTML = `<svg viewBox="0 0 100 114" width="220" height="250"><path class="sb" d="M50 4 L92 18 V54 C92 82 72 100 50 110 C28 100 8 82 8 54 V18 Z" fill="${good ? 'rgba(47,209,127,.18)' : 'rgba(255,255,255,.08)'}" stroke="${good ? G : '#9aa0aa'}" stroke-width="6" stroke-linejoin="round"/>` +
+        (good ? `<path class="ck" d="M30 58 L45 73 L72 42" fill="none" stroke="${G}" stroke-width="10" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/>`
+          : `<path class="cr" d="M50 6 L42 34 L58 50 L40 70 L54 86 L48 108" fill="none" stroke="#fff" stroke-width="4" stroke-linejoin="round" stroke-dasharray="120" stroke-dashoffset="120"/><path class="x" d="M34 44 L66 76 M66 44 L34 76" fill="none" stroke="${RR}" stroke-width="10" stroke-linecap="round" opacity="0"/>`) + '</svg>';
+      const lab = C.h('div', { style: { position: 'absolute', left: '50%', bottom: '10px', padding: '10px 22px', borderRadius: '16px', background: c, color: good ? '#05331b' : '#fff', fontSize: '32px', fontWeight: 900, whiteSpace: 'nowrap', opacity: 0 } }, box, d.label);
+      return { box, sh, lab, svg: sh.querySelector('svg') };
+    };
+    const L = col(30, p.left || {}, true), Rt = col(W - 430, p.right2 || {}, false);
+    const vs = C.h('div', { class: 'ctr', style: { position: 'absolute', left: W / 2 - 40 + 'px', top: SH / 2 - 40 + 'px', width: '80px', height: '80px', borderRadius: '50%', background: '#fff', color: '#16181d', fontSize: '32px', fontWeight: 900, justifyContent: 'center', zIndex: 3, opacity: 0 } }, stage, 'VS');
+    const lAt = 0.3, ckAt = 1.0, rAt = 1.6, crAt = 2.4, xAt = 2.9;
+    ctx.cue('whoosh', lAt, 0.35); ctx.cue('success', ckAt, 0.45); ctx.cue('whoosh', rAt, 0.35); ctx.cue('crack', crAt, 0.7); ctx.cue('error', xAt, 0.5); ctx.cue('impact', xAt, 0.45);
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t);
+      [[L, lAt], [Rt, rAt]].forEach(([o, at]) => { o.box.style.opacity = C.k(t, at, 0.15); o.box.style.transform = `translateY(${(1 - spring(t, at, 0.7)) * 50}px)`; });
+      popIn(vs, t, rAt - 0.2);
+      const ck = L.svg.querySelector('.ck'); ck.setAttribute('stroke-dashoffset', 70 * (1 - C.k(t, ckAt, 0.4, 'out')));
+      L.sh.style.filter = t > ckAt ? `drop-shadow(0 0 ${18 + 8 * Math.sin(t * 5)}px rgba(47,209,127,.8))` : 'none';
+      popIn(L.lab, t, ckAt + 0.3, 0, 'translateX(-50%)');
+      Rt.svg.querySelector('.cr').setAttribute('stroke-dashoffset', 120 * (1 - C.k(t, crAt, 0.3, 'out')));
+      const bad = t > xAt; Rt.svg.querySelector('.x').setAttribute('opacity', C.k(t, xAt, 0.1));
+      const sb = Rt.svg.querySelector('.sb'); sb.setAttribute('stroke', bad ? RR : '#9aa0aa'); sb.setAttribute('fill', bad ? 'rgba(255,91,79,.18)' : 'rgba(255,255,255,.08)');
+      Rt.sh.style.filter = bad ? `drop-shadow(0 0 ${18 + 8 * Math.sin(t * 7)}px rgba(255,91,79,.8))` : 'none';
+      Rt.sh.style.transform = t > crAt && t < crAt + 0.4 ? `translateX(${Math.sin(t * 90) * 6}px)` : 'none';
+      popIn(Rt.lab, t, xAt + 0.2, 0, 'translateX(-50%)');
+      F.extraShake = t > xAt && t < xAt + 0.3 ? Math.sin(t * 80) * 8 * (xAt + 0.3 - t) / 0.3 : 0;
+      F.fin(t);
+    };
+  };
+
+  // ---------------------------------------------------------- trLifeline ---
+  // Age timeline: pay-in phase (blue) then pension phase (gold); a marker
+  // walks along with an age counter; bracket "≈ N Jahre" spans everything.
+  S.trLifeline = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'ZEITSTRAHL', SH: p.stageH || 560, tagBg: '#b8860b', dot: '#fff1c4', pulse: '255,241,196', bg: 'radial-gradient(circle at 50% 30%, #2a2414, #111318 72%)' });
+    const { stage, W, SH } = F;
+    gridBg(stage, W, SH);
+    const A = p.from ?? 27, M = p.mid ?? 67, E = p.to ?? 97, X0 = 70, X1 = W - 70, BY = 300;
+    const X = (a) => X0 + (a - A) / (E - A) * (X1 - X0);
+    C.h('div', { style: { position: 'absolute', left: X0 + 'px', width: X1 - X0 + 'px', top: BY + 'px', height: '30px', borderRadius: '15px', background: 'rgba(255,255,255,.08)', zIndex: 1 } }, stage);
+    const b1 = C.h('div', { style: { position: 'absolute', left: X0 + 'px', width: '0px', top: BY + 'px', height: '30px', borderRadius: '15px 0 0 15px', background: 'linear-gradient(90deg,#2f6bff,#5b9dff)', boxShadow: '0 0 20px rgba(91,157,255,.6)', zIndex: 2 } }, stage);
+    const b2 = C.h('div', { style: { position: 'absolute', left: X(M) + 'px', width: '0px', top: BY + 'px', height: '30px', borderRadius: '0 15px 15px 0', background: 'linear-gradient(90deg,#b8860b,#ffd34d)', boxShadow: '0 0 20px rgba(255,211,77,.6)', zIndex: 2 } }, stage);
+    const tickL = (a, txt, col) => { const d = C.h('div', { style: { position: 'absolute', left: X(a) + 'px', top: BY + 46 + 'px', transform: 'translateX(-50%)', textAlign: 'center', opacity: 0, zIndex: 3 } }, stage); C.h('div', { style: { fontSize: '40px', fontWeight: 900, color: col } }, d, String(a)); C.h('div', { style: { fontSize: '20px', fontWeight: 800, color: 'rgba(255,255,255,.55)', whiteSpace: 'nowrap' } }, d, txt); return d; };
+    const t1 = tickL(A, 'Start', '#fff'), t2 = tickL(M, 'Rentenbeginn', '#5b9dff'), t3 = tickL(E, 'Rente bis …?', '#ffd34d');
+    const lab1 = pillEl(stage, p.lab1 || '💶 Einzahlen · 40 Jahre', 'rgba(47,107,255,.2)', '#cfe0ff', 26, { left: (X0 + X(M)) / 2 + 'px', top: BY - 62 + 'px', border: '2px solid rgba(91,157,255,.6)' });
+    const lab2 = pillEl(stage, p.lab2 || '🏖️ Rente', 'rgba(255,211,77,.18)', '#ffe9a6', 26, { left: (X(M) + X1) / 2 + 'px', top: BY - 62 + 'px', border: '2px solid rgba(255,211,77,.6)' });
+    const mk = C.h('div', { class: 'ctr', style: { position: 'absolute', top: BY - 150 + 'px', width: '120px', flexDirection: 'column', zIndex: 4, opacity: 0 } }, stage);
+    const age = C.h('div', { style: { padding: '6px 14px', borderRadius: '12px', background: '#fff', color: '#16181d', fontSize: '28px', fontWeight: 900, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums' } }, mk, '27');
+    C.h('div', { style: { fontSize: '40px', marginTop: '2px' } }, mk, '🧑');
+    // bracket
+    const br = C.h('div', { style: { position: 'absolute', left: X0 + 'px', width: X1 - X0 + 'px', top: '40px', height: '40px', borderTop: '5px solid #ffd34d', borderLeft: '5px solid #ffd34d', borderRight: '5px solid #ffd34d', borderRadius: '16px 16px 0 0', opacity: 0, zIndex: 2, boxSizing: 'border-box', transformOrigin: '50% 0' } }, stage);
+    const brl = pillEl(stage, p.bracket || `≈ ${E - A} Jahre muss der Versicherer durchhalten`, '#ffd34d', '#2b1d00', 28, { left: W / 2 + 'px', top: '16px', zIndex: 5 });
+    const ins = pillEl(stage, p.q || '🏛️ Gibt es ihn dann noch?', RD, '#fff', 32, { left: W / 2 + 'px', bottom: '26px', boxShadow: '0 10px 30px rgba(229,57,47,.5)' });
+    const s1 = 0.4, d1 = 1.8, s2 = s1 + d1, d2 = 1.4, brAt = s2 + d2 + 0.2, qAt = brAt + 0.8;
+    ctx.cue('whoosh', s1, 0.35); for (let i = 0; i < 8; i++) ctx.cue('tick', s1 + i * (d1 + d2) / 8, 0.22);
+    ctx.cue('ding', s2, 0.4); ctx.cue('shine', s2 + d2, 0.4); ctx.cue('riser', brAt - 0.4, 0.35); ctx.cue('marker', brAt, 0.5); ctx.cue('alert', qAt, 0.45);
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t);
+      const k1 = C.k(t, s1, d1, 'inOut'), k2 = C.k(t, s2, d2, 'inOut');
+      b1.style.width = (X(M) - X0) * k1 + 'px'; b2.style.width = (X1 - X(M)) * k2 + 'px';
+      const a = t < s2 ? A + (M - A) * k1 : M + (E - M) * k2;
+      mk.style.opacity = C.k(t, s1, 0.15); mk.style.left = X(a) - 60 + 'px'; age.textContent = Math.round(a) + ' J.';
+      popIn(t1, t, s1, 0, 'translateX(-50%)'); popIn(t2, t, s2, 0, 'translateX(-50%)'); popIn(t3, t, s2 + d2, 0, 'translateX(-50%)');
+      popIn(lab1, t, s1 + 0.6, 0, 'translateX(-50%)'); popIn(lab2, t, s2 + 0.5, 0, 'translateX(-50%)');
+      br.style.opacity = C.k(t, brAt, 0.1); br.style.transform = `scaleX(${C.k(t, brAt, 0.45, 'inOut')})`;
+      popIn(brl, t, brAt + 0.35, 0, 'translateX(-50%)'); popIn(ins, t, qAt, -2, 'translateX(-50%)');
       F.fin(t);
     };
   };

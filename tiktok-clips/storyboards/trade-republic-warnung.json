@@ -48,7 +48,7 @@
     "title": "Lest das *Kleingedruckte*!",
     "accent": "#e5392f",
     "stageH": 620,
-    "clause": "§ 9 Versicherer: ████████ AG, Sitz: ██████",
+    "clause": "§ 9 Versicherer: ███████",
     "flag": "⚠ Hier steckt der Haken"
    }
   },
@@ -109,7 +109,9 @@
       "value": "80 %",
       "tone": "green",
       "size": 72,
-      "at": 0.6
+      "at": 0.6,
+      "spark": false,
+      "big": "🛡️"
      },
      {
       "icon": "♾️",
@@ -118,7 +120,8 @@
       "value": "lebenslang",
       "tone": "green",
       "size": 50,
-      "at": 1.6
+      "at": 1.6,
+      "spark": false
      },
      {
       "icon": "💶",
@@ -127,7 +130,9 @@
       "value": "0,6 %",
       "tone": "red",
       "size": 72,
-      "at": 2.6
+      "at": 2.6,
+      "spark": false,
+      "big": "💸"
      }
     ]
    }
@@ -167,25 +172,35 @@
     "nodes": [
      {
       "icon": "🏛️",
-      "label": "Justinian AG",
-      "sub": "eigene Tochter"
+      "name": "Justinian AG",
+      "sub": "Versicherer",
+      "fact": "Tochter von TR",
+      "tone": "red"
      },
      {
-      "icon": "📍",
-      "label": "Sitz: Vaduz",
-      "sub": "Liechtenstein"
+      "flag": "LI",
+      "name": "Vaduz",
+      "sub": "Liechtenstein",
+      "fact": "nicht Deutschland",
+      "tone": "red"
      },
      {
       "icon": "🔁",
-      "label": "Früherer Name",
-      "sub": "TR Assurance AG"
+      "name": "Früher",
+      "sub": "anderer Name",
+      "fact": "TR Assurance AG",
+      "tone": "gold"
      },
      {
       "icon": "🛡️",
-      "label": "Garantie + Rente",
-      "sub": "läuft über sie"
+      "name": "Garantie",
+      "sub": "+ lebenslange Rente",
+      "fact": "läuft über Justinian",
+      "tone": "blue"
      }
-    ]
+    ],
+    "flow": "red",
+    "tagBg": "#e5392f"
    }
   },
   {
@@ -362,7 +377,9 @@
       "value": "lesen",
       "tone": "gold",
       "size": 56,
-      "at": 0.5
+      "at": 0.5,
+      "spark": false,
+      "big": "🔍"
      },
      {
       "icon": "⚖️",
@@ -371,7 +388,8 @@
       "value": "nur bei Bedarf",
       "tone": "red",
       "size": 44,
-      "at": 1.4
+      "at": 1.4,
+      "spark": false
      },
      {
       "icon": "📊",
@@ -380,7 +398,8 @@
       "value": "vergleichen",
       "tone": "green",
       "size": 50,
-      "at": 2.3
+      "at": 2.3,
+      "spark": false
      }
     ]
    }
