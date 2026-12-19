@@ -5466,6 +5466,198 @@
     };
   };
 
+  // ------------------------------------------------------- premium helpers ---
+  // Spring easing (damped oscillation) for a more physical, "Remotion-like" feel.
+  const spring = (t, at, dur = 0.7, damp = 7, freq = 13) => { const x = (t - at) / dur; if (x <= 0) return 0; if (x >= 1.6) return 1; return 1 - Math.exp(-damp * x) * Math.cos(freq * x); };
+  const CLAUDE_OR = '#d97757';
+  const claudeMark = (parent, size) => { const d = C.h('div', { class: 'ctr', style: { width: size + 'px', height: size + 'px', borderRadius: size * 0.28 + 'px', background: CLAUDE_OR, color: '#fff', fontSize: size * 0.62 + 'px', fontWeight: 900, flex: 'none', boxShadow: `0 0 ${size * 0.4}px ${CLAUDE_OR}88` } }, parent, '✳'); return d; };
+  const gridBg = (stage, W, SH, col = 'rgba(255,255,255,.045)') => C.h('div', { style: { position: 'absolute', inset: 0, backgroundImage: `linear-gradient(${col} 2px, transparent 2px), linear-gradient(90deg, ${col} 2px, transparent 2px)`, backgroundSize: '64px 64px', WebkitMaskImage: 'radial-gradient(ellipse at 50% 50%, #000 30%, transparent 80%)', maskImage: 'radial-gradient(ellipse at 50% 50%, #000 30%, transparent 80%)', zIndex: 0 } }, stage);
+
+  // ------------------------------------------------------- trClaudeVault ---
+  // Premium hook / reveal: Claude chat line on top, a stake counter flies
+  // bills into a steel vault door; the vault window shows the picked stock
+  // blurred behind a padlock. mode 'lock' keeps it hidden, mode 'reveal'
+  // pops the padlock, clears the blur and shows the brand with rays.
+  S.trClaudeVault = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'EXPERIMENT', SH: p.stageH || 640, tagBg: CLAUDE_OR, dot: '#ffe2d6', pulse: '255,226,214', bg: 'radial-gradient(circle at 62% 58%, #2a2118, #111318 68%)' });
+    const { stage, W, SH } = F;
+    gridBg(stage, W, SH);
+    const reveal = p.mode === 'reveal', G = '#2fd17f', GOLD = '#ffd34d';
+    // chat row
+    const row = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '24px', right: '24px', top: '22px', gap: '16px', justifyContent: 'flex-start', zIndex: 5, opacity: 0 } }, stage);
+    claudeMark(row, 66);
+    const bub = C.h('div', { style: { flex: 1, padding: '16px 22px', borderRadius: '22px 22px 22px 6px', background: 'rgba(255,255,255,.08)', border: '2px solid rgba(255,255,255,.14)', color: '#fff', fontSize: (p.promptSize || 29) + 'px', fontWeight: 800, lineHeight: 1.2, minHeight: '72px', backdropFilter: 'blur(6px)' } }, row);
+    const btx = C.h('span', {}, bub), cur = C.h('span', { style: { color: CLAUDE_OR } }, bub, '▌');
+    const full = p.prompt || '';
+    // vault
+    const VX = W * 0.64, VY = 372, VR = 178;
+    const halo = C.h('div', { style: { position: 'absolute', left: VX - 260 + 'px', top: VY - 260 + 'px', width: '520px', height: '520px', borderRadius: '50%', background: `radial-gradient(circle, ${reveal ? 'rgba(47,209,127,.35)' : 'rgba(255,211,77,.22)'}, transparent 65%)`, zIndex: 1, opacity: 0 } }, stage);
+    const rays = C.h('div', { style: { position: 'absolute', left: VX - 330 + 'px', top: VY - 330 + 'px', width: '660px', height: '660px', borderRadius: '50%', background: 'repeating-conic-gradient(rgba(255,230,140,.20) 0deg 8deg, transparent 8deg 22deg)', WebkitMaskImage: 'radial-gradient(circle, #000 25%, transparent 68%)', maskImage: 'radial-gradient(circle, #000 25%, transparent 68%)', opacity: 0, zIndex: 1 } }, stage);
+    const door = C.h('div', { style: { position: 'absolute', left: VX - VR + 'px', top: VY - VR + 'px', width: VR * 2 + 'px', height: VR * 2 + 'px', borderRadius: '50%', background: 'radial-gradient(circle at 35% 30%, #5b616b, #2b2f36 55%, #17191d)', border: '10px solid #3a3f47', boxShadow: 'inset 0 0 0 6px rgba(255,255,255,.06), 0 30px 60px rgba(0,0,0,.6)', zIndex: 2, opacity: 0 } }, stage);
+    const bolts = [...Array(10)].map((_, i) => { const a = i / 10 * Math.PI * 2; return C.h('div', { style: { position: 'absolute', left: VR - 9 + Math.cos(a) * (VR - 26) + 'px', top: VR - 9 + Math.sin(a) * (VR - 26) + 'px', width: '18px', height: '18px', borderRadius: '50%', background: 'radial-gradient(circle at 35% 35%, #c9ced6, #6d737c)' } }, door); });
+    const wheel = C.h('div', { style: { position: 'absolute', left: VR - 130 + 'px', top: VR - 130 + 'px', width: '260px', height: '260px', borderRadius: '50%', border: '4px dashed rgba(255,255,255,.12)' } }, door);
+    // window with blurred ticker
+    const WW = 270, WH = 150;
+    const win = C.h('div', { class: 'ctr', style: { position: 'absolute', left: VX - WW / 2 + 'px', top: VY - WH / 2 - 10 + 'px', width: WW + 'px', height: WH + 'px', borderRadius: '24px', background: reveal ? '#fff' : 'linear-gradient(160deg,#f4f5f7,#dfe2e6)', boxShadow: '0 0 0 6px rgba(0,0,0,.35), 0 16px 40px rgba(0,0,0,.5)', zIndex: 3, gap: '14px', opacity: 0, overflow: 'hidden' } }, stage);
+    const inside = C.h('div', { class: 'ctr', style: { gap: '14px' } }, win);
+    if (p.brand) C.chip(p.brand, 78, inside); else C.h('div', { class: 'ctr', style: { width: '78px', height: '78px', borderRadius: '20px', background: '#c9a227', color: '#fff', fontSize: '46px', fontWeight: 900 } }, inside, '?');
+    const nmCol = C.h('div', {}, inside);
+    C.h('div', { style: { fontSize: '34px', fontWeight: 900, color: INK, whiteSpace: 'nowrap', lineHeight: 1.05 } }, nmCol, p.name || 'Aktie');
+    C.h('div', { style: { fontSize: '22px', fontWeight: 800, color: GR, whiteSpace: 'nowrap' } }, nmCol, p.ticker || '');
+    // padlock
+    const lock = C.h('div', { style: { position: 'absolute', left: VX - 56 + 'px', top: VY + WH / 2 - 54 + 'px', width: '112px', height: '130px', zIndex: 6, opacity: 0 } }, stage);
+    const shackle = C.h('div', { style: { position: 'absolute', left: '20px', top: '0px', width: '72px', height: '78px', borderRadius: '36px 36px 0 0', border: '14px solid #c7ccd3', borderBottom: 'none', boxSizing: 'border-box', transformOrigin: '86% 100%' } }, lock);
+    const lb = C.h('div', { class: 'ctr', style: { position: 'absolute', left: 0, top: '52px', width: '112px', height: '78px', borderRadius: '18px', background: `linear-gradient(160deg, #ffe08a, ${GOLD} 45%, #b8860b)`, boxShadow: '0 10px 26px rgba(0,0,0,.5), 0 0 30px rgba(255,211,77,.45)' } }, lock);
+    C.h('div', { style: { width: '16px', height: '30px', borderRadius: '8px', background: '#5a4300' } }, lb);
+    // stake counter + flying bills (left)
+    const stake = C.h('div', { style: { position: 'absolute', left: '34px', top: '150px', zIndex: 5, opacity: 0 } }, stage);
+    C.h('div', { style: { fontSize: '26px', fontWeight: 900, color: 'rgba(255,255,255,.55)', letterSpacing: '2px' } }, stake, p.stakeLabel || 'EINSATZ');
+    const sv = C.h('div', { style: { fontSize: '84px', fontWeight: 900, color: GOLD, letterSpacing: '-3px', lineHeight: 1, textShadow: '0 0 26px rgba(255,211,77,.55)', fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } }, stake, '');
+    const bills = [...Array(7)].map((_, i) => C.h('div', { style: { position: 'absolute', left: '80px', top: '280px', width: '120px', height: '62px', borderRadius: '10px', background: 'linear-gradient(135deg,#8fd19e,#3c9a5f)', border: '3px solid rgba(255,255,255,.55)', boxShadow: '0 8px 18px rgba(0,0,0,.4)', zIndex: 4, opacity: 0, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '30px', fontWeight: 900, color: '#fff' } }, stage, '€'));
+    // bottom chips
+    const chips = (p.chips || []).map((c, i) => pillEl(stage, c.text, c.bg || 'rgba(255,255,255,.1)', c.color || '#fff', c.size || 28, { left: (c.x ?? (34 + i * 0)) + 'px', top: (c.y ?? (SH - 76 - i * 0)) + 'px', border: `2px solid ${c.bd || 'rgba(255,255,255,.18)'}`, zIndex: 6 }));
+    const res = p.result ? pillEl(stage, p.result, reveal ? G : 'rgba(255,211,77,.16)', reveal ? '#05331b' : GOLD, 34, { left: (p.resultX ?? VX) + 'px', top: (p.resultY ?? (VY + VR - 30)) + 'px', zIndex: 7, border: reveal ? 'none' : '2px solid rgba(255,211,77,.5)' }) : null;
+    const sp = C.h('div', { style: { position: 'absolute', inset: 0, overflow: 'hidden', zIndex: 5, pointerEvents: 'none' } }, stage);
+    const sparks = [...Array(18)].map((_, i) => ({ el: C.h('div', { style: { position: 'absolute', left: VX + 'px', top: VY + 'px', fontSize: 20 + C.rand(i + 5) * 26 + 'px', color: i % 3 ? GOLD : '#fff', textShadow: '0 0 14px rgba(255,216,77,.9)', opacity: 0 } }, sp, i % 2 ? '✦' : '✧'), a: i / 18 * Math.PI * 2 + C.rand(i) * 0.3, d: 150 + C.rand(i * 3) * 150, ph: C.rand(i * 7) }));
+    // timing
+    const typeAt = p.typeAt ?? 0.3, typeDur = p.typeDur ?? 1.6, doorAt = p.doorAt ?? 0.5, stakeAt = p.stakeAt ?? 1.2, flyAt = p.flyAt ?? 1.7, lockAt = p.lockAt ?? 3.0, rAt = p.revealAt ?? 1.4;
+    ctx.cue('whoosh', doorAt, 0.5);
+    for (let i = 0; i < 6; i++) ctx.cue('tick', typeAt + typeDur * i / 6, 0.28);
+    if (!reveal) { ctx.cue('cash', stakeAt + 0.4, 0.6); ctx.cue('whoosh', flyAt, 0.4); ctx.cue('coins', flyAt + 0.5, 0.5); ctx.cue('lock', lockAt, 0.8); ctx.cue('impact', lockAt + 0.05, 0.4); }
+    else { ctx.cue('riser', rAt - 0.9, 0.4); ctx.cue('lock', rAt, 0.7); ctx.cue('impact', rAt + 0.25, 0.6); ctx.cue('shine', rAt + 0.3, 0.6); ctx.cue('success', rAt + 0.9, 0.5); }
+    chips.forEach((c, i) => ctx.cue('pop', (p.chips[i].at ?? lockAt + 0.6 + i * 0.4), 0.4));
+    if (res) ctx.cue('pop', p.resultAt ?? (reveal ? rAt + 1.0 : lockAt + 1.4), 0.5);
+    F.cues((reveal ? rAt : lockAt) + 1.4, (reveal ? rAt : lockAt) + 1.9);
+    return (t) => {
+      T.enter(F.card, t);
+      row.style.opacity = C.k(t, 0.1, 0.2); row.style.transform = `translateY(${(1 - C.k(t, 0.1, 0.4, 'out')) * -20}px)`;
+      const n = Math.round(full.length * C.k(t, typeAt, typeDur, 'linear')); btx.textContent = full.slice(0, n); cur.style.opacity = (t * 2.4) % 1 < 0.55 ? 1 : 0;
+      const kd = spring(t, doorAt, 0.8);
+      door.style.opacity = C.k(t, doorAt, 0.15); door.style.transform = `scale(${0.6 + 0.4 * kd}) rotate(${(1 - kd) * -40 + (reveal ? 0 : 0)}deg)`;
+      wheel.style.transform = `rotate(${t * (reveal && t > rAt ? 160 : 30)}deg)`;
+      halo.style.opacity = 0.9 * C.k(t, doorAt + 0.3, 0.6) * (0.85 + 0.15 * Math.sin(t * 3));
+      win.style.opacity = C.k(t, doorAt + 0.3, 0.2); win.style.transform = `scale(${0.7 + 0.3 * spring(t, doorAt + 0.3, 0.7)})`;
+      const blur = reveal ? 12 * (1 - C.k(t, rAt + 0.15, 0.45, 'out')) : 12;
+      inside.style.filter = `blur(${blur}px)`; inside.style.opacity = reveal ? 0.35 + 0.65 * C.k(t, rAt + 0.15, 0.4) : 0.55;
+      if (!reveal) {
+        stake.style.opacity = C.k(t, stakeAt, 0.15); sv.textContent = C.count(p.stake || '5.000 €', C.k(t, stakeAt, 0.8, 'out'));
+        bills.forEach((b, i) => { const at = flyAt + i * 0.12, k = C.k(t, at, 0.6, 'inOut'); b.style.opacity = t < at ? 0 : 1 - C.k(t, at + 0.5, 0.12); const x = 80 + (VX - 60 - 80) * k, y = 280 - Math.sin(Math.PI * k) * 120 + (VY - 30 - 280) * k; b.style.left = x + 'px'; b.style.top = y + 'px'; b.style.transform = `rotate(${-15 + 40 * k + i * 4}deg) scale(${1 - 0.5 * k})`; });
+        const kl = spring(t, lockAt, 0.6); lock.style.opacity = C.k(t, lockAt, 0.08); lock.style.transform = `translateY(${(1 - kl) * -90}px) scale(${0.6 + 0.4 * kl})`;
+        shackle.style.transform = `translateY(${(1 - C.k(t, lockAt + 0.15, 0.2, 'back')) * -18}px)`;
+        F.extraShake = t > lockAt && t < lockAt + 0.25 ? Math.sin(t * 90) * 5 : 0;
+      } else {
+        stake.style.opacity = 0;
+        lock.style.opacity = t < rAt + 0.35 ? 1 : 1 - C.k(t, rAt + 0.35, 0.3);
+        const ko = C.k(t, rAt, 0.25, 'back'); shackle.style.transform = `translateY(${-26 * ko}px) rotate(${-30 * ko}deg)`;
+        const kf = C.k(t, rAt + 0.3, 0.6, 'in'); lock.style.transform = `translateY(${kf * 260}px) rotate(${kf * 40}deg)` + (t < rAt ? ` translateX(${Math.sin(t * 40) * 3 * C.k(t, rAt - 0.6, 0.3)}px)` : '');
+        rays.style.opacity = 0.9 * C.k(t, rAt + 0.25, 0.4); rays.style.transform = `rotate(${t * 20}deg)`;
+        sparks.forEach((o) => { const kb = C.k(t, rAt + 0.25, 0.9, 'out'), tw = 0.5 + 0.5 * Math.sin(t * 6 + o.ph * 10); o.el.style.opacity = t < rAt + 0.25 ? 0 : (1 - C.k(t, rAt + 0.9, 0.6)) * 0.95 + 0.3 * tw * C.k(t, rAt + 1.2, 0.3); o.el.style.transform = `translate(-50%,-50%) translate(${Math.cos(o.a) * o.d * kb}px, ${Math.sin(o.a) * o.d * 0.7 * kb}px) scale(${(0.4 + kb * 0.7) * (0.7 + 0.5 * tw)})`; });
+        win.style.boxShadow = t > rAt + 0.2 ? `0 0 0 6px ${G}, 0 0 ${40 + 10 * Math.sin(t * 5)}px ${G}aa` : win.style.boxShadow;
+        F.extraShake = t > rAt + 0.25 && t < rAt + 0.5 ? Math.sin(t * 90) * 6 : 0;
+      }
+      chips.forEach((c, i) => popIn(c, t, p.chips[i].at ?? lockAt + 0.6 + i * 0.4));
+      if (res) popIn(res, t, p.resultAt ?? (reveal ? rAt + 1.0 : lockAt + 1.4), 0, 'translateX(-50%)');
+      F.fin(t);
+    };
+  };
+
+  // -------------------------------------------------------- trClaudeChat ---
+  // Dark chat app: user prompt types into a right bubble, then Claude answers
+  // with a "thinking" shimmer and a checklist that ticks off one by one.
+  S.trClaudeChat = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'DER PROMPT', SH: p.stageH || 640, tagBg: CLAUDE_OR, dot: '#ffe2d6', pulse: '255,226,214', bg: 'linear-gradient(180deg,#1b1d22,#121317)' });
+    const { stage, W, SH } = F;
+    const bar = C.h('div', { class: 'ctr', style: { position: 'absolute', left: 0, right: 0, top: 0, height: '86px', padding: '0 26px', justifyContent: 'flex-start', gap: '14px', borderBottom: '2px solid rgba(255,255,255,.08)', background: 'rgba(255,255,255,.03)', zIndex: 3 } }, stage);
+    claudeMark(bar, 50);
+    const bt = C.h('div', {}, bar);
+    C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: '#fff', lineHeight: 1 } }, bt, 'Claude');
+    C.h('div', { style: { fontSize: '20px', fontWeight: 700, color: 'rgba(255,255,255,.5)' } }, bt, p.barSub || 'Aktienanalyse · Experiment');
+    const u = C.h('div', { style: { position: 'absolute', right: '26px', top: '110px', maxWidth: '640px', padding: '18px 24px', borderRadius: '24px 24px 6px 24px', background: '#2f6bff', color: '#fff', fontSize: (p.promptSize || 30) + 'px', fontWeight: 800, lineHeight: 1.22, zIndex: 3, opacity: 0 } }, stage);
+    const ut = C.h('span', {}, u), uc = C.h('span', { style: { opacity: 0.8 } }, u, '▌');
+    const full = p.prompt || '';
+    const ans = C.h('div', { style: { position: 'absolute', left: '26px', right: '120px', top: (p.ansTop || 300) + 'px', zIndex: 3 } }, stage);
+    const ah = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '12px', opacity: 0 } }, ans);
+    claudeMark(ah, 40);
+    const think = C.h('div', { style: { fontSize: '26px', fontWeight: 800, color: 'rgba(255,255,255,.75)', backgroundImage: 'linear-gradient(90deg, rgba(255,255,255,.45) 0%, #fff 50%, rgba(255,255,255,.45) 100%)', backgroundSize: '200% 100%', WebkitBackgroundClip: 'text', backgroundClip: 'text', WebkitTextFillColor: 'transparent' } }, ah, p.thinking || 'Claude analysiert …');
+    const items = (p.checks || []).map((c, i) => {
+      const r = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '16px', marginTop: '16px', padding: '14px 18px', borderRadius: '18px', background: 'rgba(255,255,255,.05)', border: '2px solid rgba(255,255,255,.08)', opacity: 0 } }, ans);
+      const ck = C.h('div', { class: 'ctr', style: { width: '42px', height: '42px', borderRadius: '50%', background: 'rgba(255,255,255,.1)', color: '#fff', fontSize: '26px', fontWeight: 900, flex: 'none' } }, r, '');
+      const tx = C.h('div', { style: { fontSize: (c.size || 28) + 'px', fontWeight: 800, color: '#fff', whiteSpace: 'nowrap' } }, r); tx.innerHTML = T.rich(c.text, c.accent || '#2fd17f');
+      return { r, ck, c };
+    });
+    const typeAt = p.typeAt ?? 0.4, typeDur = p.typeDur ?? 2.0, ansAt = p.ansAt ?? typeAt + typeDur + 0.3, chkAt = p.checksAt ?? ansAt + 0.6, step = p.checkStep ?? 0.7;
+    ctx.cue('pop', typeAt - 0.1, 0.4); for (let i = 0; i < 8; i++) ctx.cue('tick', typeAt + typeDur * i / 8, 0.26);
+    ctx.cue('blip', ansAt, 0.4);
+    items.forEach((o, i) => { ctx.cue('whoosh', chkAt + i * step, 0.25); ctx.cue('ding', chkAt + i * step + 0.3, 0.45); });
+    F.cues(chkAt + items.length * step + 0.3, chkAt + items.length * step + 0.8);
+    return (t) => {
+      T.enter(F.card, t);
+      u.style.opacity = C.k(t, typeAt - 0.1, 0.15); u.style.transform = `translateY(${(1 - spring(t, typeAt - 0.1, 0.6)) * 30}px)`;
+      ut.textContent = full.slice(0, Math.round(full.length * C.k(t, typeAt, typeDur, 'linear'))); uc.style.display = t > typeAt + typeDur + 0.2 ? 'none' : 'inline'; uc.style.opacity = (t * 2.4) % 1 < 0.55 ? 1 : 0;
+      ah.style.opacity = C.k(t, ansAt, 0.2); think.style.backgroundPosition = `${-(t * 120) % 200}% 0`;
+      items.forEach((o, i) => {
+        const at = chkAt + i * step; o.r.style.opacity = C.k(t, at, 0.15); o.r.style.transform = `translateX(${(1 - spring(t, at, 0.6)) * -40}px)`;
+        const done = t > at + 0.3; o.ck.textContent = done ? '✓' : '';
+        o.ck.style.background = done ? '#1fae5b' : 'rgba(255,255,255,.1)'; o.ck.style.transform = `scale(${done ? 0.7 + 0.3 * spring(t, at + 0.3, 0.5) : 1})`;
+        o.r.style.borderColor = done ? 'rgba(47,209,127,.45)' : 'rgba(255,255,255,.08)';
+      });
+      F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------ trSeason ---
+  // Seasonality: a December calendar strip (21–31) with the year-end window
+  // glowing, then a 20-tile waffle that fills "wins" one by one, plus two
+  // stat tiles (hit rate, average move). `locked` hides the stock's name.
+  S.trSeason = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'SAISON-CHECK', SH: p.stageH || 600, tagBg: '#1fae5b', dot: '#c8ffe0', pulse: '200,255,224', bg: 'radial-gradient(circle at 50% 30%, #13281c, #111318 70%)' });
+    const { stage, W, SH } = F;
+    gridBg(stage, W, SH);
+    const G = '#2fd17f', RDL = '#ff5b4f';
+    // header line: stock (or lock) + window
+    const hd = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '26px', right: '26px', top: '20px', justifyContent: 'space-between', zIndex: 3, opacity: 0 } }, stage);
+    const hl = C.h('div', { class: 'ctr', style: { gap: '12px' } }, hd);
+    if (p.locked) C.h('div', { class: 'ctr', style: { width: '52px', height: '52px', borderRadius: '14px', background: 'linear-gradient(160deg,#ffe08a,#b8860b)', fontSize: '28px' } }, hl, '🔒');
+    else if (p.brand) C.chip(p.brand, 52, hl);
+    C.h('div', { style: { fontSize: '30px', fontWeight: 900, color: '#fff', filter: p.locked ? 'blur(0px)' : 'none' } }, hl, p.locked ? '??? (gesperrt)' : (p.name || ''));
+    C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: 'rgba(255,255,255,.55)' } }, hd, p.span || 'letzte 20 Jahre');
+    // calendar strip
+    const days = p.days || [21, 22, 23, 24, 25, 26, 27, 28, 29, 30, 31], win = p.window || [24, 31];
+    const CW = (W - 52 - (days.length - 1) * 8) / days.length, CY = 92;
+    const cells = days.map((d, i) => {
+      const x = 26 + i * (CW + 8), inW = d >= win[0] && d <= win[1];
+      const c = C.h('div', { class: 'ctr', style: { position: 'absolute', left: x + 'px', top: CY + 'px', width: CW + 'px', height: '76px', borderRadius: '14px', flexDirection: 'column', background: 'rgba(255,255,255,.06)', border: '2px solid rgba(255,255,255,.08)', color: '#fff', zIndex: 2, opacity: 0 } }, stage);
+      C.h('div', { style: { fontSize: '30px', fontWeight: 900, lineHeight: 1 } }, c, String(d));
+      C.h('div', { style: { fontSize: '15px', fontWeight: 800, color: 'rgba(255,255,255,.45)', marginTop: '4px' } }, c, (p.marks || {})[d] || 'DEZ');
+      return { c, inW, i };
+    });
+    const wi = days.indexOf(win[0]), wj = days.indexOf(win[1]);
+    const bracket = C.h('div', { style: { position: 'absolute', left: 26 + wi * (CW + 8) - 6 + 'px', top: CY - 6 + 'px', width: (wj - wi + 1) * (CW + 8) - 8 + 12 + 'px', height: '88px', borderRadius: '18px', border: `4px solid ${G}`, boxShadow: `0 0 24px ${G}88, inset 0 0 24px ${G}33`, zIndex: 3, opacity: 0, transformOrigin: 'left center' } }, stage);
+    const bl = pillEl(stage, p.windowLabel || '🎄 Jahresend-Fenster', G, '#05331b', 22, { left: 26 + wi * (CW + 8) + 'px', top: CY + 90 + 'px', zIndex: 4 });
+    // waffle
+    const N = p.total || 20, WINS = p.wins ?? 13, cols = 10, TW = (W - 52 - (cols - 1) * 10) / cols, TY = 232, TH = 62;
+    const tiles = [...Array(N)].map((_, i) => C.h('div', { class: 'ctr', style: { position: 'absolute', left: 26 + (i % cols) * (TW + 10) + 'px', top: TY + Math.floor(i / cols) * (TH + 10) + 'px', width: TW + 'px', height: TH + 'px', borderRadius: '14px', background: 'rgba(255,255,255,.07)', border: '2px solid rgba(255,255,255,.08)', color: '#fff', fontSize: '28px', fontWeight: 900, zIndex: 2, opacity: 0 } }, stage, ''));
+    // stats
+    const SY = TY + 2 * (TH + 10) + 26, SW2 = (W - 52 - 20) / 2;
+    const mkStat = (x, label, col) => { const b = C.h('div', { style: { position: 'absolute', left: x + 'px', top: SY + 'px', width: SW2 + 'px', height: SH - SY - 24 + 'px', borderRadius: '24px', background: 'rgba(255,255,255,.06)', border: `3px solid ${col}66`, padding: '16px 22px', boxSizing: 'border-box', zIndex: 2, opacity: 0 } }, stage); C.h('div', { style: { fontSize: '24px', fontWeight: 800, color: 'rgba(255,255,255,.6)' } }, b, label); const v = C.h('div', { style: { fontSize: '78px', fontWeight: 900, color: col, letterSpacing: '-2px', lineHeight: 1.05, textShadow: `0 0 22px ${col}77`, fontVariantNumeric: 'tabular-nums', whiteSpace: 'nowrap' } }, b, ''); return { b, v }; };
+    const s1 = mkStat(26, p.stat1Label || 'Jahre im Plus', G), s2 = mkStat(26 + SW2 + 20, p.stat2Label || 'Ø Rendite im Fenster', '#ffd34d');
+    const calAt = p.calAt ?? 0.3, brAt = p.bracketAt ?? 1.0, tilesAt = p.tilesAt ?? 1.6, tStep = p.tileStep ?? 0.09, statAt = tilesAt + N * tStep + 0.2;
+    ctx.cue('whoosh', calAt, 0.4); ctx.cue('marker', brAt, 0.5);
+    for (let i = 0; i < N; i += 2) ctx.cue(i < WINS ? 'tick' : 'blip', tilesAt + i * tStep, 0.25);
+    T.countSfx(ctx, p.stat1 || '13/20', statAt, 0.6); ctx.cue('pop', statAt + 0.5, 0.45); ctx.cue('success', statAt + 1.1, 0.4);
+    F.cues(statAt + 1.3, statAt + 1.8);
+    return (t) => {
+      T.enter(F.card, t);
+      hd.style.opacity = C.k(t, 0.15, 0.2);
+      cells.forEach((o) => { const at = calAt + o.i * 0.04; o.c.style.opacity = C.k(t, at, 0.15) * (o.inW || t < brAt ? 1 : 0.45); o.c.style.transform = `translateY(${(1 - spring(t, at, 0.6)) * 24}px)`; if (o.inW && t > brAt) { o.c.style.background = 'rgba(47,209,127,.14)'; } });
+      bracket.style.opacity = C.k(t, brAt, 0.1); bracket.style.transform = `scaleX(${C.k(t, brAt, 0.45, 'inOut')})`; if (t > brAt + 0.5) bracket.style.boxShadow = `0 0 ${20 + 10 * Math.sin(t * 4)}px ${G}99, inset 0 0 24px ${G}33`;
+      popIn(bl, t, brAt + 0.4);
+      tiles.forEach((el, i) => { const at = tilesAt + i * tStep, win2 = i < WINS; el.style.opacity = C.k(t, at, 0.1); el.style.transform = `scale(${0.4 + 0.6 * spring(t, at, 0.5)})`; if (t > at + 0.1) { el.style.background = win2 ? 'rgba(47,209,127,.85)' : 'rgba(255,91,79,.25)'; el.style.borderColor = win2 ? G : 'rgba(255,91,79,.5)'; el.textContent = win2 ? '▲' : '▼'; el.style.color = win2 ? '#05331b' : RDL; } });
+      [s1, s2].forEach((s, j) => { const at = statAt + j * 0.5; s.b.style.opacity = C.k(t, at, 0.15); s.b.style.transform = `translateY(${(1 - spring(t, at, 0.6)) * 30}px)`; s.v.textContent = C.count(j ? (p.stat2 || '+1,7 %') : (p.stat1 || '13 / 20'), C.k(t, at, 0.7, 'out')); });
+      F.fin(t);
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.

@@ -1,0 +1,401 @@
+{
+ "name": "claude-silvester-gold",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trClaudeVault",
+   "duration": 7.4,
+   "script": "0:00 · Ich gebe Claude wieder 5.000 Euro – mit einem Auftrag: Finde die Aktie mit dem meisten Renditepotenzial bis Silvester. Welche es ist, verrate ich gleich.",
+   "params": {
+    "tag": "EXPERIMENT #3",
+    "right": "bis 31.12.",
+    "title": "Ich gebe Claude *5.000 €*",
+    "accent": "#d97757",
+    "mode": "lock",
+    "prompt": "Finde die Aktie mit dem meisten Potenzial bis Silvester.",
+    "stake": "5.000 €",
+    "name": "██████",
+    "ticker": "███ · NYSE",
+    "typeAt": 0.3,
+    "typeDur": 1.5,
+    "doorAt": 0.4,
+    "stakeAt": 1.0,
+    "flyAt": 1.6,
+    "lockAt": 3.0,
+    "chips": [
+     {
+      "text": "⏳ 8 Handelstage",
+      "at": 3.6,
+      "x": 34,
+      "y": 560
+     },
+     {
+      "text": "🎯 bis Silvester",
+      "at": 4.0,
+      "x": 34,
+      "y": 500
+     }
+    ],
+    "result": "🔒 Aktie gesperrt",
+    "resultAt": 4.4
+   }
+  },
+  {
+   "id": "02",
+   "type": "trClaudeChat",
+   "duration": 6.3,
+   "script": "0:07 · Mein Prompt: Suche eine Aktie, die kurz vor Silvester historisch stark läuft, gerade günstig ist – und nenne ehrlich die Risiken.",
+   "params": {
+    "tag": "DER PROMPT",
+    "right": "zum Kopieren",
+    "title": "So hab ich *gefragt*",
+    "accent": "#d97757",
+    "stageH": 600,
+    "prompt": "Suche eine Aktie, die kurz vor Silvester historisch stark läuft, gerade günstig ist – nenne ehrlich die Risiken.",
+    "promptSize": 29,
+    "typeAt": 0.3,
+    "typeDur": 2.6,
+    "ansTop": 290,
+    "thinking": "Claude prüft 20 Jahre Kursdaten …",
+    "checks": [
+     {
+      "text": "Saison: stark *zwischen den Jahren*?"
+     },
+     {
+      "text": "Bewertung: *deutlich unter Hoch*?"
+     },
+     {
+      "text": "Risiken: *ehrlich* benannt?"
+     }
+    ],
+    "checksAt": 3.4,
+    "checkStep": 0.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSeason",
+   "duration": 6.9,
+   "script": "0:13 · Claudes Treffer: eine Aktie, die zwischen Weihnachten und Silvester in 13 der letzten 20 Jahre gestiegen ist – im Schnitt um 1,7 Prozent.",
+   "params": {
+    "tag": "CLAUDES TREFFER",
+    "right": "24.–31. Dezember",
+    "title": "*13 von 20* Jahren im Plus",
+    "accent": "#1fae5b",
+    "locked": true,
+    "span": "letzte 20 Jahre",
+    "window": [
+     24,
+     31
+    ],
+    "marks": {
+     "24": "🎅",
+     "25": "🎄 zu",
+     "26": "🎁 zu",
+     "27": "WE",
+     "31": "🎆"
+    },
+    "windowLabel": "🎄 Jahresend-Fenster",
+    "wins": 13,
+    "total": 20,
+    "stat1": "13 / 20",
+    "stat1Label": "Jahre im Plus",
+    "stat2": "+1,7 %",
+    "stat2Label": "Ø im Fenster",
+    "tilesAt": 1.3,
+    "tileStep": 0.08
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 4.6,
+   "script": "0:20 · Bevor ich sie verrate: Das ist ein Experiment mit meinem eigenen Geld – keine Anlageberatung.",
+   "params": {
+    "tag": "WICHTIG",
+    "right": "vor dem Reveal",
+    "title": "Nur ein *Experiment*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "🧪",
+    "label": "Mein eigenes Geld:",
+    "value": "Keine Anlageberatung",
+    "countUp": false,
+    "valueSize": 64,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "8 Handelstage = Zufall möglich",
+      "tone": "dark",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trClaudeVault",
+   "duration": 4.6,
+   "script": "0:25 · Claudes Wahl: Newmont – der größte Goldproduzent der Welt. Genau hier landen meine 5.000 Euro.",
+   "params": {
+    "tag": "REVEAL",
+    "right": "Claudes Wahl",
+    "title": "Claude wählt *Newmont*",
+    "accent": "#b8860b",
+    "mode": "reveal",
+    "prompt": "Finde die Aktie mit dem meisten Potenzial bis Silvester.",
+    "typeDur": 0.01,
+    "typeAt": 0,
+    "doorAt": 0.0,
+    "revealAt": 1.0,
+    "brand": {
+     "name": "Newmont",
+     "glyph": "N",
+     "color": "#b8860b"
+    },
+    "name": "Newmont",
+    "ticker": "NEM · NYSE",
+    "result": "🥇 Größter Goldproduzent der Welt",
+    "resultAt": 2.0,
+    "resultY": 566,
+    "resultX": 452,
+    "chips": [
+     {
+      "text": "💶 5.000 € investiert",
+      "at": 2.8,
+      "x": 34,
+      "y": 200,
+      "bg": "rgba(255,211,77,.16)",
+      "color": "#ffd34d",
+      "bd": "rgba(255,211,77,.5)"
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trGoldBar",
+   "duration": 7.2,
+   "script": "0:29 · Grund eins: Gold ist seit dem Rekord im Januar um rund 30 Prozent gefallen. Aber Dezember und Januar gehören historisch zu den stärksten Gold-Monaten.",
+   "params": {
+    "tag": "GRUND 1 · GOLD",
+    "right": "Feinunze in US-Dollar",
+    "title": "Gold: *−30 %* vom Rekord",
+    "accent": "#e5392f",
+    "high": 5318,
+    "now": 3720,
+    "badge": "−30 %",
+    "green": "Dez + Jan: Gold-Saison",
+    "extra": "Wende?",
+    "sub": "Tief gefallen – *Saison* dreht?",
+    "subAccent": "#1fae5b"
+   }
+  },
+  {
+   "id": "07",
+   "type": "trUpside",
+   "duration": 6.9,
+   "script": "0:37 · Grund zwei: Newmont liegt über 20 Prozent unter dem Jahreshoch. Analysten sehen im Schnitt 132 Dollar – rund 24 Prozent über dem Kurs.",
+   "params": {
+    "tag": "GRUND 2 · KURSZIEL",
+    "right": "Newmont · NEM",
+    "title": "*+24 %* bis zum Kursziel",
+    "accent": "#1fae5b",
+    "lo": 95,
+    "hi": 142,
+    "marks": [
+     {
+      "value": 135.3,
+      "text": "135 $",
+      "label": "Jahreshoch",
+      "tone": "gold",
+      "dashed": true,
+      "at": 0.5
+     },
+     {
+      "value": 132,
+      "text": "132 $",
+      "label": "Ø Kursziel",
+      "tone": "green",
+      "dashed": true,
+      "at": 1.6,
+      "below": true,
+      "labelX": 300
+     },
+     {
+      "value": 106,
+      "text": "106 $",
+      "label": "Kurs heute",
+      "tone": "red",
+      "now": true,
+      "below": true,
+      "at": 0.9
+     }
+    ],
+    "arrows": [
+     {
+      "from": 106,
+      "to": 132,
+      "text": "+24 %",
+      "tone": "green",
+      "at": 2.6,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "0:43 · Aber die Risiken sind echt: Die US-Notenbank hat gerade die Zinsen erhöht, der Dollar ist stark. Beides drückt auf Gold.",
+   "params": {
+    "tag": "RISIKO 1",
+    "right": "Fed · 9.12.",
+    "title": "Zinsen *rauf* – Gold unter Druck",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🏦",
+    "label": "Leitzins USA:",
+    "value": "4,00–4,25 %",
+    "countUp": false,
+    "valueSize": 88,
+    "valueAt": 1.0,
+    "pills": [
+     {
+      "text": "▲ Zinserhöhung",
+      "tone": "red",
+      "at": 2.0
+     },
+     {
+      "text": "💵 Dollar stark",
+      "tone": "red",
+      "at": 2.8
+     },
+     {
+      "text": "2027: mehr Erhöhungen?",
+      "tone": "dark",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trMovers",
+   "duration": 4.6,
+   "script": "0:49 · Und Newmont fördert dieses Jahr weniger Gold als im Vorjahr – während die Kosten steigen.",
+   "params": {
+    "tag": "RISIKO 2",
+    "right": "Prognose 2026",
+    "title": "Weniger Gold, *mehr Kosten*",
+    "accent": "#e5392f",
+    "stageH": 400,
+    "rocket": false,
+    "tiles": [
+     {
+      "icon": "⛏️",
+      "name": "Fördermenge",
+      "sub": "5,89 → 5,26 Mio. Unzen",
+      "value": "−11 %",
+      "tone": "red",
+      "size": 72,
+      "at": 0.5
+     },
+     {
+      "icon": "💸",
+      "name": "Kosten",
+      "sub": "Inflation in Minen",
+      "value": "steigen",
+      "tone": "red",
+      "size": 64,
+      "at": 1.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 5.5,
+   "script": "0:54 · Mein Ziel bis Silvester: plus 5 Prozent – das wären 250 Euro. Nur acht Handelstage. Alles kann passieren.",
+   "params": {
+    "tag": "MEIN ZIEL",
+    "right": "31.12.",
+    "title": "Ziel: *+5 %*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🎯",
+    "label": "5.000 € → Ziel:",
+    "value": "+250 €",
+    "valueSize": 104,
+    "valueAt": 1.0,
+    "pills": [
+     {
+      "text": "⏳ nur 8 Handelstage",
+      "tone": "gold",
+      "at": 2.4
+     },
+     {
+      "text": "alles kann passieren",
+      "tone": "red",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "1:00 · Was meinst du: Bringt Claude mir diesmal Gold – oder Kohle zu Silvester? Auflösung am 31. Schreib's in die Kommentare.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Auflösung 31.12. 👇",
+    "title": "*Gold* oder Kohle?",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "bounce",
+    "brand": {
+     "name": "Newmont",
+     "glyph": "N",
+     "color": "#b8860b"
+    },
+    "label": "Wie endet das Experiment?",
+    "pills": [
+     {
+      "text": "🥇 Gold",
+      "tone": "gold",
+      "at": 1.2
+     },
+     {
+      "text": "🪨 Kohle",
+      "tone": "dark",
+      "at": 1.8
+     },
+     {
+      "text": "🤷 ±0",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Experiment · Keine Anlageberatung · Stand: 19.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
