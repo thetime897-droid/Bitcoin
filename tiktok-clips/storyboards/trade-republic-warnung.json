@@ -1,0 +1,428 @@
+{
+ "name": "trade-republic-warnung",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trPushWarn",
+   "duration": 5.5,
+   "script": "0:00 · Die Verbraucherzentrale warnt vor Trade Republic – und das betrifft jeden, der ab Januar fürs Alter sparen will.",
+   "params": {
+    "tag": "WARNUNG",
+    "right": "Altersvorsorge",
+    "title": "Verbraucherzentrale warnt vor *Trade Republic*",
+    "size": 56,
+    "accent": "#e5392f",
+    "stageH": 620,
+    "push": "Warnung vor Trade Republic",
+    "pushFrom": "Verbraucherzentrale",
+    "rows": [
+     {
+      "icon": "🛡️",
+      "text": "80 % Garantie"
+     },
+     {
+      "icon": "♾️",
+      "text": "Lebenslange Rente"
+     },
+     {
+      "icon": "💶",
+      "text": "Nur 0,6 % p. a."
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "trFinePrint",
+   "duration": 5.5,
+   "script": "0:05 · Leute, ihr müsst das wissen. Es ist extrem wichtig: Lest das Kleingedruckte – genau da steckt der Haken.",
+   "params": {
+    "tag": "WICHTIG",
+    "right": "Vertragsbedingungen",
+    "title": "Lest das *Kleingedruckte*!",
+    "accent": "#e5392f",
+    "stageH": 620,
+    "clause": "§ 9 Versicherer: ████████ AG, Sitz: ██████",
+    "flag": "⚠ Hier steckt der Haken"
+   }
+  },
+  {
+   "id": "03",
+   "type": "trSpot",
+   "duration": 4.6,
+   "script": "0:11 · Ab 1. Januar startet das neue Altersvorsorgedepot – der Nachfolger der Riester-Rente, mit staatlicher Zulage.",
+   "params": {
+    "tag": "AB 1.1.2027",
+    "right": "Riester-Nachfolger",
+    "title": "Neu: das *Altersvorsorgedepot*",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "bounce",
+    "icon": "🏦",
+    "label": "Start für Neuverträge:",
+    "value": "1. Januar 2027",
+    "countUp": false,
+    "valueSize": 76,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "❌ Riester für Neuverträge",
+      "tone": "red",
+      "at": 2.0
+     },
+     {
+      "text": "💶 Staatliche Zulage",
+      "tone": "green",
+      "at": 2.6
+     },
+     {
+      "text": "📈 ETFs & Aktien",
+      "tone": "blue",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trMovers",
+   "duration": 6.3,
+   "script": "0:15 · Trade Republic bietet dazu einen Extra-Schutz an: 80 Prozent Beitragsgarantie und eine lebenslange Rente – für 0,6 Prozent Kosten im Jahr.",
+   "params": {
+    "tag": "DAS ANGEBOT",
+    "right": "Trade Republic",
+    "title": "Klingt *sicher* …",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "icon": "🛡️",
+      "name": "Beitragsgarantie",
+      "sub": "zum Rentenstart",
+      "value": "80 %",
+      "tone": "green",
+      "size": 72,
+      "at": 0.6
+     },
+     {
+      "icon": "♾️",
+      "name": "Rente",
+      "sub": "optional",
+      "value": "lebenslang",
+      "tone": "green",
+      "size": 50,
+      "at": 1.6
+     },
+     {
+      "icon": "💶",
+      "name": "Kosten pro Jahr",
+      "sub": "Garantie + Verwaltung",
+      "value": "0,6 %",
+      "tone": "red",
+      "size": 72,
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trFlag",
+   "duration": 5.2,
+   "script": "0:21 · Aber jetzt kommt der Haken: Der Versicherer dahinter sitzt nicht in Deutschland – sondern in Vaduz, Liechtenstein.",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "Sitz des Versicherers",
+    "title": "Nicht Deutschland – *Liechtenstein*",
+    "accent": "#e5392f",
+    "flag": "data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxMDAwIDYwMCI+PHJlY3Qgd2lkdGg9IjEwMDAiIGhlaWdodD0iMzAwIiBmaWxsPSIjMDAyYjdmIi8+PHJlY3QgeT0iMzAwIiB3aWR0aD0iMTAwMCIgaGVpZ2h0PSIzMDAiIGZpbGw9IiNjZTExMjYiLz48ZyBmaWxsPSIjZmZkODNkIiBzdHJva2U9IiM3YTVhMDAiIHN0cm9rZS13aWR0aD0iNiI+PHBhdGggZD0iTTE1MCAyMDUgTDEzMCAxMTUgTDE3NSAxNTAgTDIxMCA5NSBMMjQ1IDE1MCBMMjkwIDExNSBMMjcwIDIwNSBaIi8+PHJlY3QgeD0iMTQwIiB5PSIyMDUiIHdpZHRoPSIxNDAiIGhlaWdodD0iMjQiIHJ4PSI2Ii8+PGNpcmNsZSBjeD0iMjEwIiBjeT0iODIiIHI9IjE0Ii8+PGNpcmNsZSBjeD0iMTMwIiBjeT0iMTA4IiByPSIxMSIvPjxjaXJjbGUgY3g9IjI5MCIgY3k9IjEwOCIgcj0iMTEiLz48L2c+PC9zdmc+",
+    "value": "Vaduz 🇱🇮",
+    "countUp": false,
+    "sub": "Versicherer *nicht* in Deutschland",
+    "stamp": "AUSLAND"
+   }
+  },
+  {
+   "id": "06",
+   "type": "trNetwork",
+   "duration": 4.6,
+   "script": "0:27 · Er heißt Justinian Versicherungs AG, gehört zu Trade Republic und hieß früher Trade Republic Assurance.",
+   "params": {
+    "tag": "WER STECKT DAHINTER?",
+    "right": "Struktur",
+    "title": "Die Versicherung: *Justinian AG*",
+    "accent": "#e5392f",
+    "center": {
+     "brand": "TR",
+     "label": "Trade Republic",
+     "labelSize": 30
+    },
+    "nodes": [
+     {
+      "icon": "🏛️",
+      "label": "Justinian AG",
+      "sub": "eigene Tochter"
+     },
+     {
+      "icon": "📍",
+      "label": "Sitz: Vaduz",
+      "sub": "Liechtenstein"
+     },
+     {
+      "icon": "🔁",
+      "label": "Früherer Name",
+      "sub": "TR Assurance AG"
+     },
+     {
+      "icon": "🛡️",
+      "label": "Garantie + Rente",
+      "sub": "läuft über sie"
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trVersus",
+   "duration": 5.2,
+   "script": "0:31 · Das Problem laut Verbraucherschützern: Geht ein deutscher Lebensversicherer pleite, springt der Sicherungsfonds Protektor ein. Bei Justinian nicht.",
+   "params": {
+    "tag": "BEI EINER PLEITE",
+    "right": "Sicherungsfonds",
+    "title": "Kein *Protektor*-Schutz",
+    "accent": "#e5392f",
+    "stageH": 600,
+    "left": {
+     "flag": "DE",
+     "name": "Deutscher Versicherer",
+     "label": "Protektor ✓"
+    },
+    "right2": {
+     "flag": "LI",
+     "name": "Justinian · Vaduz",
+     "label": "kein Protektor"
+    }
+   }
+  },
+  {
+   "id": "08",
+   "type": "trUpside",
+   "duration": 5.5,
+   "script": "0:36 · Und die Garantie kostet Rendite. Im Rechenbeispiel der Verbraucherzentrale schrumpfen nach 40 Jahren 384.000 Euro auf rund 226.000.",
+   "params": {
+    "tag": "RECHENBEISPIEL",
+    "right": "40 Jahre sparen",
+    "title": "*−158.000 €* durch Garantie & Kosten",
+    "size": 54,
+    "accent": "#e5392f",
+    "lo": 180,
+    "hi": 420,
+    "marks": [
+     {
+      "value": 384,
+      "text": "384.000 €",
+      "label": "ohne Garantie",
+      "tone": "green",
+      "dashed": true,
+      "at": 0.6
+     },
+     {
+      "value": 226,
+      "text": "226.000 €",
+      "label": "mit Garantie + Kosten",
+      "tone": "red",
+      "now": true,
+      "below": true,
+      "at": 1.6
+     }
+    ],
+    "arrows": [
+     {
+      "from": 384,
+      "to": 226,
+      "text": "−41 %",
+      "tone": "red",
+      "at": 2.6,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trSpot",
+   "duration": 5.8,
+   "script": "0:42 · Dazu kommt: Das „kostenlos“ bei den Fondskosten ist laut Berichten nur ein freiwilliges Versprechen – nicht fest im Vertrag.",
+   "params": {
+    "tag": "KLEINGEDRUCKT",
+    "right": "Fondskosten",
+    "title": "„Kostenlos“ – *nur versprochen*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🤞",
+    "label": "Erstattung der Fondskosten:",
+    "value": "freiwillig",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "📄 nicht fest im Vertrag",
+      "tone": "red",
+      "at": 2.2
+     },
+     {
+      "text": "kann sich ändern",
+      "tone": "dark",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "0:48 · Trade Republic hält dagegen: Es gelten dieselben EU-Regeln wie für deutsche Versicherer. Und die Versicherung lässt sich jederzeit kostenlos abwählen.",
+   "params": {
+    "tag": "DIE GEGENSEITE",
+    "right": "Trade Republic sagt",
+    "title": "Trade Republic *hält dagegen*",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "pulse",
+    "brand": "TR",
+    "label": "Laut Trade Republic:",
+    "value": "Gleiche EU-Regeln",
+    "countUp": false,
+    "valueSize": 72,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "🇪🇺 Solvency II",
+      "tone": "blue",
+      "at": 2.2
+     },
+     {
+      "text": "✅ jederzeit abwählbar",
+      "tone": "green",
+      "at": 2.9
+     },
+     {
+      "text": "0 € Wechselkosten",
+      "tone": "dark",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trLifeline",
+   "duration": 6.3,
+   "script": "0:54 · Aber stellt euch die Frage: Wer mit 27 einzahlt, braucht diesen Versicherer vielleicht 70 Jahre lang. Vertraut ihr ihm so lange?",
+   "params": {
+    "tag": "DIE GROSSE FRAGE",
+    "right": "Vertrauen",
+    "title": "*70 Jahre* Vertrauen?",
+    "accent": "#b8860b",
+    "stageH": 560,
+    "from": 27,
+    "mid": 67,
+    "to": 97
+   }
+  },
+  {
+   "id": "12",
+   "type": "trMovers",
+   "duration": 4.9,
+   "script": "1:00 · Mein Fazit: Garantie nur, wenn ihr sie wirklich braucht. Vergleicht Standarddepot und günstige ETFs. Keine Anlageberatung.",
+   "params": {
+    "tag": "MEIN FAZIT",
+    "right": "Keine Anlageberatung · Stand: 19.12.2026",
+    "title": "Erst *vergleichen*, dann abschließen",
+    "size": 54,
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "icon": "🔍",
+      "name": "Kleingedrucktes",
+      "sub": "Wer haftet bei Pleite?",
+      "value": "lesen",
+      "tone": "gold",
+      "size": 56,
+      "at": 0.5
+     },
+     {
+      "icon": "⚖️",
+      "name": "Garantie",
+      "sub": "kostet Rendite",
+      "value": "nur bei Bedarf",
+      "tone": "red",
+      "size": 44,
+      "at": 1.4
+     },
+     {
+      "icon": "📊",
+      "name": "Standarddepot / ETFs",
+      "sub": "günstig & flexibel",
+      "value": "vergleichen",
+      "tone": "green",
+      "size": 50,
+      "at": 2.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "type": "trSpot",
+   "duration": 4.1,
+   "script": "1:05 · Würdet ihr eure Rente einem Versicherer aus Liechtenstein anvertrauen? Schreibt’s in die Kommentare.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Rente aus *Liechtenstein*?",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "bounce",
+    "brand": "TR",
+    "label": "Würdest du abschließen?",
+    "pills": [
+     {
+      "text": "✅ Ja",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "❌ Nein",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "text": "🤔 Erst vergleichen",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 19.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
