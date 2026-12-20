@@ -1,0 +1,18 @@
+{
+ "_doc": "Panda-Rig (Original-Panda aus toonfin/panda/, Posen + Mimik + Mund) für FoxShort-foxtr2. Nur Panda, keine Karten: card_in = Zeitpunkte der Fox-Grafiken.",
+ "name": "foxtr2p",
+ "no_cards": true,
+ "total": 31.27,
+ "card_in": [0.05, 2.86, 5.08, 7.76, 10.1, 11.74, 16.04, 18.72, 19.88, 23.64, 26.3, 28.92],
+ "voice": "/tmp/claude-0/tt/tr30/voice.wav",
+ "words": "/tmp/claude-0/tt/tr30/words.json",
+ "panda": {"x": 540, "feet": 2230, "h": 1120},
+ "shots": [{"at": 0, "mode": "wide"}],
+ "poses": [{"at": 0, "pose": "zeigestock"}],
+ "whole_figure": true,
+ "auto_poses": true,
+ "first_pose": "zeigen_hand",
+ "min_pose_gap": 1.6,
+ "cap_words": 1,
+ "cap_chars": 22
+}

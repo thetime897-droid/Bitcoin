@@ -4,6 +4,8 @@ import { DeskShort, DeskData } from "./DeskShort";
 import { RigTest } from "./fox/RigTest";
 import { FoxShort, FoxData } from "./fox/FoxShort";
 import foxtr from "./generated/foxtr.json";
+import foxtr2 from "./generated/foxtr2.json";
+import foxtr2p from "./generated/foxtr2p.json";
 import saveback from "./generated/saveback.json";
 import frauenhaus from "./generated/frauenhaus.json";
 import frauenhaus2 from "./generated/frauenhaus2.json";
@@ -33,6 +35,9 @@ export const Root: React.FC = () => (
     ))}
     <Composition id="FoxShort-foxtr" component={FoxShort} width={1080} height={1920} fps={30}
       durationInFrames={(foxtr as unknown as FoxData).frames} defaultProps={{ data: foxtr as unknown as FoxData }} />
+    <Composition id="FoxShort-foxtr2" component={FoxShort} width={1080} height={1920} fps={30}
+      durationInFrames={(foxtr2 as unknown as FoxData).frames} defaultProps={{ data: foxtr2 as unknown as FoxData, panda: foxtr2p as unknown as DeskData }} />
     <Composition id="RigTest" component={RigTest} width={1920} height={1584} fps={30} durationInFrames={1} />
+    <Composition id="RigTestCute" component={RigTest} width={1920} height={1584} fps={30} durationInFrames={1} defaultProps={{ cute: true }} />
   </>
 );

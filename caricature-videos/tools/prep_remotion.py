@@ -159,7 +159,7 @@ def main():
     (pub / "cards").mkdir(parents=True); (pub / "panda").mkdir()
     gen = ROOT / "remotion" / "src" / "generated"; gen.mkdir(exist_ok=True)
     tmp = tempfile.mkdtemp(prefix="prr_")
-    sb = json.load(open(rp(cfg["storyboard"])))
+    sb = {} if cfg.get("no_cards") else json.load(open(rp(cfg["storyboard"])))
     words = json.load(open(rp(cfg["words"])))["words"]
 
     # ---------------- Ton: Stimme ----------------------------------------------------------------------------
@@ -170,7 +170,7 @@ def main():
     cc = {"center": 515, "top": 110, "bottom": 915, "max_w": 960, **cfg.get("cards", {})}
     CX0, CX1 = 37, 1057
     cards, t0 = [], 0.0
-    for sc in sb["scenes"]:
+    for sc in ([] if cfg.get("no_cards") else sb["scenes"]):   # no_cards: nur Panda-Rig (z. B. für FoxShort)
         src = sorted(Path(rp(cfg["clips"])).glob(f"{sc['id']}-*.mov"))[0]
         d = float(sc["duration"])
         y0, y1 = card_bbox(str(src), d, tmp)
@@ -183,7 +183,7 @@ def main():
         cards.append(dict(src=f"{name}/cards/{sc['id']}.webm", start=t0, dur=d, y0=y0, y1=y1, s=s, cy=cy,
                           beats=beats, accent=p.get("accent", "#0d7d4d")))
         t0 += d
-    total = t0
+    total = cfg["total"] if cfg.get("no_cards") else t0
     nfr = int(round(total * FPS))
     zooms = [dict(t=word_time(words, z), scale=z.get("scale", 1.08), hold=z.get("hold", 1.0),
                   focus=z.get("focus", [0.5, 0.5])) for z in cfg.get("zooms", [])]
@@ -239,7 +239,7 @@ def main():
 
     # ---------------- Panda: Posen, Gestik, Mimik --------------------------------------------------------------
     if cfg.get("auto_poses"):
-        track = auto_poses(phr, [c["start"] for c in cards], total, cfg)
+        track = auto_poses(phr, cfg.get("card_in") or [c["start"] for c in cards], total, cfg)
         (pub / "poses_auto.json").write_text(json.dumps([dict(at=round(a, 2), pose=b) for a, b in track], indent=1))
     else:
         track = sorted((word_time(words, p), p["pose"]) for p in cfg["poses"])
@@ -392,7 +392,7 @@ def main():
             nods2.append(w["s"] - 0.1); last["n"] = w["s"]
         elif any(ch.isdigit() for ch in n_) and w["s"] - last["u"] > 2.0:
             surpr.append(w["s"] - 0.12); last["u"] = w["s"]
-    card_in = [c["start"] for c in cards]
+    card_in = cfg.get("card_in") or [c["start"] for c in cards]
     beats = sorted(c["start"] + b - 0.1 for c in cards for b in c["beats"])
     pauses = [(a["e"], b["s"]) for a, b in zip(words, words[1:]) if b["s"] - a["e"] > 0.35]
     shifts, ts_ = [], 2.5                                       # Gewichtsverlagerung alle 4–7 s

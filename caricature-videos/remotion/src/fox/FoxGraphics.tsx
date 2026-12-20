@@ -3,6 +3,7 @@
 import React from "react";
 import { Img, staticFile } from "remotion";
 import { PandaBust, Face } from "./PandaBust";
+import { PandaCute } from "./PandaCute";
 
 export const ANTON = "FoxAnton";
 export const INTER = "FoxInter";
@@ -30,9 +31,46 @@ const Pop: React.FC<{ lt: number; delay?: number; children: React.ReactNode; sty
   return <div style={{ transform: `scale(${0.3 + 0.7 * k}) rotate(${rot * (1 - k)}deg)`, opacity: clamp((lt - delay) * 8), ...style }}>{children}</div>;
 };
 
-const Coin: React.FC<{ x: number; y: number; s?: number; r?: number }> = ({ x, y, s = 1, r = 0 }) => (
-  <div style={{ position: "absolute", left: x - 45 * s, top: y - 45 * s, transform: `rotate(${r}deg)` }}><Emoji n="coin" size={90 * s} /></div>
+// Schalter für Blender-Renders (setzt FoxShort pro Bild aus data.style)
+export const OPT = { coin3d: false, card3d: false, cute: false, raster: false };
+const seq = (dir: string, n: number, deg: number) => {
+  const i = Math.round((((deg % 360) + 360) % 360) / (360 / n)) % n;
+  return staticFile(`fox/3d/${dir}/${dir}_${String(i).padStart(3, "0")}.webp`);
+};
+
+// Münze: Blender-Euro-Münze (dreht sich um die Hochachse) oder 3D-Emoji
+export const Coin: React.FC<{ x: number; y: number; s?: number; r?: number }> = ({ x, y, s = 1, r = 0 }) => (
+  OPT.coin3d
+    ? <Img src={seq("coin", 36, r * 1.4)} style={{ position: "absolute", left: x - 64 * s, top: y - 64 * s, width: 128 * s, height: 128 * s,
+        filter: "drop-shadow(0 10px 12px rgba(60,40,0,0.28))" }} />
+    : <div style={{ position: "absolute", left: x - 45 * s, top: y - 45 * s, transform: `rotate(${r}deg)` }}><Emoji n="coin" size={90 * s} /></div>
 );
+
+// ---------------------------------------------------------------- Blender-Karte (echte 3D-Drehung, Licht wandert mit)
+export const Card3D: React.FC<{ lt: number; w?: number; coins?: boolean; label?: string }> = ({ lt, w = 760, coins, label }) => {
+  const k = spr(lt, 5.0, 0.55);
+  // Auftritt: 1¼ Drehungen auslaufend, danach sanftes Pendeln
+  const spin = (1 - clamp(k)) * -450 + (-16 + 6 * Math.sin(lt * 1.25)) * clamp(lt * 1.6);
+  const h = w * (620 / 820);
+  return (
+    <div style={{ position: "relative", width: w, height: h + 40 }}>
+      {label && <div style={{ position: "absolute", left: 0, right: 0, top: 0, textAlign: "center", zIndex: 3 }}><Pill text={label} k={clamp((lt - 0.25) * 3)} /></div>}
+      {/* Bodenschatten wird kleiner, wenn die Karte seitlich steht */}
+      <div style={{ position: "absolute", left: w * 0.22, right: w * 0.22, top: h * 0.86, height: 40, borderRadius: "50%",
+        background: "radial-gradient(ellipse at center, rgba(30,25,20,0.35), rgba(30,25,20,0) 70%)",
+        transform: `scaleX(${0.35 + 0.65 * Math.abs(Math.cos((spin * Math.PI) / 180))})`, opacity: clamp(lt * 4) }} />
+      <Img src={seq("card", 72, spin)} style={{ position: "absolute", left: 0, top: 30, width: w, height: h,
+        transform: `scale(${0.55 + 0.45 * k}) translateY(${(1 - k) * 60}px)`, opacity: clamp(lt * 6) }} />
+      {coins && [0, 1, 2, 3, 4].map((i) => {
+        const u = clamp((lt - 0.75 - i * 0.12) / 0.75);
+        if (u <= 0) return null;
+        const x0 = w * 0.5, y0 = 30 + h * 0.5, x1 = w * (0.06 + i * 0.22), y1 = 10 - 50 * Math.sin(i * 1.7);
+        const x = x0 + (x1 - x0) * ease(u), y = y0 + (y1 - y0) * ease(u) - Math.sin(Math.PI * u) * 130;
+        return <Coin key={i} x={x} y={y + 6 * Math.sin(lt * 3 + i)} s={0.85 + 0.2 * Math.sin(i)} r={lt * 260 + i * 70} />;
+      })}
+    </div>
+  );
+};
 
 // ---------------------------------------------------------------- Metallkarte
 export const MetalCard: React.FC<{ lt: number; w?: number; coins?: boolean; label?: string; tilt?: number }> = ({ lt, w = 600, coins, label, tilt = 1 }) => {
@@ -143,7 +181,7 @@ export const Payment: React.FC<{ lt: number }> = ({ lt }) => {
             transform: `scale(${0.6 + 0.4 * spr(lt - 1.9, 7, 0.4)})`, opacity: clamp((lt - 1.9) * 5) }}>+1 € INVESTIERT</div>
         </div>
       </div>
-      {fly > 0 && fly < 1 && <Coin x={200 + 440 * ease(fly)} y={300 - 260 * Math.sin(Math.PI * fly) + 40 * fly} s={1.1} r={fly * 540} />}
+      {fly > 0 && fly < 1 && <Coin x={200 + 440 * ease(fly)} y={300 - 260 * Math.sin(Math.PI * fly) + 40 * fly} s={1.1} r={fly * 720} />}
       {fly >= 1 && lt < 2.3 && <div style={{ position: "absolute", left: 600, top: 300, width: 120, height: 120, marginLeft: -60, marginTop: -60,
         borderRadius: "50%", border: "8px solid #16C784", transform: `scale(${1 + (lt - 1.9) * 3})`, opacity: clamp(1 - (lt - 1.9) * 2.5) }} />}
     </div>
@@ -242,7 +280,7 @@ export const FollowCard: React.FC<{ lt: number; face: Face }> = ({ lt, face }) =
     <div style={{ position: "relative", width: 640, transform: `scale(${0.5 + 0.5 * k})`, opacity: clamp(lt * 6), textAlign: "center" }}>
       <div style={{ margin: "0 auto", width: 250, height: 250, borderRadius: "50%", overflow: "hidden", background: "linear-gradient(160deg,#FFF3D6,#FFE2A8)",
         border: "8px solid #FFFFFF", boxShadow: "0 18px 34px rgba(30,30,40,0.22)", position: "relative" }}>
-        <div style={{ position: "absolute", left: -55, top: -10, width: 360, height: 396 }}><PandaBust f={face} g="none" /></div>
+        <div style={{ position: "absolute", left: -55, top: -10, width: 360, height: 396 }}>{OPT.raster ? <Img src={staticFile("fox/3d/avatar.png")} style={{ position: "absolute", left: 75, top: 70, width: 220 }} /> : OPT.cute ? <PandaCute f={face} g="none" /> : <PandaBust f={face} g="none" />}</div>
       </div>
       <div style={{ fontFamily: INTER, fontSize: 46, color: "#111", marginTop: 18 }}>@panda_investiert</div>
       <div style={{ display: "inline-block", marginTop: 18, padding: "18px 60px", borderRadius: 999, fontFamily: ANTON, fontSize: 56, letterSpacing: 1,

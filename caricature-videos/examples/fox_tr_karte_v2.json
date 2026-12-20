@@ -1,0 +1,331 @@
+{
+ "_doc": "v2: neue knuddelige Panda-Figur (PandaCute), Blender-Räume (shop/office/vault), Blender-Karte + Euro-Münze. Stimme wie v1 (verbesserter Klon). Fakten/Quellen siehe fox_tr_karte.json.",
+ "name": "foxtr2",
+ "voice": "/tmp/claude-0/tt/tr30/voice.wav",
+ "words": "/tmp/claude-0/tt/tr30/words.json",
+ "voice_lufs": -15.0,
+ "disclaimer": "KEINE ANLAGEBERATUNG",
+ "hl": {
+  "180": "#10B26C",
+  "EURO": "#10B26C",
+  "REGEL": "#E11D48",
+  "SAVEBACK": "#10B26C",
+  "15": "#2563EB",
+  "50": "#2563EB",
+  "NICHTS": "#E11D48",
+  "KEIN": "#E11D48",
+  "AUTOMATISCH": "#10B26C"
+ },
+ "beats": [
+  {
+   "word": "Diese",
+   "face": {
+    "eyes": "open",
+    "brow": 0.5,
+    "smile": 0.9
+   },
+   "g": "none",
+   "x": 540,
+   "s": 1.0,
+   "glow": null,
+   "room": "shop"
+  },
+  {
+   "word": "Bis",
+   "face": {
+    "eyes": "wide",
+    "brow": 1,
+    "smile": 1,
+    "blush": 0.6
+   },
+   "g": "point",
+   "x": 540,
+   "s": 1.12,
+   "glow": "#22C55E",
+   "marks": 1,
+   "room": "shop"
+  },
+  {
+   "word": "Aber",
+   "face": {
+    "eyes": "half",
+    "brow": -0.4,
+    "browTilt": -0.6,
+    "smile": 0.5
+   },
+   "g": "finger",
+   "x": 540,
+   "s": 1.0,
+   "glow": "#EF4444",
+   "room": "shop"
+  },
+  {
+   "word": "Rede",
+   "face": {
+    "eyes": "open",
+    "brow": 0.3,
+    "smile": 0.7,
+    "gaze": [
+     -0.5,
+     -0.7
+    ]
+   },
+   "g": "pointUp",
+   "x": 580,
+   "s": 1.0,
+   "glow": "#3B82F6",
+   "room": "office"
+  },
+  {
+   "word": "Herzstück",
+   "face": {
+    "eyes": "happy",
+    "brow": 0.6,
+    "smile": 1,
+    "blush": 1
+   },
+   "g": "thumb",
+   "x": 540,
+   "s": 1.12,
+   "glow": "#F59E0B",
+   "room": "office"
+  },
+  {
+   "word": "1",
+   "face": {
+    "eyes": "open",
+    "brow": 0.4,
+    "smile": 0.8,
+    "gaze": [
+     0.3,
+     -0.5
+    ]
+   },
+   "g": "none",
+   "x": 540,
+   "s": 1.0,
+   "glow": "#22C55E",
+   "room": "shop"
+  },
+  {
+   "word": "automatisch",
+   "face": {
+    "eyes": "happy",
+    "brow": 0.5,
+    "smile": 1
+   },
+   "g": "thumb",
+   "x": 540,
+   "s": 1.0,
+   "glow": "#22C55E",
+   "room": "shop"
+  },
+  {
+   "word": "Gedeckelt",
+   "face": {
+    "eyes": "half",
+    "brow": -0.2,
+    "smile": 0.3,
+    "gaze": [
+     0.6,
+     -0.4
+    ]
+   },
+   "g": "chin",
+   "x": 540,
+   "s": 1.0,
+   "glow": "#3B82F6",
+   "room": "office"
+  },
+  {
+   "word": "hier",
+   "face": {
+    "eyes": "open",
+    "brow": -0.6,
+    "browTilt": -1,
+    "smile": 0.2
+   },
+   "g": "finger",
+   "x": 540,
+   "s": 1.12,
+   "glow": "#EF4444",
+   "marks": 1,
+   "room": "vault"
+  },
+  {
+   "word": "Saveback",
+   "nth": 2,
+   "face": {
+    "eyes": "open",
+    "brow": -0.3,
+    "browTilt": -0.6,
+    "smile": 0.4
+   },
+   "g": "point",
+   "x": 540,
+   "s": 1.0,
+   "glow": "#3B82F6",
+   "room": "vault"
+  },
+  {
+   "word": "Läuft",
+   "face": {
+    "eyes": "wide",
+    "brow": 1,
+    "browTilt": 1,
+    "smile": -0.5,
+    "shock": 1
+   },
+   "g": "cheeks",
+   "x": 540,
+   "s": 1.12,
+   "glow": "#EF4444",
+   "sweat": 1,
+   "room": "vault"
+  },
+  {
+   "word": "kein",
+   "face": {
+    "eyes": "half",
+    "brow": -0.3,
+    "browTilt": 0.5,
+    "smile": -0.3,
+    "gaze": [
+     0.4,
+     -0.6
+    ]
+   },
+   "g": "none",
+   "x": 540,
+   "s": 1.0,
+   "glow": "#EF4444",
+   "sweat": 1,
+   "room": "vault"
+  },
+  {
+   "word": "Folg",
+   "face": {
+    "eyes": "happy",
+    "brow": 0.6,
+    "smile": 1,
+    "blush": 0.8
+   },
+   "g": "point",
+   "x": 540,
+   "s": 1.0,
+   "glow": "#F59E0B",
+   "room": "office"
+  }
+ ],
+ "gfx": [
+  {
+   "word": "Diese",
+   "type": "card",
+   "y": 470,
+   "p": {
+    "coins": true,
+    "label": "GELD ZURÜCK"
+   }
+  },
+  {
+   "word": "Bis",
+   "type": "number",
+   "y": 500,
+   "p": {
+    "value": 180,
+    "suffix": " €",
+    "label": "BIS ZU · PRO JAHR",
+    "emoji": "moneybag"
+   }
+  },
+  {
+   "word": "Aber",
+   "type": "emoji",
+   "y": 520,
+   "p": {
+    "n": "warning",
+    "label": "NUR MIT 1 REGEL",
+    "ring": "#EF4444",
+    "labelColor": "#991B1B"
+   }
+  },
+  {
+   "word": "Rede",
+   "type": "card",
+   "y": 500,
+   "p": {
+    "label": "DIE TRADE-REPUBLIC-KARTE",
+    "w": 640
+   }
+  },
+  {
+   "word": "Herzstück",
+   "type": "emoji",
+   "y": 520,
+   "p": {
+    "n": "heart",
+    "label": "SAVEBACK",
+    "ring": "#F59E0B",
+    "labelColor": "#92400E"
+   }
+  },
+  {
+   "word": "1",
+   "type": "payment",
+   "y": 520
+  },
+  {
+   "word": "Gedeckelt",
+   "type": "cap",
+   "y": 520
+  },
+  {
+   "word": "hier",
+   "type": "emoji",
+   "y": 520,
+   "p": {
+    "n": "megaphone",
+    "label": "JETZT DIE REGEL",
+    "ring": "#EF4444",
+    "labelColor": "#991B1B"
+   }
+  },
+  {
+   "word": "Saveback",
+   "nth": 2,
+   "type": "rule",
+   "y": 520
+  },
+  {
+   "word": "Läuft",
+   "type": "rule",
+   "y": 520,
+   "p": {
+    "fail": true
+   }
+  },
+  {
+   "word": "kein",
+   "type": "no",
+   "y": 520,
+   "p": {
+    "words": [
+     "Bargeld",
+     "Überweisungen",
+     "PayPal"
+    ]
+   }
+  },
+  {
+   "word": "Folg",
+   "type": "follow",
+   "y": 480
+  }
+ ],
+ "script": "examples/fox_tr_karte_script.txt",
+ "style": {
+  "rig": "raster",
+  "card3d": true,
+  "coin3d": true
+ }
+}

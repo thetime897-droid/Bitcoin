@@ -215,7 +215,7 @@ const Monitor: React.FC<{ x0: number; kind: "line" | "candles"; seed: number; t:
 // ---------------------------------------------------------------- Panda
 // Cut-out-Rig: Körper (Atmen, Wiegen, Gewicht verlagern) → darin Arm (Zeigen/Tippen), Kopf (Nicken, Neigen,
 // Schütteln, Mund/Brauen/Lider), Mikrofon-Hand. Frame: [pose, kopf, bdx, bdy, bang, bsy, hang, hdx, hdy, aang, fdy]
-const Panda: React.FC<{ data: DeskData; frame: number }> = ({ data, frame }) => {
+export const Panda: React.FC<{ data: DeskData; frame: number }> = ({ data, frame }) => {
   const f = data.panda.frames[Math.min(frame, data.panda.frames.length - 1)];
   const [pi, hi, bdx, bdy, bang, bsy, hang, hdx, hdy, aang, fdy] = f;
   const P = data.panda.poses[pi];

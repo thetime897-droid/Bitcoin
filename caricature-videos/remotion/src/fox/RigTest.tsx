@@ -1,6 +1,7 @@
 import React from "react";
 import { AbsoluteFill } from "remotion";
 import { PandaBust, Face, Gesture } from "./PandaBust";
+import { PandaCute } from "./PandaCute";
 
 const base: Face = { eyes: "open", gaze: [0, 0], lid: 0, brow: 0, browTilt: 0, vis: "X", open: 0, smile: 0.6, shock: 0, blush: 0 };
 const CASES: [Partial<Face>, Gesture, string, any?][] = [
@@ -17,11 +18,11 @@ const CASES: [Partial<Face>, Gesture, string, any?][] = [
   [{ gaze: [0.5, -0.7], brow: 0.5, browTilt: 0.6, smile: 0 }, "chin", "think", { question: 1 }],
   [{ eyes: "wide", brow: 1, vis: "O", open: 1 }, "none", "surprise", { marks: 1 }],
 ];
-export const RigTest: React.FC = () => (
+export const RigTest: React.FC<{ cute?: boolean }> = ({ cute }) => (
   <AbsoluteFill style={{ background: "#F7F1E6", display: "grid", gridTemplateColumns: "repeat(4, 1fr)" }}>
     {CASES.map(([f, g, n, ex], i) => (
       <div key={i} style={{ position: "relative", width: 480, height: 528 }}>
-        <PandaBust f={{ ...base, ...f }} g={g} ex={ex} />
+        {cute ? <PandaCute f={{ ...base, ...f }} g={g} ex={ex} /> : <PandaBust f={{ ...base, ...f }} g={g} ex={ex} />}
         <div style={{ position: "absolute", left: 10, top: 6, fontSize: 28, fontFamily: "sans-serif" }}>{n}</div>
       </div>
     ))}

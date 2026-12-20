@@ -98,6 +98,8 @@ def main():
     pub.mkdir(parents=True, exist_ok=True); gen.mkdir(parents=True, exist_ok=True)
     shared = ROOT / "remotion" / "public" / "fox"
     shutil.copytree(ROOT / "assets" / "fox", shared, dirs_exist_ok=True)
+    if (ROOT / "assets" / "fox3d").exists():   # Blender-Renders (tools/blender/*.py → pack.py)
+        shutil.copytree(ROOT / "assets" / "fox3d", shared / "3d", dirs_exist_ok=True)
     shutil.copy(ROOT / "toonfin" / "fonts" / "InterDisplay-ExtraBold.otf", shared / "inter.otf")
     wj = json.load(open(cfg["words"]))
     words = wj["words"] if isinstance(wj, dict) else wj
@@ -127,7 +129,7 @@ def main():
         t = max(0.0, find(words, b["word"], b.get("nth", 1)) - 0.1) if beats else 0.0
         beats.append(dict(t=round(t, 3), face=b.get("face", {}), g=b.get("g", "none"), x=b.get("x", 540), s=b.get("s", 1.0),
                           glow=b.get("glow"), city=b.get("city", False), sweat=b.get("sweat", 0), marks=b.get("marks", 0),
-                          question=b.get("question", 0)))
+                          question=b.get("question", 0), room=b.get("room")))
     gfx = []
     for g in cfg["gfx"]:
         t0 = max(0.0, find(words, g["word"], g.get("nth", 1)) - 0.12) if gfx else 0.05
@@ -162,6 +164,8 @@ def main():
     for i, b in enumerate(beats[1:], 1):
         if beats[i - 1]["city"] and not b["city"]:
             fx.append((WHOOSH, b["t"] - 0.18, -20))
+        elif b.get("room") and beats[i - 1].get("room") and b["room"] != beats[i - 1]["room"]:
+            fx.append((WHOOSH, b["t"] - 0.16, -21))   # Schwenk in den nächsten Raum (leise)
     for g in gfx:
         if g["type"] == "rule":
             fx.append((str(UI / ("warning.ogg" if g["p"].get("fail") else "confirm.ogg")), g["t0"] + 0.78, -16))
@@ -190,7 +194,8 @@ def main():
     print(f"Stimme {vi:.1f} LUFS → {gain:+.1f} dB, {len(fx)} Effekte")
 
     data = dict(name=name, fps=FPS, frames=nfr, w=1080, h=1920, audio=f"{name}/audio.wav", vis=names, mouth=mouth,
-                beats=beats, gfx=gfx, caps=caps, blinks=blinks, looks=looks, disclaimer=cfg.get("disclaimer"))
+                beats=beats, gfx=gfx, caps=caps, blinks=blinks, looks=looks, disclaimer=cfg.get("disclaimer"),
+                style=cfg.get("style", {}))
     (gen / f"{name}.json").write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))
     (pub / "words.json").write_text(json.dumps(words, ensure_ascii=False, indent=1))
     for b in beats:

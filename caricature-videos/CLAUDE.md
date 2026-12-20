@@ -509,3 +509,19 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   4 Varianten pro Satz; `pick` wählt per Whisper (Wortgenauigkeit) + Stimm-Ähnlichkeit, kürzt Pausen > 0,22 s.
   Danach höchstens leichtes Tempo (`rubberband tempo=1.08, formant=preserved`). Ähnlichkeit hier ~0,89.
   „zahlt dir“ hört Whisper auch in der echten Aufnahme als „zahlt ihr“ (Aussprache, kein Klonfehler).
+
+## Fuchs-Stil v2 (Nutzer: neu gestalten, Blender, professioneller, cleaner Hintergrund, **Original-Panda**)
+- `demo/fox_tr_karte_panda_v2_30s.mp4`, Composition `FoxShort-foxtr2` (Daten `foxtr2` + Panda `foxtr2p`).
+- **Panda = Original-Bildfigur** aus `toonfin/panda/` (Posen, Mimik, sprechender Mund, Stimmungs-Gesten wie DeskShort v14).
+  Vektor-Pandas (`PandaBust`, `PandaCute`) hat der Nutzer abgelehnt („hässlich, macht Angst“) → nicht mehr verwenden.
+  Rig ohne Karten: `python3 tools/prep_remotion.py examples/fox_tr_karte_v2_panda.json` (`no_cards`, `card_in` = Zeitpunkte
+  der Fox-Grafiken, `total`), FoxShort zeichnet ihn über `panda`-Prop (`style.rig: "raster"`), harte Schnitte 1,0/1,12×
+  um die Bildmitte unten, Wort über dem Kopf folgt der Pose. Follow-Avatar = Kopf aus `selbstbewusst` (`assets/fox3d/avatar.png`).
+- **Blender** (offizielles `bpy` 5.0.1 von PyPI in eigener venv, Cycles CPU + OIDN; apt-Blender 4.0 hat kein OIDN):
+  `tools/blender/props.py card|coin OUT --frames N` (3D-Metallkarte 72 Frames / €-Münze 36 Frames, Alpha),
+  `tools/blender/rooms.py shop|office|vault OUT.png` (Ton-Räume 1080×1920), `tools/blender/pack.py OUTDIR` →
+  `assets/fox3d/` (wird von prep_fox nach `public/fox/3d` kopiert). `room` pro Beat, Raumwechsel = Wischschwenk + leiser Whoosh.
+- **Hintergrund clean:** Raum stark weich gezeichnet (Blur 16) + weißer Schleier → ruhig, professionelle Tiefenschärfe.
+- Karte ruht bei −16° (bei 0° liegt ein Softbox-Reflex wie ein Fleck auf der Karte).
+- VoiceStudio (Branch festive-babbage): Standard-Modell OmniVoice ist CC-BY-NC (nicht kommerziell) → Chatterbox (MIT)
+  bleibt. Der kopierte ffmpeg-Skill hat keine Skripte → FFmpeg direkt.
