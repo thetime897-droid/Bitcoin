@@ -1,0 +1,436 @@
+{
+ "name": "alphabet-schnaeppchen-falle",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trSpot",
+   "duration": 6.3,
+   "script": "0:00 · Die Google-Mutter Alphabet ist um 35 Prozent abgestürzt – obwohl das Geschäft boomt. Ist das jetzt ein Schnäppchen oder eine Falle?",
+   "params": {
+    "tag": "SCHNÄPPCHEN ODER FALLE?",
+    "right": "Alphabet · GOOGL",
+    "title": "Google *−35 %* vom Rekord",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "brand": "GOOGL",
+    "label": "Abstand zum Rekordhoch:",
+    "value": "−35 %",
+    "valueSize": 120,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "📈 Geschäft boomt",
+      "tone": "green",
+      "at": 2.4
+     },
+     {
+      "text": "📉 Aktie fällt",
+      "tone": "red",
+      "at": 3.0
+     },
+     {
+      "text": "🤔 Schnäppchen?",
+      "tone": "gold",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "trUpside",
+   "duration": 8.0,
+   "script": "0:06 · Im Mai stand die Aktie bei fast 409 Dollar. Mitte Dezember dann der tiefste Schlusskurs des Jahres: 262 Dollar. Weit über eine Billion Dollar Börsenwert – weg.",
+   "params": {
+    "tag": "DER ABSTURZ",
+    "right": "Mai → Dezember 2026",
+    "title": "Über *1 Billion $* weg",
+    "accent": "#e5392f",
+    "lo": 240,
+    "hi": 430,
+    "marks": [
+     {
+      "value": 408.6,
+      "text": "408,60 $",
+      "label": "Rekord · Mai",
+      "tone": "green",
+      "dashed": true,
+      "at": 0.5
+     },
+     {
+      "value": 262.57,
+      "text": "262,57 $",
+      "label": "Jahrestief · 15.12.",
+      "tone": "red",
+      "now": true,
+      "below": true,
+      "at": 1.5
+     }
+    ],
+    "arrows": [
+     {
+      "from": 408.6,
+      "to": 262.57,
+      "text": "−36 %",
+      "tone": "red",
+      "at": 2.5,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMovers",
+   "duration": 7.4,
+   "script": "0:14 · Das Verrückte: Die Zahlen sind stark. Die Cloud-Sparte hat ihren Umsatz im dritten Quartal mehr als verdoppelt – plus 103 Prozent auf 30,7 Milliarden Dollar.",
+   "params": {
+    "tag": "DAS PARADOX",
+    "right": "Q3 2026",
+    "title": "Cloud *verdoppelt* sich",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": true,
+    "tiles": [
+     {
+      "icon": "☁️",
+      "name": "Google Cloud",
+      "sub": "Umsatz im Q3",
+      "value": "+103 %",
+      "tone": "green",
+      "size": 78,
+      "at": 0.6,
+      "spark": false,
+      "big": "🚀"
+     },
+     {
+      "icon": "💵",
+      "name": "Cloud-Umsatz",
+      "sub": "in einem Quartal",
+      "value": "30,7 Mrd. $",
+      "tone": "green",
+      "size": 58,
+      "at": 1.8,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trSpot",
+   "duration": 7.7,
+   "script": "0:21 · Warum fällt sie trotzdem? Alphabet steckt Unsummen in KI: 51 Milliarden Dollar Investitionen – in nur einem Quartal. Mehr als doppelt so viel wie im Vorjahr.",
+   "params": {
+    "tag": "DER GRUND",
+    "right": "KI-Investitionen",
+    "title": "*51 Mrd. $* in einem Quartal",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "🏗️",
+    "label": "Investitionen (Capex) Q3:",
+    "value": "51,4 Mrd. $",
+    "valueSize": 96,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "▲ +114 % zum Vorjahr",
+      "tone": "red",
+      "at": 2.4
+     },
+     {
+      "text": "Rechenzentren & KI-Chips",
+      "tone": "dark",
+      "at": 3.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trSpot",
+   "duration": 6.3,
+   "script": "0:29 · Die Folge: Der freie Cashflow ist ins Minus gerutscht – minus 5,9 Milliarden. Und 2027 sollen die Ausgaben noch deutlich steigen.",
+   "params": {
+    "tag": "DIE FOLGE",
+    "right": "Q3 2026",
+    "title": "Cashflow *im Minus*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "💸",
+    "label": "Freier Cashflow Q3:",
+    "value": "−5,9 Mrd. $",
+    "valueSize": 100,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "2026: bis 205 Mrd. $ Capex",
+      "tone": "red",
+      "at": 2.2
+     },
+     {
+      "text": "2027: noch mehr",
+      "tone": "red",
+      "at": 2.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 6.6,
+   "script": "0:35 · Jetzt wird’s spannend: Die Aktie kostet nur noch rund das 18-Fache des für 2027 erwarteten Gewinns – so günstig wie lange nicht.",
+   "params": {
+    "tag": "DIE CHANCE",
+    "right": "Bewertung",
+    "title": "So *günstig* wie lange nicht",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🏷️",
+    "label": "Kurs-Gewinn-Verhältnis 2027e:",
+    "value": "≈ 18",
+    "countUp": false,
+    "valueSize": 120,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "unter dem historischen Schnitt",
+      "tone": "green",
+      "at": 2.4
+     },
+     {
+      "text": "Gewinn 2027e: +20 %",
+      "tone": "blue",
+      "at": 3.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trMovers",
+   "duration": 6.6,
+   "script": "0:42 · Und Google hat Trümpfe, die kaum einer hat: ein eigenes KI-Modell namens Gemini, eigene KI-Chips und Milliarden Nutzer bei Suche und YouTube.",
+   "params": {
+    "tag": "DIE TRÜMPFE",
+    "right": "Alphabet",
+    "title": "Was Google *besonders* macht",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "icon": "✨",
+      "name": "Gemini",
+      "sub": "eigenes KI-Modell",
+      "value": "KI",
+      "tone": "green",
+      "size": 60,
+      "at": 0.5,
+      "spark": false,
+      "big": "🧠"
+     },
+     {
+      "icon": "🔲",
+      "name": "Eigene KI-Chips",
+      "sub": "TPUs",
+      "value": "Chips",
+      "tone": "green",
+      "size": 60,
+      "at": 1.4,
+      "spark": false,
+      "big": "⚙️"
+     },
+     {
+      "icon": "▶️",
+      "name": "Suche & YouTube",
+      "sub": "Milliarden Nutzer",
+      "value": "Reichweite",
+      "tone": "green",
+      "size": 50,
+      "at": 2.3,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trUpside",
+   "duration": 5.5,
+   "script": "0:48 · Analysten sehen im Schnitt 392 Dollar – fast 40 Prozent über dem aktuellen Kurs. 89 Prozent sagen Kaufen.",
+   "params": {
+    "tag": "ANALYSTEN",
+    "right": "Ø von 60 Analysten",
+    "title": "*+39 %* bis zum Kursziel",
+    "accent": "#1fae5b",
+    "lo": 240,
+    "hi": 430,
+    "marks": [
+     {
+      "value": 408.6,
+      "text": "408,60 $",
+      "label": "Rekord",
+      "tone": "gold",
+      "dashed": true,
+      "at": 0.5
+     },
+     {
+      "value": 392.3,
+      "text": "392 $",
+      "label": "Ø Kursziel",
+      "tone": "green",
+      "dashed": true,
+      "below": true,
+      "labelX": 300,
+      "at": 1.4
+     },
+     {
+      "value": 282,
+      "text": "≈ 282 $",
+      "label": "Kurs heute",
+      "tone": "red",
+      "now": true,
+      "below": true,
+      "at": 0.9
+     }
+    ],
+    "arrows": [
+     {
+      "from": 282,
+      "to": 392.3,
+      "text": "+39 %",
+      "tone": "green",
+      "at": 2.4,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trMovers",
+   "duration": 5.8,
+   "script": "0:54 · Aber die Risiken: KI-Chatbots könnten das Suchgeschäft angreifen, die Zinsen steigen, und keiner weiß, wann sich die Milliarden auszahlen.",
+   "params": {
+    "tag": "DIE RISIKEN",
+    "right": "ehrlich",
+    "title": "Wo ist der *Haken*?",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "icon": "🤖",
+      "name": "KI-Chatbots",
+      "sub": "Gefahr für die Suche",
+      "value": "Konkurrenz",
+      "tone": "red",
+      "size": 50,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "🏦",
+      "name": "Zinsen",
+      "sub": "Fed erhöht wieder",
+      "value": "steigen",
+      "tone": "red",
+      "size": 56,
+      "at": 1.4,
+      "spark": false
+     },
+     {
+      "icon": "⏳",
+      "name": "KI-Milliarden",
+      "sub": "Rendite wann?",
+      "value": "unklar",
+      "tone": "red",
+      "size": 56,
+      "at": 2.3,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 5.5,
+   "script": "1:00 · Mein Fazit: Günstig ja – aber nur ein Schnäppchen, wenn die KI-Milliarden ab 2027 Geld verdienen. Keine Anlageberatung.",
+   "params": {
+    "tag": "MEIN FAZIT",
+    "right": "Alphabet",
+    "title": "Schnäppchen – *mit Bedingung*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "brand": "GOOGL",
+    "label": "Entscheidend:",
+    "value": "Zahlt sich KI aus?",
+    "countUp": false,
+    "valueSize": 66,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "Keine Anlageberatung",
+      "tone": "dark",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trSpot",
+   "duration": 3.8,
+   "script": "1:05 · Was meinst du: Alphabet jetzt Schnäppchen oder Falle? Schreib’s in die Kommentare.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "*Schnäppchen* oder *Falle*?",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "brand": "GOOGL",
+    "label": "Alphabet bei ≈ 282 $:",
+    "pills": [
+     {
+      "text": "🛒 Schnäppchen",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "🪤 Falle",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "text": "👀 abwarten",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 20.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
