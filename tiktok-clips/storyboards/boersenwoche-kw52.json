@@ -1,0 +1,499 @@
+{
+ "name": "boersenwoche-kw52",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "trStopwatch",
+   "duration": 7.2,
+   "script": "0:00 · Das musst du nächste Woche an der Börse wissen – in 60 Sekunden. Dreieinhalb Handelstage, der wichtigste Inflationswert der Fed und eine wackelnde Weihnachtsrallye.",
+   "params": {
+    "tag": "KW 52",
+    "right": "21.–25. Dezember",
+    "title": "Das musst du *nächste Woche* wissen",
+    "size": 56,
+    "accent": "#e5392f",
+    "days": [
+     {
+      "day": "MO",
+      "brand": "ANT",
+      "name": "Nasdaq 100",
+      "value": "Neu dabei",
+      "tone": "gold",
+      "at": 0.8
+     },
+     {
+      "day": "DI",
+      "flag": "US",
+      "name": "Kauflaune",
+      "value": "Konsum?",
+      "tone": "blue",
+      "at": 1.5
+     },
+     {
+      "day": "MI",
+      "flag": "US",
+      "name": "PCE · BIP",
+      "value": "14:30 Uhr",
+      "tone": "red",
+      "at": 2.2
+     },
+     {
+      "day": "DO",
+      "flag": "DE",
+      "name": "Heiligabend",
+      "value": "DE zu",
+      "tone": "gold",
+      "at": 2.9
+     },
+     {
+      "day": "FR",
+      "flag": "US",
+      "name": "Weihnachten",
+      "value": "alles zu",
+      "tone": "red",
+      "at": 3.6
+     }
+    ],
+    "ticker": [
+     "NUR 3,5 HANDELSTAGE",
+     "PCE AM MITTWOCH",
+     "ANTHROPIC IM NASDAQ 100",
+     "SANTA-RALLYE?",
+     "DAX AN HEILIGABEND ZU"
+    ],
+    "sub": "Die *Weihnachtswoche* an der Börse",
+    "subAccent": "#e5392f",
+    "stamp": "IN 60 SEKUNDEN",
+    "stampColor": "#e5392f",
+    "stampSize": 56
+   }
+  },
+  {
+   "id": "02",
+   "type": "trMovers",
+   "duration": 6.0,
+   "script": "0:07 · Die Ausgangslage: Comeback-Woche! Der S&P 500 hat 3,3 Prozent gewonnen, die Nasdaq sogar 5,5 – der DAX nur 0,6 Prozent.",
+   "params": {
+    "tag": "RÜCKBLICK KW 51",
+    "right": "Wochenbilanz",
+    "title": "Die *Comeback*-Woche",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "flag": "US",
+      "name": "S&P 500",
+      "sub": "7.301 Punkte",
+      "value": "+3,3 %",
+      "tone": "green",
+      "size": 64,
+      "at": 0.6
+     },
+     {
+      "flag": "US",
+      "name": "Nasdaq",
+      "sub": "Composite",
+      "value": "+5,5 %",
+      "tone": "green",
+      "size": 64,
+      "at": 1.4
+     },
+     {
+      "flag": "DE",
+      "name": "DAX",
+      "sub": "25.465 Punkte",
+      "value": "+0,6 %",
+      "tone": "green",
+      "size": 64,
+      "at": 2.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "trMovers",
+   "duration": 6.6,
+   "script": "0:13 · Gewinner: Oracle mit fast 24 Prozent Plus, Chip-Aktien mit 11. Verlierer: Nike – nach schwachen Zahlen minus 6,7 Prozent an einem Tag.",
+   "params": {
+    "tag": "TOPS & FLOPS",
+    "right": "letzte Woche",
+    "title": "*Oracle* fliegt, *Nike* fällt",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "brand": "ORCL",
+      "name": "Oracle",
+      "sub": "starke Cloud-Zahlen",
+      "value": "+24 %",
+      "tone": "green",
+      "size": 68,
+      "at": 0.6
+     },
+     {
+      "icon": "💾",
+      "name": "Chip-Index",
+      "sub": "beste Woche seit April",
+      "value": "+11 %",
+      "tone": "green",
+      "size": 68,
+      "at": 1.4
+     },
+     {
+      "brand": "NKE",
+      "name": "Nike",
+      "sub": "Zahlen verfehlt",
+      "value": "−6,7 %",
+      "tone": "red",
+      "size": 68,
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "trBanks",
+   "duration": 6.3,
+   "script": "0:19 · Und die Zinsen: EZB und Japan haben erhöht. Die Bank of England hat überraschend pausiert – mit nur einer Stimme Mehrheit.",
+   "params": {
+    "tag": "ZINS-UPDATE",
+    "right": "Notenbanken",
+    "title": "Zinsen: *2 von 3* erhöhen",
+    "accent": "#e5392f",
+    "banks": [
+     {
+      "flag": "EU",
+      "name": "EZB",
+      "day": "17.12.",
+      "from": "2,50 %",
+      "to": "2,75 %",
+      "done": true,
+      "prob": 1,
+      "note": "▲ erhöht · 3. Mal 2026",
+      "at": 0.4
+     },
+     {
+      "flag": "JP",
+      "name": "Bank of Japan",
+      "day": "18.12.",
+      "from": "1,25 %",
+      "to": "1,50 %",
+      "done": true,
+      "prob": 1,
+      "note": "▲ erhöht",
+      "at": 1.0
+     },
+     {
+      "flag": "UK",
+      "name": "Bank of England",
+      "day": "17.12.",
+      "from": "4,00 %",
+      "to": "4,00 %",
+      "done": true,
+      "prob": 0.55,
+      "note": "⏸ Pause · 5 zu 4 Stimmen",
+      "at": 1.6
+     },
+     {
+      "flag": "US",
+      "name": "Fed",
+      "day": "9.12.",
+      "from": "4,00 %",
+      "to": "4,25 %",
+      "done": true,
+      "prob": 1,
+      "note": "▲ erhöht (Obergrenze)",
+      "at": 2.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "trSpot",
+   "duration": 6.0,
+   "script": "0:26 · Montag: Anthropic ist offiziell im Nasdaq 100. Laut JP Morgan bedeutet das bis zu 12,7 Milliarden Dollar Kaufdruck durch Indexfonds.",
+   "params": {
+    "tag": "MONTAG",
+    "right": "vor US-Handelsstart",
+    "title": "Anthropic im *Nasdaq 100*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "bounce",
+    "brand": "ANT",
+    "label": "Kaufdruck durch Indexfonds:",
+    "value": "12,7 Mrd. $",
+    "valueSize": 96,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "Schätzung: JP Morgan",
+      "tone": "dark",
+      "at": 2.4
+     },
+     {
+      "text": "+ GM, Hilton & Co. neu",
+      "tone": "blue",
+      "at": 3.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "trSpot",
+   "duration": 4.1,
+   "script": "0:32 · Dienstag: US-Verbrauchervertrauen plus Zahlen von Paychex. Wie stark ist die Kauflaune zu Weihnachten?",
+   "params": {
+    "tag": "DIENSTAG",
+    "right": "16 Uhr",
+    "title": "Wie gut ist die *Kauflaune*?",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "🛍️",
+    "label": "USA:",
+    "value": "Verbrauchervertrauen",
+    "countUp": false,
+    "valueSize": 64,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "📊 + Zahlen von Paychex",
+      "tone": "blue",
+      "at": 2.0
+     },
+     {
+      "text": "🎄 Weihnachtsgeschäft?",
+      "tone": "gold",
+      "at": 2.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "trDataDrop",
+   "duration": 6.3,
+   "script": "0:36 · Mittwoch der Hammer: Um 14:30 Uhr kommen vier US-Daten auf einmal – darunter Wachstum und der PCE, das Lieblings-Inflationsmaß der Fed.",
+   "params": {
+    "tag": "MITTWOCH",
+    "right": "14:30 Uhr",
+    "title": "*4 US-Daten* auf einmal",
+    "accent": "#e5392f",
+    "stageH": 600,
+    "time": "14:30",
+    "tiles": [
+     {
+      "icon": "🔥",
+      "name": "PCE-Inflation",
+      "sub": "Kern: +0,2 % erwartet",
+      "tone": "red",
+      "hot": true
+     },
+     {
+      "icon": "📈",
+      "name": "US-Wachstum",
+      "sub": "BIP Q3: 4,3 % erwartet",
+      "tone": "green"
+     },
+     {
+      "icon": "💵",
+      "name": "Einkommen",
+      "sub": "& Konsumausgaben",
+      "tone": "blue"
+     },
+     {
+      "icon": "🏭",
+      "name": "Aufträge",
+      "sub": "langlebige Güter",
+      "tone": "blue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "trSpot",
+   "duration": 4.9,
+   "script": "0:42 · Warum wichtig? Die Fed hat gerade erhöht. Ist die Inflation heiß, rückt die nächste Erhöhung näher.",
+   "params": {
+    "tag": "DARUM WICHTIG",
+    "right": "Fed",
+    "title": "Heiße Inflation = *mehr Zinsen*?",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🏦",
+    "label": "US-Leitzins aktuell:",
+    "value": "4,00–4,25 %",
+    "countUp": false,
+    "valueSize": 84,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "🔥 PCE heiß → Erhöhung näher",
+      "tone": "red",
+      "at": 2.0
+     },
+     {
+      "text": "❄️ PCE kühl → Rallye-Chance",
+      "tone": "green",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "trMovers",
+   "duration": 5.8,
+   "script": "0:47 · Donnerstag ist Heiligabend: Die deutsche Börse bleibt zu, die Wall Street handelt bis 19 Uhr. Freitag ist alles geschlossen.",
+   "params": {
+    "tag": "HANDELSZEITEN",
+    "right": "24. & 25.12.",
+    "title": "Börse an *Heiligabend*",
+    "accent": "#b8860b",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "flag": "DE",
+      "name": "Xetra & Co.",
+      "sub": "Do 24. + Fr 25.12.",
+      "value": "geschlossen",
+      "tone": "red",
+      "size": 50,
+      "at": 0.6
+     },
+     {
+      "flag": "US",
+      "name": "Wall Street",
+      "sub": "Do 24.12.",
+      "value": "bis 19 Uhr",
+      "tone": "gold",
+      "size": 54,
+      "at": 1.5
+     },
+     {
+      "icon": "🎄",
+      "name": "Freitag",
+      "sub": "1. Weihnachtstag",
+      "value": "alles zu",
+      "tone": "red",
+      "size": 54,
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "trSpot",
+   "duration": 6.6,
+   "script": "0:53 · Ab Donnerstag läuft das Fenster der Weihnachtsrallye: seit 1950 im Schnitt 1,2 Prozent Plus. Aber zuletzt fiel sie dreimal in Folge aus.",
+   "params": {
+    "tag": "SANTA-RALLYE",
+    "right": "24.12. – 5.1.",
+    "title": "Kommt die *Weihnachtsrallye*?",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🎅",
+    "label": "Ø S&P 500 seit 1950:",
+    "value": "+1,2 %",
+    "valueSize": 110,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "⚠️ 3 Jahre in Folge ausgefallen",
+      "tone": "red",
+      "at": 2.5
+     },
+     {
+      "text": "S&P ~8 % unter Rekord",
+      "tone": "dark",
+      "at": 3.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "trSpot",
+   "duration": 4.3,
+   "script": "0:59 · Mein Fazit: Dünner Handel – da reichen kleine Überraschungen für große Ausschläge. Keine Anlageberatung.",
+   "params": {
+    "tag": "MEIN FAZIT",
+    "right": "KW 52",
+    "title": "Dünner Handel = *große Ausschläge*",
+    "size": 54,
+    "accent": "#e5392f",
+    "tone": "gold",
+    "mode": "pulse",
+    "icon": "⚡",
+    "label": "Entscheidend:",
+    "value": "PCE am Mittwoch",
+    "countUp": false,
+    "valueSize": 70,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "Keine Anlageberatung",
+      "tone": "dark",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "type": "trSpot",
+   "duration": 5.5,
+   "script": "1:04 · Was meinst du: Kommt die Weihnachtsrallye – oder fällt sie zum vierten Mal aus? Schreib’s in die Kommentare.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Rallye oder *Fehlstart*?",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🎅",
+    "label": "Bis Silvester:",
+    "pills": [
+     {
+      "text": "🚀 Rallye",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "📉 Fehlstart",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "text": "😴 Seitwärts",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Termine ohne Gewähr · Stand: 20.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
