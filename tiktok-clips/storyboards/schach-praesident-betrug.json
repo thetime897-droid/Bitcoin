@@ -20,7 +20,7 @@
     "accent": "#e5392f",
     "tone": "red",
     "mode": "siren",
-    "icon": "♚",
+    "icon": "👑",
     "label": "Aktien, die Kunden laut SEC zustehen:",
     "value": "≈ 4 Mrd. $",
     "valueSize": 104,
@@ -104,7 +104,10 @@
     "accent": "#e5392f",
     "stageH": 620,
     "docTitle": "Kontoauszug · Depot · US-Aktien",
-    "clause": "Status: NIE GEKAUFT (laut SEC)",
+    "clause": "Status: NIE GEKAUFT",
+    "lensX": 128,
+    "zoom": 1.4,
+    "words": "AAPL 10 Stk Kauf ausgeführt Gebühr 4,90 USD NVDA 5 Stk Kauf Nasdaq IPO-Zuteilung 200 Stk Depotbestand Verwahrung Order Kommission Abrechnung Kurswert Valuta",
     "flag": "⚠ Laut SEC: Phantom-Aktien"
    }
   },
@@ -328,7 +331,7 @@
    "script": "0:54 · Meine Lehre: Bei Brokern zählt Sicherheit, nicht Werbung. Achtet auf Regulierung und Anlegerentschädigung – die liegt in Zypern bei maximal 20.000 Euro. Keine Anlageberatung.",
    "params": {
     "tag": "MEINE LEHRE",
-    "right": "Es gilt die Unschuldsvermutung · Keine Anlageberatung · Stand: 20.12.2026",
+    "right": "Keine Anlageberatung",
     "title": "Erst *Sicherheit* prüfen",
     "accent": "#1fae5b",
     "stageH": 420,
@@ -346,8 +349,8 @@
      },
      {
       "icon": "🛡️",
-      "name": "Anlegerentschädigung",
-      "sub": "Zypern: max.",
+      "name": "Entschädigung",
+      "sub": "Zypern: max. pro Kunde",
       "value": "20.000 €",
       "tone": "gold",
       "size": 54,
@@ -379,7 +382,7 @@
     "accent": "#e5392f",
     "tone": "gold",
     "mode": "bounce",
-    "icon": "♚",
+    "icon": "👑",
     "label": "Was glaubst du?",
     "pills": [
      {

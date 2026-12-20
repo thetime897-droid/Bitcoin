@@ -22,7 +22,7 @@
     "brand": "GOOGL",
     "label": "Abstand zum Rekordhoch:",
     "value": "−35 %",
-    "valueSize": 120,
+    "valueSize": 96,
     "valueAt": 0.8,
     "pills": [
      {
@@ -98,7 +98,7 @@
     "title": "Cloud *verdoppelt* sich",
     "accent": "#1fae5b",
     "stageH": 420,
-    "rocket": true,
+    "rocket": false,
     "tiles": [
      {
       "icon": "☁️",

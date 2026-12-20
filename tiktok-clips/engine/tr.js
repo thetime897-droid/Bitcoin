@@ -5735,7 +5735,7 @@
       const d = C.h('div', { style: { position: 'absolute', left: 0, top: 0, width: DW + 'px', height: DH + 'px', borderRadius: '18px', background: '#f6f4ee', padding: '26px 34px', boxSizing: 'border-box', overflow: 'hidden' } });
       C.h('div', { style: { fontSize: '26px', fontWeight: 900, color: '#1a1c20' } }, d, p.docTitle || 'Vertragsbedingungen · Altersvorsorge');
       C.h('div', { style: { height: '3px', background: '#1a1c20', margin: '10px 0 12px', opacity: 0.8 } }, d);
-      const words = 'Der Versicherungsnehmer erkennt an dass die Beitragsgarantie sich ausschließlich auf die eingezahlten Beiträge abzüglich Kosten bezieht und erst zum vereinbarten Rentenbeginn gilt sofern keine abweichende Regelung getroffen wurde'.split(' ');
+      const words = (p.words || 'Der Versicherungsnehmer erkennt an dass die Beitragsgarantie sich ausschließlich auf die eingezahlten Beiträge abzüglich Kosten bezieht und erst zum vereinbarten Rentenbeginn gilt sofern keine abweichende Regelung getroffen wurde').split(' ');
       let k = 0; const clauseAt = p.clauseLine ?? 9;
       for (let i = 0; i < 17; i++) {
         if (i === clauseAt) { const c = C.h('div', { class: 'fp-clause', style: { position: 'relative', fontSize: '16px', fontWeight: 900, color: '#1a1c20', lineHeight: '26px', whiteSpace: 'nowrap' } }, d); C.h('div', { class: 'fp-mark', style: { position: 'absolute', left: '-6px', top: '2px', height: '22px', width: '0%', background: 'rgba(229,57,47,.45)', borderRadius: '4px' } }, c); C.h('span', { style: { position: 'relative' } }, c, p.clause || '§ 9 Versicherer: ████ AG, Sitz: ████'); continue; }
@@ -5745,7 +5745,7 @@
       return d;
     };
     const doc = mkDoc(); stage.appendChild(doc); Object.assign(doc.style, { left: DX + 'px', top: DY + 'px', zIndex: 2, opacity: 0, boxShadow: '0 20px 50px rgba(0,0,0,.5)' });
-    const R = 150, Z = 1.6;
+    const R = 150, Z = p.zoom ?? 1.6;
     const lens = C.h('div', { style: { position: 'absolute', width: R * 2 + 'px', height: R * 2 + 'px', borderRadius: '50%', overflow: 'hidden', border: '10px solid #2b2e36', boxShadow: '0 16px 40px rgba(0,0,0,.6), inset 0 0 0 3px rgba(255,255,255,.4)', zIndex: 5, opacity: 0, boxSizing: 'content-box', background: '#f6f4ee' } }, stage);
     const zd = mkDoc(); lens.appendChild(zd); zd.style.transformOrigin = '0 0'; zd.style.transform = `scale(${Z})`;
     C.h('div', { style: { position: 'absolute', inset: 0, borderRadius: '50%', background: 'radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), transparent 45%)' } }, lens);
