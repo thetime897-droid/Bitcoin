@@ -1,6 +1,9 @@
 import React from "react";
 import { Composition } from "remotion";
 import { DeskShort, DeskData } from "./DeskShort";
+import { RigTest } from "./fox/RigTest";
+import { FoxShort, FoxData } from "./fox/FoxShort";
+import foxtr from "./generated/foxtr.json";
 import saveback from "./generated/saveback.json";
 import frauenhaus from "./generated/frauenhaus.json";
 import frauenhaus2 from "./generated/frauenhaus2.json";
@@ -28,5 +31,8 @@ export const Root: React.FC = () => (
         defaultProps={{ data: d }}
       />
     ))}
+    <Composition id="FoxShort-foxtr" component={FoxShort} width={1080} height={1920} fps={30}
+      durationInFrames={(foxtr as unknown as FoxData).frames} defaultProps={{ data: foxtr as unknown as FoxData }} />
+    <Composition id="RigTest" component={RigTest} width={1920} height={1584} fps={30} durationInFrames={1} />
   </>
 );

@@ -488,3 +488,24 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   Schultern außen (sonst verdecken die Arme das Hemd). Alle Aktionen des Skills funktionieren (talk, point, cheer …).
 - `python3 tools/stickpanda/scripts/render.py examples/stickpanda/<spec>.json --out demo/<name>.mp4` (`--still 2.5` zum Prüfen).
   Beispiel: `examples/stickpanda/crash-ruhe.json` → `demo/panda_stickman_crash_ruhe.mp4` (7,8 s, ohne Ton).
+
+## Fuchs-Stil: Panda-Brustbild (Nutzer: „Panda genauso animieren wie den Fuchs“, Referenz wallstreet.fuchs)
+- `demo/fox_tr_karte_panda_30s.mp4` (31 s). Composition `FoxShort-foxtr` in `remotion/src/Root.tsx`.
+- **Vektor-Panda** `remotion/src/fox/PandaBust.tsx` (SVG, keine Bilder): nur Oberkörper, schaut unten aus dem Bild
+  (Kopf-Oberkante bei ~0,56 der Höhe). Brille, Anzug, Krawatte, bernsteinfarbene Augen. Mimik über `Face`
+  (`eyes` open/wide/half/happy, `gaze`, `brow`, `browTilt`, `smile`, `shock`, `blush`), Mund = 10 Viseme (`VIS`) × Öffnung
+  aus `toonfin/pandarig.lipsync` (Laute aus dem Text + Lautheit). Gesten `Gesture`: finger, pointUp, point, thumb,
+  chin, fists, cheeks (Hände fahren von unten rein). Extras: sweat, marks (Striche **neben** dem Kopf, nie in die
+  Untertitel), question. „happy“-Augen bleiben offen (Augen immer sichtbar). Prüfbild: Composition `RigTest`.
+- **Layout wie Referenz:** cremefarbener Grund mit Punkt-Textur + farbigem Schein pro Beat (`glow`), genau eine
+  Grafik oben (`FoxGraphics.tsx`: card, number, emoji, payment, cap, rule, no, follow; 3D-Icons Fluent Emoji 3D, MIT,
+  `assets/fox/emoji/`), dunkle Label-Pillen, Untertitel 1–3 Wörter Anton (OFL) kursiv schwarz mit weißer Kontur, über
+  dem Kopf, Schlüsselwörter farbig (`hl`). Intro in eigener Abend-Stadt (`CityBg`, Plakate). „Keine Anlageberatung“ oben.
+- Ablauf: Skript (`examples/fox_tr_karte_script.txt`) → Stimmklon (unten) → `python3 tools/prep_fox.py examples/fox_tr_karte.json`
+  (Beats/Grafiken per Wort `word`+`nth`, Blinzeln, Blicke, Untertitel, Ton: Pop bei jeder neuen Grafik −7 dB, UI-Cues CC0,
+  Stimme nur Gain auf −15 LUFS + Limiter) → bundle + `npx remotion render … FoxShort-foxtr`.
+- **Stimmklon verbessert** `tools/voice_clone_best.py` (Chatterbox Multilingual, MIT, lokal): `gen` testet mehrere
+  Referenz-Ausschnitte der echten Aufnahme und nimmt die ähnlichste, Sprecher-Embedding aus der ganzen Aufnahme,
+  4 Varianten pro Satz; `pick` wählt per Whisper (Wortgenauigkeit) + Stimm-Ähnlichkeit, kürzt Pausen > 0,22 s.
+  Danach höchstens leichtes Tempo (`rubberband tempo=1.08, formant=preserved`). Ähnlichkeit hier ~0,89.
+  „zahlt dir“ hört Whisper auch in der echten Aufnahme als „zahlt ihr“ (Aussprache, kein Klonfehler).
