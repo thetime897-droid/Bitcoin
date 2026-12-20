@@ -1,0 +1,16 @@
+{
+ "_doc": "3D-Stadt-News (TR-Karte): Stationen = Billboards am Boulevard, Kamera fliegt zur Station und kommt bei t0 an (Grafik erscheint). Grafiken/Panda/Ton aus foxtr2 (Remotion).",
+ "fps": 30,
+ "frames": 938,
+ "intro": [0.0, 0.8],
+ "outro": 29.1,
+ "stations": [
+  {"t0": 0.8,   "side": -1, "y": 40,  "z": 30, "dist": 60},
+  {"t0": 5.08,  "side": 1,  "y": 115, "z": 42, "dist": 60, "fly": 0.9},
+  {"t0": 7.76,  "side": -1, "y": 215, "z": 54, "dist": 60, "fly": 0.9},
+  {"t0": 11.74, "side": 1,  "y": 305, "z": 28, "dist": 60, "fly": 0.9},
+  {"t0": 16.04, "side": -1, "y": 395, "z": 38, "dist": 60, "fly": 0.9},
+  {"t0": 18.72, "side": 1,  "y": 495, "z": 48, "dist": 60, "fly": 0.9},
+  {"t0": 26.3,  "side": -1, "y": 595, "z": 34, "dist": 60, "fly": 0.9}
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "_doc": "3D-Stadt-News mit Panda (TR-Karte): Blender-Stadt (tools/blender/city.py, Plan city_tr_karte_plan.json) + Grafiken/Untertitel aus foxtr2 + Panda-Rig foxtr2p + eigenes Sound-Design.",
+ "name": "citytr",
+ "plan": "examples/city_tr_karte_plan.json",
+ "fox": "foxtr2",
+ "frames": "/tmp/claude-0/city/full",
+ "voice": "/tmp/claude-0/tt/tr30/voice.wav",
+ "voice_lufs": -15.0,
+ "bed_gain": 0.045
+}
