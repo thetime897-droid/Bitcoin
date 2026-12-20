@@ -71,7 +71,8 @@
     "subAccent": "#e5392f",
     "stamp": "IN 60 SEKUNDEN",
     "stampColor": "#e5392f",
-    "stampSize": 56
+    "stampSize": 56,
+    "watchPill": "3,5 Handelstage"
    }
   },
   {
@@ -94,7 +95,8 @@
       "value": "+3,3 %",
       "tone": "green",
       "size": 64,
-      "at": 0.6
+      "at": 0.6,
+      "spark": false
      },
      {
       "flag": "US",
@@ -103,7 +105,8 @@
       "value": "+5,5 %",
       "tone": "green",
       "size": 64,
-      "at": 1.4
+      "at": 1.4,
+      "spark": false
      },
      {
       "flag": "DE",
@@ -112,7 +115,8 @@
       "value": "+0,6 %",
       "tone": "green",
       "size": 64,
-      "at": 2.2
+      "at": 2.2,
+      "spark": false
      }
     ]
    }
@@ -137,7 +141,8 @@
       "value": "+24 %",
       "tone": "green",
       "size": 68,
-      "at": 0.6
+      "at": 0.6,
+      "spark": false
      },
      {
       "icon": "💾",
@@ -146,7 +151,8 @@
       "value": "+11 %",
       "tone": "green",
       "size": 68,
-      "at": 1.4
+      "at": 1.4,
+      "spark": false
      },
      {
       "brand": "NKE",
@@ -155,7 +161,8 @@
       "value": "−6,7 %",
       "tone": "red",
       "size": 68,
-      "at": 2.4
+      "at": 2.4,
+      "spark": false
      }
     ]
    }
@@ -374,7 +381,8 @@
       "value": "geschlossen",
       "tone": "red",
       "size": 50,
-      "at": 0.6
+      "at": 0.6,
+      "spark": false
      },
      {
       "flag": "US",
@@ -383,7 +391,8 @@
       "value": "bis 19 Uhr",
       "tone": "gold",
       "size": 54,
-      "at": 1.5
+      "at": 1.5,
+      "spark": false
      },
      {
       "icon": "🎄",
@@ -392,7 +401,8 @@
       "value": "alles zu",
       "tone": "red",
       "size": 54,
-      "at": 2.4
+      "at": 2.4,
+      "spark": false
      }
     ]
    }
@@ -490,7 +500,8 @@
       "text": "Keine Anlageberatung · Termine ohne Gewähr · Stand: 20.12.2026",
       "tone": "dark",
       "size": 20,
-      "at": 3.0
+      "at": 3.0,
+      "spark": false
      }
     ]
    }

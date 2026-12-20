@@ -5865,6 +5865,52 @@
     };
   };
 
+  // ---------------------------------------------------------- trDataDrop ---
+  // Data-release moment: a digital clock ticks 14:29:57 → 14:30:00, flash +
+  // shake, then four data tiles drop in at once; the "hot" one glows red.
+  S.trDataDrop = (st, p, ctx) => {
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'DATEN', SH: p.stageH || 600, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'radial-gradient(circle at 50% 20%, #1d2433, #111318 70%)' });
+    const { stage, W, SH } = F;
+    gridBg(stage, W, SH);
+    const TONE = { red: '#ff5b4f', green: '#2fd17f', gold: '#ffd34d', blue: '#5b9dff' };
+    const clk = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '50%', top: '22px', transform: 'translateX(-50%)', gap: '14px', padding: '10px 26px', borderRadius: '22px', background: '#0b0d12', border: '3px solid rgba(255,255,255,.12)', zIndex: 3, opacity: 0 } }, stage);
+    C.h('div', { style: { fontSize: '40px' } }, clk, '⏰');
+    const ct = C.h('div', { style: { fontSize: '76px', fontWeight: 900, color: '#fff', fontVariantNumeric: 'tabular-nums', letterSpacing: '1px', fontFamily: 'ui-monospace, Menlo, monospace' } }, clk, '14:29:57');
+    const flash = C.h('div', { style: { position: 'absolute', inset: 0, background: '#fff', opacity: 0, zIndex: 8, pointerEvents: 'none' } }, stage);
+    const gap = 18, TY = 160, TW = (W - 40 - gap) / 2, TH = (SH - TY - 20 - gap) / 2;
+    const tiles = (p.tiles || []).slice(0, 4).map((q, i) => {
+      const col = TONE[q.tone || 'blue'];
+      const el = C.h('div', { style: { position: 'absolute', left: 20 + (i % 2) * (TW + gap) + 'px', top: TY + Math.floor(i / 2) * (TH + gap) + 'px', width: TW + 'px', height: TH + 'px', borderRadius: '24px', background: 'linear-gradient(160deg,rgba(255,255,255,.10),rgba(255,255,255,.03)), #171a24', border: `3px solid ${col}`, boxSizing: 'border-box', padding: '18px 22px', zIndex: 4, opacity: 0, overflow: 'hidden' } }, stage);
+      const hd = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '14px' } }, el);
+      C.h('div', { style: { fontSize: '50px' } }, hd, q.icon || '📊');
+      C.h('div', { style: { fontSize: '38px', fontWeight: 900, color: '#fff', whiteSpace: 'nowrap' } }, hd, q.name);
+      C.h('div', { style: { fontSize: '29px', fontWeight: 900, color: col, marginTop: '22px', whiteSpace: 'nowrap' } }, el, q.sub || '');
+      return { el, q, col };
+    });
+    const t0 = p.clockAt ?? 0.3, hit = p.hitAt ?? 1.6, step = 0.07;
+    ctx.cue('whoosh', t0, 0.3); ctx.cue('tick', t0 + 0.4, 0.3); ctx.cue('tick', t0 + 0.8, 0.3); ctx.cue('tick', t0 + 1.2, 0.3);
+    ctx.cue('impact', hit, 0.6); ctx.cue('alert', hit + 0.05, 0.45); tiles.forEach((_, i) => ctx.cue('pop', hit + 0.1 + i * step, 0.3));
+    ctx.cue('crack', hit + 0.9, 0.35);
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t);
+      clk.style.opacity = C.k(t, t0, 0.15);
+      const sec = Math.min(60, 57 + Math.floor(Math.max(0, t - t0) / ((hit - t0) / 3)));
+      ct.textContent = t >= hit ? (p.time || '14:30') + ':00' : `14:29:${String(sec).padStart(2, '0')}`;
+      ct.style.color = t >= hit ? '#ff5b4f' : '#fff';
+      clk.style.transform = `translateX(-50%) scale(${t >= hit ? 1 + 0.12 * (1 - spring(t, hit, 0.5)) : 1})`;
+      clk.style.boxShadow = t >= hit ? `0 0 ${24 + 10 * Math.sin(t * 6)}px rgba(255,91,79,.6)` : 'none';
+      flash.style.opacity = t > hit && t < hit + 0.25 ? 0.5 * (1 - (t - hit) / 0.25) : 0;
+      tiles.forEach((o, i) => {
+        const at = hit + 0.08 + i * step;
+        o.el.style.opacity = C.k(t, at, 0.1); o.el.style.transform = `translateY(${(1 - spring(t, at, 0.7)) * -260}px)`;
+        if (o.q.hot && t > at + 0.5) { o.el.style.boxShadow = `0 0 ${18 + 14 * Math.sin(t * 6)}px rgba(255,91,79,.7)`; o.el.style.background = `linear-gradient(160deg,rgba(255,91,79,${0.22 + 0.08 * Math.sin(t * 6)}),rgba(255,91,79,.05)), #171a24`; }
+      });
+      F.extraShake = t > hit && t < hit + 0.35 ? Math.sin(t * 90) * 10 * (hit + 0.35 - t) / 0.35 : 0;
+      F.fin(t);
+    };
+  };
+
   // -------------------------------------------------------------- trFlag ---
   // Country-crisis hook: a big waving flag with a moving light sheen, a
   // burst of sparkles, BREAKING tag, title, red count-up and a stamp.
