@@ -1,0 +1,235 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<title>Bitcoin News – TikTok-Vorlage</title>
+<style>
+  @font-face { font-family: "Bebas"; src: url("fonts/BebasNeue-Regular.ttf"); }
+  @font-face { font-family: "Inter"; src: url("fonts/Inter.ttf"); font-weight: 100 900; }
+  html, body { margin: 0; background: #111; }
+  canvas { display: block; width: 1080px; height: 1920px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<script>
+// ======================================================================
+//  INHALT – hier für jedes neue Video anpassen
+// ======================================================================
+const CONFIG = {
+  header: "BITCOIN NEWS DES TAGES",
+  date: "20.12.2026",
+  handle: "@deinkanal",
+  accent: "#F7931A",      // Akzentfarbe
+  ink: "#16130F",         // Schriftfarbe
+  paper: "#F6F3ED",       // Hintergrund
+};
+
+// Jede Szene: dauer (s), hintergrund, Inhalt.
+// bg: "giant" (riesiges Wort blass), "rings" (Kreise), "spot" (Lichtkegel), "dots" (Punktraster)
+const SCENES = [
+  { dur: 3.2, bg: "giant", giant: "NEWS", title: ["BITCOIN NEWS", "DES TAGES"], sub: "Das Wichtigste in 30 Sekunden" },
+  { dur: 2.2, bg: "dots",  icon: true, title: ["3. JANUAR"], sub: "Genesis-Block · 2009" },
+  { dur: 2.3, bg: "giant", giant: "18", title: ["BITCOIN", "WIRD 18"], sub: "Jahre alt" },
+  { dur: 2.6, bg: "rings", count: { to: 21, suffix: " MIO." }, sub: "Maximale Menge – nie mehr" },
+  { dur: 3.4, bg: "spot",  title: ["ÜBER 20 MIO."], sub: "bereits geschürft", bar: 0.955 },
+  { dur: 2.4, bg: "giant", giant: "2028", title: ["NÄCHSTES", "HALVING"], sub: "voraussichtlich 2028" },
+  { dur: 3.3, bg: "rings", arrow: ["3,125", "1,5625"], sub: "BTC Belohnung pro Block" },
+  { dur: 2.8, bg: "giant", giant: "?", title: ["WAS DENKST", "DU?"], sub: "Schreib's in die Kommentare" },
+  { dur: 2.8, bg: "spot",  title: ["FOLGEN"], sub: "für täglich Bitcoin-News", handle: true },
+];
+
+// ======================================================================
+//  RENDERER (deterministisch: renderAt(t) zeichnet exakt den Frame zur Zeit t)
+// ======================================================================
+const W = 1080, H = 1920;
+const cv = document.getElementById("c"), g = cv.getContext("2d");
+const TOTAL = SCENES.reduce((a, s) => a + s.dur, 0);
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const easeOut = x => 1 - Math.pow(1 - clamp(x), 3);
+const easeInOut = x => { x = clamp(x); return x < .5 ? 4*x*x*x : 1 - Math.pow(-2*x + 2, 3) / 2; };
+const backOut = x => { x = clamp(x); const c = 1.6; return 1 + (c+1)*Math.pow(x-1,3) + c*Math.pow(x-1,2); };
+const rand = s => { const x = Math.sin(s * 9301.13) * 43758.5453; return x - Math.floor(x); };
+const hexA = (hex, a) => { const n = parseInt(hex.slice(1), 16); return `rgba(${n>>16},${(n>>8)&255},${n&255},${a})`; };
+
+const CX = 520;           // optische Mitte etwas links (rechts liegen TikTok-Buttons)
+const CY = 940;           // Inhalt oberhalb der Caption-Zone (unten ~1500+ verdeckt TikTok)
+
+function background(s, t, k) {
+  g.fillStyle = CONFIG.paper; g.fillRect(0, 0, W, H);
+  // weiche Vignette
+  const v = g.createRadialGradient(CX, CY, 200, CX, CY, 1300);
+  v.addColorStop(0, "rgba(255,255,255,0.0)"); v.addColorStop(1, "rgba(120,100,70,0.16)");
+  g.fillStyle = v; g.fillRect(0, 0, W, H);
+
+  if (s.bg === "rings") {
+    for (let i = 0; i < 9; i++) {
+      const r = ((i * 150 + t * 90) % 1350);
+      g.strokeStyle = hexA(CONFIG.ink, 0.10 * (1 - r / 1350));
+      g.lineWidth = 3; g.beginPath(); g.arc(CX, CY, r, 0, Math.PI * 2); g.stroke();
+    }
+  } else if (s.bg === "spot") {
+    const r = 520 + 40 * Math.sin(t * 2);
+    const sp = g.createRadialGradient(CX, CY, 0, CX, CY, r * 1.6);
+    sp.addColorStop(0, hexA(CONFIG.accent, 0.30)); sp.addColorStop(1, hexA(CONFIG.accent, 0));
+    g.fillStyle = sp; g.fillRect(0, 0, W, H);
+  } else if (s.bg === "dots") {
+    for (let y = 0; y < H; y += 48) for (let x = 0; x < W; x += 48) {
+      const d = Math.hypot(x - CX, y - CY);
+      const a = clamp(1 - d / 900) * 0.22 * easeOut(k * 3);
+      const rr = 3 + 2 * Math.sin(d / 60 - t * 4);
+      g.fillStyle = hexA(CONFIG.ink, a); g.beginPath(); g.arc(x, y, Math.max(0.5, rr), 0, 7); g.fill();
+    }
+  } else if (s.bg === "giant") {
+    g.save();
+    g.font = `${s.giant.length <= 2 ? 1100 : s.giant.length <= 4 ? 620 : 420}px Bebas`;
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.fillStyle = hexA(CONFIG.ink, 0.06);
+    g.fillText(s.giant, CX + 120 - k * 160, CY + 20);
+    g.restore();
+  }
+}
+
+function header(t) {
+  const a = easeOut(t / 0.6);
+  const txt = `${CONFIG.header}  ·  ${CONFIG.date}`;
+  g.font = "44px Bebas";
+  const w = g.measureText(txt).width + 60;
+  const x = 60 - (1 - a) * 700, y = 190;
+  g.fillStyle = CONFIG.ink; g.fillRect(x, y, w, 70);
+  g.fillStyle = CONFIG.accent; g.fillRect(x, y + 70, w * easeOut((t - .3) / .6), 6);
+  g.fillStyle = CONFIG.paper; g.textBaseline = "middle"; g.textAlign = "left";
+  g.fillText(txt, x + 30, y + 38);
+}
+
+// Schlagzeile mit "Glitch"-Einblendung
+function headline(lines, k, y0, size) {
+  const appear = easeOut(k / 0.18);
+  const jitter = k < 0.14 ? (rand(Math.floor(k * 200)) - .5) * 40 : 0;
+  g.font = `${size}px Bebas`;
+  const widest = Math.max(...lines.map(l => g.measureText(l).width));
+  if (widest > 820) { size = Math.floor(size * 820 / widest); g.font = `${size}px Bebas`; }
+  g.textAlign = "center"; g.textBaseline = "alphabetic";
+  const lh = size * 0.92;
+  lines.forEach((ln, i) => {
+    const y = y0 + i * lh - (lines.length - 1) * lh / 2 + size * 0.35;
+    const li = easeOut((k - i * 0.05) / 0.18);
+    g.save(); g.globalAlpha = li;
+    const dy = (1 - li) * 60, sc = 1 + (1 - backOut((k - i * .05) / .25)) * 0.15;
+    g.translate(CX + jitter, y + dy); g.scale(sc, sc);
+    if (k < 0.14) {     // Farbversatz in Akzentfarbe
+      g.fillStyle = hexA(CONFIG.accent, 0.8); g.fillText(ln, 10, 0);
+    }
+    g.fillStyle = CONFIG.ink; g.fillText(ln, 0, 0);
+    g.restore();
+  });
+  return appear;
+}
+
+function subline(txt, k, y) {
+  const a = easeOut((k - 0.15) / 0.2);
+  g.save(); g.globalAlpha = a;
+  g.font = "600 40px Inter"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.fillStyle = hexA(CONFIG.ink, 0.72);
+  g.fillText(txt, CX, y + (1 - a) * 20);
+  // kleiner Akzentstrich
+  g.fillStyle = CONFIG.accent; const w = 90 * a;
+  g.fillRect(CX - w / 2, y + 44, w, 6);
+  g.restore();
+}
+
+function btcIcon(k, cx, cy, r) {
+  const a = backOut(k / 0.3);
+  g.save(); g.translate(cx, cy); g.scale(a, a); g.rotate((1 - easeOut(k / .4)) * -0.6);
+  g.fillStyle = CONFIG.accent; g.beginPath(); g.arc(0, 0, r, 0, 7); g.fill();
+  g.font = `${r * 1.35}px Inter`; g.font = `800 ${r * 1.3}px Inter`;
+  g.fillStyle = "#fff"; g.textAlign = "center"; g.textBaseline = "middle";
+  g.save(); g.rotate(0.24); g.fillText("₿", 0, r * 0.06); g.restore();
+  g.restore();
+}
+
+function drawScene(s, t, k, dur) {
+  background(s, t, k);
+  let y = CY;
+  if (s.icon) { btcIcon(k, CX, CY - 260, 140); y = CY + 60; }
+  if (s.title) headline(s.title, k, y, s.title.length > 1 ? 250 : 270);
+  if (s.count) {
+    const v = Math.round(s.count.to * easeInOut(k / 0.55));
+    headline([`${v}${s.count.suffix}`], k, y, 300);
+  }
+  if (s.arrow) {
+    const a = easeOut(k / .2), b = easeOut((k - .35) / .2);
+    g.textAlign = "center"; g.textBaseline = "middle";
+    g.font = "190px Bebas";
+    g.globalAlpha = a; g.fillStyle = hexA(CONFIG.ink, 0.45);
+    g.fillText(s.arrow[0], CX, CY - 200 + (1 - a) * 40);
+    // durchstreichen
+    const sw = easeOut((k - .2) / .15) * 330;
+    g.fillStyle = CONFIG.accent; g.fillRect(CX - 165, CY - 210, sw, 12);
+    g.globalAlpha = b;
+    g.font = "120px Inter"; g.fillStyle = CONFIG.accent; g.fillText("↓", CX, CY - 40 + (1 - b) * -30);
+    g.font = "250px Bebas"; g.fillStyle = CONFIG.ink; g.fillText(s.arrow[1], CX, CY + 160 + (1 - b) * 50);
+    g.globalAlpha = 1;
+    y = CY + 120;
+  }
+  const subY = (s.arrow ? CY + 330 : y + (s.title && s.title.length > 1 ? 280 : 210));
+  if (s.sub) subline(s.sub, k, subY);
+  if (s.bar !== undefined) {
+    const p = s.bar * easeInOut((k - .2) / .5), bx = CX - 380, by = subY + 120, bw = 760;
+    g.globalAlpha = easeOut((k - .15) / .15);
+    g.fillStyle = hexA(CONFIG.ink, 0.12); roundRect(bx, by, bw, 46, 23); g.fill();
+    g.fillStyle = CONFIG.accent; roundRect(bx, by, Math.max(46, bw * p), 46, 23); g.fill();
+    g.font = "56px Bebas"; g.fillStyle = CONFIG.ink; g.textAlign = "center";
+    g.fillText(`${(p * 100).toFixed(1).replace(".", ",")} %  von 21 Mio.`, CX, by + 120);
+    g.globalAlpha = 1;
+  }
+  if (s.handle) {
+    const a = easeOut((k - .3) / .2);
+    g.globalAlpha = a; g.font = "800 64px Inter"; g.fillStyle = CONFIG.accent; g.textAlign = "center";
+    g.fillText(CONFIG.handle, CX, subY + 150); g.globalAlpha = 1;
+  }
+}
+
+function roundRect(x, y, w, h, r) {
+  g.beginPath(); g.moveTo(x + r, y); g.arcTo(x + w, y, x + w, y + h, r);
+  g.arcTo(x + w, y + h, x, y + h, r); g.arcTo(x, y + h, x, y, r); g.arcTo(x, y, x + w, y, r); g.closePath();
+}
+
+// Übergang: Akzent-Wischer von links nach rechts
+function wipe(p) {
+  if (p <= 0 || p >= 1) return;
+  const x1 = W * easeInOut(p * 2 - 0) * 1.3 - 200, x0 = W * easeInOut(p * 2 - 1) * 1.3 - 200;
+  g.fillStyle = CONFIG.accent;
+  g.beginPath(); g.moveTo(x0, 0); g.lineTo(x1 + 200, 0); g.lineTo(x1, H); g.lineTo(x0 - 200, H); g.fill();
+}
+
+window.TOTAL = TOTAL;
+window.SCENE_STARTS = [];
+{ let a = 0; for (const s of SCENES) { SCENE_STARTS.push(a); a += s.dur; } }
+
+window.renderAt = function (t) {
+  let i = 0, acc = 0;
+  while (i < SCENES.length - 1 && t >= acc + SCENES[i].dur) { acc += SCENES[i].dur; i++; }
+  const s = SCENES[i], lt = t - acc, k = lt / s.dur;
+  drawScene(s, t, k, s.dur);
+  header(t);
+  // Wischer um jeden Szenenwechsel (0.36 s)
+  const T = 0.18;
+  const next = acc + s.dur;
+  if (i < SCENES.length - 1 && next - t < T) wipe((T - (next - t)) / (2 * T));
+  if (i > 0 && lt < T) wipe(0.5 + lt / (2 * T));
+  // Fortschrittsbalken unten
+  g.fillStyle = hexA(CONFIG.ink, 0.1); g.fillRect(0, H - 10, W, 10);
+  g.fillStyle = CONFIG.accent; g.fillRect(0, H - 10, W * t / TOTAL, 10);
+};
+
+window.ready = document.fonts.load("100px Bebas").then(() => document.fonts.load("600 40px Inter")).then(() => document.fonts.load("800 40px Inter"));
+
+// Vorschau im Browser
+if (!navigator.webdriver) {
+  ready.then(() => { const t0 = performance.now();
+    (function loop() { renderAt(((performance.now() - t0) / 1000) % TOTAL); requestAnimationFrame(loop); })(); });
+}
+</script>
+</body>
+</html>
