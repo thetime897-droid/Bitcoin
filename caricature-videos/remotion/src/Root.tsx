@@ -37,6 +37,9 @@ export const Root: React.FC = () => (
       durationInFrames={(foxtr as unknown as FoxData).frames} defaultProps={{ data: foxtr as unknown as FoxData }} />
     <Composition id="FoxShort-foxtr2" component={FoxShort} width={1080} height={1920} fps={30}
       durationInFrames={(foxtr2 as unknown as FoxData).frames} defaultProps={{ data: foxtr2 as unknown as FoxData, panda: foxtr2p as unknown as DeskData }} />
+    <Composition id="FoxShort-foxtr2-info" component={FoxShort} width={1080} height={1920} fps={30}
+      durationInFrames={(foxtr2 as unknown as FoxData).frames}
+      defaultProps={{ data: { ...(foxtr2 as unknown as FoxData), style: { ...(foxtr2 as unknown as FoxData).style, info: true } } }} />
     <Composition id="RigTest" component={RigTest} width={1920} height={1584} fps={30} durationInFrames={1} />
     <Composition id="RigTestCute" component={RigTest} width={1920} height={1584} fps={30} durationInFrames={1} defaultProps={{ cute: true }} />
   </>

@@ -13,7 +13,7 @@ type Gfx = { t0: number; t1: number; type: string; y?: number; p: any };
 type Cap = { s: number; e: number; words: { w: string; c?: string }[] };
 export type FoxData = { name: string; fps: number; frames: number; w: number; h: number; audio: string;
   vis: string[]; mouth: [number, number][]; beats: Beat[]; gfx: Gfx[]; caps: Cap[]; blinks: number[]; looks: { t: number; d: number; gaze: [number, number] }[];
-  disclaimer?: string; style?: { rig?: string; card3d?: boolean; coin3d?: boolean } };
+  disclaimer?: string; style?: { rig?: string; card3d?: boolean; coin3d?: boolean; info?: boolean } };
 
 const clamp = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v));
 const ease = (u: number) => { const x = clamp(u); return x * x * (3 - 2 * x); };
@@ -28,7 +28,9 @@ const useFonts = () => {
   }, [h]);
 };
 
-const Graphic: React.FC<{ g: Gfx; t: number; fps: number; face: Face }> = ({ g, t, face }) => {
+// Info-Fokus (ohne Panda): Grafik groß in der Bildmitte, Untertitel darunter
+const INFO_K: Record<string, number> = { card: 1.35, payment: 0.95, rule: 1.0, cap: 1.1, number: 1.25, no: 0.92 };
+const Graphic: React.FC<{ g: Gfx; t: number; fps: number; face: Face; info?: boolean }> = ({ g, t, face, info }) => {
   const lt = t - g.t0;
   const out = clamp((t - (g.t1 - 0.16)) / 0.16);
   const p = g.p || {};
@@ -45,8 +47,8 @@ const Graphic: React.FC<{ g: Gfx; t: number; fps: number; face: Face }> = ({ g, 
     case "follow": el = <FollowCard lt={lt} face={face} />; break;
   }
   return (
-    <div style={{ position: "absolute", left: 0, right: 0, top: g.y ?? 500, height: 0, display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
-      <div style={{ transform: `translateY(-50%) scale(${(p.scale ?? 1.12) * (1 - 0.6 * out)}) translateY(${6 * Math.sin(lt * 2.1)}px)`, opacity: 1 - out }}>{el}</div>
+    <div style={{ position: "absolute", left: 0, right: 0, top: info ? 770 + ((g.y ?? 500) - 500) * 0.4 : g.y ?? 500, height: 0, display: "flex", justifyContent: "center", alignItems: "flex-start" }}>
+      <div style={{ transform: `translateX(${info && g.type === "no" ? -40 : 0}px) translateY(-50%) scale(${(p.scale ?? 1.12) * (info ? INFO_K[g.type] ?? 1.4 : 1) * (1 - 0.6 * out) * (info ? 1 + 0.015 * Math.min(1, lt / 2.5) : 1)}) translateY(${6 * Math.sin(lt * 2.1)}px)`, opacity: 1 - out }}>{el}</div>
     </div>
   );
 };
@@ -99,8 +101,9 @@ export const FoxShort: React.FC<{ data: FoxData; panda?: DeskData }> = ({ data, 
   // Untertitel
   const cap = D.caps.find((c) => c.s - 0.03 <= t && t < c.e + 0.12);
   const capY = B.city ? 1000 : earTop - 72 - (S - 1) * 120 - (OPT.cute ? 34 * S : 0);
-  let capYR = capY;
-  if (RP) {
+  const INFO = !!ST.info;
+  let capYR = INFO ? 1345 : capY;
+  if (RP && !INFO) {
     const pf = RP.panda.frames[Math.min(frame, RP.panda.frames.length - 1)];
     const P = RP.panda.poses[pf[0]];
     const headTop = RP.panda.feet - P.body.h + pf[3] + (P.oy ?? 0) + P.head.y;
@@ -119,7 +122,7 @@ export const FoxShort: React.FC<{ data: FoxData; panda?: DeskData }> = ({ data, 
   const room = B.room, prevRoom = bi > 0 ? D.beats[bi - 1].room : null;
   const swK = room && prevRoom && room !== prevRoom && roomStart === B.t ? ease(bt / 0.34) : 1;
   const swBlur = Math.sin(Math.PI * swK) * 14;
-  const RB = RP ? 16 : 3;                     // Raum stark weich gezeichnet → ruhiger, cleaner Hintergrund
+  const RB = RP || ST.info ? 16 : 3;                     // Raum stark weich gezeichnet → ruhiger, cleaner Hintergrund
   const gActive = D.gfx.filter((g) => g.t0 <= t && t < g.t1);
 
   return (
@@ -135,11 +138,11 @@ export const FoxShort: React.FC<{ data: FoxData; panda?: DeskData }> = ({ data, 
         {/* Licht-Stimmung je Beat + heller Schleier oben, damit Grafik und Untertitel klar stehen */}
         <AbsoluteFill style={{ background: glow(PB.glow, (1 - gk) * 0.8), mixBlendMode: "soft-light" }} />
         <AbsoluteFill style={{ background: glow(B.glow, gk * 0.8), mixBlendMode: "soft-light" }} />
-        <AbsoluteFill style={{ background: RP ? "linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0.22) 100%)"
+        <AbsoluteFill style={{ background: RP || ST.info ? "linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.42) 50%, rgba(255,255,255,0.22) 100%)"
           : "linear-gradient(180deg, rgba(255,251,244,0.55) 0%, rgba(255,251,244,0.28) 38%, rgba(255,251,244,0) 60%)" }} />
         <AbsoluteFill style={{ background: "radial-gradient(ellipse 80% 60% at 50% 45%, rgba(0,0,0,0) 60%, rgba(40,30,20,0.18) 100%)" }} />
       </>}
-      {gActive.map((g, i) => <Graphic key={i} g={g} t={t} fps={fps} face={{ ...BASE, eyes: "happy", smile: 1, vis: "X", open: 0 }} />)}
+      {gActive.map((g, i) => <Graphic key={i} g={g} t={t} fps={fps} info={INFO} face={{ ...BASE, eyes: "happy", smile: 1, vis: "X", open: 0 }} />)}
       {cap && (
         <div style={{ position: "absolute", left: 40, right: 40, top: capYR - 60, textAlign: "center", transform: `scale(${0.85 + 0.15 * ck})`, opacity: clamp(ck * 3) }}>
           {cap.words.map((w, i) => (
@@ -149,7 +152,7 @@ export const FoxShort: React.FC<{ data: FoxData; panda?: DeskData }> = ({ data, 
           ))}
         </div>
       )}
-      {RP ? (
+      {INFO ? null : RP ? (
         <AbsoluteFill style={{ transformOrigin: "540px 1920px", transform: `translateX(${px - 540}px) scale(${S * (1 + 0.012 * Math.min(1, bt / 3))})`,
           filter: room ? "drop-shadow(0 16px 26px rgba(30,20,10,0.22))" : undefined }}>
           <RasterPanda data={RP} frame={frame} />
@@ -159,6 +162,7 @@ export const FoxShort: React.FC<{ data: FoxData; panda?: DeskData }> = ({ data, 
         filter: room ? "drop-shadow(0 18px 30px rgba(30,20,10,0.30))" : undefined }}>
         <Rig f={f} g={B.g} gk={spr(bt, 7, 0.5)} t={t} ex={{ sweat: B.sweat, marks: B.marks ? clamp(bt * 4) * (bt < 1.2 ? 1 : 0) : 0, question: B.question }} />
       </div>}
+      {INFO && <div style={{ position: "absolute", left: 0, top: 0, height: 8, width: `${(100 * frame) / D.frames}%`, background: "#17B26A" }} />}
       {D.disclaimer && <div style={{ position: "absolute", left: 0, right: 0, top: 70, textAlign: "center" }}>
         <span style={{ fontFamily: INTER, fontSize: 22, color: B.city ? "rgba(255,255,255,0.75)" : "#9A8F80", letterSpacing: 1 }}>{D.disclaimer}</span></div>}
     </AbsoluteFill>

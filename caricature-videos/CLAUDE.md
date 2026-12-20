@@ -525,3 +525,6 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - Karte ruht bei −16° (bei 0° liegt ein Softbox-Reflex wie ein Fleck auf der Karte).
 - VoiceStudio (Branch festive-babbage): Standard-Modell OmniVoice ist CC-BY-NC (nicht kommerziell) → Chatterbox (MIT)
   bleibt. Der kopierte ffmpeg-Skill hat keine Skripte → FFmpeg direkt.
+- **Info-Fokus ohne Panda** (Nutzer: „ohne den Panda, mehr Fokus auf die Infos“): Composition `FoxShort-foxtr2-info`
+  (`style.info: true`) → `demo/fox_tr_karte_info_v2_30s.mp4`. Grafik groß in der Mitte (y≈770, Größe je Typ `INFO_K`,
+  alles innerhalb x 145–935), Untertitel bei y≈1345, grüne Fortschrittslinie oben, gleicher Ton/Blender-Hintergrund.
