@@ -1,0 +1,455 @@
+{
+ "_doc": "Automatisch aus prep_city.py erzeugt (Kamera aus dem Plan, Posen aus dem Config, Sound-Cues aus dem Mix).",
+ "dauer": 34.0,
+ "shots": [
+  {
+   "shot": 1,
+   "start": 0.0,
+   "ende": 4.18,
+   "kamera": "Establishing-Drohnenflug → push",
+   "linse_mm": 35,
+   "grafik": [
+    "card",
+    "number"
+   ],
+   "sound": [
+    {
+     "t": 0,
+     "sound": "Drohnenflug-Whoosh (lang, tief)",
+     "gain": 0.3
+    },
+    {
+     "t": 0,
+     "sound": "Metall-Riser",
+     "gain": 0.09
+    },
+    {
+     "t": 0.32,
+     "sound": "Punch-Riser (Ankunft)",
+     "gain": 0.12
+    },
+    {
+     "t": 3.83,
+     "sound": "Flug-Whoosh",
+     "gain": 0.26
+    },
+    {
+     "t": 0.9,
+     "sound": "Pop (neue Grafik: card)",
+     "gain": 0.17
+    },
+    {
+     "t": 2.96,
+     "sound": "Pop (neue Grafik: number)",
+     "gain": 0.17
+    },
+    {
+     "t": 3.21,
+     "sound": "reward",
+     "gain": 0.1
+    },
+    {
+     "t": 1.0,
+     "sound": "Bauchbinde rein (UI)",
+     "gain": 0.09
+    },
+    {
+     "t": 1.25,
+     "sound": "Bauchbinde Klick",
+     "gain": 0.07
+    },
+    {
+     "t": 1.3,
+     "sound": "Ticker Blip",
+     "gain": 0.06
+    },
+    {
+     "t": 0.0,
+     "sound": "Musikbett News-Loop (Sidechain unter Stimme)",
+     "gain": 0.05
+    }
+   ],
+   "mimik": [
+    {
+     "t": 0.0,
+     "satz": "DIESE KARTE ZAHLT DIR BEI JEDEM EINKAUF GELD ZURÜCK",
+     "pose": "zeigen",
+     "mimik_geste": "neutral-freundlich, zeigt auf die News"
+    },
+    {
+     "t": 2.8,
+     "satz": "GELD ZURÜCK BIS ZU 180 € IM JAHR",
+     "pose": "begeistert",
+     "mimik_geste": "begeistert, beide Fäuste hoch (gute Zahl)"
+    }
+   ]
+  },
+  {
+   "shot": 2,
+   "start": 4.18,
+   "ende": 6.71,
+   "kamera": "arc-Flug 0.9 s → orbit",
+   "linse_mm": 35,
+   "grafik": [
+    "emoji"
+   ],
+   "sound": [
+    {
+     "t": 6.35,
+     "sound": "Crane-Whoosh (tief, lang)",
+     "gain": 0.3
+    },
+    {
+     "t": 5.0,
+     "sound": "Karten-Swish",
+     "gain": 0.07
+    },
+    {
+     "t": 5.18,
+     "sound": "Pop (neue Grafik: emoji)",
+     "gain": 0.17
+    },
+    {
+     "t": 4.6,
+     "sound": "Bauchbinde raus",
+     "gain": 0.06
+    },
+    {
+     "t": 6.66,
+     "sound": "Stinger-Swish (Saveback)",
+     "gain": 0.1
+    }
+   ],
+   "mimik": [
+    {
+     "t": 2.8,
+     "satz": "GELD ZURÜCK BIS ZU 180 € IM JAHR",
+     "pose": "begeistert",
+     "mimik_geste": "begeistert, beide Fäuste hoch (gute Zahl)"
+    },
+    {
+     "t": 5.0,
+     "satz": "ABER NUR WENN DU EINE REGEL KENNST",
+     "pose": "tipp_geben",
+     "mimik_geste": "ernst, Zeigefinger hoch (Regel/Achtung)"
+    }
+   ]
+  },
+  {
+   "shot": 3,
+   "start": 6.71,
+   "ende": 11.24,
+   "kamera": "crane-Flug 1.05 s → truck",
+   "linse_mm": 35,
+   "grafik": [
+    "card",
+    "emoji"
+   ],
+   "sound": [
+    {
+     "t": 10.91,
+     "sound": "Whip-Swish (kurz, hell)",
+     "gain": 0.24
+    },
+    {
+     "t": 7.68,
+     "sound": "Karten-Swish",
+     "gain": 0.07
+    },
+    {
+     "t": 7.86,
+     "sound": "Pop (neue Grafik: card)",
+     "gain": 0.17
+    },
+    {
+     "t": 10.2,
+     "sound": "Pop (neue Grafik: emoji)",
+     "gain": 0.17
+    },
+    {
+     "t": 6.98,
+     "sound": "Stinger-Impact (Saveback)",
+     "gain": 0.13
+    }
+   ],
+   "mimik": [
+    {
+     "t": 5.0,
+     "satz": "ABER NUR WENN DU EINE REGEL KENNST",
+     "pose": "tipp_geben",
+     "mimik_geste": "ernst, Zeigefinger hoch (Regel/Achtung)"
+    },
+    {
+     "t": 7.7,
+     "satz": "DIE REDE IST VON DER KARTE VON TRADE REPUBLIC",
+     "pose": "zeigestock",
+     "mimik_geste": "erklärend, Zeigestock zur Karte"
+    },
+    {
+     "t": 10.05,
+     "satz": "DAS HERZSTÜCK HEISST SAVEBACK",
+     "pose": "daumen",
+     "mimik_geste": "zufrieden, Daumen hoch"
+    }
+   ]
+  },
+  {
+   "shot": 4,
+   "start": 11.24,
+   "ende": 15.09,
+   "kamera": "whip-Flug 0.5 s → push",
+   "linse_mm": 35,
+   "grafik": [
+    "payment"
+   ],
+   "sound": [
+    {
+     "t": 14.74,
+     "sound": "Fly-through-Whoosh",
+     "gain": 0.28
+    },
+    {
+     "t": 11.66,
+     "sound": "Karten-Swish",
+     "gain": 0.07
+    },
+    {
+     "t": 11.84,
+     "sound": "Pop (neue Grafik: payment)",
+     "gain": 0.17
+    }
+   ],
+   "mimik": [
+    {
+     "t": 10.05,
+     "satz": "DAS HERZSTÜCK HEISST SAVEBACK",
+     "pose": "daumen",
+     "mimik_geste": "zufrieden, Daumen hoch"
+    },
+    {
+     "t": 11.7,
+     "satz": "1 % JEDER KARTENZAHLUNG BEKOMMST DU ZURÜCK",
+     "pose": "zeigen_tablet",
+     "mimik_geste": "sachlich, zeigt aufs Tablet (Fakten)"
+    },
+    {
+     "t": 13.95,
+     "satz": "AUTOMATISCH IN DEINEN SPARPLAN INVESTIERT",
+     "pose": "laptop",
+     "mimik_geste": "ruhig, am Laptop (Ablauf)"
+    }
+   ]
+  },
+  {
+   "shot": 5,
+   "start": 15.09,
+   "ende": 17.67,
+   "kamera": "through-Flug 0.95 s → orbit",
+   "linse_mm": 35,
+   "grafik": [
+    "cap"
+   ],
+   "sound": [
+    {
+     "t": 17.32,
+     "sound": "Crane-Whoosh (tief, lang)",
+     "gain": 0.3
+    },
+    {
+     "t": 15.96,
+     "sound": "Karten-Swish",
+     "gain": 0.07
+    },
+    {
+     "t": 16.14,
+     "sound": "Pop (neue Grafik: cap)",
+     "gain": 0.17
+    },
+    {
+     "t": 17.62,
+     "sound": "Stinger-Swish (Die Regel)",
+     "gain": 0.1
+    }
+   ],
+   "mimik": [
+    {
+     "t": 13.95,
+     "satz": "AUTOMATISCH IN DEINEN SPARPLAN INVESTIERT",
+     "pose": "laptop",
+     "mimik_geste": "ruhig, am Laptop (Ablauf)"
+    },
+    {
+     "t": 16.0,
+     "satz": "GEDECKELT BEI 15 € IM MONAT",
+     "pose": "selbstbewusst",
+     "mimik_geste": "selbstbewusst, Hände in den Hüften"
+    }
+   ]
+  },
+  {
+   "shot": 6,
+   "start": 17.67,
+   "ende": 25.8,
+   "kamera": "crane-Flug 1.05 s → push + Dolly-Zoom 23.55–24.55 s (35→58 mm)",
+   "linse_mm": 35,
+   "grafik": [
+    "emoji",
+    "rule",
+    "rule"
+   ],
+   "sound": [
+    {
+     "t": 25.47,
+     "sound": "Whip-Swish (kurz, hell)",
+     "gain": 0.24
+    },
+    {
+     "t": 18.64,
+     "sound": "Karten-Swish",
+     "gain": 0.07
+    },
+    {
+     "t": 18.82,
+     "sound": "Pop (neue Grafik: emoji)",
+     "gain": 0.17
+    },
+    {
+     "t": 19.98,
+     "sound": "Pop (neue Grafik: rule)",
+     "gain": 0.17
+    },
+    {
+     "t": 20.43,
+     "sound": "success",
+     "gain": 0.1
+    },
+    {
+     "t": 23.74,
+     "sound": "Pop (neue Grafik: rule)",
+     "gain": 0.17
+    },
+    {
+     "t": 24.14,
+     "sound": "Down-Tone (Verlust)",
+     "gain": 0.12
+    },
+    {
+     "t": 17.94,
+     "sound": "Stinger-Impact (Die Regel)",
+     "gain": 0.13
+    },
+    {
+     "t": 25.75,
+     "sound": "Stinger-Swish (Wichtig)",
+     "gain": 0.1
+    }
+   ],
+   "mimik": [
+    {
+     "t": 16.0,
+     "satz": "GEDECKELT BEI 15 € IM MONAT",
+     "pose": "selbstbewusst",
+     "mimik_geste": "selbstbewusst, Hände in den Hüften"
+    },
+    {
+     "t": 18.65,
+     "satz": "ABER HIER KOMMT DIE REGEL",
+     "pose": "arme_verschraenkt",
+     "mimik_geste": "ernst/skeptisch, Arme verschränkt (Regel)"
+    },
+    {
+     "t": 19.85,
+     "satz": "SAVEBACK GIBT ES NUR MIT EINEM SPARPLAN AB 50 € IM MONAT",
+     "pose": "zeigen",
+     "mimik_geste": "neutral-freundlich, zeigt auf die News"
+    },
+    {
+     "t": 23.6,
+     "satz": "LÄUFT ER NICHT GIBT ES FÜR DIESEN MONAT GAR NICHTS UND KEIN",
+     "pose": "ueberrascht",
+     "mimik_geste": "überrascht/schockiert, Hand am Mund (0 €)"
+    }
+   ]
+  },
+  {
+   "shot": 7,
+   "start": 25.8,
+   "ende": 34.0,
+   "kamera": "whip-Flug 0.5 s → crane → Pull-back über die Skyline ab 29.0 s",
+   "linse_mm": 35,
+   "grafik": [
+    "no",
+    "follow",
+    "outro"
+   ],
+   "sound": [
+    {
+     "t": 26.22,
+     "sound": "Karten-Swish",
+     "gain": 0.07
+    },
+    {
+     "t": 26.4,
+     "sound": "Pop (neue Grafik: no)",
+     "gain": 0.17
+    },
+    {
+     "t": 26.8,
+     "sound": "Down-Tone (Verlust)",
+     "gain": 0.12
+    },
+    {
+     "t": 29.02,
+     "sound": "Pop (neue Grafik: follow)",
+     "gain": 0.17
+    },
+    {
+     "t": 29.27,
+     "sound": "notification",
+     "gain": 0.11
+    },
+    {
+     "t": 31.45,
+     "sound": "Pop (neue Grafik: outro)",
+     "gain": 0.17
+    },
+    {
+     "t": 31.8,
+     "sound": "Like-Bestätigung",
+     "gain": 0.1
+    },
+    {
+     "t": 25.93,
+     "sound": "Stinger-Impact (Wichtig)",
+     "gain": 0.13
+    }
+   ],
+   "mimik": [
+    {
+     "t": 23.6,
+     "satz": "LÄUFT ER NICHT GIBT ES FÜR DIESEN MONAT GAR NICHTS UND KEIN",
+     "pose": "ueberrascht",
+     "mimik_geste": "überrascht/schockiert, Hand am Mund (0 €)"
+    },
+    {
+     "t": 26.25,
+     "satz": "UND KEIN SAVEBACK AUF BARGELD ÜBERWEISUNGEN ODER PAYPAL",
+     "pose": "nachdenklich",
+     "mimik_geste": "nachdenklich, Hand am Kinn (Einschränkungen)"
+    },
+    {
+     "t": 28.85,
+     "satz": "ODER PAYPAL FOLG MIR FÜR MEHR",
+     "pose": "winken",
+     "mimik_geste": "freundlich, winkt (Outro/Folgen)"
+    },
+    {
+     "t": 31.35,
+     "satz": "",
+     "pose": "daumen",
+     "mimik_geste": "zufrieden, Daumen hoch"
+    }
+   ]
+  }
+ ]
+}

@@ -3,7 +3,7 @@
  "name": "citytr",
  "plan": "examples/city_tr_karte_plan.json",
  "fox": "foxtr2",
- "frames": "/tmp/claude-0/city/full2",
+ "frames": "/tmp/claude-0/city/full3",
  "voice": "/tmp/claude-0/tt/tr30/voice.wav",
  "voice_lufs": -15.0,
  "bed_gain": 0.045,
@@ -59,6 +59,59 @@
   {
    "t": 28.85,
    "pose": "winken"
+  },
+  {
+   "t": 31.35,
+   "pose": "daumen"
   }
- ]
+ ],
+ "mix_lufs": -14.0,
+ "brand": {
+  "name": "Panda_investiert",
+  "show": "PANDA NEWS"
+ },
+ "lower_third": {
+  "t0": 1.0,
+  "t1": 4.6,
+  "title": "Panda_investiert",
+  "sub": "Trade Republic Karte: 1 % Saveback"
+ },
+ "ticker_from": 1.3,
+ "ticker": [
+  "SAVEBACK: 1 % JEDER KARTENZAHLUNG",
+  "AUTOMATISCH IN DEN SPARPLAN INVESTIERT",
+  "MAX. 15 € IM MONAT",
+  "BIS ZU 180 € IM JAHR",
+  "BEDINGUNG: SPARPLAN AB 50 € IM MONAT",
+  "KEIN SAVEBACK AUF BARGELD, ÜBERWEISUNG, PAYPAL",
+  "KEINE ANLAGEBERATUNG"
+ ],
+ "push": [
+  [
+   10.1,
+   11.7,
+   1.05
+  ],
+  [
+   18.8,
+   19.9,
+   1.06
+  ],
+  [
+   23.55,
+   24.55,
+   1.07
+  ]
+ ],
+ "outro": {
+  "t": 31.35,
+  "title": "Keine Anlageberatung",
+  "sub": "Über ein Like freue ich mich trotzdem"
+ },
+ "music": {
+  "gain": 0.05,
+  "bpm": 112,
+  "duck_db": -7
+ },
+ "shotlist": "examples/city_tr_karte_shotlist.json"
 }

@@ -224,6 +224,16 @@ def tower(name, x, y, w, d, h, rnd, setbacks=True, top=True, haze=0.0):
         box(f"{name}_{k}", x, y, z, w * f, d * f, sh, fm)
         box(f"{name}_c{k}", x, y, z + sh - 0.6, w * f + 0.6, d * f + 0.6, 0.9, trim)    # Gesims
         z += sh
+    import zlib
+    r2 = random.Random(zlib.crc32(name.encode()))
+    if h > 95 and r2.random() < 0.55:                           # Art-déco-Krone: gestufte Spitze + Nadel
+        cw, cd = w * segs[-1][0], d * segs[-1][0]
+        crown = M(f"crown{base}", mixhex(base, "#FFFFFF", 0.25), rough=0.45, metallic=0.15)
+        for q, sh in ((0.78, 7.0), (0.56, 6.0), (0.36, 5.0), (0.2, 4.0)):
+            box(f"{name}_cr", x, y, z, cw * q, cd * q, sh, crown)
+            z += sh
+        cyl(f"{name}_nd", x, y, z, 0.45, h * 0.12, crown, 8)
+        return z
     if top:
         r = rnd.random()
         wt = M("watertower", "#8A6A52", rough=0.8)
@@ -479,59 +489,109 @@ def station_pose(st):
     return pos, tgt
 
 
+SHOT_LENS = 35.0
+
+
+def hold_pose(st, base, h, dur):
+    """Kamera nach h Sekunden Halten an Station st (Startpose base). Bewegungsarten (`move`):
+    push = langsamer Push-in, orbit = Halbkreis-Stück um den Blickpunkt (`orbit` Grad), truck = seitlicher Slide,
+    crane = langsames Absinken; zusätzlich optional `dolly_zoom: [t0, t1, lens]` (Hitchcock-Effekt bei Schock-Momenten)."""
+    pos, tgt = base[0].copy(), base[1].copy()
+    lens = SHOT_LENS
+    mv = st.get("move", "push")
+    u = smooth(h / max(dur, 0.5))
+    d = (tgt - pos).normalized()
+    right = d.cross(Vector((0, 0, 1))).normalized()
+    if mv == "orbit":
+        a = math.radians(st.get("orbit", 12.0)) * u
+        r = pos - tgt
+        r = Matrix.Rotation(a, 3, "Z") @ r
+        pos = tgt + r + d * (3.0 * u)
+    elif mv == "truck":
+        pos = pos + right * (st.get("truck", 12.0) * u) + d * (2.0 * u)
+        tgt = tgt + right * (st.get("truck", 12.0) * 0.6 * u)
+    elif mv == "crane":
+        pos = pos + Vector((0, 0, -st.get("crane", 8.0) * u)) + d * (3.0 * u)
+        tgt = tgt + Vector((0, 0, -st.get("crane", 8.0) * 0.5 * u))
+    else:                                                        # push
+        pos = pos + d * (st.get("push", 9.0) * u) + Vector((0, 0, 0.8 * u))
+    dz = st.get("dolly_zoom")
+    if dz:
+        t_abs = st["t0"] + h
+        v = smooth((t_abs - dz[0]) / (dz[1] - dz[0]))
+        lens = SHOT_LENS + (dz[2] - SHOT_LENS) * v
+        D = (tgt - pos).length
+        pos = tgt - (tgt - pos).normalized() * (D * lens / SHOT_LENS)   # Abstand wächst mit der Brennweite
+    return pos, tgt, lens
+
+
 def camera_path(plan):
+    """Pro Frame (pos, ziel, roll, brennweite). Flug-Arten (`flight`): arc (Bogen), crane (hoch über die Dächer,
+    dann hinab zur Straße), whip (sehr kurz, Blick reißt seitlich mit = Whip-Pan), through (tief durch die
+    Straßenschlucht). Outro: Pull-back + Steigen über die Skyline."""
     fps, nfr = plan["fps"], plan["frames"]
     sts = plan["stations"]
-    poses = [station_pose(s) for s in sts]
+    bases = [station_pose(s) for s in sts]
+    ends = [(sts[i + 1]["t0"] - sts[i + 1].get("fly", 0.0)) if i + 1 < len(sts) else nfr / fps for i in range(len(sts))]
     out = []
     for f in range(nfr):
         t = f / fps
-        # welche Station / welcher Flug?
         k = 0
         for i, s in enumerate(sts):
             if t >= s["t0"] - s.get("fly", 0.0):
                 k = i
         st = sts[k]
-        p1, g1 = poses[k]
-        fly = st.get("fly", 0.0)
-        ta = st["t0"] - fly
-        if k == 0:
-            # Intro: Sturzflug von oben auf die erste Station
+        dur = ends[k] - st["t0"]
+        roll = 0.0
+        if k == 0 and t < plan["intro"][1]:
+            # Establishing-Drohnenflug: hoch über der Stadt, schwenkt herunter zur ersten Station
             u = ease((t - plan["intro"][0]) / (plan["intro"][1] - plan["intro"][0]))
+            p1, g1 = bases[0]
             p0 = p1 + Vector((-30, -160, 150)); g0 = g1 + Vector((0, 40, -20))
-            pos = p0.lerp(p1, u); tgt = g0.lerp(g1, u)
+            pos = p0.lerp(p1, u); tgt = g0.lerp(g1, u); lens = SHOT_LENS
             roll = math.radians(-10) * (1 - u)
-            hold = max(0.0, t - plan["intro"][1])
-        else:
-            p0, g0 = poses[k - 1]
+        elif k > 0 and t < st["t0"]:
             ps = sts[k - 1]
-            hold_prev = ta - ps["t0"]
-            # Halte-Drift der vorigen Station am Flugstart mitnehmen (kein Ruck)
-            dprev = drift(ps, p0, g0, hold_prev)
-            p0, g0 = dprev
-            u = (t - ta) / fly if fly else 1.0
+            p0, g0, l0 = hold_pose(ps, bases[k - 1], ends[k - 1] - ps["t0"], ends[k - 1] - ps["t0"])
+            p1, g1, l1 = hold_pose(st, bases[k], 0.0, dur)
+            fly = st["fly"]
+            u = clampf((t - (st["t0"] - fly)) / fly)
+            ft = st.get("flight", "arc")
+            sgn = 1 if st["side"] > 0 else -1
             e = ease(u)
-            arc = math.sin(math.pi * min(1, max(0, u))) * st.get("arc", 14.0)
-            pos = p0.lerp(p1, e) + Vector((0, 0, arc))
-            tgt = g0.lerp(g1, e) + Vector((0, 0, arc * 0.4))
-            side = 1 if st["side"] != ps["side"] else 0
-            roll = math.radians(5.0) * math.sin(math.pi * min(1, max(0, u))) * (1 if st["side"] > 0 else -1) * (1 if side else 0.5)
-            hold = max(0.0, t - st["t0"])
-        if hold > 0:
-            pos, tgt = drift(st, pos, tgt, hold)
-        if plan.get("outro") and t > plan["outro"]:              # Ende: langsam steigen, Skyline zeigen
-            v = smooth((t - plan["outro"]) / 2.4)
-            pos = pos + Vector((0, -22 * v, 26 * v))
-        out.append((pos.copy(), tgt.copy(), roll))
+            bump = math.sin(math.pi * u)
+            pos = p0.lerp(p1, e); tgt = g0.lerp(g1, e); lens = l0 + (l1 - l0) * e
+            if ft == "crane":
+                hgt = st.get("arc", 48.0)
+                pos = pos + Vector((0, 0, hgt * bump))
+                tgt = tgt + Vector((0, 0, hgt * bump * (0.75 if u < 0.5 else 0.25)))   # erst Skyline, dann Blick hinab
+                roll = math.radians(3.0) * bump * sgn
+            elif ft == "whip":
+                d = (g1 - p1).normalized(); right = d.cross(Vector((0, 0, 1))).normalized()
+                tgt = tgt + right * (-sgn * 70.0 * bump)              # Blick reißt in Flugrichtung
+                roll = math.radians(7.0) * bump * sgn
+            elif ft == "through":
+                low = st.get("low", 12.0)
+                pos.z = pos.z + (low - pos.z) * (math.sin(math.pi * u) ** 0.8)
+                tgt.z = tgt.z + (low + 4 - tgt.z) * (math.sin(math.pi * u) ** 0.8)
+                roll = math.radians(4.0) * bump * sgn
+            else:
+                arc = st.get("arc", 14.0)
+                pos = pos + Vector((0, 0, arc * bump)); tgt = tgt + Vector((0, 0, arc * 0.4 * bump))
+                roll = math.radians(5.0) * bump * sgn
+        else:
+            pos, tgt, lens = hold_pose(st, bases[k], max(0.0, t - st["t0"]), dur)
+        if plan.get("outro") and t > plan["outro"]:              # Pull-back zum Outro: zurück + über die Skyline steigen
+            v = smooth((t - plan["outro"]) / (nfr / fps - plan["outro"]))
+            d = (tgt - pos).normalized()
+            pos = pos - d * (55 * v) + Vector((0, 0, 42 * v))
+            tgt = tgt + Vector((0, 0, 18 * v))
+        out.append((pos.copy(), tgt.copy(), roll, lens))
     return out
 
 
-def drift(st, pos, tgt, h):
-    """Halten = langsamer, gleichmäßiger Push-in + seitlicher Slide (nie stillstehen)."""
-    k = 1 - math.exp(-h / 6.0)
-    sx = st["side"]
-    d = (tgt - pos).normalized()
-    return pos + d * (7.0 * k) + Vector((0, 4.0 * k, 0.8 * k)), tgt + Vector((0, 2.0 * k, 0))
+def clampf(u):
+    return min(1.0, max(0.0, u))
 
 
 def main():
@@ -577,30 +637,23 @@ def main():
     path = camera_path(plan)
     s.frame_start, s.frame_end = 1, plan["frames"]
     s.render.fps = plan["fps"]
-    for f, (p, g, r) in enumerate(path, 1):
+    for f, (p, g, r, ln) in enumerate(path, 1):
         cam.location = p
         cam.rotation_euler = look_rot(p, g, r)
+        camd.lens = ln
         cam.keyframe_insert("location", frame=f)
         cam.keyframe_insert("rotation_euler", frame=f)
-    if cam.animation_data and cam.animation_data.action:
-        try:
-            for fc in cam.animation_data.action.fcurves:
-                for kp in fc.keyframe_points:
-                    kp.interpolation = "LINEAR"
-        except Exception:
-            pass
-    # Ecken pro Frame (Remotion-Koordinaten 1080×1920)
-    track = {"w": 1080, "h": 1920, "frames": []}
-    for f in range(1, plan["frames"] + 1):
-        s.frame_set(f)
-        row = []
-        for cs in corners:
-            pts = []
-            for c in cs:
-                v = world_to_camera_view(s, cam, c)
-                pts.append([round(v.x * 1080, 2), round((1 - v.y) * 1920, 2), round(v.z, 2)])
-            row.append(pts)
-        track["frames"].append(row)
+        camd.keyframe_insert("lens", frame=f)
+    for idb in (cam, camd):
+        if idb.animation_data and idb.animation_data.action:
+            try:
+                for fc in idb.animation_data.action.fcurves:
+                    for kp in fc.keyframe_points:
+                        kp.interpolation = "LINEAR"
+            except Exception:
+                pass
+    # Kamera-Spur (für Remotion: Tempo der Kamera → Bewegungsunschärfe bei Whip-Pans)
+    track = {"frames": [[round(p.x, 2), round(p.y, 2), round(p.z, 2), round(ln, 2)] for p, g, r, ln in path]}
     json.dump(track, open(os.path.join(a.out, "track.json"), "w"), separators=(",", ":"))
     print("track ok", len(track["frames"]))
     if a.track_only:
@@ -618,6 +671,9 @@ def main():
                                                                 for st in plan["stations"] if st.get("fly")]
         if plan.get("outro"):
             busy.append((plan["outro"], 99))
+        for st in plan["stations"]:
+            if st.get("dolly_zoom"):
+                busy.append((st["dolly_zoom"][0] - 0.1, st["dolly_zoom"][1] + 0.1))
         frames = [f for f in frames if f % 3 == 1 or any(a0 <= (f - 1) / fps <= b0 for a0, b0 in busy)]
         print("Frames zu rendern:", len(frames))
     s.render.use_persistent_data = True

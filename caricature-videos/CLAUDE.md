@@ -553,3 +553,15 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   Flugrichtung), Sturzflug + Riser + Punch im Einstieg, leiser Luft-Swish beim Panel-Einflug, Pop nur bei neuer Grafik,
   Akzente (Münzen, Haken, Warnung, Glocke), leise Stadt-Atmo; Stimme nur Gain auf −15 LUFS.
 - Kapitel-Leiste oben (Die Karte · Saveback · Die Regel · Wichtig) füllt sich grün (Retention), „Keine Anlageberatung“.
+- **Master-Prompt „Panda News Studio“ (Nutzer, umgesetzt mit seinen Antworten: hell bleibt, keine Billboards,
+  Original-Posen):** Shot-Katalog im Plan je Station: `flight` arc / crane (über die Dächer, dann hinab) / whip (0,5 s,
+  Blick reißt mit) / through (tief durch die Straßenschlucht), `move` push / orbit (Grad) / truck / crane, `dolly_zoom
+  [t0, t1, mm]` bei Schock-Momenten (Brennweite animiert, Abstand wächst mit), Outro = Pull-back über die Skyline.
+  Keine zwei gleichen Fahrten hintereinander. Art-déco-Kronen auf hohen Türmen.
+  Broadcast-Grafik (Config): `brand` (Opener „PANDA NEWS“ im Drohnenflug, danach LIVE-Badge + Marke oben),
+  `lower_third` (Bauchbinde über dem Oberkörper, y 1600), `ticker` (Kennzahlen nur aus dem Skript, Band bei y 1736),
+  Kapitel-Stinger (grünes Diagonal-Band während des Flugs zum neuen Kapitel, Swish + Impact), `push` (langsamer
+  Push-in auf den Panda bei wichtigen Aussagen), `outro` (Pflicht-Karte „Keine Anlageberatung – über ein Like freue ich
+  mich trotzdem“ nach der Stimme). Sound zusätzlich: Whoosh je Flugart (Crane tief/lang, Whip kurz/hell), Down-Tone bei
+  Verlust, UI-Klicks, dezentes News-Musikbett (`music`, Sidechain −7 dB unter der Stimme), Mix per Gain auf −14 LUFS.
+  `shotlist` = automatisch erzeugte Shotliste (Kamera, Sound-Cues, Satz → Pose/Mimik/Geste) als Vorlage.
