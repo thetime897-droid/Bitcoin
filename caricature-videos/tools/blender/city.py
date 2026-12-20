@@ -447,9 +447,9 @@ def build_city(plan, rnd):
     for gx in range(-4, 5):                                       # Abschluss hinter dem Boulevard-Ende
         x = gx * 46
         tower(f"end{gx}", x, ymax + 60 + rnd.uniform(0, 40), 40, 36, rnd.uniform(70, 160), rnd, haze=0.4)
-    texs = decor_textures(str(Path(plan.get("_out", "/tmp")) / "decor"))
+    texs = decor_textures(str(Path(plan.get("_out", "/tmp")) / "decor")) if plan.get("billboards", True) else []
     k = 0
-    for yy in range(-40, int(ymax) - 60, 52):
+    for yy in (range(-40, int(ymax) - 60, 52) if texs else []):
         side = 1 if (yy // 52) % 2 else -1
         if any(abs(yy - st["y"]) < 34 and st["side"] == side for st in sts):
             side = -side
@@ -555,7 +555,15 @@ def main():
     except Exception:
         pass
     build_city(plan, rnd)
-    corners = [billboard(i, st) for i, st in enumerate(plan["stations"])]
+    if plan.get("billboards", True):
+        corners = [billboard(i, st) for i, st in enumerate(plan["stations"])]
+    else:                                                        # ohne Billboards: Ecken nur als Bezugspunkte
+        corners = []
+        for st in plan["stations"]:
+            c, n, right, W_, H_ = bb_frame(st)
+            up = Vector((0, 0, 1))
+            corners.append([c - right * W_ / 2 + up * H_ / 2, c + right * W_ / 2 + up * H_ / 2,
+                            c + right * W_ / 2 - up * H_ / 2, c - right * W_ / 2 - up * H_ / 2])
     flush(smooth=("leaf", "leaf2", "watertower", "trunk"))
     camd = bpy.data.cameras.new("cam")
     camd.sensor_fit = "VERTICAL"

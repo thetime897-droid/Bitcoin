@@ -530,24 +530,26 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   alles innerhalb x 145–935), Untertitel bei y≈1345, grüne Fortschrittslinie oben, gleicher Ton/Blender-Hintergrund.
 
 ## 3D-Stadt-News (Nutzer: Panda-News in cleaner 3D-Stadt wie New York, Kamera fliegt von Nachricht zu Nachricht,
-## Einblendungen auf Billboards an Hochhäusern, cleane Kamerafahrten, SFX, Alleinstellungsmerkmal)
+## cleane Kamerafahrten, SFX, Alleinstellungsmerkmal)
 - `demo/city_tr_karte_panda_30s.mp4`, Composition `CityShort-citytr` (`remotion/src/city/CityShort.tsx`).
 - **Blender-Stadt** `tools/blender/city.py plan.json OUT --scale 60 --samples 5 --skip-holds` (EEVEE headless; braucht
   `apt-get install libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1` und `pillow` in der bpy-venv). Eigene Geometrie,
   per bmesh pro Material gebündelt (bpy.ops-Schleifen wären Stunden langsam): Boulevard 70 m (Fahrbahn, Mittelstreifen,
-  Zebrastreifen, Bäume, Laternen, gelbe Taxis, Busse), niedrige Häuserzeilen mit Fensterraster (Brick-Texture),
-  Wassertanks auf Dächern (NY-Gefühl), Skyline locker + Luftperspektive (`haze`), Spitzturm am Ende, leuchtende
-  Werbetafeln mit eigenen Motiven (Panda News, Sparen, Märkte …, keine echten Marken).
-- **Stationen** (`examples/city_tr_karte_plan.json`): je Nachricht ein Billboard auf einem Dach, um 40° zur Straße gedreht
-  (Kamera blickt frontal drauf und zugleich die Straße hinunter → Tiefe, Himmel, Skyline), grüne LED-Kante.
-  Kamera: Sturzflug-Intro, Flüge 0,9 s (ease-in-out + Bogen nach oben + leichtes Rollen, Motion Blur), Halten = langsamer
-  Push-in + Slide, Objektiv-Shift statt Kippen (senkrechte Kanten bleiben senkrecht), Outro steigt über die Stadt.
-- **Tracking:** pro Frame die 4 Bildschirm-Ecken jedes Billboards → `track.json`; Remotion legt die Fox-Grafiken per
-  Homographie (`matrix3d`) exakt auf den Bildschirm: Einschalten (Lichtlinie öffnet sich + Blitz), Inhaltswechsel per Wisch,
-  LED-Raster + Glanz. Halte-Phasen nur jedes 3. Bild gerendert, Remotion blendet die Nachbarn (Drift ist langsam).
-- `python3 tools/prep_city.py examples/city_tr_karte.json` → Frames hochskaliert (Lanczos + Schärfen), Grafik→Billboard-Zuordnung,
-  Sound-Design: Drohnen-Whoosh je Flug (Doppler, Panorama in Flugrichtung), Sturzflug + Riser + Punch im Einstieg,
-  Bildschirm-Einschalten (Klick + elektrisches Zirpen + Brummen), Pop nur bei neuer Grafik, Akzente (Münzen, Haken, Warnung,
-  Glocke), leise Stadt-Atmo mit vorbeifahrenden Autos; Stimme nur Gain auf −15 LUFS.
-- Panda (Original-Rig `foxtr2p`) groß unten, fährt im Intro von unten rein; Wort-Untertitel über dem Kopf; Kapitel-Leiste
-  oben (Die Karte · Saveback · Die Regel · Wichtig) füllt sich grün (Retention).
+  Zebrastreifen, Bäume, Laternen, gelbe Taxis, Busse), Häuserzeilen mit Fensterraster (Brick-Texture), Wassertanks auf
+  Dächern (NY-Gefühl), Skyline locker + Luftperspektive (`haze`), Spitzturm am Ende. ~5 s/Bild, Halte-Phasen nur jedes
+  3. Bild (Remotion blendet die Nachbarn).
+- **Keine Billboards** (Nutzer: „Billboards rausschmeißen“): `"billboards": false` im Plan (auch keine Werbetafeln als Deko).
+  Stationen (`examples/city_tr_karte_plan.json`) = Kamerapunkte je Nachricht über der Straße; Kamera: Sturzflug-Intro,
+  Flüge 0,9 s (ease-in-out + Bogen + leichtes Rollen, Motion Blur), Halten = langsamer Push-in + Slide, Outro steigt.
+- **News über dem Panda, an die Kamera gekoppelt:** eine Milchglas-Karte „Panda News“ (820×640, Mitte y≈600, Kopfzeile mit
+  Live-Punkt + Kapitel) mit der Fox-Grafik; fliegt beim Kameraflug in Flugrichtung raus (Unschärfe, leichte Drehung),
+  kommt bei Ankunft von der Gegenseite federnd rein, neue Grafik an derselben Station = Wisch; beim Halten leichte Drift.
+- **Panda = Original-Posenbilder** aus `toonfin/panda/` mit eigenem gezeichnetem Mund und Originalfarben – **kein
+  synthetischer Lipsync-Mund** (Nutzer: „Panda mit dem hässlichen Mund raus“). Posen-Fahrplan `poses` im Config
+  (`examples/city_tr_karte.json`), Kopfgröße normiert (`panda_head_r`), Hals bei y 1560. Bewegung: Intro von unten,
+  Squash + Hüpfer beim Posenwechsel, Atmen, Wiegen, leichtes Mitwippen nach Stimm-Lautheit. Wort-Untertitel über dem Kopf.
+- `python3 tools/prep_city.py examples/city_tr_karte.json` → Frames hochskaliert (Lanczos + Schärfen; bei neuem Render vorher
+  `remotion/public/<name>/bg` löschen), Posenbilder, Grafik→Station-Zuordnung, Sound: Drohnen-Whoosh je Flug (Panorama in
+  Flugrichtung), Sturzflug + Riser + Punch im Einstieg, leiser Luft-Swish beim Panel-Einflug, Pop nur bei neuer Grafik,
+  Akzente (Münzen, Haken, Warnung, Glocke), leise Stadt-Atmo; Stimme nur Gain auf −15 LUFS.
+- Kapitel-Leiste oben (Die Karte · Saveback · Die Regel · Wichtig) füllt sich grün (Retention), „Keine Anlageberatung“.

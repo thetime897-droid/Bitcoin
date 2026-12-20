@@ -1,10 +1,64 @@
 {
- "_doc": "3D-Stadt-News mit Panda (TR-Karte): Blender-Stadt (tools/blender/city.py, Plan city_tr_karte_plan.json) + Grafiken/Untertitel aus foxtr2 + Panda-Rig foxtr2p + eigenes Sound-Design.",
+ "_doc": "3D-Stadt-News mit Original-Panda (eigener Mund, Originalfarben, Posen nach Inhalt), News-Karten schweben über dem Panda und sind an die Kamerafahrten gekoppelt. Blender-Stadt ohne Billboards.",
  "name": "citytr",
  "plan": "examples/city_tr_karte_plan.json",
  "fox": "foxtr2",
- "frames": "/tmp/claude-0/city/full",
+ "frames": "/tmp/claude-0/city/full2",
  "voice": "/tmp/claude-0/tt/tr30/voice.wav",
  "voice_lufs": -15.0,
- "bed_gain": 0.045
+ "bed_gain": 0.045,
+ "poses": [
+  {
+   "t": 0.0,
+   "pose": "zeigen"
+  },
+  {
+   "t": 2.8,
+   "pose": "begeistert"
+  },
+  {
+   "t": 5.0,
+   "pose": "tipp_geben"
+  },
+  {
+   "t": 7.7,
+   "pose": "zeigestock"
+  },
+  {
+   "t": 10.05,
+   "pose": "daumen"
+  },
+  {
+   "t": 11.7,
+   "pose": "zeigen_tablet"
+  },
+  {
+   "t": 13.95,
+   "pose": "laptop"
+  },
+  {
+   "t": 16.0,
+   "pose": "selbstbewusst"
+  },
+  {
+   "t": 18.65,
+   "pose": "arme_verschraenkt"
+  },
+  {
+   "t": 19.85,
+   "pose": "zeigen"
+  },
+  {
+   "t": 23.6,
+   "pose": "ueberrascht"
+  },
+  {
+   "t": 26.25,
+   "pose": "nachdenklich"
+  },
+  {
+   "t": 28.85,
+   "pose": "winken"
+  }
+ ]
 }

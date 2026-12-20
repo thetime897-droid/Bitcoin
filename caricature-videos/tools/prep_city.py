@@ -35,23 +35,6 @@ def rs(x, sr0):
     return np.interp(np.arange(0, len(x), sr0 / SR), np.arange(len(x)), x)
 
 
-def power_on(seed=0):
-    """Bildschirm geht an: kurzer Klick, elektrisches Zirpen (steigend), leises Brummen, das ausklingt."""
-    rng = np.random.default_rng(50 + seed)
-    n = int(0.5 * SR)
-    t = np.arange(n) / SR
-    click = np.zeros(n)
-    k = int(0.004 * SR)
-    click[:k] = rng.normal(0, 1, k) * np.linspace(1, 0, k)
-    click = _bp(click, 1500, 9000)
-    f = 800 + 3200 * np.minimum(1, t / 0.12)
-    zap = np.sign(np.sin(2 * np.pi * np.cumsum(f) / SR)) * np.exp(-t / 0.05) * 0.25
-    zap = _bp(zap, 900, 7000)
-    hum = (np.sin(2 * np.pi * 100 * t) + 0.5 * np.sin(2 * np.pi * 200 * t)) * np.minimum(1, t / 0.03) * np.exp(-t / 0.22) * 0.35
-    shimmer = _bp(rng.normal(0, 1, n), 5000, 11000) * np.exp(-t / 0.09) * 0.3
-    return _norm1(_norm1(click) * 0.9 + _norm1(zap) * 0.6 + hum + _norm1(shimmer) * 0.35)
-
-
 def city_bed(dur, seed=3):
     """Leise Stadt-Atmo: tiefes Rauschen (Verkehr), Luft, gelegentlich vorbeifahrende Autos (gefiltert, Panorama)."""
     rng = np.random.default_rng(seed)
@@ -147,9 +130,10 @@ def main():
         start = s["t0"] - fly / 2 - 0.55 * d
         dirn = 1 if s["side"] > 0 else -1
         put(w, start, 0.26, -0.75 * dirn, 0.75 * dirn)
-    # Bildschirm an (Ankunft) + Pop bei jeder neuen Grafik; Akzente
-    for k, s in enumerate(sts):
-        put(power_on(k), s["t0"] - 0.02, 0.15)
+    # News-Panel gleitet bei Ankunft herein: kurzer heller Luft-Swish in Bewegungsrichtung; Pop bei jeder neuen Grafik
+    for k, s in enumerate(sts[1:], 1):
+        dirn = 1 if s["side"] > 0 else -1
+        put(cine_whoosh(0.45, seed=40 + k, lo=900, hi=7000, peak=0.35), s["t0"] - 0.08, 0.07, -0.6 * dirn, 0.2 * dirn)
     last = -9
     UI = {"number": ("reward", 0.10), "follow": ("notification", 0.11)}
     for g in gfx:
@@ -176,8 +160,36 @@ def main():
     os.remove(raw)
     print(f"Ton: Stimme {vi:.1f} → {cfg.get('voice_lufs', -15)} LUFS, Mix {lufs(str(pub / 'audio.wav')):.1f} LUFS")
 
-    data = dict(name=name, fps=fps, frames=nfr, have=have, stations=[dict(t0=s["t0"], fly=s.get("fly", 0)) for s in sts],
-                track=track["frames"], gfx=gfx, caps=fox["caps"], audio=f"{name}/audio.wav",
+    # ---------------- Panda: Original-Posen (eigener gezeichneter Mund, Originalfarben), keine Mund-Animation -------
+    from toonfin import pandaparts as pp
+    (pub / "pose").mkdir(exist_ok=True)
+    R, NECK_Y = cfg.get("panda_head_r", 250.0), cfg.get("panda_neck_y", 1560.0)
+    HEAD_FALLBACK = {"ueberrascht": ((212, 192, 214, 182), (228, 362))}
+    poses = {}
+    for e in cfg["poses"]:
+        pn = e["pose"]
+        if pn in poses:
+            continue
+        (cx, cy, rx, ry), (nx, ny) = pp.HEAD.get(pn) or HEAD_FALLBACK[pn]
+        im = Image.open(ROOT / "toonfin/panda" / f"{pn}.png").convert("RGBA")
+        sc = R / rx
+        im = im.resize((round(im.width * sc), round(im.height * sc)), Image.LANCZOS)
+        im.save(pub / "pose" / f"{pn}.png")
+        poses[pn] = dict(src=f"{name}/pose/{pn}.png", w=im.width, h=im.height, nx=round(nx * sc, 1), ny=round(ny * sc, 1),
+                         top=round((cy - ry) * sc, 1))
+    # Sprech-Energie je Frame (für leichtes Wippen beim Sprechen)
+    hop = int(SR / fps)
+    lev = []
+    for f in range(nfr):
+        seg = v[f * hop:(f + 1) * hop]
+        lev.append(float(np.sqrt(np.mean(seg ** 2))) if len(seg) else 0.0)
+    lev = np.array(lev); lev = np.clip(lev / (np.percentile(lev, 95) + 1e-9), 0, 1)
+    lev = np.convolve(lev, np.ones(5) / 5, mode="same")
+    panda = dict(poses=poses, track=[[e["t"], e["pose"]] for e in cfg["poses"]], neck_y=NECK_Y,
+                 lev=[round(float(x), 3) for x in lev])
+
+    data = dict(name=name, panda=panda, fps=fps, frames=nfr, have=have, stations=[dict(t0=s["t0"], fly=s.get("fly", 0), side=s["side"]) for s in sts],
+                gfx=gfx, caps=fox["caps"], audio=f"{name}/audio.wav",
                 chapters=[dict(t=a, label=b) for a, b in CHAPTERS], intro=plan["intro"], disclaimer="Keine Anlageberatung")
     out = ROOT / "remotion/src/generated" / f"{name}.json"
     out.write_text(json.dumps(data, ensure_ascii=False, separators=(",", ":")))

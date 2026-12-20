@@ -44,7 +44,7 @@ export const Root: React.FC = () => (
       defaultProps={{ data: { ...(foxtr2 as unknown as FoxData), style: { ...(foxtr2 as unknown as FoxData).style, info: true } } }} />
     <Composition id="CityShort-citytr" component={CityShort} width={1080} height={1920} fps={30}
       durationInFrames={(citytr as unknown as CityData).frames}
-      defaultProps={{ data: citytr as unknown as CityData, panda: foxtr2p as unknown as DeskData }} />
+      defaultProps={{ data: citytr as unknown as CityData }} />
     <Composition id="RigTest" component={RigTest} width={1920} height={1584} fps={30} durationInFrames={1} />
     <Composition id="RigTestCute" component={RigTest} width={1920} height={1584} fps={30} durationInFrames={1} defaultProps={{ cute: true }} />
   </>
