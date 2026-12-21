@@ -1,0 +1,456 @@
+{
+ "name": "nvidia-vs-anthropic",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "lxSpot",
+   "duration": 7.7,
+   "script": "0:00 · Will Nvidia-Chef Jensen Huang jetzt Anthropic zerstören – die Firma hinter Claude? Er steckt 26 Milliarden Dollar in einen Plan, der genau dort richtig wehtun könnte.",
+   "params": {
+    "tag": "NVIDIA VS. ANTHROPIC",
+    "right": "KI-Krieg",
+    "title": "*26 Mrd. $* gegen Claude?",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "brand": "NVDA",
+    "label": "Nvidias Plan für offene KI:",
+    "value": "26 Mrd. $",
+    "valueSize": 110,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "👤 Jensen Huang",
+      "tone": "dark",
+      "at": 2.6
+     },
+     {
+      "text": "🎯 Anthropic / Claude",
+      "tone": "red",
+      "at": 3.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "lxNetwork",
+   "duration": 7.4,
+   "script": "0:07 · Und das kommt nicht aus dem Nichts. Anfang Dezember musste Huang vor den US-Senat – wegen des Megaspeed-Skandals: Nvidia-Chips, die angeblich nach China geschmuggelt wurden.",
+   "params": {
+    "tag": "DIE VORGESCHICHTE",
+    "right": "Senat · 3.12.2026",
+    "title": "Huang *vor dem Senat*",
+    "accent": "#e5392f",
+    "center": {
+     "icon": "🏛️",
+     "label": "US-Senat",
+     "labelSize": 28
+    },
+    "flow": "red",
+    "tagBg": "#e5392f",
+    "nodes": [
+     {
+      "brand": "NVDA",
+      "name": "Jensen Huang",
+      "sub": "Nvidia-Chef",
+      "fact": "musste aussagen",
+      "tone": "red"
+     },
+     {
+      "icon": "🏢",
+      "name": "Megaspeed",
+      "sub": "Chip-Händler",
+      "fact": "auf Nvidias No-Sell-Liste",
+      "tone": "gold"
+     },
+     {
+      "icon": "🇨🇳",
+      "name": "China",
+      "sub": "Exportverbot",
+      "fact": "Chips geschmuggelt?",
+      "tone": "red"
+     },
+     {
+      "icon": "🔎",
+      "name": "Ermittler",
+      "sub": "SEC, DOJ, Handelsmin.",
+      "fact": "ermitteln",
+      "tone": "blue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "lxSpot",
+   "duration": 6.0,
+   "script": "0:15 · Und jetzt wird’s pikant: Laut einer Auswertung haben 19 der 23 Senatoren, die ihn gegrillt haben, Spenden mit Anthropic-Bezug bekommen.",
+   "params": {
+    "tag": "PIKANT",
+    "right": "laut Auswertung",
+    "title": "*19 von 23* Senatoren",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "💰",
+    "label": "Senatoren mit Anthropic-Spenden:",
+    "value": "19 / 23",
+    "countUp": false,
+    "valueSize": 120,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "bis 1,2 Mio. $ (breit gezählt)",
+      "tone": "red",
+      "at": 2.4
+     },
+     {
+      "text": "Mitarbeiter, PAC, Lobbyisten",
+      "tone": "dark",
+      "at": 3.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "lxTiles",
+   "duration": 7.2,
+   "script": "0:21 · Aber Vorsicht: Eine engere Zählung kommt nur auf 14 Senatoren – und einen Beweis, dass das Geld die Fragen beeinflusst hat, gibt es nicht.",
+   "params": {
+    "tag": "FAKTENCHECK",
+    "right": "ehrlich",
+    "title": "*Einfluss* bewiesen?",
+    "accent": "#2f6bff",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "icon": "📊",
+      "name": "Breite Zählung",
+      "sub": "inkl. Lobbyisten",
+      "value": "19",
+      "tone": "red",
+      "size": 72,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "🧾",
+      "name": "FEC-Spenden",
+      "sub": "Mitarbeiter & PAC",
+      "value": "14",
+      "tone": "gold",
+      "size": 72,
+      "at": 1.4,
+      "spark": false
+     },
+     {
+      "icon": "⚖️",
+      "name": "Beweis",
+      "sub": "bisher",
+      "value": "keiner",
+      "tone": "blue",
+      "size": 56,
+      "at": 2.4,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "lxSpot",
+   "duration": 4.9,
+   "script": "0:28 · Dann der nächste Knall: Anthropic will sein nächstes Claude-Opus-Modell für Forschung am Training neuer KI-Modelle sperren.",
+   "params": {
+    "tag": "DER KNALL",
+    "right": "Dezember 2026",
+    "title": "Claude *gesperrt*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "🔒",
+    "label": "Nächstes Claude Opus blockiert:",
+    "value": "KI-Training",
+    "countUp": false,
+    "valueSize": 84,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "Daten, Tokenizer, Architektur",
+      "tone": "red",
+      "at": 2.2
+     },
+     {
+      "text": "Anthropic selbst: ohne Limit",
+      "tone": "dark",
+      "at": 2.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "lxTiles",
+   "duration": 4.9,
+   "script": "0:33 · Nvidia kontert öffentlich: Forschung einzuschränken verwirre sie. Elon Musk antwortet: ‚Good point‘. Fast drei Millionen Aufrufe.",
+   "params": {
+    "tag": "DER KONTER",
+    "right": "auf X",
+    "title": "Nvidia *schießt zurück*",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "brand": "NVDA",
+      "name": "Nvidia AI",
+      "sub": "offizieller Account",
+      "value": "„verwirrt“",
+      "tone": "green",
+      "size": 54,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "𝕏",
+      "name": "Elon Musk",
+      "sub": "Antwort",
+      "value": "„Good point“",
+      "tone": "blue",
+      "size": 50,
+      "at": 1.6,
+      "spark": false
+     },
+     {
+      "icon": "👁️",
+      "name": "Aufrufe",
+      "sub": "in Stunden",
+      "value": "2,9 Mio.",
+      "tone": "gold",
+      "size": 60,
+      "at": 2.6,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "lxTiles",
+   "duration": 7.2,
+   "script": "0:38 · Und jetzt Huangs Antwort mit Geld: 26 Milliarden Dollar in fünf Jahren für offene KI-Modelle. Das nächste, Nemotron 4 Super, soll Anfang 2027 kommen.",
+   "params": {
+    "tag": "DIE ANTWORT",
+    "right": "Nvidia Open Models",
+    "title": "Nvidia geht *OPEN*",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tiles": [
+     {
+      "brand": "NVDA",
+      "name": "Budget",
+      "sub": "für offene Modelle",
+      "value": "26 Mrd. $",
+      "tone": "green",
+      "size": 60,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "📅",
+      "name": "Zeitraum",
+      "sub": "laut Filings",
+      "value": "5 Jahre",
+      "tone": "blue",
+      "size": 60,
+      "at": 1.5,
+      "spark": false
+     },
+     {
+      "icon": "🧠",
+      "name": "Nemotron 4",
+      "sub": "Super · nächstes Modell",
+      "value": "Anf. 2027",
+      "tone": "gold",
+      "size": 54,
+      "at": 2.5,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "lxTiles",
+   "duration": 6.9,
+   "script": "0:45 · Offen heißt: Jeder Entwickler kann die Modelle kostenlos herunterladen und anpassen. Und genau das ist gefährlich für Anthropic – denn Claude kostet Geld.",
+   "params": {
+    "tag": "DIE GEFAHR",
+    "right": "Geschäftsmodell",
+    "title": "*Gratis* gegen *Abo*",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "showBig": true,
+    "tiles": [
+     {
+      "brand": "NVDA",
+      "name": "Nemotron",
+      "sub": "offen, zum Download",
+      "value": "gratis",
+      "tone": "green",
+      "size": 66,
+      "at": 0.5,
+      "spark": false,
+      "big": "🎁"
+     },
+     {
+      "brand": {
+       "name": "Anthropic",
+       "glyph": "✳",
+       "color": "#d97757"
+      },
+      "name": "Claude",
+      "sub": "Abo & API",
+      "value": "kostet",
+      "tone": "red",
+      "size": 66,
+      "at": 1.6,
+      "spark": false,
+      "big": "💳"
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "lxNetwork",
+   "duration": 5.8,
+   "script": "0:52 · Der eigentliche Trick: Jedes Gratis-Modell braucht Rechenpower. Mehr offene KI heißt mehr Startups – und die kaufen alle Nvidia-Chips.",
+   "params": {
+    "tag": "DER TRICK",
+    "right": "Nvidias Kalkül",
+    "title": "Gratis-KI = *Chip-Umsatz*",
+    "accent": "#1fae5b",
+    "center": {
+     "brand": "NVDA",
+     "label": "Nvidia-GPUs",
+     "labelSize": 26
+    },
+    "flow": "green",
+    "tagBg": "#1fae5b",
+    "nodes": [
+     {
+      "icon": "🧠",
+      "name": "Offene Modelle",
+      "sub": "gratis",
+      "fact": "brauchen Rechenpower",
+      "tone": "green"
+     },
+     {
+      "icon": "🚀",
+      "name": "Startups",
+      "sub": "bauen damit",
+      "fact": "mehr KI-Firmen",
+      "tone": "blue"
+     },
+     {
+      "icon": "🏭",
+      "name": "Rechenzentren",
+      "sub": "wachsen",
+      "fact": "mehr GPUs",
+      "tone": "gold"
+     },
+     {
+      "icon": "💵",
+      "name": "Nvidia",
+      "sub": "verkauft Chips",
+      "fact": "verdient mit",
+      "tone": "green"
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "lxSpot",
+   "duration": 4.6,
+   "script": "0:58 · Fairerweise: Offiziell nennt Nvidia Anthropic nicht. Und der 26-Milliarden-Plan stand schon in Unterlagen von 2025.",
+   "params": {
+    "tag": "FAIRERWEISE",
+    "right": "Einordnung",
+    "title": "Offiziell *kein* Angriff",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "⚖️",
+    "label": "26-Mrd.-Plan bekannt seit:",
+    "value": "2025",
+    "countUp": false,
+    "valueSize": 120,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "Anthropic nicht genannt",
+      "tone": "blue",
+      "at": 2.2
+     },
+     {
+      "text": "Nvidia-Filing",
+      "tone": "dark",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "lxSpot",
+   "duration": 4.3,
+   "script": "1:02 · Also: Rache an Anthropic oder einfach geniales Geschäft? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "*Rache* oder *Geschäft*?",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "brand": "NVDA",
+    "label": "Nvidia vs. Anthropic:",
+    "pills": [
+     {
+      "text": "😈 Rache",
+      "tone": "red",
+      "at": 1.2
+     },
+     {
+      "text": "💰 Geschäft",
+      "tone": "green",
+      "at": 1.8
+     },
+     {
+      "text": "🤝 beides",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 21.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
