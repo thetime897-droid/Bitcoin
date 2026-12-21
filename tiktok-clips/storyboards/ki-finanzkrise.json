@@ -17,6 +17,7 @@
     "right": "Die nächste Finanzkrise?",
     "title": "Kippt unser *System*?",
     "tone": "red",
+    "rows": 8,
     "labels": [
      {
       "row": 1,
@@ -241,6 +242,7 @@
     "right": "Pensionsfonds",
     "title": "Jeder Ausfall = *ein Stein weniger*",
     "tone": "red",
+    "rows": 8,
     "labels": [
      {
       "row": 1,
@@ -451,6 +453,7 @@
     "right": "Szenario",
     "title": "*Ein* Zug zu viel?",
     "tone": "red",
+    "rows": 8,
     "labels": [
      {
       "row": 1,
