@@ -5978,6 +5978,104 @@
     };
   };
 
+  // ------------------------------------------------------------ lxJenga ---
+  // Jenga tower = economy. Rows stack in, labelled blocks get pulled out,
+  // heavy blocks drop on top, tower wobbles more with every pull, optional
+  // stability meter and full collapse. Everything stays inside the stage.
+  S.lxJenga = (st, p, ctx) => {
+    const F = lxFrame(st, p, ctx, p.tone || 'red', p.stageH || 660), { stage, W, SH } = F;
+    stage.style.overflow = 'hidden';
+    const NR = p.rows || 9, BW = p.bw || 158, BH = p.bh || 46, G = 5, TW = 3 * BW + 2 * G;
+    const hasM = !!p.meter, CX = hasM ? W * 0.42 : W / 2, FLOOR = SH - 34;
+    C.h('div', { style: { position: 'absolute', left: CX - TW / 2 - 60 + 'px', width: TW + 120 + 'px', top: FLOOR + 'px', height: '6px', borderRadius: '3px', background: '#d9dce2', zIndex: 1 } }, stage);
+    const tw = C.h('div', { style: { position: 'absolute', left: CX - TW / 2 + 'px', top: FLOOR - NR * (BH + G) + 'px', width: TW + 'px', height: NR * (BH + G) + 'px', transformOrigin: '50% 100%', zIndex: 2 } }, stage);
+    const lab = {}; (p.labels || []).forEach((l) => { lab[l.row + ':' + l.col] = l; });
+    const B = [];
+    for (let r = 0; r < NR; r++) for (let c = 0; c < 3; c++) {
+      const l = lab[r + ':' + c], col = l ? (LX[l.tone || 'red'] || LX.red) : null;
+      const x = c * (BW + G), y = (NR - 1 - r) * (BH + G);
+      const el = C.h('div', { class: 'ctr', style: { position: 'absolute', left: x + 'px', top: y + 'px', width: BW + 'px', height: BH + 'px', borderRadius: '9px', justifyContent: 'center', boxSizing: 'border-box',
+        background: l ? col : (r % 2 ? '#ffffff' : '#f0f2f5'), border: l ? 'none' : '2px solid #dfe2e8', boxShadow: l ? `0 6px 16px ${lxTint(col, 0.35)}` : '0 3px 8px rgba(17,19,23,.06)',
+        color: '#fff', fontSize: (l?.size || 22) + 'px', fontWeight: 900, letterSpacing: '-0.3px', whiteSpace: 'nowrap', overflow: 'hidden', opacity: 0 } }, tw, l ? l.text : '');
+      B.push({ el, r, c, x, y, at: 0.15 + r * 0.07 + c * 0.015 });
+    }
+    const getB = (r, c) => B.find((b) => b.r === r && b.c === c);
+    (p.gone || []).forEach((g) => { const b = getB(g.row, g.col); if (b) b.gone = true; });
+    const pulls = (p.pulls || []).map((q) => {
+      const b = getB(q.row, q.col); const dir = q.dir ?? (q.col === 0 ? -1 : 1);
+      const say = q.say ? lxPill(stage, { text: q.say, tone: q.tone || 'red', size: 34 }) : null;
+      if (say) { say.style.position = 'absolute'; say.style.margin = 0; say.style.opacity = 0; say.style.zIndex = 6; }
+      ctx.cue('whoosh', q.at, 0.4); ctx.cue('blip', q.at + 0.35, 0.3);
+      return { ...q, b, dir, say };
+    });
+    pulls.forEach((q) => { if (q.b) q.b.pulled = q; });
+    const drops = (p.drops || []).map((q, i) => {
+      const col = LX[q.tone || 'red'] || LX.red;
+      const el = C.h('div', { class: 'ctr', style: { position: 'absolute', left: 0, width: TW + 'px', top: -(i + 1) * (BH + G) + 'px', height: BH + 4 + 'px', borderRadius: '9px', justifyContent: 'center', background: col, color: '#fff', fontSize: '22px', fontWeight: 900, boxShadow: `0 8px 20px ${lxTint(col, 0.4)}`, opacity: 0, zIndex: 3 } }, tw, q.text);
+      ctx.cue('whoosh', q.at - 0.15, 0.3); ctx.cue('impact', q.at + 0.35, 0.5);
+      return { el, at: q.at, i };
+    });
+    const MH = 380, MT = FLOOR - MH;
+    let meter = null;
+    if (hasM) {
+      const mx = W * 0.8;
+      const wrap = C.h('div', { style: { position: 'absolute', left: mx - 34 + 'px', top: MT + 'px', width: '68px', height: MH + 'px', borderRadius: '34px', background: '#e9ebef', overflow: 'hidden', zIndex: 2 } }, stage);
+      const fill = C.h('div', { style: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '100%', borderRadius: '34px', background: LX.green } }, wrap);
+      const val = C.h('div', { style: { position: 'absolute', left: mx - 110 + 'px', width: '220px', textAlign: 'center', top: MT - 108 + 'px', fontSize: '50px', fontWeight: 900, letterSpacing: '-2px', color: LX.green, zIndex: 3 } }, stage, '100 %');
+      C.h('div', { style: { position: 'absolute', left: mx - 110 + 'px', width: '220px', textAlign: 'center', top: MT - 46 + 'px', fontSize: '22px', fontWeight: 800, color: '#8b9099', zIndex: 3 } }, stage, p.meter.label || 'Stabilität');
+      meter = { fill, val };
+    }
+    const col0 = p.collapse;
+    if (col0 != null) { ctx.cue('alert', col0 - 0.4, 0.3); ctx.cue('impact', col0 + 0.45, 0.6); ctx.cue('downer', col0 + 0.3, 0.5); }
+    const row = C.h('div', { style: { position: 'absolute', left: '16px', right: '16px', top: '18px', textAlign: 'center', zIndex: 5 } }, stage);
+    const pills = (p.pills || []).map((q) => { const el = lxPill(row, q); ctx.cue('pop', q.at, 0.35); return { el, at: q.at }; });
+    ctx.cue('tick', 0.2, 0.25); ctx.cue('tick', 0.5, 0.25); ctx.cue('pop', 0.15 + NR * 0.07, 0.35);
+    F.cues(99, 99);
+    const rnd = (i, s) => Math.sin(i * 12.9898 + s * 78.233) * 0.5 + 0.5;
+    return (t) => {
+      T.enter(F.card, t); F.blob(t);
+      // wobble grows with each pull and each drop
+      let amp = 0.55 * B.filter((b) => b.gone).length, kick = 0;
+      pulls.forEach((q) => { if (t > q.at + 0.3) { amp += 0.55; kick += 2.2 * Math.exp(-(t - q.at - 0.3) * 2.2); } });
+      drops.forEach((d) => { if (t > d.at + 0.35) { amp += 0.7; kick += 3 * Math.exp(-(t - d.at - 0.35) * 2.5); } });
+      let ang = (amp + kick) * Math.sin(t * 5.2);
+      const coll = col0 != null && t > col0;
+      if (col0 != null && t > col0 - 0.6 && !coll) ang += Math.sin(t * 30) * 2.5 * C.k(t, col0 - 0.6, 0.6);
+      tw.style.transform = `rotate(${coll ? 0 : ang}deg)`;
+      B.forEach((b, i) => {
+        const k = spring(t, b.at, 0.55); b.el.style.opacity = C.k(t, b.at, 0.08);
+        let tx = 0, ty = (1 - k) * -120, rot = 0, op = C.k(t, b.at, 0.08);
+        const q = b.pulled;
+        if (q && t > q.at) { const u = C.k(t, q.at, 0.7, 'inOut'); tx = q.dir * u * (BW + 120); rot = q.dir * u * 8; ty += u * 14; op *= 1 - C.k(t, q.at + 0.75, 0.35); }
+        if (coll && !(q && t > q.at + 1.1)) {
+          const dt = t - col0, s = rnd(i, 1) - 0.5, vx = s * 520 + (b.c - 1) * 160, vr = (rnd(i, 2) - 0.5) * 420, g = 2600 * (0.6 + 0.4 * rnd(i, 3));
+          const target = (NR - 1) * (BH + G) - b.y - Math.floor(rnd(i, 4) * 3) * BH * 0.7, fy = Math.min(0.5 * g * dt * dt, Math.max(0, target));
+          const tFall = Math.sqrt(2 * Math.max(target, 1) / g), dtx = Math.min(dt, tFall + 0.12);
+          tx = Math.max(-(CX - TW / 2) + 12 - b.x, Math.min(W - (CX - TW / 2) - BW - 12 - b.x, vx * dtx));
+          ty = fy; rot = vr * dtx;
+        }
+        if (b.gone) op = 0;
+        b.el.style.opacity = op; b.el.style.transform = `translate(${tx}px,${ty}px) rotate(${rot}deg)`;
+        if (q?.say) { const nx = pulls.find((z) => z.at > q.at && z.say), end = nx ? nx.at + 0.3 : 99; const u = C.k(t, q.at + 0.35, 0.15) * (1 - C.k(t, end, 0.12)); q.say.style.opacity = u; q.say.style.left = CX - q.say.offsetWidth / 2 + 'px'; q.say.style.top = 26 + 'px'; q.say.style.transform = `scale(${0.5 + 0.5 * spring(t, q.at + 0.35, 0.5)})`; }
+      });
+      drops.forEach((d, i) => {
+        const k = spring(t, d.at, 0.6); d.el.style.opacity = C.k(t, d.at, 0.08);
+        let ty = (1 - k) * -260, rot = 0;
+        if (coll) { const dt = t - col0; ty = Math.min(0.5 * 2600 * dt * dt, NR * (BH + G) + (i + 1) * (BH + G) - BH - 4); rot = (i % 2 ? 1 : -1) * Math.min(dt, 0.6) * 30; }
+        d.el.style.transform = `translateY(${ty}px) rotate(${rot}deg)`;
+      });
+      if (meter) {
+        let v = 100 - 14 * B.filter((b) => b.gone).length; pulls.forEach((q) => { v -= 14 * C.k(t, q.at + 0.3, 0.5, 'out'); }); drops.forEach((d) => { v -= 10 * C.k(t, d.at + 0.35, 0.5, 'out'); });
+        if (col0 != null) v = v * (1 - C.k(t, col0, 0.5, 'out'));
+        v = Math.max(0, v); const c = v > 60 ? LX.green : v > 30 ? LX.gold : LX.red;
+        meter.fill.style.height = v + '%'; meter.fill.style.background = c; meter.val.style.color = c; meter.val.textContent = Math.round(v) + ' %';
+      }
+      F.extraShake = coll && t < col0 + 0.9 ? Math.sin(t * 80) * 12 * (col0 + 0.9 - t) : 0;
+      pills.forEach((q) => { q.el.style.opacity = C.k(t, q.at, 0.1); q.el.style.transform = `translateY(${(1 - spring(t, q.at, 0.6)) * -30}px) scale(${0.6 + 0.4 * spring(t, q.at, 0.5)})`; });
+      F.fin(t);
+    };
+  };
+
   // ------------------------------------------------------------ lxTiles ---
   S.lxTiles = (st, p, ctx) => {
     const tone0 = (p.tiles || [])[0]?.tone || 'green';

@@ -1,0 +1,651 @@
+{
+ "name": "ki-finanzkrise",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "lxJenga",
+   "duration": 6.0,
+   "script": "0:00 · Dieses Wirtschaftssystem könnte in den nächsten fünf Jahren kippen. Und der Auslöser wäre diesmal keine Bank – sondern künstliche Intelligenz.",
+   "params": {
+    "tag": "SZENARIO",
+    "right": "Die nächste Finanzkrise?",
+    "title": "Kippt unser *System*?",
+    "tone": "red",
+    "labels": [
+     {
+      "row": 1,
+      "col": 1,
+      "text": "JOBS",
+      "tone": "blue"
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "text": "AKTIEN",
+      "tone": "purple"
+     },
+     {
+      "row": 3,
+      "col": 0,
+      "text": "HYPOTHEK",
+      "tone": "gold",
+      "size": 18
+     },
+     {
+      "row": 5,
+      "col": 2,
+      "text": "AAA",
+      "tone": "green"
+     },
+     {
+      "row": 6,
+      "col": 0,
+      "text": "RENTE",
+      "tone": "blue"
+     },
+     {
+      "row": 7,
+      "col": 1,
+      "text": "VERTRAUEN",
+      "tone": "dark",
+      "size": 19
+     }
+    ],
+    "meter": {
+     "label": "Stabilität"
+    },
+    "pulls": [
+     {
+      "row": 1,
+      "col": 1,
+      "at": 2.0,
+      "say": "🤖 KI ersetzt Jobs",
+      "tone": "blue"
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "at": 3.6,
+      "say": "📉 Aktien verkauft",
+      "tone": "purple"
+     },
+     {
+      "row": 3,
+      "col": 0,
+      "at": 5.0,
+      "say": "🏠 Hypothek platzt",
+      "tone": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "lxSpot",
+   "duration": 6.3,
+   "script": "0:06 · Stellt euch diesen Turm als unsere Wirtschaft vor. Ausgerechnet ein KI-Chef warnt: KI könnte die Hälfte aller Einstiegsjobs im Büro vernichten.",
+   "params": {
+    "tag": "DIE WARNUNG",
+    "right": "Dario Amodei, Anthropic",
+    "title": "*50 %* der Bürojobs?",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "🏢",
+    "label": "Einstiegsjobs im Büro in Gefahr:",
+    "value": "50 %",
+    "valueSize": 120,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "in 1 bis 5 Jahren",
+      "tone": "red",
+      "at": 2.6
+     },
+     {
+      "text": "Arbeitslosigkeit bis 20 %",
+      "tone": "dark",
+      "at": 3.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "lxTiles",
+   "duration": 6.9,
+   "script": "0:12 · Dann startet die Kettenreaktion: Wer seinen Job verliert, verkauft zuerst seine Aktien. Ist das Ersparte weg, kann er die Hypothek nicht mehr zahlen.",
+   "params": {
+    "tag": "KETTENREAKTION",
+    "right": "Schritt für Schritt",
+    "title": "Der *Domino-Effekt*",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "tiles": [
+     {
+      "icon": "💼",
+      "name": "1 · Job",
+      "sub": "durch KI ersetzt",
+      "value": "weg",
+      "tone": "red",
+      "size": 64,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "📉",
+      "name": "2 · Aktien",
+      "sub": "werden verkauft",
+      "value": "verkauft",
+      "tone": "red",
+      "size": 56,
+      "at": 1.9,
+      "spark": false
+     },
+     {
+      "icon": "🏠",
+      "name": "3 · Hypothek",
+      "sub": "nicht mehr bezahlbar",
+      "value": "geplatzt",
+      "tone": "red",
+      "size": 56,
+      "at": 3.4,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "lxSpot",
+   "duration": 6.9,
+   "script": "0:19 · Das Gefährliche: Es träfe genau die Menschen, die als sicherste Schuldner gelten – gut bezahlte Büroangestellte. Ihre Kredite gelten oft als Triple A.",
+   "params": {
+    "tag": "DAS GEFÄHRLICHE",
+    "right": "Top-Bonität",
+    "title": "Ausgerechnet die *Sichersten*",
+    "accent": "#e5392f",
+    "tone": "gold",
+    "mode": "shake",
+    "icon": "🏦",
+    "label": "Bonität der Büro-Kredite:",
+    "value": "AAA",
+    "countUp": false,
+    "valueSize": 130,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "gut bezahlt",
+      "tone": "green",
+      "at": 2.2
+     },
+     {
+      "text": "zahlen zuverlässig",
+      "tone": "green",
+      "at": 2.8
+     },
+     {
+      "text": "… bis die KI kommt",
+      "tone": "red",
+      "at": 3.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "lxSpot",
+   "duration": 6.9,
+   "script": "0:26 · Und der Berg ist riesig: In den USA stehen Hypotheken über 13,4 Billionen Dollar aus – deutlich mehr als vor der Finanzkrise 2008.",
+   "params": {
+    "tag": "DER BERG",
+    "right": "USA · Q3 2026",
+    "title": "*13,4 Billionen $* Hypotheken",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "pulse",
+    "icon": "🏘️",
+    "label": "Offene Hypotheken in den USA:",
+    "value": "13,4 Bio. $",
+    "valueSize": 104,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "2008: ≈ 9,3 Bio. $",
+      "tone": "dark",
+      "at": 2.4
+     },
+     {
+      "text": "+ 44 %",
+      "tone": "red",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "lxJenga",
+   "duration": 6.9,
+   "script": "0:33 · Diese Kredite werden gebündelt und landen in Pensionsfonds – als angeblich sichere Anlage. Jeder geplatzte Kredit zieht einen weiteren Stein aus dem Turm.",
+   "params": {
+    "tag": "DIE FALLE",
+    "right": "Pensionsfonds",
+    "title": "Jeder Ausfall = *ein Stein weniger*",
+    "tone": "red",
+    "labels": [
+     {
+      "row": 1,
+      "col": 1,
+      "text": "JOBS",
+      "tone": "blue"
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "text": "AKTIEN",
+      "tone": "purple"
+     },
+     {
+      "row": 3,
+      "col": 0,
+      "text": "HYPOTHEK",
+      "tone": "gold",
+      "size": 18
+     },
+     {
+      "row": 5,
+      "col": 2,
+      "text": "AAA",
+      "tone": "green"
+     },
+     {
+      "row": 6,
+      "col": 0,
+      "text": "RENTE",
+      "tone": "blue"
+     },
+     {
+      "row": 7,
+      "col": 1,
+      "text": "VERTRAUEN",
+      "tone": "dark",
+      "size": 19
+     }
+    ],
+    "meter": {
+     "label": "Stabilität"
+    },
+    "gone": [
+     {
+      "row": 1,
+      "col": 1
+     },
+     {
+      "row": 2,
+      "col": 2
+     },
+     {
+      "row": 3,
+      "col": 0
+     }
+    ],
+    "pulls": [
+     {
+      "row": 5,
+      "col": 2,
+      "at": 1.6,
+      "say": "📄 AAA-Papiere wackeln",
+      "tone": "green"
+     },
+     {
+      "row": 6,
+      "col": 0,
+      "at": 3.6,
+      "say": "👴 Renten in Gefahr",
+      "tone": "blue"
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "lxSpot",
+   "duration": 4.1,
+   "script": "0:39 · Und was macht der Staat dann? Dasselbe wie 2008: Geld drucken. Quantitative Lockerung.",
+   "params": {
+    "tag": "DIE RETTUNG?",
+    "right": "wie 2008",
+    "title": "Der Staat *druckt Geld*",
+    "accent": "#e5392f",
+    "tone": "green",
+    "mode": "shake",
+    "icon": "🖨️",
+    "label": "Notenbank-Werkzeug:",
+    "value": "Gelddrucken",
+    "countUp": false,
+    "valueSize": 88,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "„Quantitative Lockerung“",
+      "tone": "green",
+      "at": 2.0
+     },
+     {
+      "text": "💵💵💵",
+      "tone": "dark",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "lxChart",
+   "duration": 4.3,
+   "script": "0:44 · Die Bilanz der US-Notenbank stieg damals von unter einer auf fast neun Billionen Dollar.",
+   "params": {
+    "tag": "DIE GELDFLUT",
+    "right": "Fed-Bilanz 2008 → 2022",
+    "title": "Fast *×10* Geld",
+    "accent": "#e5392f",
+    "lo": 0,
+    "hi": 10,
+    "marks": [
+     {
+      "value": 0.9,
+      "text": "0,9 Bio. $",
+      "label": "2008",
+      "tone": "dark",
+      "dashed": true,
+      "below": false,
+      "at": 0.5
+     },
+     {
+      "value": 8.97,
+      "text": "≈ 9 Bio. $",
+      "label": "Rekord 2022",
+      "tone": "green",
+      "dashed": true,
+      "below": true,
+      "labelX": 120,
+      "at": 1.6
+     }
+    ],
+    "arrows": [
+     {
+      "from": 0.9,
+      "to": 8.97,
+      "text": "≈ ×10",
+      "tone": "green",
+      "at": 2.4,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "lxTiles",
+   "duration": 7.7,
+   "script": "0:48 · Der Haken: Gedrucktes Geld bringt Inflation – und neue Schulden. Schon heute zahlen die USA über eine Billion Dollar Zinsen im Jahr. Fast jeder fünfte Steuerdollar.",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "USA · Haushalt 2026",
+    "title": "Die *Rechnung* kommt",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "tiles": [
+     {
+      "icon": "🔥",
+      "name": "Inflation",
+      "sub": "durch Gelddrucken",
+      "value": "steigt",
+      "tone": "red",
+      "size": 60,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "💸",
+      "name": "Zinsen pro Jahr",
+      "sub": "US-Staat 2026",
+      "value": "1,05 Bio. $",
+      "tone": "red",
+      "size": 50,
+      "at": 1.8,
+      "spark": false
+     },
+     {
+      "icon": "🧾",
+      "name": "Anteil Steuern",
+      "sub": "nur für Zinsen",
+      "value": "19,5 %",
+      "tone": "gold",
+      "size": 60,
+      "at": 3.2,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "lxJenga",
+   "duration": 5.5,
+   "script": "0:56 · Heißt: Oben wird der Turm immer schwerer – und unten fehlen die Steine. Irgendwann reicht ein einziger Zug.",
+   "params": {
+    "tag": "WORST CASE",
+    "right": "Szenario",
+    "title": "*Ein* Zug zu viel?",
+    "tone": "red",
+    "labels": [
+     {
+      "row": 1,
+      "col": 1,
+      "text": "JOBS",
+      "tone": "blue"
+     },
+     {
+      "row": 2,
+      "col": 2,
+      "text": "AKTIEN",
+      "tone": "purple"
+     },
+     {
+      "row": 3,
+      "col": 0,
+      "text": "HYPOTHEK",
+      "tone": "gold",
+      "size": 18
+     },
+     {
+      "row": 5,
+      "col": 2,
+      "text": "AAA",
+      "tone": "green"
+     },
+     {
+      "row": 6,
+      "col": 0,
+      "text": "RENTE",
+      "tone": "blue"
+     },
+     {
+      "row": 7,
+      "col": 1,
+      "text": "VERTRAUEN",
+      "tone": "dark",
+      "size": 19
+     }
+    ],
+    "meter": {
+     "label": "Stabilität"
+    },
+    "gone": [
+     {
+      "row": 1,
+      "col": 1
+     },
+     {
+      "row": 2,
+      "col": 2
+     },
+     {
+      "row": 3,
+      "col": 0
+     },
+     {
+      "row": 5,
+      "col": 2
+     },
+     {
+      "row": 6,
+      "col": 0
+     }
+    ],
+    "drops": [
+     {
+      "text": "SCHULDEN",
+      "tone": "red",
+      "at": 0.5
+     },
+     {
+      "text": "INFLATION",
+      "tone": "gold",
+      "at": 1.4
+     }
+    ],
+    "pulls": [
+     {
+      "row": 7,
+      "col": 1,
+      "at": 2.5,
+      "say": "💥 Vertrauen weg",
+      "tone": "dark"
+     }
+    ],
+    "collapse": 3.6
+   }
+  },
+  {
+   "id": "11",
+   "type": "lxSpot",
+   "duration": 4.9,
+   "script": "1:01 · Aber wichtig: Das ist ein Szenario, keine Prognose. Bisher sehen viele Ökonomen kaum Jobverluste durch KI.",
+   "params": {
+    "tag": "EHRLICH",
+    "right": "Einordnung",
+    "title": "Szenario, *keine* Prognose",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "⚖️",
+    "label": "Jobverluste durch KI bisher:",
+    "value": "gering",
+    "countUp": false,
+    "valueSize": 110,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "viele Ökonomen skeptisch",
+      "tone": "blue",
+      "at": 2.0
+     },
+     {
+      "text": "Zukunft offen",
+      "tone": "dark",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "type": "lxSpot",
+   "duration": 6.3,
+   "script": "1:06 · Genau deshalb setzen manche auf Dinge, die man nicht drucken kann. Gold – oder Bitcoin, mit fest begrenzten 21 Millionen Stück.",
+   "params": {
+    "tag": "DER AUSWEG?",
+    "right": "nicht druckbar",
+    "title": "Was man *nicht drucken* kann",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "bounce",
+    "icon": "₿",
+    "label": "Bitcoin-Obergrenze:",
+    "value": "21 Mio.",
+    "valueSize": 120,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "🥇 Gold",
+      "tone": "gold",
+      "at": 2.6
+     },
+     {
+      "text": "₿ Bitcoin",
+      "tone": "gold",
+      "at": 3.1
+     },
+     {
+      "text": "schwankt stark",
+      "tone": "red",
+      "at": 3.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "13",
+   "type": "lxSpot",
+   "duration": 3.8,
+   "script": "1:12 · Löst KI die nächste Finanzkrise aus? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Löst KI die nächste *Finanzkrise* aus?",
+    "accent": "#1fae5b",
+    "tone": "red",
+    "mode": "bounce",
+    "icon": "🤖",
+    "label": "Was glaubst du?",
+    "pills": [
+     {
+      "text": "💥 Ja, Krise",
+      "tone": "red",
+      "at": 1.2
+     },
+     {
+      "text": "🙅 Nein",
+      "tone": "green",
+      "at": 1.8
+     },
+     {
+      "text": "🤷 abwarten",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 21.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
