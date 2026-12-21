@@ -299,6 +299,7 @@
     "right": "Geschäftsmodell",
     "title": "*Gratis* gegen *Abo*",
     "accent": "#e5392f",
+    "tagTone": "red",
     "stageH": 420,
     "rocket": false,
     "showBig": true,
