@@ -9,7 +9,7 @@
  "scenes": [
   {
    "id": "01",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 8.3,
    "script": "0:00 · Der Präsident des Weltschachverbands soll Aktienkäufe nur vorgetäuscht haben – es geht um fast 4 Milliarden Dollar. Und das betrifft auch einen Broker, den viele in Deutschland nutzen.",
    "params": {
@@ -41,7 +41,7 @@
   },
   {
    "id": "02",
-   "type": "trNetwork",
+   "type": "lxNetwork",
    "duration": 6.6,
    "script": "0:08 · Sein Name: Timur Turlov. Milliardär, Chef des Brokers Freedom Holding – an der Nasdaq gelistet. Und erst seit rund zehn Wochen Schach-Weltpräsident.",
    "params": {
@@ -108,12 +108,13 @@
     "lensX": 128,
     "zoom": 1.4,
     "words": "AAPL 10 Stk Kauf ausgeführt Gebühr 4,90 USD NVDA 5 Stk Kauf Nasdaq IPO-Zuteilung 200 Stk Depotbestand Verwahrung Order Kommission Abrechnung Kurswert Valuta",
-    "flag": "⚠ Laut SEC: Phantom-Aktien"
+    "flag": "⚠ Laut SEC: Phantom-Aktien",
+    "bg": "#eef0f3"
    }
   },
   {
    "id": "04",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 4.9,
    "script": "0:22 · Allein bei Börsengängen: Gebühren für über 83 Millionen Aktien – geliefert wurde laut SEC keine einzige.",
    "params": {
@@ -144,7 +145,7 @@
   },
   {
    "id": "05",
-   "type": "trUpside",
+   "type": "lxChart",
    "duration": 6.6,
    "script": "0:27 · Und die Lücke wuchs: Was der Konzern Kunden an US-Aktien schuldet, stieg laut SEC von 400 Millionen auf fast 4 Milliarden Dollar.",
    "params": {
@@ -188,7 +189,7 @@
   },
   {
    "id": "06",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 4.9,
    "script": "0:33 · Pikant: Wenige Wochen vor der Klage vereinbarte Turlov, eigene Aktien für 300 Millionen Dollar zu verkaufen.",
    "params": {
@@ -214,7 +215,7 @@
   },
   {
    "id": "07",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 5.5,
    "script": "0:38 · Am Tag der Klage stürzte die Freedom-Aktie um rund 25 Prozent ab – Milliarden an Börsenwert waren weg.",
    "params": {
@@ -244,7 +245,7 @@
   },
   {
    "id": "08",
-   "type": "trMovers",
+   "type": "lxTiles",
    "duration": 5.8,
    "script": "0:44 · Und Deutschland? Die Tochter Freedom24 aus Zypern ist nicht angeklagt. Kunden können laut Firma weiter handeln und Geld abheben.",
    "params": {
@@ -267,7 +268,7 @@
      },
      {
       "icon": "💶",
-      "name": "Handel & Auszahlung",
+      "name": "Auszahlung",
       "sub": "laut Unternehmen",
       "value": "möglich",
       "tone": "green",
@@ -290,7 +291,7 @@
   },
   {
    "id": "09",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 4.3,
    "script": "0:49 · Freedom weist alle Vorwürfe zurück und will vor Gericht kämpfen. Es gilt die Unschuldsvermutung.",
    "params": {
@@ -326,7 +327,7 @@
   },
   {
    "id": "10",
-   "type": "trMovers",
+   "type": "lxTiles",
    "duration": 7.2,
    "script": "0:54 · Meine Lehre: Bei Brokern zählt Sicherheit, nicht Werbung. Achtet auf Regulierung und Anlegerentschädigung – die liegt in Zypern bei maximal 20.000 Euro. Keine Anlageberatung.",
    "params": {
@@ -372,7 +373,7 @@
   },
   {
    "id": "11",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 4.9,
    "script": "1:01 · Was glaubst du: Milliardenbetrug – oder wird da jemand zu Unrecht gejagt? Schreib’s in die Kommentare.",
    "params": {

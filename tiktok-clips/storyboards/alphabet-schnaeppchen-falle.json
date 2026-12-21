@@ -9,7 +9,7 @@
  "scenes": [
   {
    "id": "01",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 6.3,
    "script": "0:00 · Die Google-Mutter Alphabet ist um 35 Prozent abgestürzt – obwohl das Geschäft boomt. Ist das jetzt ein Schnäppchen oder eine Falle?",
    "params": {
@@ -45,7 +45,7 @@
   },
   {
    "id": "02",
-   "type": "trUpside",
+   "type": "lxChart",
    "duration": 8.0,
    "script": "0:06 · Im Mai stand die Aktie bei fast 409 Dollar. Mitte Dezember dann der tiefste Schlusskurs des Jahres: 262 Dollar. Weit über eine Billion Dollar Börsenwert – weg.",
    "params": {
@@ -89,7 +89,7 @@
   },
   {
    "id": "03",
-   "type": "trMovers",
+   "type": "lxTiles",
    "duration": 7.4,
    "script": "0:14 · Das Verrückte: Die Zahlen sind stark. Die Cloud-Sparte hat ihren Umsatz im dritten Quartal mehr als verdoppelt – plus 103 Prozent auf 30,7 Milliarden Dollar.",
    "params": {
@@ -101,7 +101,7 @@
     "rocket": false,
     "tiles": [
      {
-      "icon": "☁️",
+      "icon": "🖥️",
       "name": "Google Cloud",
       "sub": "Umsatz im Q3",
       "value": "+103 %",
@@ -126,7 +126,7 @@
   },
   {
    "id": "04",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 7.7,
    "script": "0:21 · Warum fällt sie trotzdem? Alphabet steckt Unsummen in KI: 51 Milliarden Dollar Investitionen – in nur einem Quartal. Mehr als doppelt so viel wie im Vorjahr.",
    "params": {
@@ -157,7 +157,7 @@
   },
   {
    "id": "05",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 6.3,
    "script": "0:29 · Die Folge: Der freie Cashflow ist ins Minus gerutscht – minus 5,9 Milliarden. Und 2027 sollen die Ausgaben noch deutlich steigen.",
    "params": {
@@ -188,7 +188,7 @@
   },
   {
    "id": "06",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 6.6,
    "script": "0:35 · Jetzt wird’s spannend: Die Aktie kostet nur noch rund das 18-Fache des für 2027 erwarteten Gewinns – so günstig wie lange nicht.",
    "params": {
@@ -220,7 +220,7 @@
   },
   {
    "id": "07",
-   "type": "trMovers",
+   "type": "lxTiles",
    "duration": 6.6,
    "script": "0:42 · Und Google hat Trümpfe, die kaum einer hat: ein eigenes KI-Modell namens Gemini, eigene KI-Chips und Milliarden Nutzer bei Suche und YouTube.",
    "params": {
@@ -268,7 +268,7 @@
   },
   {
    "id": "08",
-   "type": "trUpside",
+   "type": "lxChart",
    "duration": 5.5,
    "script": "0:48 · Analysten sehen im Schnitt 392 Dollar – fast 40 Prozent über dem aktuellen Kurs. 89 Prozent sagen Kaufen.",
    "params": {
@@ -322,7 +322,7 @@
   },
   {
    "id": "09",
-   "type": "trMovers",
+   "type": "lxTiles",
    "duration": 5.8,
    "script": "0:54 · Aber die Risiken: KI-Chatbots könnten das Suchgeschäft angreifen, die Zinsen steigen, und keiner weiß, wann sich die Milliarden auszahlen.",
    "params": {
@@ -368,7 +368,7 @@
   },
   {
    "id": "10",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 5.5,
    "script": "1:00 · Mein Fazit: Günstig ja – aber nur ein Schnäppchen, wenn die KI-Milliarden ab 2027 Geld verdienen. Keine Anlageberatung.",
    "params": {
@@ -395,7 +395,7 @@
   },
   {
    "id": "11",
-   "type": "trSpot",
+   "type": "lxSpot",
    "duration": 3.8,
    "script": "1:05 · Was meinst du: Alphabet jetzt Schnäppchen oder Falle? Schreib’s in die Kommentare.",
    "params": {

@@ -7,7 +7,7 @@
   `tiktok-clips/STYLE.md` bauen.
 - Die TikTok-Videos sind **Faceless-Content**: der Nutzer ist nie zu sehen
   (kein Greenscreen, keine Facecam). Jeder Satz bekommt eine vollflächige Animation.
-- Aktueller Standard-Stil: Broker-App-Karten (`theme: tr`), Export `--tiktok` + `--alpha`, immer mit „Keine Anlageberatung“.
+- Aktueller Standard-Stil: **cleanes weißes Design** (lx-Karten in `engine/tr.js`: `lxSpot`, `lxTiles`, `lxChart`, `lxNetwork` – heller Stage `#f5f6f8`, starke Akzentfarben Rot/Grün/Blau/Orange, Spring-Animationen, Count-ups, Bursts). Keine dunklen Stages mehr. Export `--tiktok` + `--alpha`, immer mit „Keine Anlageberatung“.
 - **Intro-Pop (Standard):** *Jeder* Clip bekommt automatisch beim Einblenden den lauten Ballon-Pop „POP 7“ (`pop-intro` = `sfx/lib/crafter-elements/pop.mp3`, Gain 10,35 in `render.cjs`). Abschalten per Storyboard `"introPop": false`, nur Clip 01 per `"introPopFirstOnly": true`, Lautstärke per Zahl.
 - **Skript-Dramaturgie (Standard):** Immer die *stärkste* Hook zuerst – das spannendste
   Detail (z. B. Manipulation, Insiderkauf, Riesenzahl) sofort zeigen, aber nicht alles

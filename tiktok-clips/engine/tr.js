@@ -5728,7 +5728,7 @@
   // zoom via a scaled clone), stops on a clause that a red marker
   // highlights, then a pill pops: "Hier steckt der Haken".
   S.trFinePrint = (st, p, ctx) => {
-    const F = hookFrame(st, p, ctx, { tag: p.tag || 'WICHTIG', SH: p.stageH || 620, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: 'radial-gradient(circle at 50% 40%, #23262e, #111318 75%)' });
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'WICHTIG', SH: p.stageH || 620, tagBg: RD, dot: '#ffd0cc', pulse: '255,208,204', bg: p.bg || 'radial-gradient(circle at 50% 40%, #23262e, #111318 75%)' });
     const { stage, W, SH } = F;
     const DX = 80, DY = 30, DW = W - 160, DH = SH - 60;
     const mkDoc = () => {
@@ -5907,6 +5907,206 @@
         if (o.q.hot && t > at + 0.5) { o.el.style.boxShadow = `0 0 ${18 + 14 * Math.sin(t * 6)}px rgba(255,91,79,.7)`; o.el.style.background = `linear-gradient(160deg,rgba(255,91,79,${0.22 + 0.08 * Math.sin(t * 6)}),rgba(255,91,79,.05)), #171a24`; }
       });
       F.extraShake = t > hit && t < hit + 0.35 ? Math.sin(t * 90) * 10 * (hit + 0.35 - t) / 0.35 : 0;
+      F.fin(t);
+    };
+  };
+
+  // ================================================================ LIGHT ===
+  // Clean white family ("lx"): light stage, strong accent colours, spring
+  // physics, count-ups with a landing punch + spark burst, drawn charts.
+  const LX = { red: '#ff3b30', green: '#00b35f', blue: '#2563ff', gold: '#ff9500', purple: '#7c4dff', dark: '#111317' };
+  const lxTint = (c, a = 0.1) => { const n = parseInt(c.slice(1), 16); return `rgba(${n >> 16},${(n >> 8) & 255},${n & 255},${a})`; };
+  const lxFrame = (st, p, ctx, tone, SH) => {
+    const col = LX[tone] || LX.red;
+    const F = hookFrame(st, p, ctx, { tag: p.tag || 'NEWS', SH: p.stageH || SH, tagBg: col, dot: '#fff', pulse: '255,255,255', bg: '#f5f6f8' });
+    const { stage, W } = F;
+    stage.style.border = '2px solid #eceef2';
+    gridBg(stage, W, F.SH, 'rgba(17,19,23,.045)');
+    const blob = C.h('div', { style: { position: 'absolute', width: '620px', height: '620px', borderRadius: '50%', background: `radial-gradient(circle, ${lxTint(col, 0.16)}, transparent 65%)`, zIndex: 0 } }, stage);
+    F.col = col; F.blob = (t) => { blob.style.left = W / 2 - 310 + Math.sin(t * 0.7) * 120 + 'px'; blob.style.top = F.SH / 2 - 330 + Math.cos(t * 0.5) * 60 + 'px'; };
+    return F;
+  };
+  // spark burst: short strokes flying out from a point
+  const lxBurst = (stage, x, y, col, n = 12) => {
+    const els = [...Array(n)].map((_, i) => C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: '26px', height: '6px', marginTop: '-3px', borderRadius: '3px', background: i % 3 ? col : '#111317', transformOrigin: '0 50%', opacity: 0, zIndex: 6 } }, stage));
+    return (t, at) => els.forEach((e, i) => { const k = C.k(t, at, 0.5, 'out'); const a = (i / n) * 360 + 8; e.style.opacity = t > at && t < at + 0.5 ? 1 - k : 0; e.style.transform = `rotate(${a}deg) translateX(${40 + k * 110}px) scaleX(${1 - 0.6 * k})`; });
+  };
+  const lxPill = (stage, o) => { const c = LX[o.tone || 'dark'] || LX.dark; return pillEl(stage, o.text, c, '#fff', o.size || 30, { position: 'relative', display: 'inline-block', margin: '6px 8px', boxShadow: `0 8px 20px ${lxTint(c, 0.28)}` }); };
+
+  // ------------------------------------------------------------- lxSpot ---
+  S.lxSpot = (st, p, ctx) => {
+    const tone = p.tone || 'red', F = lxFrame(st, p, ctx, tone, 520), { stage, W, SH, col } = F;
+    const IS = p.iconSize ?? 150, IY = p.iconY ?? 34;
+    const rings = [0, 1].map(() => C.h('div', { style: { position: 'absolute', left: W / 2 - IS / 2 + 'px', top: IY + 'px', width: IS + 'px', height: IS + 'px', borderRadius: '44px', border: `4px solid ${col}`, opacity: 0, zIndex: 1 } }, stage));
+    const ic = C.h('div', { class: 'ctr', style: { position: 'absolute', left: W / 2 - IS / 2 + 'px', top: IY + 'px', width: IS + 'px', height: IS + 'px', borderRadius: '44px', justifyContent: 'center', background: '#fff', boxShadow: `0 18px 40px ${lxTint(col, 0.3)}, 0 0 0 4px ${col}`, fontSize: IS * 0.58 + 'px', zIndex: 2, opacity: 0 } }, stage);
+    if (p.brand) C.chip(p.brand, IS * 0.7, ic); else ic.textContent = p.icon || '⚠️';
+    const lb = p.label ? C.h('div', { style: { position: 'absolute', left: '20px', right: '20px', top: IY + IS + 26 + 'px', textAlign: 'center', fontSize: (p.labelSize || 30) + 'px', fontWeight: 800, color: '#6b7079', opacity: 0, zIndex: 2 } }, stage) : null;
+    if (lb) lb.innerHTML = T.rich(p.label, col);
+    const VS = p.valueSize || 104, VY = IY + IS + (p.label ? 72 : 24);
+    const vv = p.value ? C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: VY + 'px', textAlign: 'center', fontSize: VS + 'px', fontWeight: 900, color: col, letterSpacing: '-3px', lineHeight: 1, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', opacity: 0, zIndex: 3 } }, stage) : null;
+    const ul = vv ? C.h('div', { style: { position: 'absolute', left: W / 2 + 'px', top: VY + VS * 1.02 + 'px', height: '10px', width: '0px', borderRadius: '5px', background: col, zIndex: 2 } }, stage) : null;
+    const burst = lxBurst(stage, W / 2, VY + VS / 2, col);
+    const row = C.h('div', { style: { position: 'absolute', left: '16px', right: '16px', bottom: (p.pillsBottom ?? 20) + 'px', textAlign: 'center', zIndex: 4 } }, stage);
+    const iAt = 0.2, lAt = p.labelAt ?? 0.6, vAt = p.valueAt ?? 0.9, cnt = p.countUp !== false && /\d/.test(p.value || ''), vEnd = vAt + (cnt ? 0.75 : 0.05);
+    const pills = (p.pills || []).map((q, i) => { const o = typeof q === 'string' ? { text: q } : q; const el = lxPill(row, o); return { el, at: o.at ?? vEnd + 0.6 + i * 0.5 }; });
+    const mode = p.mode || 'pulse';
+    ctx.cue(mode === 'siren' ? 'alert' : 'whoosh', iAt, 0.45); ctx.cue('pop', iAt + 0.25, 0.4);
+    if (mode === 'siren') for (let s = 0.8; s < 3; s += 0.8) ctx.cue('alert', iAt + s, 0.22);
+    if (lb) ctx.cue('blip', lAt, 0.3);
+    if (vv) { if (cnt) T.countSfx(ctx, p.value, vAt, 0.75); ctx.cue('impact', vEnd, 0.5); ctx.cue(tone === 'green' ? 'success' : tone === 'red' ? 'downer' : 'shine', vEnd + 0.1, 0.4); }
+    pills.forEach((q) => ctx.cue('pop', q.at, 0.38));
+    F.cues(99, 99);
+    return (t) => {
+      T.enter(F.card, t); F.blob(t);
+      const k = spring(t, iAt, 0.7); ic.style.opacity = C.k(t, iAt, 0.1);
+      let tr = `scale(${k}) rotate(${(1 - Math.min(1, k)) * -14}deg)`;
+      if (t > iAt + 0.8) { if (mode === 'shake' || mode === 'siren') tr += ` rotate(${Math.sin(t * 26) * 5}deg)`; else if (mode === 'bounce') tr += ` translateY(${-Math.abs(Math.sin(t * 4.5)) * 14}px)`; else tr += ` scale(${1 + 0.04 * Math.sin(t * 4)})`; }
+      ic.style.transform = tr;
+      if (mode === 'siren' && t > iAt) ic.style.boxShadow = `0 18px 40px ${lxTint(col, 0.3)}, 0 0 0 ${Math.sin(t * 10) > 0 ? 10 : 4}px ${col}`;
+      rings.forEach((r, i) => { const ph = ((t - iAt) * 0.8 + i / 2) % 1; r.style.opacity = t > iAt + 0.4 ? 0.5 * (1 - ph) : 0; r.style.transform = `scale(${1 + ph * 0.7})`; });
+      if (lb) { lb.style.opacity = C.k(t, lAt, 0.15); lb.style.transform = `translateY(${(1 - spring(t, lAt, 0.6)) * 20}px)`; }
+      if (vv) {
+        vv.style.opacity = C.k(t, vAt, 0.1);
+        vv.textContent = cnt ? C.count(p.value, C.k(t, vAt, 0.75, 'out')) : p.value;
+        const punch = t > vEnd ? 1 + 0.14 * Math.exp(-(t - vEnd) * 7) * Math.cos((t - vEnd) * 22) : 0.7 + 0.3 * spring(t, vAt, 0.6);
+        vv.style.transform = `scale(${punch})`;
+        const uw = Math.min(W - 120, VS * String(p.value).length * 0.5) * C.k(t, vEnd, 0.45, 'inOut'); ul.style.width = uw + 'px'; ul.style.marginLeft = -uw / 2 + 'px';
+      }
+      burst(t, vEnd);
+      pills.forEach((q) => { q.el.style.opacity = C.k(t, q.at, 0.1); q.el.style.transform = `translateY(${(1 - spring(t, q.at, 0.6)) * 40}px) scale(${0.6 + 0.4 * spring(t, q.at, 0.5)})`; });
+      F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------ lxTiles ---
+  S.lxTiles = (st, p, ctx) => {
+    const tone0 = (p.tiles || [])[0]?.tone || 'green';
+    const F = lxFrame(st, p, ctx, p.tagTone || (tone0 === 'red' ? 'red' : tone0), p.stageH || 420), { stage, W, SH } = F;
+    const tiles = (p.tiles || []).slice(0, 4), NR = Math.ceil(tiles.length / 2), GP = 22, GW = (W - 56 - GP) / 2, GH = (SH - 56 - GP * (NR - 1)) / NR;
+    const BADGE = { green: '▲', red: '▼', gold: '!', blue: '●', purple: '●' };
+    const T4 = tiles.map((q, i) => {
+      const col = LX[q.tone || 'green'], single = tiles.length % 2 === 1 && i === tiles.length - 1;
+      const x = single ? (W - GW) / 2 : 28 + (i % 2) * (GW + GP), y = 28 + Math.floor(i / 2) * (GH + GP);
+      const el = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: GW + 'px', height: GH + 'px', borderRadius: '26px', background: '#fff', border: '2px solid #e8eaee', boxShadow: '0 12px 30px rgba(17,19,23,.08)', boxSizing: 'border-box', padding: '20px 22px 18px 30px', overflow: 'hidden', zIndex: 2, opacity: 0 } }, stage);
+      const bar = C.h('div', { style: { position: 'absolute', left: 0, top: 0, bottom: 0, width: '10px', background: col, transformOrigin: '50% 100%' } }, el);
+      const hd = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '14px' } }, el);
+      const ic = C.h('div', { class: 'ctr', style: { width: '62px', height: '62px', borderRadius: '18px', background: lxTint(col, 0.12), justifyContent: 'center', fontSize: '36px', flex: 'none' } }, hd);
+      if (q.flag) ic.innerHTML = flagIcon(q.flag, 46, 31); else if (q.brand) C.chip(q.brand, 50, ic); else ic.textContent = q.icon || '📈';
+      const tt = C.h('div', { style: { minWidth: 0, flex: 1 } }, hd);
+      C.h('div', { style: { fontSize: (q.nameSize || 28) + 'px', fontWeight: 900, color: LX.dark, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', lineHeight: 1.1 } }, tt, q.name);
+      if (q.sub) C.h('div', { style: { fontSize: '20px', fontWeight: 700, color: '#8b9099', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', marginTop: '3px' } }, tt, q.sub);
+      const bd = C.h('div', { class: 'ctr', style: { position: 'absolute', right: '16px', top: '16px', width: '40px', height: '40px', borderRadius: '50%', background: col, color: '#fff', fontSize: '20px', fontWeight: 900, justifyContent: 'center', opacity: 0 } }, el, BADGE[q.tone || 'green']);
+      const v = C.h('div', { style: { position: 'absolute', left: '30px', bottom: '14px', fontSize: (q.size || 60) + 'px', fontWeight: 900, color: col, letterSpacing: '-2px', whiteSpace: 'nowrap', lineHeight: 1, fontVariantNumeric: 'tabular-nums', transformOrigin: '0 100%' } }, el, '');
+      const big = (q.big && p.showBig) ? C.h('div', { style: { position: 'absolute', right: '18px', bottom: '10px', fontSize: '64px', opacity: 0 } }, el, q.big) : null;
+      const at = q.at ?? 0.5 + i * 0.8, cnt = q.countUp !== false && /\d/.test(q.value || '');
+      ctx.cue('whoosh', at - 0.05, 0.3); ctx.cue('pop', at + 0.15, 0.4); if (cnt) T.countSfx(ctx, q.value, at + 0.3, 0.6); else ctx.cue('blip', at + 0.35, 0.35);
+      ctx.cue(q.tone === 'red' ? 'downer' : q.tone === 'green' ? 'ding' : 'tick', at + 0.95, 0.3);
+      return { el, bar, bd, v, big, q, at, cnt };
+    });
+    const last = T4.length ? T4[T4.length - 1].at : 0;
+    F.cues(last + 1.2, last + 1.7);
+    return (t) => {
+      T.enter(F.card, t); F.blob(t);
+      T4.forEach((o) => {
+        const k = spring(t, o.at, 0.7); o.el.style.opacity = C.k(t, o.at, 0.1); o.el.style.transform = `translateY(${(1 - k) * 60}px) scale(${0.9 + 0.1 * k})`;
+        o.bar.style.transform = `scaleY(${C.k(t, o.at + 0.1, 0.5, 'out')})`;
+        o.v.textContent = o.cnt ? C.count(o.q.value, C.k(t, o.at + 0.3, 0.6, 'out')) : (t > o.at + 0.3 ? o.q.value : '');
+        const land = o.at + (o.cnt ? 0.9 : 0.35); o.v.style.transform = `scale(${t > land ? 1 + 0.12 * Math.exp(-(t - land) * 7) * Math.cos((t - land) * 22) : 1})`;
+        o.bd.style.opacity = C.k(t, o.at + 0.9, 0.1); o.bd.style.transform = `scale(${spring(t, o.at + 0.9, 0.5)})`;
+        if (o.big) { o.big.style.opacity = C.k(t, o.at + 0.5, 0.2) * 0.95; o.big.style.transform = `translateY(${Math.sin(t * 3 + o.at) * 6}px) rotate(${Math.sin(t * 2) * 6}deg)`; }
+      });
+      F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------ lxChart ---
+  // Drawn line chart: path from `from` to `to` (first arrow) with natural
+  // wiggle, area fill, glowing head dot, dashed level marks, delta badge.
+  S.lxChart = (st, p, ctx) => {
+    const ar = (p.arrows || [])[0] || {}, tone = ar.tone || 'red';
+    const F = lxFrame(st, p, ctx, tone, p.stageH || 560), { stage, W, SH, col } = F;
+    const lo = p.lo, hi = p.hi, L = 40, R = W - 190, TOP = 60, BOT = SH - 50, Y = (v) => TOP + (hi - v) / (hi - lo) * (BOT - TOP);
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:2;overflow:visible' }, stage);
+    const defs = C.s('defs', {}, svg); const gr = C.s('linearGradient', { id: 'lxg' + p.tag?.length, x1: 0, y1: 0, x2: 0, y2: 1 }, defs);
+    C.s('stop', { offset: '0%', 'stop-color': col, 'stop-opacity': 0.28 }, gr); C.s('stop', { offset: '100%', 'stop-color': col, 'stop-opacity': 0 }, gr);
+    const from = ar.from ?? (p.marks || [])[0]?.value, to = ar.to ?? (p.marks || [])[1]?.value, N = 36, amp = Math.abs(to - from) * 0.09;
+    const pts = [...Array(N)].map((_, i) => { const u = i / (N - 1), e = u * u * (3 - 2 * u); const w = (Math.sin(i * 1.7) + Math.sin(i * 0.63 + 1) * 0.8) * amp * Math.sin(u * Math.PI); return [L + u * (R - L), Y(from + (to - from) * e + w)]; });
+    const d = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+    const area = C.s('path', { d: d + ` L ${R} ${BOT} L ${L} ${BOT} Z`, fill: `url(#lxg${p.tag?.length})`, opacity: 0 }, svg);
+    const line = C.s('path', { d, fill: 'none', stroke: col, 'stroke-width': 8, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+    const len = line.getTotalLength(); line.setAttribute('stroke-dasharray', len); line.setAttribute('stroke-dashoffset', len);
+    const dot = C.s('circle', { r: 13, fill: col, stroke: '#fff', 'stroke-width': 5, opacity: 0 }, svg);
+    const halo = C.s('circle', { r: 13, fill: 'none', stroke: col, 'stroke-width': 4, opacity: 0 }, svg);
+    // marks
+    const MK = (p.marks || []).map((m, i) => {
+      const y = Y(m.value), c = LX[m.tone || 'dark'] || LX.dark;
+      const ln = C.h('div', { style: { position: 'absolute', left: L + 'px', width: W - L - 30 + 'px', top: y + 'px', height: 0, borderTop: `3px dashed ${lxTint(c, 0.55)}`, opacity: 0, zIndex: 1, transformOrigin: '0 0' } }, stage);
+      const lab = C.h('div', { class: 'ctr', style: { position: 'absolute', left: (m.labelX ?? L) + 'px', top: (m.below ? y + 10 : y - 52) + 'px', gap: '10px', opacity: 0, zIndex: 4 } }, stage);
+      C.h('div', { style: { fontSize: '22px', fontWeight: 800, color: '#6b7079', whiteSpace: 'nowrap' } }, lab, m.label || '');
+      C.h('div', { style: { padding: '4px 14px', borderRadius: '12px', background: c, color: '#fff', fontSize: '30px', fontWeight: 900, whiteSpace: 'nowrap', boxShadow: `0 6px 16px ${lxTint(c, 0.3)}` } }, lab, m.text);
+      return { ln, lab, at: m.at ?? 0.4 + i * 0.5 };
+    });
+    // delta badge with bracket
+    const BX = W - 120, y1 = Y(from), y2 = Y(to);
+    const brk = C.h('div', { style: { position: 'absolute', left: BX + 'px', top: Math.min(y1, y2) + 'px', width: '22px', height: Math.abs(y2 - y1) + 'px', borderRight: `6px solid ${col}`, borderTop: `6px solid ${col}`, borderBottom: `6px solid ${col}`, borderRadius: '0 14px 14px 0', boxSizing: 'border-box', transformOrigin: `50% ${y2 > y1 ? '0' : '100%'}`, opacity: 0, zIndex: 3 } }, stage);
+    const badge = pillEl(stage, ar.text || '', col, '#fff', ar.size || 46, { left: BX - 70 + 'px', top: (y1 + y2) / 2 - 34 + 'px', boxShadow: `0 12px 28px ${lxTint(col, 0.4)}`, zIndex: 5 });
+    const burst = lxBurst(stage, BX - 10, (y1 + y2) / 2, col);
+    const dAt = p.drawAt ?? 0.5, dDur = p.drawDur ?? 1.6, bAt = ar.at ?? dAt + dDur + 0.1;
+    MK.forEach((m) => ctx.cue('blip', m.at, 0.3)); ctx.cue('whoosh', dAt, 0.4); for (let i = 0; i < 5; i++) ctx.cue('tick', dAt + i * dDur / 5, 0.22);
+    ctx.cue(tone === 'red' ? 'whoosh-down' : 'riser', dAt + 0.2, 0.35); ctx.cue('impact', bAt, 0.5); ctx.cue(tone === 'red' ? 'downer' : 'success', bAt + 0.1, 0.4);
+    F.cues(bAt + 0.8, bAt + 1.3);
+    return (t) => {
+      T.enter(F.card, t); F.blob(t);
+      MK.forEach((m) => { m.ln.style.opacity = C.k(t, m.at, 0.1); m.ln.style.transform = `scaleX(${C.k(t, m.at, 0.5, 'inOut')})`; m.lab.style.opacity = C.k(t, m.at + 0.2, 0.15); m.lab.style.transform = `translateY(${(1 - spring(t, m.at + 0.2, 0.6)) * 20}px)`; });
+      const k = C.k(t, dAt, dDur, 'inOut'); line.setAttribute('stroke-dashoffset', len * (1 - k));
+      const pt = line.getPointAtLength(len * k); dot.setAttribute('cx', pt.x); dot.setAttribute('cy', pt.y); dot.setAttribute('opacity', t > dAt ? 1 : 0);
+      halo.setAttribute('cx', pt.x); halo.setAttribute('cy', pt.y); const ph = (t * 1.4) % 1; halo.setAttribute('r', 13 + ph * 26); halo.setAttribute('opacity', t > dAt ? 0.6 * (1 - ph) : 0);
+      area.setAttribute('opacity', C.k(t, dAt + dDur * 0.6, 0.6));
+      brk.style.opacity = C.k(t, bAt - 0.3, 0.1); brk.style.transform = `scaleY(${C.k(t, bAt - 0.3, 0.4, 'out')})`;
+      badge.style.opacity = C.k(t, bAt, 0.08); badge.style.transform = `scale(${spring(t, bAt, 0.6)}) rotate(-3deg)`;
+      burst(t, bAt);
+      F.fin(t);
+    };
+  };
+
+  // ---------------------------------------------------------- lxNetwork ---
+  S.lxNetwork = (st, p, ctx) => {
+    const F = lxFrame(st, p, ctx, p.flow || 'red', p.stageH || 620), { stage, W, SH, col } = F;
+    const BW = 336, BH = 160, CX = W / 2, CY = SH / 2, CR = 108;
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:1' }, stage);
+    const slots = [[22, 22], [W - BW - 22, 22], [22, SH - BH - 22], [W - BW - 22, SH - BH - 22]];
+    const NS = (p.nodes || []).slice(0, 4).map((n, i) => {
+      const [x, y] = slots[i], c = LX[n.tone || 'blue'], bx = x + BW / 2, by = y + BH / 2;
+      const line = C.s('line', { x1: CX, y1: CY, x2: CX, y2: CY, stroke: c, 'stroke-width': 5, 'stroke-dasharray': '2 14', 'stroke-linecap': 'round', opacity: 0 }, svg);
+      const box = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: BW + 'px', height: BH + 'px', borderRadius: '24px', background: '#fff', border: '2px solid #e8eaee', borderTop: `8px solid ${c}`, boxShadow: '0 14px 30px rgba(17,19,23,.1)', boxSizing: 'border-box', padding: '14px 18px', zIndex: 3, opacity: 0 } }, stage);
+      const hd = C.h('div', { class: 'ctr', style: { justifyContent: 'flex-start', gap: '12px' } }, box);
+      const ic = C.h('div', { class: 'ctr', style: { width: '54px', height: '54px', borderRadius: '16px', background: lxTint(c, 0.12), justifyContent: 'center', fontSize: '32px', flex: 'none' } }, hd);
+      if (n.brand) C.chip(n.brand, 44, ic); else if (n.flag) ic.innerHTML = flagIcon(n.flag, 42, 28); else ic.textContent = n.icon || '•';
+      const tt = C.h('div', { style: { minWidth: 0 } }, hd);
+      C.h('div', { style: { fontSize: '27px', fontWeight: 900, color: LX.dark, whiteSpace: 'nowrap' } }, tt, n.name);
+      if (n.sub) C.h('div', { style: { fontSize: '19px', fontWeight: 700, color: '#8b9099', whiteSpace: 'nowrap' } }, tt, n.sub);
+      const fact = C.h('div', { style: { position: 'absolute', left: '16px', right: '16px', bottom: '14px', padding: '7px 10px', borderRadius: '12px', background: lxTint(c, 0.12), color: c, fontSize: '22px', fontWeight: 900, textAlign: 'center', whiteSpace: 'nowrap', overflow: 'hidden', opacity: 0 } }, box, n.fact || '');
+      const at = n.at ?? (p.nodesAt ?? 0.9) + i * (p.nodeStep ?? 0.8);
+      ctx.cue('whoosh', at, 0.35); ctx.cue('pop', at + 0.3, 0.4); ctx.cue(n.tone === 'red' ? 'alert' : 'blip', at + 0.6, 0.3);
+      return { line, box, fact, at, bx, by };
+    });
+    const ring = C.h('div', { style: { position: 'absolute', left: CX - CR + 'px', top: CY - CR + 'px', width: CR * 2 + 'px', height: CR * 2 + 'px', borderRadius: '50%', border: `4px solid ${col}`, opacity: 0, zIndex: 4 } }, stage);
+    const ctr = C.h('div', { class: 'ctr', style: { position: 'absolute', left: CX - CR + 'px', top: CY - CR + 'px', width: CR * 2 + 'px', height: CR * 2 + 'px', borderRadius: '50%', flexDirection: 'column', justifyContent: 'center', gap: '6px', background: '#fff', border: `6px solid ${col}`, boxShadow: `0 18px 40px ${lxTint(col, 0.35)}`, boxSizing: 'border-box', zIndex: 5, opacity: 0 } }, stage);
+    const c0 = p.center || {}; const ci = C.h('div', { class: 'ctr', style: { justifyContent: 'center', fontSize: '62px' } }, ctr);
+    if (c0.brand) C.chip(c0.brand, 80, ci); else ci.textContent = c0.icon || '⚡';
+    if (c0.label) C.h('div', { style: { fontSize: (c0.labelSize || 24) + 'px', fontWeight: 900, color: LX.dark, textAlign: 'center', lineHeight: 1.05, padding: '0 12px' } }, ctr, c0.label);
+    const cAt = 0.3; ctx.cue('impact', cAt + 0.1, 0.45); ctx.cue('shine', cAt + 0.3, 0.3);
+    const last = NS.length ? NS[NS.length - 1].at : cAt; F.cues(last + 1.0, last + 1.5);
+    return (t) => {
+      T.enter(F.card, t); F.blob(t);
+      ctr.style.opacity = C.k(t, cAt, 0.1); ctr.style.transform = `scale(${spring(t, cAt, 0.7)})`;
+      const ph = ((t - cAt) * 0.8) % 1; ring.style.opacity = t > cAt + 0.4 ? 0.7 * (1 - ph) : 0; ring.style.transform = `scale(${1 + ph * 0.45})`;
+      NS.forEach((n) => {
+        const kl = C.k(t, n.at, 0.45, 'out'); n.line.setAttribute('opacity', kl > 0 ? 1 : 0);
+        n.line.setAttribute('x2', CX + (n.bx - CX) * kl); n.line.setAttribute('y2', CY + (n.by - CY) * kl); n.line.setAttribute('stroke-dashoffset', -t * 50);
+        const kb = spring(t, n.at + 0.25, 0.7); n.box.style.opacity = C.k(t, n.at + 0.25, 0.1); n.box.style.transform = `scale(${0.7 + 0.3 * kb})`;
+        n.fact.style.opacity = C.k(t, n.at + 0.6, 0.15); n.fact.style.transform = `translateY(${(1 - spring(t, n.at + 0.6, 0.5)) * 14}px)`;
+      });
       F.fin(t);
     };
   };
