@@ -26,7 +26,7 @@ void main(){ int k=int(part+.5); mat4 M=mat4(texelFetch(tex,ivec2(0,k),0),texelF
  if(mode==1) w.xyz+=mat3(M)*off*clamp(d/8.,.35,3.2)/max(length(M[0].xyz),1e-3)*step(1e-3,length(M[0].xyz));
  if(mode==2) w.xyz+=N*clamp(d,2.,34.)*.00235*step(1e-3,l);
  if(mode==3){ float z=max(w.z,0.); w.xyz=vec3(w.x+z*.62,w.y+z*.30,.008+.0004*d*.1); }
- q=w.xyz; nn=N; cc=c; gl_Position=mvp*w; }"""
+ q=w.xyz; nn=N; cc=c*(1.+.20*clamp(wave*5.,0.,1.)*cos(time*6.-p.x*3.2+p.z*.6)-.06*clamp(wave*5.,0.,1.)); gl_Position=mvp*w; }"""
 FS = """#version 330
 in vec3 q; in vec3 nn; in vec3 cc; uniform vec3 cam; uniform int mode; uniform vec3 top; uniform vec3 bot; uniform vec3 gnd; uniform float hz; uniform float smo; out vec4 o;
 void main(){ float d=distance(q,cam); float h=clamp((q.z+2.)/34.,0.,1.); vec3 air=mix(bot,top,h*.55); float f=clamp((d-14.)/62.,0.,1.); f=f*.78;

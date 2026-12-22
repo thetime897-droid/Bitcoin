@@ -624,3 +624,15 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   leiser Whoosh, Handlungen eigene Geräusche (Holz, Stempel, Presse, Münze, Schritte, Einsturz, Rückspulen). `fx_gain` = Gesamtpegel.
 - **Grafiken** `kippGraphics.tsx`: höchstens 1–2 große Aussagen je Szene; Beschriftungen, wo möglich, als 3D-Text im Ort oder am Anker
   (`anker`). `cap`/`capx`/`caps` = Platz des gelben Worts, `veil` = Stärke des hellen Schleiers pro Ort. Szenarien als solche kennzeichnen.
+
+### Zweites Video im Story-Stil: Türkei-Skandal (Nutzer: „genau dieser Style“, Einstieg immer sehr visuell und catchy)
+- `demo/tuerkei_skandal_panda.mp4`, Composition `TuerkeiShort`, Config `examples/tuerkei.json` (Quellen im Feld `quellen`), Orte
+  `tools/blender/worlds3.py W` (13 Orte), Regie `tuerkeiActs.tsx`, Grafiken `tuerkeiGraphics.tsx`, Partitur `storysfx.score_tuerkei`.
+- **Einstieg-Regel:** erstes Bild = ein bildfüllendes, sofort erkennbares Symbol des Themas (hier die wehende Flagge), Schlagzeile steht ab Bild 0,
+  nach ~1,3 s öffnet sich dahinter die Welt (Flagge wird gehisst → Istanbul → Treppe aus 20 Geldbündeln = 20 Mrd. $ → Kamera fährt zum Palast).
+  Der Panda muss im Einstieg nicht dabei sein.
+- **Neues Video in diesem Stil:** `StoryShort.tsx` (`story({name, data, program, show, base, props, Signs, Graphics})`) enthält Bild, Untertitel, Panda,
+  Schatten, Datum. Neu schreiben nur: Orte (worldsN.py), Config, Regiebuch, Grafiken, `score_<name>` (Config-Feld `score`).
+- **Zahlen als zählbare Dinge zeigen:** 1 Stufe / 1 Barren = 1 Mrd. $, 678 Figuren = 678 Verdächtige, davon 140 rot hinter Gittern.
+- **Vorwürfe gegen echte Personen:** neutrale Silhouette, „Vorwurf“ und „bestreitet“ gleich groß zeigen, Flagge immer respektvoll (nie beschädigt).
+- Wehende Flächen (`wave`) in Höhe **und** Breite unterteilen, sonst reißt das Motiv auf; Shader gibt ihnen Falten-Licht.

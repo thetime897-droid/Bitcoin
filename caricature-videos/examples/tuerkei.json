@@ -1,0 +1,30 @@
+{
+ "_doc": "Türkei-Skandal-Short: Originalton des Nutzers, 13 Orte (blender/worlds3.py). Zeiten wie in kipp.json. Quellen siehe unten im Feld quellen. Vorwürfe immer als Vorwurf + Dementi zeigen, Personen nur als neutrale Silhouette.",
+ "quellen": "Türkiye Today / Bianet (131 Fonds, 455.000 Anleger, 936,3 Mrd. TL = 19,1 Mrd. $; Hausarrest, Verkauf 16.9.), Turkish Minute 15.12.2026 (678 Verdächtige, 140 in U-Haft), Daily Sabah (214 Personen und Firmen, 3,8 Mrd. $), Turkish Minute 26.11.2026 (Reserven 159,0 → 142,0 Mrd. $), TCMB 10.12.2026 (36 %), CNBC 16.10.2026 (MSCI, Juni 2027), BIST 100: 14.467 (11.9.) → 10.930 (22.12.)",
+ "name": "tuerkei", "words": "examples/tuerkei_words.json", "voice": "/tmp/claude-0/tt/tuerkei/roh.wav", "voice_lufs": -15, "mix_lufs": -14, "tail": 0.6, "date": "22. Dezember 2026", "score": "tuerkei",
+ "events": {"zwanzig": "0:20", "skandal": "0:Skandal", "reicht": "0:reicht", "politik": "0:Politik", "minist": "1:Ex-Ministerin", "chef": "1:Ex-Notenbankchef", "boerse": "1:Börse", "blutet": "1:blutet",
+  "sept": "2:September", "fonds": "2:Fonds", "zw2": "2:20", "koll": "2:kollabiert", "halbe": "2:halbe", "anleger": "2:Anleger", "nicht": "2:nicht", "geld": "2:Geld",
+  "hammer": "3:Hammer", "exmin": "3:Ex-Ministerin", "fatma": "3:Fatma", "erdo": "3:Erdo", "aktien": "3:Aktien", "tag": "3:einen", "crash": "3:Crash", "verkauft": "3:verkauft", "bestr": "4:bestreitet", "haus": "4:Hausarrest",
+  "hoeher": "5:höher", "ermittler": "6:Ermittler", "chef2": "6:Ex-Noten", "lira": "6:20", "schmier": "6:Schmiergeld", "er": "7:bestreitet", "darf": "7:darf", "nichtaus": "7:nicht", "ausreisen": "7:ausreisen",
+  "anklage": "8:Anklage", "geschr": "8:geschrieben", "verd": "8:678", "u140": "8:140", "uhaft": "8:U-Haft", "p214": "9:214", "firmen": "9:Firmen", "mrd38": "9:3", "abk": "9:abkassiert", "jets": "9:Privatjets", "yacht": "9:Jachten", "beschl": "9:beschlagnahmt",
+  "bist": "10:BIST", "p25": "10:25", "unter": "10:unter", "keine": "10:keine", "sicht": "10:Sicht", "reserven": "11:Reserven", "woche": "11:Woche", "mrd17": "11:17",
+  "zins": "12:Leitzins", "bleibt": "12:bleibt", "p36": "12:36", "uhr": "13:Uhr", "juni": "13:Juni", "msci": "13:MSCI", "sonst": "13:sonst", "droht": "13:droht", "herab": "13:Herab"},
+ "derived": {"hoch0": "zwanzig-0.42"},
+ "stations": [
+  {"room": "istanbul", "veil": 0.0, "at": null, "enter": "", "panda": null, "cap": 1635, "cam": [[0, 0, -6.0, 7.5, 90, 0], ["zwanzig-0.45", 0.1, -6.9, 7.5, 90, 0], ["zwanzig+0.35", 0, -10.5, 5.4, 91, 0], ["skandal", 0, -10.8, 5.6, 91.5, 0], ["reicht+0.25", 0, -6.5, 7.5, 91, 0], ["politik", 0, 9.5, 14.0, 90, 0], ["politik+0.5", 0, 11.6, 14.2, 89.5, 0]]},
+  {"room": "saal", "veil": 0.5, "at": "1:Eine", "enter": "rein", "panda": null, "cap": 1560, "cam": [[0, -4.4, -6.0, 3.9, 92, 0], ["chef-0.3", -4.3, -5.2, 3.8, 92, 0], ["chef+0.15", 0, -5.4, 3.8, 92, 0], ["boerse-0.3", 0.1, -5.0, 3.8, 92, 0], ["boerse+0.15", 4.6, -5.4, 3.8, 92, 0], ["boerse+1.1", 4.6, -4.8, 3.8, 92, 0]]},
+  {"room": "eis", "veil": 0.5, "at": "2:Kurz", "enter": "schwenk+", "panda": [-1.8, 1.0], "cap": 1745, "cam": [[0, 1.0, -7.4, 3.6, 93, 0], ["koll-0.2", 1.0, -6.2, 3.4, 93, 0], ["koll+0.25", 0.9, -6.8, 3.5, 93, 0], ["halbe+0.4", 0.1, -8.6, 4.2, 92, 0], ["geld", 0, -8.0, 4.0, 92, 0]]},
+  {"room": "studio", "at": "3:Jetzt", "lead": 0.12, "enter": "rein", "panda": [0, 1.75], "kante": [1.25, 1.28], "cap": [540, 960, 600], "cam": [[0, 0, -5.2, 3.6, 90, 0], ["hammer+0.02", 0, -4.9, 3.55, 90, 0], ["hammer+0.1", 0, -5.1, 3.4, 90, 0], ["hammer+0.24", 0, -5.0, 3.55, 90, 0], [4.4, 0, -4.7, 3.5, 90, 0]]},
+  {"room": "crash", "veil": 0.3, "at": "3:soll", "enter": "schwenk-", "panda": null, "cap": 1765, "cam": [[0, -0.1, -9.0, 4.0, 92, 0], ["crash", 0, -9.4, 4.0, 92, 0], ["verkauft+0.5", -0.1, -9.0, 4.0, 92, 0], ["bestr+0.6", -1.4, -7.2, 3.6, 93, 0], ["haus-0.2", -1.6, -7.0, 3.6, 93, 0], ["haus+0.3", -1.5, -7.6, 3.7, 93, 0]]},
+  {"room": "koffer", "at": "5:Und", "lead": -0.1, "enter": "hoch", "panda": [-1.5, 0.6], "cap": "kopf", "capx": [330, 580], "cam": [[0, 0, -8.6, 4.2, 95, 0], ["ermittler+0.3", 0, -7.6, 3.7, 93, 0], ["lira", 0, -7.0, 3.6, 92.5, 0], ["lira+0.5", 0, -8.1, 3.8, 96, 0], [6, 0, -7.8, 3.8, 96.3, 0]]},
+  {"room": "grenze", "at": "7:Er", "lead": 0.08, "enter": "schwenk+", "panda": [-0.85, 1.75], "kante": [1.25, 1.28], "cap": 1000, "cam": [[0, 0, -6.4, 3.9, 92, 0], [2.3, 0, -5.7, 3.7, 92, 0]]},
+  {"room": "anklage", "veil": 0.9, "at": "8:Die", "enter": "hoch", "panda": null, "cap": 1690, "cam": [[0, 0, -15.0, 9.0, 82, 0], ["verd-0.2", 0, -13.0, 10.0, 77, 0], ["verd+0.9", 0, -10.8, 14.0, 60, 0], ["u140-0.1", 0, -10.2, 13.2, 60, 0], ["u140+0.7", 0, -7.4, 9.4, 58, 0], ["uhaft+0.25", 0, -6.8, 8.8, 58, 0]]},
+  {"room": "hafen", "veil": 0.6, "at": "9:214", "enter": "schwenk-", "panda": [-1.8, 1.0], "cap": "kopf", "capx": [310, 540], "caps": [["jets-0.4", 99, 500, 1680, 700]], "cam": [[0, 0, -8.2, 4.0, 92, 0], ["abk+0.3", 0, -7.4, 3.8, 92, 0], ["jets-0.3", 0.4, -7.4, 3.9, 92, 0], ["jets+0.35", 14.0, -3.6, 4.6, 91, 0], ["beschl+0.4", 14.0, -3.0, 4.6, 91, 0]]},
+  {"room": "rutsche", "at": "10:Und", "lead": -0.08, "enter": "hoch", "panda": [0, 1.5], "cap": 1755, "cam": [[0, 0, -10.4, 4.9, 93, 0], ["p25-0.4", 0, -10.0, 4.9, 93, 0], ["p25+0.6", 0.1, -10.2, 4.7, 93, 0], [6.2, 0.2, -9.7, 4.6, 93, 0]]},
+  {"room": "tresor2", "at": "11:Dazu", "enter": "rein", "panda": null, "cap": 1590, "cam": [[0, 0, -7.4, 4.4, 93, 0], ["mrd17-0.2", 0, -6.9, 4.5, 93, 0], ["mrd17+0.7", 0, -7.3, 4.6, 93, 0]]},
+  {"room": "zins", "veil": 0.2, "at": "12:Der", "enter": "schwenk+", "panda": [0, 1.75], "kante": [1.25, 1.28], "cap": [540, 1085, 640], "cam": [[0, 0, -6.2, 4.1, 92.5, 0], [2.5, 0, -5.7, 4.0, 92.5, 0]]},
+  {"room": "uhr", "veil": 0.2, "at": "13:Und", "enter": "hoch", "panda": [0.35, 1.6], "cap": 1765, "cam": [[0, 0.2, -4.0, 8.0, 100, 0], ["juni-0.1", 0.2, -4.0, 8.0, 100, 0], ["msci-0.5", 0.6, -9.0, 4.4, 94.5, 0], ["droht", 0.6, -8.5, 4.2, 94.5, 0], [6.2, 0.6, -8.9, 4.3, 94.5, 0]]}
+ ],
+ "anker": {"palast": [0, 25, 14.5], "treppe": [0, 4, 2.0]},
+ "baked": [0.15, 8.2, 15.8, 25.75, 33.95, 39.3, 46.2, 52.6, 59.6]
+}

@@ -1,0 +1,53 @@
+// Allgemeiner Story-Short (Originalton + Orte aus storyrender.py + Panda-Schauspieler). Ein neues Video liefert nur Daten, Regiebuch und Grafiken.
+import React, { useEffect, useState } from "react";
+import { AbsoluteFill, Audio, Img, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
+import { Mouth, spring } from "./PandaPuppet";
+import { ActorState, PandaActor } from "./PandaActor";
+import { Program, simulate } from "./acting";
+
+export type Story = {
+  name: string; data: any; program: Program; show: [number, number][];
+  base?: (t: number) => { dx: number; z: number };                       // steht auf einem Podest / rutscht: Versatz in Panda-Einheiten
+  props?: (t: number, s: ActorState) => Partial<ActorState>;
+  Signs?: React.FC<{ t: number }>; Graphics: React.FC<{ t: number; E: Record<string, number>; K: any }>;
+};
+const MOUTHS: Mouth[] = ["zu", "klein", "mittel", "gross", "oh"];
+
+const Cap: React.FC<{ D: any; t: number; x: number; y: number; w: number }> = ({ D, t, x, y, w }) => {
+  const c = D.caps.find((q: any) => t >= q.s - 0.04 && t < q.x); if (!c) return null;
+  const k = c.s < 0.05 ? 1 : spring(t - c.s + 0.06, 3.2, 0.6), s = Math.min(1, w / (c.w.length * 38));
+  return <text transform={`translate(${x},${y}) skewX(-7) scale(${(0.8 + 0.2 * k) * s})`} textAnchor="middle" fontFamily="Bangers" fontSize={84} letterSpacing={2} fill="#FFE81A" stroke="#0B0B0D" strokeWidth={16} strokeLinejoin="round" paintOrder="stroke">{c.w}</text>;
+};
+
+export const story = ({ name, data: D, program, show, base, props, Signs, Graphics }: Story): React.FC => {
+  let cache: ActorState[] | null = null;
+  const actor = () => (cache ??= simulate(program, D.frames, D.fps, D.lev, D.mouth.map((m: number) => MOUTHS[m]), D.blinks, () => 0));
+  return () => {
+    const [h] = useState(() => delayRender("Schriften"));
+    useEffect(() => { Promise.all([["Anton", "fox/anton.woff2"], ["Inter", "fox/inter.otf"], ["Bangers", "quant/bangers.woff2"], ["Bangers", "quant/bangers-ext.woff2", "U+0100-024F"]].map(async ([n, u, r]) => (document.fonts as any).add(await new FontFace(n, `url(${staticFile(u)})`, r ? { unicodeRange: r } : {}).load()))).then(() => continueRender(h)); }, [h]);
+    const f = Math.min(useCurrentFrame(), D.frames - 1), t = f / D.fps, st = D.st.find((s: any) => t < s.t1) ?? D.st[D.st.length - 1], P = D.panda[f], s = actor()[f];
+    const on = P && show.some(([a, b]) => t >= a && t < b), K = Object.fromEntries(Object.entries(D.anker).map(([k, v]: any) => [k, v[f]])), b = base?.(t) ?? { dx: 0, z: 0 };
+    const cv = st.caps.find((q: any) => t >= q[0] && t < q[1]), cap = cv ? cv.slice(2) : st.cap === "kopf" ? [st.capx?.[0] ?? 540, Math.max(955, P ? P[1] - 850 * P[2] : 955), st.capx?.[1] ?? 800] : Array.isArray(st.cap) ? st.cap : [540, st.cap, 800], ar = Math.max(0, s.air);
+    return (
+      <AbsoluteFill style={{ background: "#FBFBFD" }}>
+        <Img src={staticFile(`${name}/bg/f_${String(f).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920 }} />
+        <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
+          <defs><radialGradient id="sh"><stop offset="0" stopColor="#3a3a58" stopOpacity={0.34} /><stop offset="0.6" stopColor="#3a3a58" stopOpacity={0.16} /><stop offset="1" stopColor="#3a3a58" stopOpacity={0} /></radialGradient>
+            <linearGradient id="veil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.55" stopColor="#fff" stopOpacity={0.34} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
+            {on && P[3] !== undefined && <clipPath id="kante"><rect x={-200} y={-200} width={1500} height={P[3] + 200} /></clipPath>}</defs>
+          <rect width={1080} height={820} fill="url(#veil)" opacity={st.veil} />
+          <text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
+          <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text>
+          {on && <g clipPath={P[3] !== undefined ? "url(#kante)" : undefined}><g transform={`translate(${P[0] + b.dx * P[2]},${P[1] - b.z * P[2]}) scale(${P[2]})`}>
+            {P[3] === undefined && <ellipse cx={s.x + s.wx * 0.5} cy={-4} rx={250 * (1 - Math.min(0.45, ar / 260))} ry={34 * (1 - Math.min(0.45, ar / 260))} fill="url(#sh)" opacity={Math.max(0, 1 - ar / 300)} />}
+            <PandaActor s={{ ...s, ...(props?.(t, s) ?? {}) }} />
+            {Signs && <g transform={`translate(${s.x},${-Math.min(0, s.air)})`}><Signs t={t} /></g>}
+          </g></g>}
+          <Graphics t={t} E={D.E} K={K} />
+          <Cap D={D} t={t} x={cap[0]} y={cap[1]} w={cap[2]} />
+        </svg>
+        <Audio src={staticFile(`${name}/audio.wav`)} />
+      </AbsoluteFill>
+    );
+  };
+};
