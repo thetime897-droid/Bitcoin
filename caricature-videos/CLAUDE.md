@@ -565,3 +565,22 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   mich trotzdem“ nach der Stimme). Sound zusätzlich: Whoosh je Flugart (Crane tief/lang, Whip kurz/hell), Down-Tone bei
   Verlust, UI-Klicks, dezentes News-Musikbett (`music`, Sidechain −7 dB unter der Stimme), Mix per Gain auf −14 LUFS.
   `shotlist` = automatisch erzeugte Shotliste (Kamera, Sound-Cues, Satz → Pose/Mimik/Geste) als Vorlage.
+
+## Gelenk-Panda in der weißen Linien-Welt (Nutzer: „dieses Video 1zu1 nur mit meinem Panda, auch die Bewegungen“)
+- `demo/quanten_panda_gelenk.mp4`, Composition `QuantShort`, eigener schlanker Einstieg `remotion/src/puppet/index.tsx`.
+  Von der Vorlage übernommen: Aufbau, Takt, Kamera, Grafik-Arten, Gesten. Eigen: Text, Stimme (Klon), Zeichnungen, Marke
+  (keine fremde Figur, kein Foto einer echten Person, kein fremder Ton).
+- **Gelenk-Panda** (`tools/panda_puppet.py` → `assets/puppet/`, `remotion/src/puppet/PandaPuppet.tsx`): Kopf, Rumpf, Beine und
+  vier Hände sind Ausschnitte der Originalbilder, die Ärmel werden gezeichnet (Schulter → Ellbogen → Handgelenk).
+  Fünf **original gezeichnete Münder** (zu/klein/mittel/groß/oh aus 5 Posen), je 9 Kopfdrehungen, Lider max. 55 %.
+  Neue Geste = eine Zeile in `GEST` (Winkel a1 Oberarm, a2 Unterarm: 0 = außen, −90 = oben; Hand `finger|offen|faust|zeig`).
+  Prüfbild aller Gesten: Composition `PuppetTest`. Kopf liegt immer über dem Kragen → keine Lücke möglich.
+- **Räume aus Blender** (`tools/blender/linerooms.py`, 10 Stationen, Kamerabahn in `linecam.py`): Blender baut die Welt und
+  exportiert sie (`--export` → `world.npz`), `tools/linerender.py` (pip `moderngl`) rendert ~0,1 s statt ~4,5 s pro Bild.
+  Der Panda steht mit derselben Kamera im Raum (Größe + Fußpunkt aus `linecam.panda`), läuft bei Kameraflügen.
+  Goldener Kryostat: `tools/blender/kryostat.py` (Cycles, 20 Bilder → `assets/quant/kryo/`).
+- Ablauf: Skript → Stimmklon → `python3 tools/prep_quant.py examples/quanten.json` (Orte als `Satz:Wort`; Stationen, Ereignisse,
+  Gesten) → `linerooms.py plan.json W --export` → `linerender.py W/world.npz plan.json remotion/public/quant/bg` →
+  `npx remotion render src/puppet/index.tsx QuantShort …`. Kontaktbogen schnell: `node remotion/sheet.cjs`.
+- Zwei Textdateien: `quanten_script.txt` (Lautschrift für die Stimme) und `quanten_anzeige.txt` (richtige Schreibweise).
+- Layout: Datum oben, Grafik y 200–835, Quellenzeile y 856, gelbes Comic-Wort (Bangers, OFL) y ≈ 960, Panda darunter.

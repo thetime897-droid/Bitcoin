@@ -1,0 +1,434 @@
+{
+ "heads": {
+  "mittel_-4": {
+   "src": "puppet/head_mittel_-4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "mittel_-3": {
+   "src": "puppet/head_mittel_-3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "mittel_-2": {
+   "src": "puppet/head_mittel_-2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "mittel_-1": {
+   "src": "puppet/head_mittel_-1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "mittel_0": {
+   "src": "puppet/head_mittel_0.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "mittel_1": {
+   "src": "puppet/head_mittel_1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "mittel_2": {
+   "src": "puppet/head_mittel_2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "mittel_3": {
+   "src": "puppet/head_mittel_3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "mittel_4": {
+   "src": "puppet/head_mittel_4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_-4": {
+   "src": "puppet/head_zu_-4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_-3": {
+   "src": "puppet/head_zu_-3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_-2": {
+   "src": "puppet/head_zu_-2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_-1": {
+   "src": "puppet/head_zu_-1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_0": {
+   "src": "puppet/head_zu_0.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_1": {
+   "src": "puppet/head_zu_1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_2": {
+   "src": "puppet/head_zu_2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_3": {
+   "src": "puppet/head_zu_3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "zu_4": {
+   "src": "puppet/head_zu_4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_-4": {
+   "src": "puppet/head_klein_-4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_-3": {
+   "src": "puppet/head_klein_-3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_-2": {
+   "src": "puppet/head_klein_-2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_-1": {
+   "src": "puppet/head_klein_-1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_0": {
+   "src": "puppet/head_klein_0.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_1": {
+   "src": "puppet/head_klein_1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_2": {
+   "src": "puppet/head_klein_2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_3": {
+   "src": "puppet/head_klein_3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "klein_4": {
+   "src": "puppet/head_klein_4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_-4": {
+   "src": "puppet/head_gross_-4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_-3": {
+   "src": "puppet/head_gross_-3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_-2": {
+   "src": "puppet/head_gross_-2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_-1": {
+   "src": "puppet/head_gross_-1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_0": {
+   "src": "puppet/head_gross_0.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_1": {
+   "src": "puppet/head_gross_1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_2": {
+   "src": "puppet/head_gross_2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_3": {
+   "src": "puppet/head_gross_3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "gross_4": {
+   "src": "puppet/head_gross_4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_-4": {
+   "src": "puppet/head_oh_-4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_-3": {
+   "src": "puppet/head_oh_-3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_-2": {
+   "src": "puppet/head_oh_-2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_-1": {
+   "src": "puppet/head_oh_-1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_0": {
+   "src": "puppet/head_oh_0.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_1": {
+   "src": "puppet/head_oh_1.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_2": {
+   "src": "puppet/head_oh_2.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_3": {
+   "src": "puppet/head_oh_3.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  },
+  "oh_4": {
+   "src": "puppet/head_oh_4.webp",
+   "w": 480,
+   "h": 420,
+   "x": 0,
+   "y": 0
+  }
+ },
+ "neck": [
+  252,
+  372
+ ],
+ "eyes": [
+  {
+   "x": 197,
+   "y": 242,
+   "rx": 43,
+   "ry": 47,
+   "a": -8
+  },
+  {
+   "x": 334,
+   "y": 209,
+   "rx": 37,
+   "ry": 42,
+   "a": -8
+  }
+ ],
+ "torso": {
+  "src": "puppet/torso.webp",
+  "w": 300,
+  "h": 292,
+  "x": 196,
+  "y": 393
+ },
+ "joints": {
+  "neck": [
+   157.4,
+   18.2
+  ],
+  "shL": [
+   30.4,
+   66.7
+  ],
+  "shR": [
+   271.8,
+   62.1
+  ],
+  "hip": [
+   150.5,
+   260.7
+  ],
+  "hipL": [
+   78.9,
+   249.2
+  ],
+  "hipR": [
+   222.1,
+   246.9
+  ]
+ },
+ "legL": {
+  "src": "puppet/legL.webp",
+  "w": 197,
+  "h": 271,
+  "x": 85,
+  "y": 620,
+  "jx": 137,
+  "jy": 48,
+  "foot": 264
+ },
+ "legR": {
+  "src": "puppet/legR.webp",
+  "w": 186,
+  "h": 259,
+  "x": 285,
+  "y": 620,
+  "jx": 61,
+  "jy": 48,
+  "foot": 258
+ },
+ "hands": {
+  "finger": {
+   "src": "puppet/hand_finger.webp",
+   "w": 102,
+   "h": 195,
+   "x": 437,
+   "y": 290,
+   "ax": 49.0,
+   "ay": 178.0,
+   "ang": -84
+  },
+  "offen": {
+   "src": "puppet/hand_offen.webp",
+   "w": 140,
+   "h": 169,
+   "x": 477,
+   "y": 287,
+   "ax": 49.04160000000013,
+   "ay": 145.60000000000008,
+   "ang": -72
+  },
+  "faust": {
+   "src": "puppet/hand_faust.webp",
+   "w": 110,
+   "h": 144,
+   "x": 531,
+   "y": 333,
+   "ax": 39.57000000000005,
+   "ay": 124.38,
+   "ang": -74
+  },
+  "zeig": {
+   "src": "puppet/hand_zeig.webp",
+   "w": 157,
+   "h": 121,
+   "x": 553,
+   "y": 319,
+   "ax": 17.0,
+   "ay": 73.0,
+   "ang": -8
+  }
+ }
+}
