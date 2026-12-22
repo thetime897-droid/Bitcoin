@@ -637,3 +637,6 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Zahlen als zählbare Dinge zeigen:** 1 Stufe / 1 Barren = 1 Mrd. $, 678 Figuren = 678 Verdächtige, davon 140 rot hinter Gittern.
 - **Vorwürfe gegen echte Personen:** neutrale Silhouette, „Vorwurf“ und „bestreitet“ gleich groß zeigen, Flagge immer respektvoll (nie beschädigt).
 - Wehende Flächen (`wave`) in Höhe **und** Breite unterteilen, sonst reißt das Motiv auf; Shader gibt ihnen Falten-Licht.
+- **Sound-Regel (Nutzer: dumpfe Geräusche weg, kein „Miau“-Knarzen, am Anfang höchstens 1–2 Whooshs):** in neuen Partituren nur weiche Pops (`blase`), Schimmer,
+  Münzen, helle leise Klicks und Whooshs ab 420 Hz. **Nicht mehr** verwenden: `knarz`, `kugel`, `krach`, `presse`, `hopp`, `stempel`, `schritt`, `knopf`, tiefes `holz`.
+  Stempel-Grafiken bekommen einen Pop. Nur Ton geändert → Bildspur kopieren (`ffmpeg -c:v copy`), nicht neu rendern.

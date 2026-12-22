@@ -128,57 +128,56 @@ def score(plan, E, baked):
 
 
 def score_tuerkei(plan, E, baked):
-    """Partitur „Türkei-Skandal“ (Pops weichen den schon in der Aufnahme enthaltenen aus)"""
+    """Partitur „Türkei-Skandal“ (Pops weichen den schon in der Aufnahme enthaltenen aus).
+    Nutzer: keine dumpfen Geräusche (kein Knarzen, Rumms, Poltern, Boing), am Anfang wenig Whoosh → alles hell, Aufschläge = weicher Pop."""
     S = []; st = {s["room"]: s["t0"] for s in plan["stations"]}; t1 = {s["room"]: s["t1"] for s in plan["stations"]}
-    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
-    def wh(t, d, g, p=(0, 0), lo=170, hi=3600, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    def a(k, t, g, p=(0, 0), **x):
+        if k == "holz": x = {**x, "f": max(820, x["f"] * 2.1), "d": min(x.get("d", 0.1), 0.1), "dull": 1.8}
+        S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=170, hi=3600, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=max(lo, 420), hi=hi, peak=peak, seed=seed)
     last = [-9.0]
     def pop(t, big=False, f=430):
         if any(abs(t - b) < 0.2 for b in baked): return
         g = 0.115 if big else 0.085; a("blase", t, g if t - last[0] > 0.3 else g * 0.55, f=f); last[0] = t
         if big: a("glanz", t + 0.05, 0.022)
-    def stamp(t, g=0.10): a("stempel", t + 0.03, g)
-    def steps(t, n, dt=0.17, p=-0.6): [a("schritt", t + dt * i, 0.024, (p + 0.1 * i, 0), seed=i) for i in range(n)]
+    def stamp(t, g=0.10): a("blase", t + 0.03, g * 0.9, f=520)
     for i, s in enumerate(plan["stations"][1:], 1):
         t, e = s["t0"], s["enter"]
         if e == "hoch": wh(t - 0.62, 0.8, 0.10, (0, 0), 150, 2600, 0.72, i * 3); wh(t - 0.02, 0.8, 0.075, (0, 0), 120, 1800, 0.2, i * 3 + 1)
         elif e == "rein": wh(t - 0.55, 0.95, 0.12, (0, 0), 200, 4200, 0.6, i * 3)
         else: d = 1 if e[-1] == "+" else -1; wh(t - 0.42, 0.85, 0.12, (0.7 * d, -0.7 * d), 220, 4800, 0.5, i * 3)
     # 1 Schlagzeile schlägt ein, Flagge knattert, Überflug über den Panda, 20 Bündel krachen auf die Treppe, Tür springt auf
-    stamp(-0.02, 0.10); a("hopp", 0.08, 0.03)
-    for i in range(3): wh(0.05 + 0.33 * i, 0.5, 0.035, (-0.4 + 0.4 * i, 0.3), 110, 1500, 0.4, 60 + i)
     wh(E["zwanzig"] - 0.26, 1.05, 0.15, (0, 0), 150, 4800, 0.42, 63)
     for i in range(20): a("holz", E["zwanzig"] + 0.03 + 0.05 * i, 0.030 + 0.0007 * i, (0.12 * (-1) ** i, 0), f=300 + 26 * i, seed=i, d=0.09)
-    pop(E["zwanzig"] - 0.04, True, 450); a("holz", E["skandal"] - 0.06, 0.09, f=210, d=0.3, dull=0.5); a("presse", E["skandal"] - 0.02, 0.05, d=1.2); stamp(E["skandal"] - 0.02, 0.12); wh(E["reicht"] + 0.1, 1.15, 0.11, (0, 0), 150, 3600, 0.6, 64); stamp(E["politik"] - 0.42, 0.11)
+    pop(E["zwanzig"] - 0.04, True, 450); stamp(E["skandal"] - 0.02, 0.12); stamp(E["politik"] - 0.42, 0.11)
     # 2 Saal
-    for k, f in (("minist", 330), ("chef", 300)): a("kugel", E[k] + 0.16, 0.07); wh(E[k] - 0.3, 0.6, 0.05, (0.3, -0.3), 200, 3200, 0.5, 65)
-    wh(E["boerse"] - 0.3, 0.6, 0.05, (0.3, -0.3), 200, 3200, 0.5, 66); [a("holz", E["boerse"] + 0.2 + 0.1 * i, 0.05, (0, 0), f=560 - 70 * i, seed=i) for i in range(5)]; pop(E["blutet"] - 0.08, True, 380)
+    pop(E["minist"] + 0.14); pop(E["chef"] + 0.14); wh(E["boerse"] - 0.3, 0.6, 0.05, (0.3, -0.3), 200, 3200, 0.5, 66); [a("holz", E["boerse"] + 0.2 + 0.1 * i, 0.05, (0, 0), f=560 - 70 * i, seed=i) for i in range(5)]; pop(E["blutet"] - 0.08, True, 380)
     # 3 Eis
     for i in range(26): a("holz", E["sept"] + 0.12 + 0.026 * i, 0.020, (0.2, 0), f=360 + 14 * i, seed=i, d=0.08)
-    pop(E["fonds"] - 0.08); pop(E["zw2"] - 0.06, True, 460); a("kugel", E["koll"] + 0.11, 0.12); [a("muenze", E["koll"] + 0.13 + 0.07 * i, 0.03, (0.3 - 0.2 * i, 0)) for i in range(4)]; stamp(E["koll"] + 0.24, 0.06)
-    [a("blase", E["halbe"] - 0.05 + 0.07 * i, 0.02, (-0.5 + 0.09 * i, 0), f=430 + 30 * i) for i in range(10)]; pop(E["halbe"] - 0.06, True, 440); steps(E["halbe"] + 0.6, 6); a("knarz", E["nicht"] - 0.1, 0.05); a("knarz", E["nicht"] + 0.45, 0.045, seed=4); pop(E["nicht"] - 0.1)
+    pop(E["fonds"] - 0.08); pop(E["zw2"] - 0.06, True, 460); [a("muenze", E["koll"] + 0.13 + 0.07 * i, 0.03, (0.3 - 0.2 * i, 0)) for i in range(4)]; stamp(E["koll"] + 0.24, 0.06)
+    [a("blase", E["halbe"] - 0.05 + 0.07 * i, 0.02, (-0.5 + 0.09 * i, 0), f=430 + 30 * i) for i in range(10)]; pop(E["halbe"] - 0.06, True, 440); pop(E["nicht"] - 0.1)
     # 4 Hammer: trockener Holzschlag mit Wucht
-    q = E["hammer"] + 0.14; a("hopp", st["studio"] + 0.24, 0.03); wh(q - 0.3, 0.42, 0.06, (0.2, 0.2), 250, 4200, 0.8, 67); a("holz", q, 0.17, (0.1, 0.1), f=240, d=0.34, dull=0.5); a("kugel", q + 0.005, 0.10, (0.1, 0.1)); a("holz", q + 0.16, 0.05, (0.1, 0.1), f=270)
+    q = E["hammer"] + 0.14; wh(q - 0.3, 0.42, 0.06, (0.2, 0.2), 250, 4200, 0.8, 67); a("holz", q, 0.17, (0.1, 0.1), f=240, d=0.34, dull=0.5); a("holz", q + 0.16, 0.05, (0.1, 0.1), f=270)
     pop(E["fatma"] - 0.14); pop(E["erdo"] - 0.1)
     # 5 Crash
-    [a("holz", E["aktien"] + 0.14 + 0.1 * i, 0.055, (-0.1, 0), f=380 + 60 * i, seed=i) for i in range(3)]; pop(E["tag"] - 0.1); a("krach", E["crash"] + 0.06, 0.12, (0.2, 0.5), d=1.0); a("muenze", E["verkauft"] + 0.26, 0.05); a("muenze", E["verkauft"] + 0.34, 0.035)
-    pop(E["bestr"] - 0.06); a("kugel", E["haus"] - 0.24, 0.11, (-0.2, -0.2)); a("holz", E["haus"] - 0.23, 0.10, (-0.2, -0.2), f=230, d=0.3, dull=0.5); a("knopf", E["haus"] - 0.05, 0.05); stamp(E["haus"] - 0.16, 0.07)
+    [a("holz", E["aktien"] + 0.14 + 0.1 * i, 0.055, (-0.1, 0), f=380 + 60 * i, seed=i) for i in range(3)]; pop(E["tag"] - 0.1); [a("holz", E["crash"] + 0.06 + 0.06 * i, 0.05 - 0.003 * i, (0.2 + 0.03 * i, 0), f=760 - 38 * i, seed=i) for i in range(10)]; a("muenze", E["verkauft"] + 0.26, 0.05); a("muenze", E["verkauft"] + 0.34, 0.035)
+    pop(E["bestr"] - 0.06); stamp(E["haus"] - 0.16, 0.07)
     # 6 Koffer
-    pop(st["koffer"] + 0.36); steps(E["ermittler"] + 0.15, 6); pop(E["chef2"] - 0.1); a("knopf", E["lira"] - 0.12, 0.10, (0.25, 0.25)); a("presse", E["lira"] + 0.08, 0.05, (0.2, 0.2), d=1.7); pop(E["lira"] - 0.02, True, 470); a("hopp", E["lira"] + 0.34, 0.035); pop(E["schmier"] - 0.08)
+    pop(st["koffer"] + 0.36); pop(E["chef2"] - 0.1); pop(E["lira"] - 0.02, True, 470); pop(E["schmier"] - 0.08)
     # 7 Schranke
-    a("hopp", st["grenze"] + 0.44, 0.04); wh(E["nichtaus"] - 0.2, 0.4, 0.05, (0.4, 0), 220, 3000, 0.7, 68); a("holz", E["nichtaus"] + 0.06, 0.09, (0.3, 0), f=300, d=0.24); stamp(E["nichtaus"] + 0.02, 0.10)
+    wh(E["nichtaus"] - 0.2, 0.4, 0.05, (0.4, 0), 220, 3000, 0.7, 68); a("holz", E["nichtaus"] + 0.06, 0.09, (0.3, 0), f=300, d=0.24); stamp(E["nichtaus"] + 0.02, 0.10)
     # 8 Anklage: Stift kratzt, Figuren ploppen auf, Gitter fällt
     [wh(E["anklage"] + 0.02 + 0.2 * i, 0.19, 0.026, (-0.2, 0.2), 1800, 7000, 0.5, 70 + i % 3) for i in range(7)]
-    [a("blase", E["verd"] - 0.1 + 0.05 * i, 0.022 + 0.0006 * i, (0.3 * (-1) ** i, 0), f=360 + 22 * i) for i in range(20)]; pop(E["verd"] - 0.08, True, 440); pop(E["u140"] - 0.06, False, 380); a("kugel", E["u140"] + 0.84, 0.11); a("muenze", E["u140"] + 0.86, 0.03)
+    [a("blase", E["verd"] - 0.1 + 0.05 * i, 0.022 + 0.0006 * i, (0.3 * (-1) ** i, 0), f=360 + 22 * i) for i in range(20)]; pop(E["verd"] - 0.08, True, 440); pop(E["u140"] - 0.06, False, 380); a("muenze", E["u140"] + 0.86, 0.03)
     # 9 Marina
-    pop(E["p214"] + 0.24); steps(E["p214"] + 0.95, 5, 0.18); pop(E["mrd38"] - 0.04, True, 480); [a("muenze", E["mrd38"] + 0.3 + 0.13 * i, 0.020, (0.15 + 0.05 * (-1) ** i, 0), seed=i) for i in range(13)]; pop(E["abk"] - 0.08); wh(E["jets"] - 0.35, 0.8, 0.10, (0.6, -0.6), 200, 4600, 0.5, 74); stamp(E["beschl"] - 0.36, 0.06); stamp(E["beschl"] - 0.24, 0.11)
+    pop(E["p214"] + 0.24); pop(E["mrd38"] - 0.04, True, 480); [a("muenze", E["mrd38"] + 0.3 + 0.13 * i, 0.020, (0.15 + 0.05 * (-1) ** i, 0), seed=i) for i in range(13)]; pop(E["abk"] - 0.08); wh(E["jets"] - 0.35, 0.8, 0.10, (0.6, -0.6), 200, 4600, 0.5, 74); stamp(E["beschl"] - 0.36, 0.06); stamp(E["beschl"] - 0.24, 0.11)
     # 10 Rutsche
-    steps(st["rutsche"] + 0.55, 5); pop(E["bist"] - 0.08); wh(E["p25"] - 0.14, 1.0, 0.12, (-0.5, 0.5), 300, 5200, 0.6, 75); pop(E["p25"] - 0.04, True, 400); a("kugel", E["p25"] + 0.74, 0.10, (0.4, 0.4)); a("holz", E["p25"] + 0.9, 0.04, (0.4, 0.4), f=300); pop(E["keine"] - 0.08)
+    pop(E["bist"] - 0.08); wh(E["p25"] - 0.14, 1.0, 0.12, (-0.5, 0.5), 300, 5200, 0.6, 75); pop(E["p25"] - 0.04, True, 400); pop(E["keine"] - 0.08)
     # 11 Barren
     [a("holz", st["tresor2"] + 0.3 + 0.035 * i, 0.026, (0, 0), f=300 + 28 * i, seed=i, d=0.08) for i in range(15)]; pop(E["mrd17"] - 0.06, True, 380); [a("muenze", E["mrd17"] - 0.2 + 0.055 * i, 0.017, (0.1 * (i % 5) - 0.2, 0)) for i in range(17)]; wh(E["mrd17"] - 0.25, 1.4, 0.07, (0, 0.4), 250, 4600, 0.5, 76)
     # 12 Hebel
-    a("hopp", st["zins"] + 0.42, 0.04); pop(E["zins"] - 0.03); a("knarz", E["bleibt"] - 0.12, 0.06, (0.3, 0.3)); pop(E["p36"] - 0.08, True, 430)
-    # 13 Uhr: tickt leise bis zur Frist, Plattform knarzt, kippt an
+    pop(E["zins"] - 0.03); pop(E["p36"] - 0.08, True, 430)
+    # 13 Uhr: tickt leise bis zur Frist, keine Knarz-Geräusche
     [a("holz", st["uhr"] + 0.5 + 0.25 * i, 0.040, (0, 0), f=900 if i % 2 else 1150, d=0.05, dull=1.8, seed=i) for i in range(int((E["sonst"] - st["uhr"] - 0.5) / 0.25))]
-    pop(E["juni"] - 0.04, True, 460); steps(E["msci"] - 0.35, 5); pop(E["msci"] - 0.08); a("knarz", E["sonst"] - 0.05, 0.06, (0.2, 0)); a("knarz", E["droht"], 0.07, (0.2, 0), seed=6); stamp(E["droht"] - 0.04, 0.12); a("knarz", E["herab"] + 0.35, 0.05, (0.2, 0), seed=8)
+    pop(E["juni"] - 0.04, True, 460); pop(E["msci"] - 0.08); stamp(E["droht"] - 0.04, 0.12)
     return S
