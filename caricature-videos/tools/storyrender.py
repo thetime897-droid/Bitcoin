@@ -57,6 +57,10 @@ def op(o, t):
     if k == "kipp":          # kippt zu Winkel (Achse) ab Ereignis, federt aus
         return wr.around(wr.Rot(o[1], o[3] * spr(t - when(o[4]), o[5] if len(o) > 5 else 4, 9)), o[2])
     if k == "weg": return lerpT(o[1], sc.sm((t - when(o[2])) / o[3]))
+    if k == "bogen":         # fliegt im Bogen an seinen Platz: Startversatz, Höhe, Beginn, Dauer (vorher unsichtbar)
+        u = (t - when(o[3])) / o[4]
+        if u <= 0: return SC(0, 0, 0)
+        u = min(1, u); return wr.T(np.array(o[1], float) * (1 - u) + np.array([0, 0, o[2] * 4 * u * (1 - u)]))
     if k == "hinher":        # raus zu Ereignis a, zurück zu Ereignis b
         return lerpT(o[1], sc.sm((t - when(o[2])) / o[3]) * (1 - sc.sm((t - when(o[4])) / o[5])))
     if k == "wackel":        # Turm schwankt: Fuß, Grundausschlag, Ausschlag im Fenster a…b, Tempo

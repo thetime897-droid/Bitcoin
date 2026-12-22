@@ -68,7 +68,7 @@ def main():
     hop = SR / FPS; db = np.array([10 * math.log10(np.mean(v[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-12) if int((i + 1) * hop) < len(v) else -90 for i in range(nfr)])
     lev = np.convolve(np.clip((db - (np.percentile(db, 97) - 30)) / 24, 0, 1), np.ones(3) / 3, mode="same")
     say = lambda s: s.replace("13,4", "dreizehnkommavier").replace("2008", "zweitausendacht").replace("AAA", "Tripl Ä").replace("USA", "UESA").replace("US-", "UES").replace("KI", "Kai").replace("MSCI", "Emessi Ai") if s != "9" else "neun"
-    vis, opn = rig.lipsync([dict(w=say(w["w"]), s=w["s"], e=w["e"]) for w in words], lev, FPS); base = {"X": 0, "MBP": 0, "FV": 1, "A": 3, "E": 2, "I": 1, "O": 4, "U": 4}; mouth = []
+    vis, opn = rig.lipsync([dict(w=w.get("say") or say(w["w"]), s=w["s"], e=w["e"]) for w in words], lev, FPS); base = {"X": 0, "MBP": 0, "FV": 1, "A": 3, "E": 2, "I": 1, "O": 4, "U": 4}; mouth = []
     for a, o in zip(vis, opn):
         m = base.get(a, 1); m = 2 if m == 3 and o < 0.86 else m; mouth.append(1 if m in (2, 4) and o < 0.5 else m)
     for i in range(0, nfr - 1, 2):

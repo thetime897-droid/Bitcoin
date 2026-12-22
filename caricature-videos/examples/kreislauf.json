@@ -1,0 +1,33 @@
+{
+ "_doc": "KI-Geldkreislauf-Short: Stimmklon des Nutzers, 15 Orte (blender/worlds4.py). Nur Fakten mit Quelle, Kritik als Kritik gekennzeichnet, keine Logos, keine Anlageberatung.",
+ "quellen": "OpenAI-Finanzierungsrunde 27.02.2026: Nvidia 30 Mrd. $ (TechCrunch, Yahoo Finance); OpenAI–Oracle rund 300 Mrd. $ über etwa 5 Jahre (The Register 15.12.2025, TechRadar); Oracle-Rechenzentren mit Nvidia-Chips (Tom's Hardware, Analytics India Mag); AMD–OpenAI 06.10.2025: bis zu 160 Mio. Aktien für je 1 Cent, an Bedingungen geknüpft, 6 GW AMD-Chips (openai.com, Tom's Hardware), AMD-Aktie an dem Tag im Handel über 25 % im Plus (Fortune, IG); Nvidia im MSCI World 5,25 % (MSCI-Factsheet 30.10.2026)",
+ "name": "kreislauf", "words": "examples/kreislauf_words.json", "voice": "/tmp/claude-0/tt/kreislauf/voice.wav", "voice_lufs": -15, "mix_lufs": -14, "tail": 0.9, "date": "22. Dezember 2026", "score": "kreislauf",
+ "events": {"milli": "0:Milliarden", "kreis0": "0:Kreis", "etf": "1:ETF", "haengt": "1:hängt",
+  "gebe": "2:gebe", "dir": "2:dir", "hundert": "2:100", "limo": "3:Limo", "zwar": "3:zwar", "mir": "3:mir", "rufe": "4:rufe", "wow": "4:Wow", "umsatz": "4:Umsatz",
+  "aehnlich": "5:ähnlich", "nvidia1": "6:Nvidia", "dreissig": "6:30", "openai1": "6:OpenAI", "mietet": "7:mietet", "rechen": "7:Rechenzentren", "oracle": "7:Oracle", "m300": "7:300",
+  "kauft": "8:kauft", "chips": "8:Chips", "wem": "9:wem", "nvidia": "10:Nvidia", "kreis": "11:Kreis", "geschl": "11:geschlossen",
+  "verr": "12:verrückter", "amd": "12:AMD", "ei": "12:OpenAI", "aktien": "12:Aktien", "cent": "12:Cent", "gegen": "13:Gegenzug", "chips2": "13:Chips", "springt": "14:springt", "p20": "14:20",
+  "kritiker": "15:Kritiker", "dasselbe": "15:dasselbe", "ring": "15:Kreis", "einer": "16:einer", "zahlen": "16:zahlen", "kann": "16:kann", "wackeln": "16:wackeln", "alle": "16:alle",
+  "fair": "17:Fairerweise", "echt": "17:echt", "verdient": "17:verdient", "irgend": "18:irgendwann", "kunden": "18:Kunden", "rechnung": "18:Rechnung", "bezahlen": "18:bezahlen",
+  "zudir": "19:dir", "msci": "19:MSCI", "fuenf": "19:5", "nvidia3": "19:Nvidia", "genial": "20:genialer", "riesig": "20:riesige", "blase": "20:Blase", "schreib": "21:Schreib", "komm": "21:Kommentare"},
+ "derived": {},
+ "stations": [
+  {"room": "rad", "veil": 0.0, "at": null, "enter": "", "panda": [0, 0], "cap": 1560, "caps": [[0, "etf-0.75", 540, 1800, 800]], "cam": [[0, 0, -7.0, 2.5, 101, 0], ["etf-0.95", 0, -6.3, 2.5, 101, 0], ["etf-0.35", 0, -3.0, 5.6, 101, 0], ["etf+0.1", 0, 1.2, 8.4, 94, 0], ["haengt+0.6", 0, 3.0, 9.0, 91, 0]]},
+  {"room": "limo", "at": "2:Stell", "enter": "rein", "panda": [0, 1.75], "kante": [1.25, 1.28], "cap": 1690, "cam": [[0, 0.1, -8.2, 3.9, 92, 0], ["hundert+0.4", 0.3, -7.2, 3.7, 92, 0], ["mir", 0.2, -7.4, 3.7, 92, 0], ["wow", 0.1, -6.7, 3.6, 92, 0], ["umsatz+0.3", 0.15, -7.0, 3.7, 92, 0]]},
+  {"room": "wurf", "at": "5:So", "enter": "schwenk+", "panda": [-1.9, 1.0], "cap": 1745, "cam": [[0, 0, -8.8, 4.3, 95, 0], ["dreissig-0.2", 0, -8.0, 4.0, 94, 0], ["openai1+0.6", 0.1, -8.1, 4.1, 94, 0]]},
+  {"room": "server", "veil": 0.8, "at": "7:OpenAI", "enter": "hoch", "panda": null, "cap": 1690, "cam": [[0, 0, -9.0, 4.2, 93, 0], ["rechen-0.1", 0, -9.5, 6.0, 86, 0], ["oracle+0.2", 0, -10.0, 10.0, 74, 0], ["m300+0.7", 0, -9.0, 10.6, 72, 0]]},
+  {"room": "laden", "at": "8:Und", "enter": "schwenk-", "panda": [-1.3, 1.2], "cap": 1745, "cam": [[0, 0, -8.8, 4.3, 95, 0], ["wem-0.1", 0, -7.6, 4.1, 95, 0], ["nvidia+0.05", 0, -8.0, 4.3, 95, 0], ["nvidia+1", 0, -7.6, 4.3, 95, 0]]},
+  {"room": "kreis", "at": "11:Der", "lead": 0.12, "enter": "hoch", "panda": null, "cap": 1660, "cam": [[0, 0, -8.6, 14.6, 50, -3], ["geschl+0.8", 0, -6.8, 15.8, 45, 3]]},
+  {"room": "automat", "at": "12:Noch", "enter": "rein", "panda": [-1.6, 1.2], "cap": 1745, "cam": [[0, 0.1, -8.6, 4.1, 94, 0], ["amd", 0.1, -7.6, 3.9, 94, 0], ["cent-0.2", 0.1, -6.8, 3.8, 94, 0], ["cent+0.3", 0.1, -7.9, 4.0, 94, 0]]},
+  {"room": "tausch", "at": "13:Im", "enter": "schwenk+", "panda": null, "cap": 1600, "cam": [[0, 0, -11.2, 4.3, 93, 0], ["chips2+0.9", 0, -9.7, 4.1, 93, 0]]},
+  {"room": "kurs", "at": "14:Die", "enter": "hoch", "panda": [0, 1.55], "cap": 1755, "cam": [[0, 0, -7.4, 3.6, 92, 0], ["springt-0.2", 0, -7.2, 3.6, 92, 0], ["springt+0.35", 0, -9.0, 5.0, 93, 0], ["p20+1.2", 0, -8.5, 5.1, 93, 0]]},
+  {"room": "hamster", "at": "15:Kritiker", "enter": "schwenk-", "panda": [0, 1.5], "cap": 1745, "cam": [[0, 0, -8.4, 3.8, 93, 0], ["ring+0.4", 0, -7.4, 3.7, 93, 0]]},
+  {"room": "steine", "at": "16:Und", "enter": "rein", "panda": [2.55, 2.2], "cap": 1755, "cam": [[0, -0.6, -9.2, 4.0, 95, 0], ["zahlen", -0.5, -8.4, 3.9, 95, 0], ["alle+0.5", -0.3, -8.7, 3.9, 95, 0]]},
+  {"room": "echt", "at": "17:Fairerweise", "enter": "hoch", "panda": null, "cap": 1660, "cam": [[0, 0, -7.6, 3.9, 93, 0], ["echt", 0, -5.8, 3.6, 93, 0], ["verdient+0.8", 0, -7.0, 3.8, 93, 0]]},
+  {"room": "kasse", "at": "18:Aber", "enter": "schwenk+", "panda": [-0.2, 1.75], "kante": [1.25, 1.28], "cap": 1775, "cam": [[0, 0, -6.0, 3.8, 90, 0], ["rechnung-0.3", 0, -5.8, 3.8, 90, 0], ["bezahlen+0.5", 0, -6.4, 4.0, 87, 0]]},
+  {"room": "welt", "at": "19:Und", "enter": "hoch", "panda": [-1.95, 1.2], "cap": 1755, "cam": [[0, 0, -9.2, 4.1, 95, 0], ["msci", 0, -8.2, 4.0, 95, 0], ["fuenf", 0, -7.7, 3.9, 95, 0], ["nvidia3+0.6", 0, -8.0, 3.9, 95, 0]]},
+  {"room": "finale", "at": "20:Also", "enter": "rein", "panda": [0, 0.8], "cap": 1755, "cam": [[0, 0, -9.4, 4.1, 95, 0], ["schreib-0.2", 0, -8.9, 4.0, 95, 0], ["komm+0.3", 0, -8.3, 4.0, 95, 0]]}
+ ],
+ "anker": {"ab": [-4.75, 11.6, 0.8], "bc": [0, 3.4, 0.8], "ca": [4.75, 11.6, 0.8]},
+ "baked": []
+}

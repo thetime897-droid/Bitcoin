@@ -181,3 +181,37 @@ def score_tuerkei(plan, E, baked):
     [a("holz", st["uhr"] + 0.5 + 0.25 * i, 0.040, (0, 0), f=900 if i % 2 else 1150, d=0.05, dull=1.8, seed=i) for i in range(int((E["sonst"] - st["uhr"] - 0.5) / 0.25))]
     pop(E["juni"] - 0.04, True, 460); pop(E["msci"] - 0.08); stamp(E["droht"] - 0.04, 0.12)
     return S
+
+
+def score_kreislauf(plan, E, baked):
+    """Partitur „KI-Geldkreislauf“: weiche Pops, Münzen, helle Klicks, wenige Whooshs (Sound-Regel in CLAUDE.md)"""
+    S = []; st = {s["room"]: s["t0"] for s in plan["stations"]}
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    last = [-9.0]
+    def pop(t, big=False, f=430):
+        g = 0.115 if big else 0.085; a("blase", t, g if t - last[0] > 0.3 else g * 0.55, f=f); last[0] = t
+        if big: a("glanz", t + 0.05, 0.022)
+    def coins(t, n, dt, g=0.018, w=0.25): [a("muenze", t + dt * i, g, (w * (-1) ** i, 0), seed=i) for i in range(n)]
+    def klick(t, n, dt, f0=880, df=18, g=0.024): [a("holz", t + dt * i, g, (0.12 * (-1) ** i, 0), f=f0 + df * i, d=0.07, dull=1.8, seed=i) for i in range(n)]
+    for i, s in enumerate(plan["stations"][1:], 1):
+        t, e = s["t0"], s["enter"]
+        if e == "hoch": wh(t - 0.5, 0.95, 0.085, (0, 0), 420, 3000, 0.6, i * 3)
+        elif e == "rein": wh(t - 0.5, 0.9, 0.095, (0, 0), 420, 4200, 0.6, i * 3)
+        else: d = 1 if e[-1] == "+" else -1; wh(t - 0.4, 0.8, 0.095, (0.7 * d, -0.7 * d), 420, 4600, 0.5, i * 3)
+    coins(0.05, 3, 0.09, 0.02); pop(E["milli"] - 0.06, True, 440); wh(E["etf"] - 0.7, 0.95, 0.10, (0, 0), 420, 4200, 0.45, 63); pop(E["etf"] + 0.05, True, 470)
+    pop(st["limo"] + 0.34); pop(E["gebe"] - 0.12, False, 460); pop(E["dir"] - 0.15); pop(E["zwar"] + 0.05, False, 500); a("muenze", E["limo"] + 0.3, 0.03); pop(E["wow"] - 0.02, True, 470); coins(E["umsatz"] - 0.1, 4, 0.08, 0.03)
+    pop(st["wurf"] + 0.36); pop(E["nvidia1"]); klick(E["dreissig"] + 0.08, 30, 0.045, 860, 12, 0.02); pop(E["dreissig"] - 0.06, True, 450)
+    pop(st["server"] + 0.34); klick(E["rechen"] + 0.2, 15, 0.075, 840, 24, 0.026); pop(E["m300"] - 0.08, True, 420)
+    pop(st["laden"] + 0.34); [a("blase", E["chips"] - 0.18 + 0.05 * i, 0.024, (0.2 * (-1) ** i, 0), f=420 + 26 * i) for i in range(12)]; pop(E["wem"] - 0.16, False, 380); pop(E["nvidia"] - 0.02, True, 500); coins(E["nvidia"] + 0.12, 5, 0.09, 0.024)
+    pop(E["kreis"] - 0.06, True, 440); [pop(E["kreis"] + 0.12 + 0.14 * i, False, 440 + 40 * i) for i in range(3)]; coins(E["kreis"] + 0.5, 6, 0.14, 0.014)
+    pop(st["automat"] + 0.34, False, 400); pop(E["amd"] - 0.03); a("muenze", E["cent"] - 0.14, 0.06); pop(E["cent"] + 0.02, True, 480); [a("blase", E["cent"] + 0.16 + 0.06 * i, 0.020, (0.3 * (-1) ** i, 0), f=460 + 18 * i) for i in range(12)]
+    pop(st["tausch"] + 0.34); pop(E["chips2"] + 0.08, False, 470)
+    pop(st["kurs"] + 0.28); wh(E["springt"] - 0.15, 0.7, 0.07, (0, 0), 500, 5200, 0.7, 75); pop(E["springt"] + 0.02, True, 480); coins(E["p20"], 6, 0.09, 0.022)
+    pop(st["hamster"] + 0.3); [a("holz", st["hamster"] + 0.2 + 0.19 * i, 0.018, (0, 0), f=1000 if i % 2 else 1180, d=0.05, dull=1.8, seed=i) for i in range(int((st["steine"] - st["hamster"] - 0.4) / 0.19))]; pop(E["dasselbe"] - 0.08, True, 420); pop(E["ring"] - 0.28)
+    pop(st["steine"] + 0.32); pop(E["einer"] - 0.06); klick(E["kann"] + 0.05, 1, 0.1, 900); klick(E["wackeln"] + 0.1, 3, 0.12, 860, -30, 0.04); pop(E["wackeln"], True, 380)
+    pop(E["fair"], True, 480); pop(E["echt"] - 0.1); pop(E["verdient"] - 0.1); coins(E["verdient"] - 0.2, 12, 0.065, 0.022)
+    pop(st["kasse"] + 0.34); [a("blase", E["kunden"] - 0.22 + 0.07 * i, 0.026, (0.3 * (-1) ** i, 0), f=420 + 30 * i) for i in range(6)]; klick(E["rechnung"] - 0.5, 9, 0.05, 1200, 0, 0.018); pop(E["rechnung"] - 0.1, True, 390)
+    pop(st["welt"] + 0.34); pop(E["msci"] - 0.03); [a("blase", E["fuenf"] - 0.12 + 0.06 * i, 0.03, (0.1 * i - 0.2, 0), f=430 + 40 * i) for i in range(5)]; pop(E["fuenf"] - 0.05, True, 470); pop(E["fuenf"] + 0.38)
+    pop(E["genial"] - 0.08, True, 500); pop(E["riesig"] - 0.1, True, 380); pop(E["schreib"] - 0.03, False, 460); [a("blase", E["komm"] - 0.3 + 0.11 * i, 0.034, (0.35 * (-1) ** i, 0), f=430 + 34 * i) for i in range(6)]
+    return S
