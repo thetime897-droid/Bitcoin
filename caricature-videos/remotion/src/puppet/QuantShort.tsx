@@ -1,8 +1,11 @@
 // Quanten-Short: weiße Linien-Welt aus Blender, Gelenk-Panda steht im Raum, Grafiken darüber, gelbe Comic-Untertitel am Kopf.
 import React, { useEffect, useState } from "react";
 import { AbsoluteFill, Audio, Img, continueRender, delayRender, staticFile, useCurrentFrame } from "remotion";
-import { GEST, Gesture, Mouth, PandaPuppet, mixGesture, spring } from "./PandaPuppet";
-import { Graphics, cl, io } from "./graphics";
+import { Mouth, spring } from "./PandaPuppet";
+import { ActorState, PandaActor } from "./PandaActor";
+import { simulate } from "./acting";
+import { Car, Confetti, CraneHook, Gum, PROGRAM, Rails, Signs, props, ride } from "./quantActs";
+import { FlyClouds, Graphics, cl, io } from "./graphics";
 import data from "../generated/quant.json";
 
 const D: any = data;
@@ -18,33 +21,10 @@ const useFonts = () => {
   }, [h]);
 };
 
-const Spark: React.FC<{ x: number; y: number; s: number; t: number; p: number }> = ({ x, y, s, t, p }) => {
-  const k = s * (0.55 + 0.45 * Math.sin(t * 3.1 + p));
-  return <path transform={`translate(${x},${y + Math.sin(t * 1.7 + p) * 4}) scale(${k})`} d="M0,-20 Q3,-3 20,0 Q3,3 0,20 Q-3,3 -20,0 Q-3,-3 0,-20 Z" fill="#7BE3B8" stroke="#12A66E" strokeWidth={3} strokeLinejoin="round" />;
-};
-
-const stateAt = (t: number, f: number) => {
-  const gs: [number, string][] = D.gest;
-  let i = 0;
-  while (i < gs.length - 1 && gs[i + 1][0] <= t) i++;
-  const cur = GEST[gs[i][1]], prev = i ? GEST[gs[i - 1][1]] : GEST.ruhe;
-  const m = mixGesture(prev, cur, i ? t - gs[i][0] : 9);
-  const lev = D.lev[f] ?? 0, fly = io(D.fly[f] ?? 0);
-  // Im Flug: Arme schwingen im Laufschritt, Hände locker
-  const ph = t * Math.PI * 2 * 1.7, sw = Math.sin(ph);
-  const L = (a: number, b: number) => a + (b - a) * fly;
-  const beat = -9 * lev + 1.6 * Math.sin(t * 2.3), beat2 = -5 * lev + 1.4 * Math.sin(t * 1.9 + 1);
-  const g: Gesture = {
-    r: { ...m.g.r, a1: L(m.g.r.a1 + beat * 0.35, 74 + sw * 16), a2: L(m.g.r.a2 + (m.g.r.a2 > 60 && !m.g.r.prop ? beat * 0.3 : beat), 86 + sw * 22), h: fly > 0.5 ? "faust" : m.g.r.h, prop: fly > 0.5 ? undefined : m.g.r.prop },
-    l: { ...m.g.l, a1: L(m.g.l.a1 + beat2 * 0.35, 74 - sw * 16), a2: L(m.g.l.a2 + (m.g.l.a2 > 60 ? beat2 * 0.3 : beat2), 86 - sw * 22), h: fly > 0.5 ? "faust" : m.g.l.h },
-  };
-  const lid = D.blinks.reduce((a: number, b: number) => Math.max(a, 0.55 * cl(1 - Math.abs(t - b - 0.07) / 0.09)), 0);
-  return {
-    g, hsR: m.hsR, hsL: m.hsL, mouth: MOUTHS[D.mouth[f] ?? 0], lid,
-    turn: L((m.g.turn ?? 0) + 0.8 * Math.sin(t * 0.9), 1), tilt: L((m.g.tilt ?? 0) + 1.3 * Math.sin(t * 1.3) + 1.8 * lev, sw * 2), lean: L((m.g.lean ?? 0) + 0.8 * Math.sin(t * 1.05 + 0.6), sw * 1.5),
-    walk: ph, walkK: fly, breath: Math.sin(t * 2.1), bob: -5 * lev * (1 - fly),
-  };
-};
+// Schleier hinter den Grafiken: weg, wenn die Kulisse selbst die Hauptrolle spielt
+const veil = (t: number) => { const E = D.E, w = (a: number, b: number) => io((t - a) / 0.35) * (1 - io((t - b) / 0.35)); return 1.12 - 1.0 * w(E.titel - 0.25, E.markt - 0.35) - 0.95 * w(D.cuts[10], E.folg - 0.3) - 0.5 * w(E.haken - 0.6, E.aus - 0.75); };
+let CACHE: ActorState[] | null = null;
+const actor = () => (CACHE ??= simulate(PROGRAM, D.frames, D.fps, D.lev, D.mouth.map((m: number) => MOUTHS[m]), D.blinks, (f) => io(D.fly[f] ?? 0)));
 
 const Cap: React.FC<{ t: number; y: number }> = ({ t, y }) => {
   const c = D.caps.find((q: any) => t >= q.s - 0.04 && t < q.x);
@@ -56,22 +36,30 @@ const Cap: React.FC<{ t: number; y: number }> = ({ t, y }) => {
 export const QuantShort: React.FC = () => {
   useFonts();
   const f = useCurrentFrame(), t = f / D.fps;
-  const [px, py, ph] = D.panda[f] ?? D.panda[D.panda.length - 1], k = ph / 821, s = stateAt(t, f);
+  const [px, py, ph] = D.panda[f] ?? D.panda[D.panda.length - 1], k = ph / 821, s = actor()[Math.min(f, D.frames - 1)], P = props(t, s), rd = ride(t);
   const top = py - ph;
   return (
     <AbsoluteFill style={{ background: "#FBFBFD" }}>
       <Img src={staticFile(`quant/bg/f_${String(Math.min(f, D.frames - 1)).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920 }} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
-        <defs><radialGradient id="sh"><stop offset="0" stopColor="#3a3a58" stopOpacity={0.34} /><stop offset="0.6" stopColor="#3a3a58" stopOpacity={0.16} /><stop offset="1" stopColor="#3a3a58" stopOpacity={0} /></radialGradient></defs>
+        <defs><radialGradient id="sh"><stop offset="0" stopColor="#3a3a58" stopOpacity={0.34} /><stop offset="0.6" stopColor="#3a3a58" stopOpacity={0.16} /><stop offset="1" stopColor="#3a3a58" stopOpacity={0} /></radialGradient>
+          <linearGradient id="veil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.6} /><stop offset="0.12" stopColor="#fff" stopOpacity={0.6} /><stop offset="0.72" stopColor="#fff" stopOpacity={0.6} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient></defs>
+        <rect width={1080} height={1080} fill="url(#veil)" opacity={veil(t) * (1 - 0.7 * io(D.fly[f] ?? 0))} />
+        <FlyClouds t={t} cuts={D.cuts} fl={0.9} />
         <text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
         <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text>
         <g transform={`translate(${px},${py}) scale(${k})`}>
-          <ellipse cy={-4} rx={(250 + 60 * s.walkK)} ry={34} fill="url(#sh)" />
-          <Spark x={-268} y={-560} s={1.15} t={t} p={0} /><Spark x={-296} y={-508} s={0.65} t={t} p={2} /><Spark x={262} y={-700} s={1.05} t={t} p={1.2} /><Spark x={300} y={-648} s={0.7} t={t} p={3.4} />
-          <PandaPuppet s={s} />
+          <ellipse cx={s.x + s.wx * 0.5} cy={-4} rx={250 * (1 - Math.min(0.45, s.air / 260))} ry={34 * (1 - Math.min(0.45, s.air / 260))} fill="url(#sh)" opacity={(1 - s.air / 300) * (rd ? 1 - rd.on : 1)} />
+          <CraneHook t={t} /><Confetti t={t} />
+          <g transform={rd ? `rotate(${rd.ang},0,-60) translate(0,${rd.sh - 34 * rd.on})` : undefined}>
+            {rd && <Rails r={rd} />}
+            <PandaActor s={{ ...s, rProp: P.rProp, lProp: P.lProp, rTop: P.rTop, lTop: P.lTop }} beard={P.beard} helmet={P.helmet} head={<Gum t={t} />} />
+            {rd && <Car r={rd} />}
+          </g>
+          <Signs t={t} />
         </g>
         <Graphics t={t} E={D.E} cuts={D.cuts} />
-        <Cap t={t} y={Math.max(960, top - 28)} />
+        <Cap t={t} y={Math.max(950, Math.max(960, top - 28) - Math.min(26, s.air * 0.4))} />
       </svg>
       <Audio src={staticFile("quant/audio.wav")} />
     </AbsoluteFill>

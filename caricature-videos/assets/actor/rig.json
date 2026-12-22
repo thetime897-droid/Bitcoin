@@ -1,0 +1,313 @@
+{
+ "ear_L": {
+  "src": "actor/ear_L.webp",
+  "w": 156,
+  "h": 174,
+  "x": 3,
+  "y": 47,
+  "px": 118,
+  "py": 150
+ },
+ "ear_R": {
+  "src": "actor/ear_R.webp",
+  "w": 126,
+  "h": 155,
+  "x": 304,
+  "y": 8,
+  "px": 362,
+  "py": 104
+ },
+ "brow_L": {
+  "src": "actor/brow_L.webp",
+  "w": 70,
+  "h": 38,
+  "x": 146,
+  "y": 135,
+  "px": 181.5,
+  "py": 149.2
+ },
+ "brow_R": {
+  "src": "actor/brow_R.webp",
+  "w": 58,
+  "h": 29,
+  "x": 302,
+  "y": 112,
+  "px": 328.2,
+  "py": 124.3
+ },
+ "base": {
+  "-5_-2": "actor/base_-5_-2.webp",
+  "-5_-1": "actor/base_-5_-1.webp",
+  "-5_0": "actor/base_-5_0.webp",
+  "-5_1": "actor/base_-5_1.webp",
+  "-5_2": "actor/base_-5_2.webp",
+  "-4.5_-2": "actor/base_-4.5_-2.webp",
+  "-4.5_-1": "actor/base_-4.5_-1.webp",
+  "-4.5_0": "actor/base_-4.5_0.webp",
+  "-4.5_1": "actor/base_-4.5_1.webp",
+  "-4.5_2": "actor/base_-4.5_2.webp",
+  "-4_-2": "actor/base_-4_-2.webp",
+  "-4_-1": "actor/base_-4_-1.webp",
+  "-4_0": "actor/base_-4_0.webp",
+  "-4_1": "actor/base_-4_1.webp",
+  "-4_2": "actor/base_-4_2.webp",
+  "-3.5_-2": "actor/base_-3.5_-2.webp",
+  "-3.5_-1": "actor/base_-3.5_-1.webp",
+  "-3.5_0": "actor/base_-3.5_0.webp",
+  "-3.5_1": "actor/base_-3.5_1.webp",
+  "-3.5_2": "actor/base_-3.5_2.webp",
+  "-3_-2": "actor/base_-3_-2.webp",
+  "-3_-1": "actor/base_-3_-1.webp",
+  "-3_0": "actor/base_-3_0.webp",
+  "-3_1": "actor/base_-3_1.webp",
+  "-3_2": "actor/base_-3_2.webp",
+  "-2.5_-2": "actor/base_-2.5_-2.webp",
+  "-2.5_-1": "actor/base_-2.5_-1.webp",
+  "-2.5_0": "actor/base_-2.5_0.webp",
+  "-2.5_1": "actor/base_-2.5_1.webp",
+  "-2.5_2": "actor/base_-2.5_2.webp",
+  "-2_-2": "actor/base_-2_-2.webp",
+  "-2_-1": "actor/base_-2_-1.webp",
+  "-2_0": "actor/base_-2_0.webp",
+  "-2_1": "actor/base_-2_1.webp",
+  "-2_2": "actor/base_-2_2.webp",
+  "-1.5_-2": "actor/base_-1.5_-2.webp",
+  "-1.5_-1": "actor/base_-1.5_-1.webp",
+  "-1.5_0": "actor/base_-1.5_0.webp",
+  "-1.5_1": "actor/base_-1.5_1.webp",
+  "-1.5_2": "actor/base_-1.5_2.webp",
+  "-1_-2": "actor/base_-1_-2.webp",
+  "-1_-1": "actor/base_-1_-1.webp",
+  "-1_0": "actor/base_-1_0.webp",
+  "-1_1": "actor/base_-1_1.webp",
+  "-1_2": "actor/base_-1_2.webp",
+  "-0.5_-2": "actor/base_-0.5_-2.webp",
+  "-0.5_-1": "actor/base_-0.5_-1.webp",
+  "-0.5_0": "actor/base_-0.5_0.webp",
+  "-0.5_1": "actor/base_-0.5_1.webp",
+  "-0.5_2": "actor/base_-0.5_2.webp",
+  "0_-2": "actor/base_0_-2.webp",
+  "0_-1": "actor/base_0_-1.webp",
+  "0_0": "actor/base_0_0.webp",
+  "0_1": "actor/base_0_1.webp",
+  "0_2": "actor/base_0_2.webp",
+  "0.5_-2": "actor/base_0.5_-2.webp",
+  "0.5_-1": "actor/base_0.5_-1.webp",
+  "0.5_0": "actor/base_0.5_0.webp",
+  "0.5_1": "actor/base_0.5_1.webp",
+  "0.5_2": "actor/base_0.5_2.webp",
+  "1_-2": "actor/base_1_-2.webp",
+  "1_-1": "actor/base_1_-1.webp",
+  "1_0": "actor/base_1_0.webp",
+  "1_1": "actor/base_1_1.webp",
+  "1_2": "actor/base_1_2.webp",
+  "1.5_-2": "actor/base_1.5_-2.webp",
+  "1.5_-1": "actor/base_1.5_-1.webp",
+  "1.5_0": "actor/base_1.5_0.webp",
+  "1.5_1": "actor/base_1.5_1.webp",
+  "1.5_2": "actor/base_1.5_2.webp",
+  "2_-2": "actor/base_2_-2.webp",
+  "2_-1": "actor/base_2_-1.webp",
+  "2_0": "actor/base_2_0.webp",
+  "2_1": "actor/base_2_1.webp",
+  "2_2": "actor/base_2_2.webp",
+  "2.5_-2": "actor/base_2.5_-2.webp",
+  "2.5_-1": "actor/base_2.5_-1.webp",
+  "2.5_0": "actor/base_2.5_0.webp",
+  "2.5_1": "actor/base_2.5_1.webp",
+  "2.5_2": "actor/base_2.5_2.webp",
+  "3_-2": "actor/base_3_-2.webp",
+  "3_-1": "actor/base_3_-1.webp",
+  "3_0": "actor/base_3_0.webp",
+  "3_1": "actor/base_3_1.webp",
+  "3_2": "actor/base_3_2.webp",
+  "3.5_-2": "actor/base_3.5_-2.webp",
+  "3.5_-1": "actor/base_3.5_-1.webp",
+  "3.5_0": "actor/base_3.5_0.webp",
+  "3.5_1": "actor/base_3.5_1.webp",
+  "3.5_2": "actor/base_3.5_2.webp",
+  "4_-2": "actor/base_4_-2.webp",
+  "4_-1": "actor/base_4_-1.webp",
+  "4_0": "actor/base_4_0.webp",
+  "4_1": "actor/base_4_1.webp",
+  "4_2": "actor/base_4_2.webp",
+  "4.5_-2": "actor/base_4.5_-2.webp",
+  "4.5_-1": "actor/base_4.5_-1.webp",
+  "4.5_0": "actor/base_4.5_0.webp",
+  "4.5_1": "actor/base_4.5_1.webp",
+  "4.5_2": "actor/base_4.5_2.webp",
+  "5_-2": "actor/base_5_-2.webp",
+  "5_-1": "actor/base_5_-1.webp",
+  "5_0": "actor/base_5_0.webp",
+  "5_1": "actor/base_5_1.webp",
+  "5_2": "actor/base_5_2.webp"
+ },
+ "bw": 480,
+ "bh": 430,
+ "mouths": {
+  "mittel": {
+   "src": "actor/mouth_mittel.webp",
+   "w": 117,
+   "h": 68,
+   "x": 226,
+   "y": 278
+  },
+  "zu": {
+   "src": "actor/mouth_zu.webp",
+   "w": 109,
+   "h": 43,
+   "x": 227,
+   "y": 283
+  },
+  "klein": {
+   "src": "actor/mouth_klein.webp",
+   "w": 113,
+   "h": 63,
+   "x": 235,
+   "y": 272
+  },
+  "gross": {
+   "src": "actor/mouth_gross.webp",
+   "w": 117,
+   "h": 90,
+   "x": 232,
+   "y": 275
+  },
+  "oh": {
+   "src": "actor/mouth_oh.webp",
+   "w": 61,
+   "h": 71,
+   "x": 242,
+   "y": 288
+  },
+  "traurig": {
+   "src": "actor/mouth_traurig.webp",
+   "w": 85,
+   "h": 36,
+   "x": 245,
+   "y": 289
+  },
+  "ernst": {
+   "src": "actor/mouth_ernst.webp",
+   "w": 97,
+   "h": 41,
+   "x": 236,
+   "y": 281
+  }
+ },
+ "torso": {
+  "src": "actor/torso.webp",
+  "w": 300,
+  "h": 292,
+  "x": 196,
+  "y": 393
+ },
+ "joints": {
+  "neck": [
+   157.4,
+   18.2
+  ],
+  "shL": [
+   30.4,
+   66.7
+  ],
+  "shR": [
+   271.8,
+   62.1
+  ],
+  "hip": [
+   150.5,
+   260.7
+  ],
+  "hipL": [
+   78.9,
+   249.2
+  ],
+  "hipR": [
+   222.1,
+   246.9
+  ]
+ },
+ "hands": {
+  "finger": {
+   "src": "actor/hand_finger.webp",
+   "w": 102,
+   "h": 195,
+   "x": 437,
+   "y": 290,
+   "ax": 49.0,
+   "ay": 178.0,
+   "ang": -84
+  },
+  "offen": {
+   "src": "actor/hand_offen.webp",
+   "w": 140,
+   "h": 169,
+   "x": 477,
+   "y": 287,
+   "ax": 49.04160000000013,
+   "ay": 145.60000000000008,
+   "ang": -72
+  },
+  "faust": {
+   "src": "actor/hand_faust.webp",
+   "w": 110,
+   "h": 144,
+   "x": 531,
+   "y": 333,
+   "ax": 39.57000000000005,
+   "ay": 124.38,
+   "ang": -74
+  },
+  "zeig": {
+   "src": "actor/hand_zeig.webp",
+   "w": 157,
+   "h": 121,
+   "x": 553,
+   "y": 319,
+   "ax": 17.0,
+   "ay": 73.0,
+   "ang": -8
+  }
+ },
+ "shoe_L": {
+  "src": "actor/shoe_L.webp",
+  "w": 150,
+  "h": 94,
+  "x": 85,
+  "y": 797,
+  "ax": 87,
+  "ay": 15,
+  "foot": 87
+ },
+ "shoe_R": {
+  "src": "actor/shoe_R.webp",
+  "w": 170,
+  "h": 88,
+  "x": 301,
+  "y": 791,
+  "ax": 65,
+  "ay": 15,
+  "foot": 87
+ },
+ "neck": [
+  252,
+  372
+ ],
+ "eyes": [
+  {
+   "x": 196.5,
+   "y": 247,
+   "rx": 40,
+   "ry": 44.5,
+   "a": -6
+  },
+  {
+   "x": 345.5,
+   "y": 219,
+   "rx": 33,
+   "ry": 41,
+   "a": -10
+  }
+ ]
+}

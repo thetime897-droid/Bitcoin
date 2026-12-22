@@ -8,10 +8,10 @@ F = LENS / SENS * H               # Brennweite in Pixeln
 HORIZON = H / 2 + F * math.tan(math.radians(PITCH - 90))
 DIST, PUSH, PANDA_M = 6.2, 9.0, 3.5     # Abstand beim Halten, Anflug-Strecke, Panda-Höhe (m)
 # Lage in der Welt: Zickzack, damit jeder Flug eine andere Richtung bekommt
-SPOT = dict(labor=(0, 0), rechen=(46, 62), zentrale=(-20, 130), galerie=(48, 196), fabrik=(-12, 268), boerse=(58, 330),
-            labor2=(-14, 396), kuppel=(52, 456), tresor=(-12, 528), buehne=(48, 590))
+SPOT = dict(labor=(0, 0), rechen=(46, 62), kosmos=(110, 100), zentrale=(-20, 130), galerie=(48, 196), fabrik=(-12, 268), boerse=(58, 330),
+            labor2=(-14, 396), kuppel=(52, 456), tresor=(-12, 528), achterbahn=(52, 590), buehne=(-10, 656))
 # Ruhige Fahrt je Raum: x0 → x1, Höhe0 → Höhe1, Vorschub (m)
-HOLD = dict(labor=(0, 0, 3.6, 3.5, 0.5), rechen=(-0.22, 0.22, 3.5, 3.5, 0.4), zentrale=(0, 0, 3.4, 3.7, 0.5), galerie=(0.25, -0.2, 3.5, 3.5, 0.6),
+HOLD = dict(labor=(0, 0, 3.6, 3.5, 0.5), rechen=(-0.22, 0.22, 3.5, 3.5, 0.4), kosmos=(0.15, -0.15, 3.5, 3.6, 0.4), achterbahn=(0, 0, 3.5, 3.6, 0.5), zentrale=(0, 0, 3.4, 3.7, 0.5), galerie=(0.25, -0.2, 3.5, 3.5, 0.6),
             fabrik=(-0.25, 0.2, 3.6, 3.5, 0.4), boerse=(0.25, -0.2, 3.45, 3.6, 0.6), labor2=(0.2, -0.2, 3.55, 3.5, 0.5),
             kuppel=(-0.2, 0.2, 3.5, 3.6, 0.5), tresor=(0, 0, 3.6, 3.5, 0.7), buehne=(0.15, -0.1, 3.55, 3.5, 0.4))
 

@@ -584,3 +584,25 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   `npx remotion render src/puppet/index.tsx QuantShort …`. Kontaktbogen schnell: `node remotion/sheet.cjs`.
 - Zwei Textdateien: `quanten_script.txt` (Lautschrift für die Stimme) und `quanten_anzeige.txt` (richtige Schreibweise).
 - Layout: Datum oben, Grafik y 200–835, Quellenzeile y 856, gelbes Comic-Wort (Bangers, OFL) y ≈ 960, Panda darunter.
+
+## Panda-Schauspieler in farbigen 3D-Orten (Nutzer: Hintergründe wie die 2 Referenz-Videos, „nicht generische Bewegungen“,
+## neue Mimik/Gestik/Zeichen, Panda handelt zum Skript) – aktueller Stand
+- `demo/quanten_panda_v2.mp4`, Composition `QuantShort`, Config `examples/quanten_v2.json` (gleiche Stimme/Fakten wie v1).
+- **Aus den Referenzen gelernt:** pro Aussage ein eigener, erkennbarer Ort mit eigener Farbwelt + Himmel; immer bewegt sich etwas;
+  dünne dunkle Konturen, flache Farben, Bodenschatten; heller Schleier hinter den Grafiken; Figur steht fest auf den Füßen, verlagert
+  Gewicht, macht Schritte, hält Requisiten, reagiert auf die Grafik; Einflug durch einen Ring.
+- **Orte** `tools/blender/worlds.py` (bpy, 12 Orte: labor, rechen, kosmos, zentrale, galerie, fabrik, boerse, labor2 = Marktplatz,
+  kuppel, tresor, achterbahn, buehne). Bausteine in `Room` (box, cyl, sph, torus, gear, clock, flag, tree, cloud, text, kryo …),
+  Bewegung per `with r.part(("spin"|"swing"|"bob"|"loop"|"puff"|"blink"|"turnto"|"jet"|…))`. Neuer Ort = eine `@room`-Funktion +
+  Eintrag in `linecam.SPOT/HOLD`. Seitliche lebendige Dinge bei |x| 2,3–4 / y 2–8, Mitte (|x| < 2, y < 8) frei für den Panda.
+  Render `tools/worldrender.py WELT plan.json remotion/public/quant/bg` (4 Prozesse, ~12 min; `--still raum:sek` zum Prüfen).
+- **Rig** `tools/panda_actor.py` → `assets/actor/` + `remotion/src/puppet/PandaActor.tsx`: Kopf aus dem Originalbild in Schichten
+  (Ohren federn nach, Brauen, Blickrichtung, 7 original gezeichnete Münder inkl. traurig/ernst, 21 Drehungen × 5 Neigungen), Beine mit
+  Knie, Handschuhe mit einzeln steuerbaren Fingern (`SIGN` in acting.ts: eins … fünf, OK, Daumen, Geld reiben, greifen …).
+  Hände nie vor die Augen (`ARM`: wange/kopf/mund liegen außen). Prüfbild: `src/puppet/test.tsx` (`ActorTest`).
+- **Bewegung** `acting.ts` simuliert das ganze Video: jeder Kanal federt mit eigener Frequenz (Körper träge, Hände schnell), Füße bleiben
+  stehen und machen echte Schritte, Sprünge mit Ausholen/Abfedern, Blick springt kurz zur neuen Grafik.
+- **Regiebuch** `quantActs.tsx`: jede Handlung hängt an einem Wort (`k("4:Chip", 0.25, {...})`), nie nur „Geste“, sondern Handlung mit
+  Requisit: Chip hochhalten, Uhr + wachsender Bart, Blatt vorlesen, Glocke, Bauhelm, Fähnchen, Haken zieht hoch, Geld fliegt raus,
+  Achterbahnwagen, Kaugummi platzt, Folgen-Knopf antippen, auf „Laufenden“ laufen. Leise eigene Geräusche dazu (`foley` in prep_quant.py).
+- Ablauf: `prep_quant.py examples/quanten_v2.json` → `worlds.py W` → `worldrender.py` → Remotion wie v1.

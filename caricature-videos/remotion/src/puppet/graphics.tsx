@@ -60,10 +60,9 @@ const Hook: React.FC<T> = ({ t, E }) => (<g>
   <Pop t={t} a={0.1} b={E.titel - 0.25} x={540} y={390} from={0.7}>
     <Card w={760} h={300}><Tx y={-62} s={76} ls={1}>DAS NÄCHSTE GROSSE</Tx><Tx y={48} s={112} c={C.green} ls={1}>BÖRSENTHEMA?</Tx></Card>
   </Pop>
-  <Pop t={t} a={E.titel} b={E.markt - 0.3} x={540} y={262}><Tx s={120} c={C.green} ls={2} halo={16}>QUANTENCOMPUTER</Tx></Pop>
-  <Pop t={t} a={E.titel + 0.12} b={E.markt - 0.3} x={540} y={600}><Kryo t={t} w={372} /></Pop>
-  <Pop t={t} a={E.titel + 0.42} b={E.markt - 0.3} x={232} y={470}><g><path d="M112,6 L168,34" stroke={C.ink} strokeWidth={5} /><Pill w={226} c="#fff" s={30} h={60}><tspan fill={C.ink}>Kühlturm</tspan></Pill></g></Pop>
-  <Pop t={t} a={E.titel + 0.66} b={E.markt - 0.3} x={818} y={742}><g><path d="M-112,8 L-228,50" stroke={C.ink} strokeWidth={5} /><Pill w={226} c="#fff" s={30} h={60}><tspan fill={C.ink}>Quantenchip</tspan></Pill></g></Pop>
+  <Pop t={t} a={E.titel} b={E.markt - 0.3} x={540} y={284}><Tx s={120} c={C.green} ls={2} halo={16}>QUANTENCOMPUTER</Tx></Pop>
+  <Pop t={t} a={E.titel + 0.42} b={E.markt - 0.3} x={232} y={420}><g><path d="M112,6 L196,22" stroke={C.ink} strokeWidth={5} /><Pill w={226} c="#fff" s={30} h={60}><tspan fill={C.ink}>Kühlturm</tspan></Pill></g></Pop>
+  <Pop t={t} a={E.titel + 0.66} b={E.markt - 0.3} x={818} y={716}><g><path d="M-112,8 L-240,52" stroke={C.ink} strokeWidth={5} /><Pill w={226} c="#fff" s={30} h={60}><tspan fill={C.ink}>Quantenchip</tspan></Pill></g></Pop>
 </g>);
 
 const Markt: React.FC<T & { b: number }> = ({ t, E, b }) => {
@@ -83,15 +82,17 @@ const Markt: React.FC<T & { b: number }> = ({ t, E, b }) => {
   </g>);
 };
 
-const Chip: React.FC<T & { b: number }> = ({ t, E, b }) => {
-  const zeros = Math.floor(cl((t - E.super - 0.9) / 1.0) * 25);
-  return (<g>
-    <Pop t={t} a={E.chip - 0.1} b={b} x={540} y={262}><g><Card w={330} h={108} r={54} /><Img s="quant/google.svg" x={-108} y={0} w={58} /><Tx x={34} s={56} f={I} w={800}>Google</Tx></g></Pop>
-    <Pop t={t} a={E.rechnung - 0.1} b={b} x={300} y={590} r={-2}><Card w={400} h={460} head="QUANTENCHIP">
+const Chip: React.FC<T & { m: number; b: number }> = ({ t, E, m, b }) => {
+  const quant = (static_: boolean) => (<Card w={400} h={460} head="QUANTENCHIP">
       <g transform="translate(0,-62)"><rect x={-56} y={-56} width={112} height={112} rx={16} fill={C.green} stroke={C.ink} strokeWidth={7} /><rect x={-26} y={-26} width={52} height={52} rx={8} fill={C.gold} stroke={C.ink} strokeWidth={5} />
         {[-32, 0, 32].map((q) => <path key={q} d={`M${q},-58 v-20 M${q},58 v20 M-58,${q} h-20 M58,${q} h20`} stroke={C.ink} strokeWidth={8} strokeLinecap="round" />)}</g>
-      <Pop t={t} a={E.fuenf - 0.05} x={0} y={92}><Tx s={104} c={C.green}>&lt; 5 MIN</Tx></Pop><Tx y={182} s={28} c={C.mute} f={I} w={700}>für eine Testaufgabe</Tx></Card></Pop>
-    <Pop t={t} a={E.super - 0.1} b={b} x={756} y={590} r={2}><Card w={400} h={460} head="SUPERCOMPUTER" hc={C.ink}>
+      <Pop t={t} a={static_ ? -9 : E.fuenf - 0.05} x={0} y={92}><Tx s={104} c={C.green}>&lt; 5 MIN</Tx></Pop><Tx y={182} s={28} c={C.mute} f={I} w={700}>für eine Testaufgabe</Tx></Card>);
+  const zeros = Math.floor(cl((t - E.super - 0.9) / 1.0) * 25);
+  return (<g>
+    <Pop t={t} a={E.chip - 0.1} b={m} x={540} y={262}><g><Card w={330} h={108} r={54} /><Img s="quant/google.svg" x={-108} y={0} w={58} /><Tx x={34} s={56} f={I} w={800}>Google</Tx></g></Pop>
+    <Pop t={t} a={E.rechnung - 0.1} b={m} x={540} y={590} r={-2}>{quant(false)}</Pop>
+    <Pop t={t} a={E.super - 0.28} b={b} x={300} y={560} r={-2}>{quant(true)}</Pop>
+    <Pop t={t} a={E.super - 0.1} b={b} x={756} y={560} r={2}><Card w={400} h={460} head="SUPERCOMPUTER" hc={C.ink}>
       <g transform="translate(0,-66)">{[-1, 0, 1].map((k) => <g key={k} transform={`translate(${k * 84},0)`}><rect x={-34} y={-70} width={68} height={140} rx={8} fill="#E9ECF2" stroke={C.ink} strokeWidth={6} />{[-44, -18, 8, 34].map((y, i) => <g key={y}><rect x={-22} y={y} width={30} height={9} rx={4} fill={C.mute} /><circle cx={19} cy={y + 4} r={5} fill={(Math.floor(t * 6) + i + k) % 3 ? C.red : C.gold} /></g>)}</g>)}</g>
       {t > E.super + 0.85 && <g><Tx y={78} s={zeros >= 25 ? 92 : 40} c={C.red}>{zeros >= 25 ? <>10<tspan fontSize={54} dy={-36}>25</tspan><tspan dy={36} fontSize={64}> JAHRE</tspan></> : "1" + "0".repeat(Math.min(zeros, 14))}</Tx></g>}
       <Pop t={t} a={E.universum - 0.1} x={0} y={166}><Tx s={29} c={C.ink} f={I} w={800}>länger als das Alter</Tx><Tx y={34} s={29} c={C.ink} f={I} w={800}>des Universums</Tx></Pop></Card></Pop>
@@ -174,7 +175,7 @@ const Dwave: React.FC<T & { b: number }> = ({ t, E, b }) => {
     <Pop t={t} a={E.verkauf + 0.25} b={E.juelich - 0.75} x={740} y={580} r={4}><g><path d="M-150,-60 H110 L160,0 L110,60 H-150 Q-166,60 -166,44 V-44 Q-166,-60 -150,-60 Z" fill={C.gold} stroke={C.ink} strokeWidth={7} strokeLinejoin="round" /><circle cx={112} r={12} fill="#fff" stroke={C.ink} strokeWidth={6} /><Tx x={-30} s={56}>VERKAUFT</Tx></g></Pop>
     <Pop t={t} a={E.juelich - 0.6} b={b} x={540} y={600}><g><rect x={-300} y={-216} width={14} height={440} rx={7} fill={C.mute} stroke={C.ink} strokeWidth={5} />
       <g stroke={C.ink} strokeWidth={7} strokeLinejoin="round">{["#1A1A1A", "#D8202F", "#FFCB1F"].map((c, i) => <path key={c} d={`M-286,${-200 + i * 100} C-150,${-200 + i * 100 - 26 + w} 100,${-200 + i * 100 + 30 - w} 290,${-200 + i * 100 - 6} V${-100 + i * 100 - 6} C100,${-100 + i * 100 + 30 - w} -150,${-100 + i * 100 - 26 + w} -286,${-100 + i * 100} Z`} fill={c} />)}</g>
-      <Pop t={t} a={E.juelich - 0.05} x={6} y={-40} from={1.7}><g><Card w={380} h={130} /><g transform="translate(-128,0)"><path d="M0,44 C-40,0 -34,-44 0,-44 C34,-44 40,0 0,44 Z" fill={C.red} stroke={C.ink} strokeWidth={6} /><circle cy={-12} r={12} fill="#fff" /></g><Tx x={36} s={84}>JÜLICH</Tx></g></Pop></g></Pop>
+      <Pop t={t} a={E.juelich - 0.28} x={6} y={-40} from={1.7}><g><Card w={380} h={130} /><g transform="translate(-128,0)"><path d="M0,44 C-40,0 -34,-44 0,-44 C34,-44 40,0 0,44 Z" fill={C.red} stroke={C.ink} strokeWidth={6} /><circle cy={-12} r={12} fill="#fff" /></g><Tx x={36} s={84}>JÜLICH</Tx></g></Pop></g></Pop>
     <Src t={t} a={E.juelich} b={b}>D-Wave-System am Forschungszentrum Jülich (NRW)</Src>
   </g>);
 };
@@ -190,9 +191,9 @@ const Staat: React.FC<T & { b: number }> = ({ t, E, b }) => {
   </g>);
 };
 
-const Haken: React.FC<T & { b: number }> = ({ t, E, b }) => {
-  const y0 = 790, c = E.aus - 0.55, d = E.runter - 1.5, k1 = spring(t - c, 2.2, 0.62), k2 = spring(t - c - 0.3, 1.8, 0.62), oo = cl((t - d) / 0.2), g = cl((t - d - 0.25) / 1.5);
-  const pts = [[130, 440], [230, 400], [320, 470], [410, 445], [500, 560], [590, 530], [690, 660], [780, 640], [900, 762]];
+const Haken: React.FC<T & { m: number; b: number }> = ({ t, E, m, b }) => {
+  const y0 = 790, c = E.aus - 0.55, d = m, k1 = spring(t - c, 2.2, 0.62), k2 = spring(t - c - 0.3, 1.8, 0.62), oo = cl((t - d) / 0.2), g = t < E.runter ? 0.42 * cl((t - d - 0.95) / (E.runter - d - 0.95)) : 0.42 + 0.58 * eo((t - E.runter) / 0.75);
+  const pts = [[130, 430], [220, 380], [310, 430], [400, 390], [500, 450], [590, 590], [690, 640], [780, 730], [900, 770]];
   const N = g * (pts.length - 1), vis = pts.slice(0, Math.floor(N) + 1), q = pts[Math.min(pts.length - 1, Math.floor(N) + 1)], p = pts[Math.min(pts.length - 1, Math.floor(N))], u = N % 1;
   const tip = [p[0] + (q[0] - p[0]) * u, p[1] + (q[1] - p[1]) * u];
   return (<g>
@@ -202,19 +203,19 @@ const Haken: React.FC<T & { b: number }> = ({ t, E, b }) => {
       <Tx x={362} y={634} s={50} halo={12}>EINNAHMEN</Tx><Tx x={712} y={298} s={50} halo={12} c={C.red}>AUSGABEN</Tx>
       <Img s="fox/emoji/wings.webp" x={712} y={574 + Math.sin(t * 5) * 8} w={120} /></g>}
     <Src t={t} a={c + 0.2} b={d}>Schematisch · Beispiel IonQ 2025: 130 Mio. $ Umsatz, 510 Mio. $ Verlust</Src>
-    {t > d + 0.1 && t < b + 0.22 && <g opacity={1 - cl((t - b) / 0.22)}>
+    {t > d + 0.75 && t < b + 0.22 && <g opacity={1 - cl((t - b) / 0.22)}>
       <Tx x={540} y={262} s={64} halo={12}>KURSE SEIT JAHRESBEGINN</Tx><path d="M110,330 V796 H950" fill="none" stroke={C.ink} strokeWidth={7} strokeLinecap="round" strokeLinejoin="round" />{[450, 570, 690].map((y) => <path key={y} d={`M116,${y} H950`} stroke={C.line} strokeWidth={4} strokeDasharray="12 12" />)}
       <path d={[...vis, tip].map((v, i) => `${i ? "L" : "M"}${v[0]},${v[1]}`).join("")} fill="none" stroke={C.red} strokeWidth={14} strokeLinejoin="round" strokeLinecap="round" /><circle cx={tip[0]} cy={tip[1]} r={17} fill={C.red} stroke="#fff" strokeWidth={6} />
-      {[["IonQ", "−20 %", 566, 372], ["Rigetti", "−42 %", 782, 464], ["D-Wave", "−61 %", 806, 556]].map(([n, v, x, y], i) => <Pop key={n as string} t={t} a={E.runter - 0.9 + i * 0.35} x={x as number} y={y as number}><g><Card w={286} h={76} r={38} /><Tx x={-118} s={30} a="start" f={I} w={800}>{n}</Tx><Tx x={118} s={36} a="end" f={I} w={800} c={C.red}>{v}</Tx></g></Pop>)}</g>}
-    <Src t={t} a={d + 0.4} b={b}>Linie schematisch · Werte gerundet, Stand 18.12.2026</Src>
+      {[["IonQ", "−20 %", 566, 372], ["Rigetti", "−42 %", 782, 464], ["D-Wave", "−61 %", 806, 556]].map(([n, v, x, y], i) => <Pop key={n as string} t={t} a={E.runter - 0.15 + i * 0.2} x={x as number} y={y as number}><g><Card w={286} h={76} r={38} /><Tx x={-118} s={30} a="start" f={I} w={800}>{n}</Tx><Tx x={118} s={36} a="end" f={I} w={800} c={C.red}>{v}</Tx></g></Pop>)}</g>}
+    <Src t={t} a={d + 1.0} b={b}>Linie schematisch · Werte gerundet, Stand 18.12.2026</Src>
   </g>);
 };
 
 const Finale: React.FC<T & { b: number }> = ({ t, E, b }) => {
-  const f = E.folg, on = spring(t - f - 0.95, 3, 0.5), fol = t > f + 0.95, fly = Math.sin(t * 5) * 7;
+  const f = E.folg, on = spring(t - f - 0.95, 3, 0.5), fol = t > f + 0.95;
   return (<g>
-    <Pop t={t} a={E.boom - 1.25} b={f - 0.2} x={292} y={560} r={-2}><Card w={410} h={500}><g transform={`translate(0,${-66 + fly})`}><Img s="quant/rocket.png" x={0} y={0} w={240} /></g><Tx y={142} s={74} c={C.green}>KI-BOOM?</Tx></Card></Pop>
-    <Pop t={t} a={E.blase - 0.75} b={f - 0.2} x={760} y={560} r={2}><Card w={410} h={500}><g transform={`translate(0,${-66 - fly * 0.7}) scale(${1 + 0.03 * Math.sin(t * 7)})`}><defs><radialGradient id="bub" cx="0.35" cy="0.3" r="0.8"><stop offset="0" stopColor="#fff" stopOpacity="0.95" /><stop offset="0.6" stopColor="#CFEFFF" stopOpacity="0.75" /><stop offset="1" stopColor="#F3B6D9" stopOpacity="0.85" /></radialGradient></defs><circle r={112} fill="url(#bub)" stroke={C.ink} strokeWidth={7} /><path d="M-70,-36 Q-54,-78 -14,-84" fill="none" stroke="#fff" strokeWidth={14} strokeLinecap="round" /><Tx y={8} s={84}>$</Tx></g><Tx y={142} s={74} c={C.red}>BLASE?</Tx></Card></Pop>
+    <Pop t={t} a={E.boom - 0.12} b={f - 0.2} x={300} y={300} r={-3}><g><Tx s={116} c={C.green} halo={20}>KI-BOOM?</Tx></g></Pop>
+    <Pop t={t} a={E.blase - 0.1} b={f - 0.2} x={730} y={440} r={3}><g><Tx s={124} c={C.red} halo={20}>BLASE?</Tx></g></Pop>
     <Pop t={t} a={f - 0.05} x={540} y={510}><Card w={740} h={430} r={34}><clipPath id="av"><circle cx={-246} cy={-72} r={84} /></clipPath><circle cx={-246} cy={-72} r={88} fill="#DDF3E9" stroke={C.ink} strokeWidth={7} /><g clipPath="url(#av)"><image href={staticFile("fox/3d/avatar.png")} x={-338} y={-152} width={184} height={162} /></g>
       <Tx x={-132} y={-102} s={52} a="start" f={I} w={800} ls={-1}>Panda_investiert</Tx><Tx x={-132} y={-44} s={30} a="start" c={C.mute} f={I} w={700}>Börse einfach erklärt</Tx>
       <g transform={`translate(-60,112) scale(${fol ? 0.9 + 0.1 * on : 1 - 0.06 * cl((t - f - 0.8) / 0.12)})`}><rect x={-256} y={-50} width={512} height={100} rx={50} fill={fol ? "#fff" : C.green} stroke={C.ink} strokeWidth={7} /><Tx s={48} f={I} w={800} c={fol ? C.ink : "#fff"}>{fol ? "✓ Gefolgt" : "Folgen"}</Tx></g>
@@ -227,7 +228,19 @@ export const Graphics: React.FC<T & { cuts: number[] }> = ({ t, E, cuts }) => {
   const c = cuts.map((x) => x - 0.42);       // Grafik verschwindet, kurz bevor die Kamera losfliegt
   const p = { t, E };
   return (<>
-    <Hook {...p} /><Markt {...p} b={c[0]} /><Chip {...p} b={c[1]} /><Zitat {...p} b={c[2]} /><Zeit {...p} b={E.drei - 0.35} /><Slots {...p} b={c[6]} />
-    <Ionq {...p} b={c[4]} /><Quantinuum {...p} b={c[5]} /><Dwave {...p} b={c[6]} /><Staat {...p} b={c[7]} /><Haken {...p} b={c[8]} /><Finale {...p} b={1e9} />
+    <Hook {...p} /><Markt {...p} b={c[0]} /><Chip {...p} m={c[1]} b={c[2]} /><Zitat {...p} b={c[3]} /><Zeit {...p} b={E.drei - 0.35} /><Slots {...p} b={c[7]} />
+    <Ionq {...p} b={c[5]} /><Quantinuum {...p} b={c[6]} /><Dwave {...p} b={c[7]} /><Staat {...p} b={c[8]} /><Haken {...p} m={c[9]} b={c[10]} /><Finale {...p} b={1e9} />
   </>);
+};
+
+// Comic-Wolken rauschen im Kameraflug an der Kamera vorbei (u = 0…1)
+export const FlyClouds: React.FC<{ t: number; cuts: number[]; fl: number }> = ({ t, cuts, fl }) => {
+  const i = cuts.findIndex((c) => Math.abs(t - c) < fl / 2 + 0.1);
+  if (i < 0) return null;
+  const u = (t - cuts[i]) / fl + 0.5;
+  return (<g>{Array.from({ length: 11 }).map((_, k) => {
+    const v = (u - 0.12 - ((k * 0.618) % 1) * 0.42) / 0.42; if (v <= 0 || v >= 1) return null;
+    const a = k * 2.399 + i * 0.9, z = 0.12 + 3.4 * v ** 2.4, d = 130 + 900 * v ** 2;
+    return <g key={k} transform={`translate(${540 + Math.cos(a) * d},${900 + Math.sin(a) * d * 1.35}) scale(${z})`} opacity={cl(v * 5) * cl((1 - v) * 4)}><path d="M-150,50 C-210,50 -210,-30 -140,-34 C-140,-110 -30,-130 4,-72 C50,-112 130,-84 124,-22 C190,-20 190,50 134,50 Z" fill="#fff" stroke="#2A2E45" strokeWidth={8 / Math.max(0.5, z)} strokeLinejoin="round" /></g>;
+  })}</g>);
 };
