@@ -1,4 +1,4 @@
-# clone_pick.py NAME ARBEITSORDNER score | build ['{"satz":"k1"}' [tempo]]   – Whisper je Kandidat, Auswahl, Zusammenbau + Wortzeiten
+# clone_pick.py NAME ARBEITSORDNER score | build ['{"satz":"k1"}' [tempo ['{"satz":pause_s}']]]   – Whisper je Kandidat, Auswahl, Zusammenbau + Wortzeiten
 import sys,json,re,glob,difflib; NAME,WD=sys.argv[1:3]; del sys.argv[1:3]; import numpy as np, soundfile as sf
 sys.path.insert(0,'/home/user/Bitcoin/caricature-videos/tools'); import voice_clone_best as V
 K=WD.rstrip('/')+'/'; P='/home/user/Bitcoin/caricature-videos/'
@@ -18,7 +18,7 @@ if sys.argv[1]=='score':
         for f,d in sorted(db.items()):
             if d['i']==i: print(i,f.split('/')[-1][4:-4],'acc %.2f dur %.2f'%(d['acc'],d['dur']),d['heard'])
 else:
-    db=json.load(open(K+'heard.json')); force=json.loads(sys.argv[2]) if len(sys.argv)>2 else {}; tempo=float(sys.argv[3]) if len(sys.argv)>3 else 1.0; out=[]; words=[]; T=0.0; SR=None
+    GAP=json.loads(sys.argv[4]) if len(sys.argv)>4 else {}; db=json.load(open(K+'heard.json')); force=json.loads(sys.argv[2]) if len(sys.argv)>2 else {}; tempo=float(sys.argv[3]) if len(sys.argv)>3 else 1.0; out=[]; words=[]; T=0.0; SR=None
     for i in range(len(sp)):
         c=[(f,d) for f,d in db.items() if d['i']==i]
         f,d=next(((f,d) for f,d in c if str(i) in force and f'_{force[str(i)]}_' in f),(None,None)) or (None,None)
@@ -28,11 +28,15 @@ else:
         cuts=[]; 
         for a,b in zip(ws,ws[1:]):
             if b[1]-a[2]>0.26: cuts.append((a[2]+0.13,b[1]-0.13))
-        e=np.abs(w); nz=np.where(e>0.02*e.max())[0]; a0,a1=max(0,nz[0]/SR-0.02),min(len(w)/SR,nz[-1]/SR+0.07); seg=[]; p=a0
+        e=np.abs(w); nz=np.where(e>0.02*e.max())[0]; a0,a1=max(0,nz[0]/SR-0.02),min(len(w)/SR,nz[-1]/SR+0.07)
+        # Atem-/Rauschrest nach dem letzten Wort weg: erste leise Stelle (90 ms unter 4 % der Spitze) ab Wortende
+        h=int(0.03*SR); rm=np.sqrt(np.convolve(w**2,np.ones(h)/h,'same')); j=int((ws[-1][2]-0.04)*SR); g=0.05*rm.max(); o=int(0.09*SR)
+        while j+o<len(w) and rm[j:j+o].max()>g: j+=h//3
+        a1=min(a1,j/SR+0.09); seg=[]; p=a0
         for x,y in cuts: seg.append((p,x)); p=y
         seg.append((p,a1)); M=[]; t=T
         for x,y in seg:
-            q=w[int(x*SR):int(y*SR)].copy(); n=int(0.006*SR); q[:n]*=np.linspace(0,1,n); q[-n:]*=np.linspace(1,0,n); out.append(q); M.append((x,y,t)); t+=len(q)/SR
+            q=w[int(x*SR):int(y*SR)].copy(); n=int(0.006*SR); q[:n]*=np.linspace(0,1,n); n=int((0.06 if y==a1 else 0.006)*SR); q[-n:]*=np.linspace(1,0,n); out.append(q); M.append((x,y,t)); t+=len(q)/SR
         mp=lambda z: next((t0+min(max(z,x),y)-x for x,y,t0 in M if z<=y),M[-1][2]+M[-1][1]-M[-1][0])
         # Zeichenweise Zuordnung gehört → gesprochen → Anzeige
         H=''; HT=[]
@@ -45,7 +49,7 @@ else:
         for m in difflib.SequenceMatcher(None,full,H,autojunk=False).get_matching_blocks():
             for j in range(m.size): xs.append(m.a+j); ys.append(HT[m.b+j]); ye.append(HE[m.b+j])
         for (dsp,spk),(x,y) in zip(toks,span): dsp=dsp.replace("~"," "); s=float(np.interp(x,xs,ys)); e_=float(np.interp(y-1,xs,ye)); words.append(dict(w=dsp,say=spk.replace("_"," ").replace("Ka-I","Ka Ih").replace("A M D","Ah Em De").replace("M S C I","Em Es Ze Ih"),s=mp(s),e=max(mp(e_),mp(s)+0.08)))
-        gap={0:0.10,8:0.12,15:0.16,17:0.18}.get(i,0.15); out.append(np.zeros(int(gap*SR),'f4')); T=t+int(gap*SR)/SR
+        gap=float(GAP.get(str(i),0.15)); out.append(np.zeros(int(gap*SR),'f4')); T=t+int(gap*SR)/SR
         print(i,f.split('/')[-1],'%.2f'%d['acc'],d['heard'])
     y=np.concatenate(out); import subprocess,os; os.makedirs('/tmp/claude-0/tt/'+NAME,exist_ok=True); sf.write(K+'raw.wav',V.resample(y,SR,48000),48000)
     subprocess.run(['ffmpeg','-y','-v','error','-i',K+'raw.wav','-af',f'rubberband=tempo={tempo}:formant=preserved' if tempo!=1 else 'anull','/tmp/claude-0/tt/'+NAME+'/voice.wav'],check=True)
