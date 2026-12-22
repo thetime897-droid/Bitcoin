@@ -157,12 +157,12 @@ const Ionq: React.FC<T & { b: number }> = ({ t, E, b }) => {
 };
 
 const Quantinuum: React.FC<T & { b: number }> = ({ t, E, b }) => {
-  const n = 15.7 * eo((t - E.wert) / 0.8), hon = E.honeywell - 0.5;
+  const n = 15.7 * eo((t - E.wert) / 0.8), hon = E.honeywell - 0.8;
   return (<g>
     <Pop t={t} a={E.juni - 0.25} b={hon - 0.1} x={266} y={590} r={-3}><g><Card w={330} h={360} head="BÖRSENSTART"><Tx y={36} s={132}>JUNI</Tx><Tx y={130} s={44} c={C.mute} f={I} w={800}>2026</Tx></Card>{[-134, 134].map((x) => <rect key={x} x={x - 9} y={-212} width={18} height={46} rx={9} fill="#fff" stroke={C.ink} strokeWidth={6} />)}</g></Pop>
     <Pop t={t} a={E.wert - 0.1} b={hon - 0.1} x={712} y={530}><g><Tx y={-62} s={42} c={C.mute} halo={12}>WERT ZUM START</Tx><Tx y={24} s={112} c={C.green} halo={18}>&gt; {Math.min(15, Math.floor(n))} MRD. $</Tx></g></Pop>
     <Pop t={t} a={E.rekord - 0.05} b={hon - 0.1} x={712} y={700} r={-6} from={1.8}><Stamp w={330}>REKORD</Stamp></Pop>
-    <Pop t={t} a={hon} b={b} x={540} y={590}><Card w={700} h={330}><Tx y={-92} s={42} c={C.mute}>DAHINTER STECKT</Tx><Pop t={t} a={E.honeywell - 0.1} x={0} y={8}><Tx s={104} c={C.red} f={I} w={800} ls={-3}>Honeywell</Tx></Pop><Pop t={t} a={E.honeywell + 0.5} x={0} y={108}><Tx s={32} c={C.mute} f={I} w={700}>hält knapp die Hälfte der Stimmen</Tx></Pop></Card></Pop>
+    <Pop t={t} a={hon} b={b} x={540} y={590}><Card w={700} h={330}><Tx y={-92} s={42} c={C.mute}>DAHINTER STECKT</Tx><Pop t={t} a={E.honeywell - 0.1} x={0} y={8}><Tx s={104} c={C.red} f={I} w={800} ls={-3}>Honeywell</Tx></Pop><Pop t={t} a={E.honeywell + 0.3} x={0} y={108}><Tx s={32} c={C.mute} f={I} w={700}>hält knapp die Hälfte der Stimmen</Tx></Pop></Card></Pop>
     <Src t={t} a={E.juni + 0.3} b={b}>Nasdaq-Start 4.6.2026, Schlusskurs-Wert rund 15,7 Mrd. $ (CNBC)</Src>
   </g>);
 };
@@ -224,7 +224,7 @@ const Finale: React.FC<T & { b: number }> = ({ t, E, b }) => {
 };
 
 export const Graphics: React.FC<T & { cuts: number[] }> = ({ t, E, cuts }) => {
-  const c = cuts.map((x) => x - 0.5);       // Grafik verschwindet, kurz bevor die Kamera losfliegt
+  const c = cuts.map((x) => x - 0.42);       // Grafik verschwindet, kurz bevor die Kamera losfliegt
   const p = { t, E };
   return (<>
     <Hook {...p} /><Markt {...p} b={c[0]} /><Chip {...p} b={c[1]} /><Zitat {...p} b={c[2]} /><Zeit {...p} b={E.drei - 0.35} /><Slots {...p} b={c[6]} />

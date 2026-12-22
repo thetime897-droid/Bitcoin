@@ -125,7 +125,7 @@ def main():
         put(cine_whoosh(1.15, seed=i * 3, lo=170, hi=3800, peak=0.52), s["t0"] - 0.62, 0.13, 0.6 * d, -0.6 * d)
     pops = [0.1, E["titel"], E["titel"] + 0.42, E["titel"] + 0.66, E["markt"], E["proz"] - 0.1, E["sechs"] - 0.05, E["chip"] - 0.1, E["rechnung"] - 0.1, E["super"] - 0.1, E["pichai"] - 0.1, E["quanten"] - 0.15, E["ki"] - 0.1,
             E["damals"], E["chatgpt"] - 0.45, E["zukunft"] + 0.25, E["drei"] - 0.1, E["ionq"] + 0.05, E["umsatz"], E["vier"] - 0.05, E["fabrik"] - 0.35, E["quantinuum"] + 0.05, E["juni"] - 0.25, E["wert"] - 0.1,
-            E["honeywell"] - 0.5, E["dwave"] + 0.05, E["verkauf"] - 0.2, E["juelich"] - 0.6, E["staat"] - 0.1, E["mio"] - 0.45, E["dafuer"] - 0.1, E["aus"] - 0.55, E["boom"] - 1.25, E["blase"] - 0.75, E["folg"]]
+            E["honeywell"] - 0.8, E["dwave"] + 0.05, E["verkauf"] - 0.2, E["juelich"] - 0.6, E["staat"] - 0.1, E["mio"] - 0.45, E["dafuer"] - 0.1, E["aus"] - 0.55, E["boom"] - 1.25, E["blase"] - 0.75, E["folg"]]
     pop = _load_ui("card_pop"); last = -9
     for tt in sorted(pops):
         put(pop, tt + 0.03, 0.15 if tt - last > 0.45 else 0.07); last = tt

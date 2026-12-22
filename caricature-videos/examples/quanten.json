@@ -5,10 +5,10 @@
  "voice_lufs": -15, "mix_lufs": -14, "tail": 1.6, "flight": 0.9,
  "stations": [["labor", null], ["rechen", "4:Ein"], ["zentrale", "6:Google"], ["galerie", "7:Damals"], ["fabrik", "10:Nummer"], ["boerse", "13:Nummer"],
               ["labor2", "17:Nummer"], ["kuppel", "20:Auch"], ["tresor", "21:Aber"], ["buehne", "24:Für"]],
- "events": {"titel": "1:Quanten", "markt": "2:Markt", "proz": "2:42", "sechs": "3:fast", "chip": "4:Google", "rechnung": "4:Rechnung", "fuenf": "4:fünf", "super": "5:Super", "universum": "5:Universum",
+ "events": {"titel": "1:Quanten", "markt": "2:soll", "proz": "2:42", "sechs": "3:fast", "chip": "4:Google", "rechnung": "4:Rechnung", "fuenf": "4:fünf", "super": "5:Super", "universum": "5:Universum",
             "pichai": "6:Sundar", "quanten": "6:Quanten", "ki": "6:KI", "damals": "7:Damals", "chatgpt": "7:ChatGPT", "zukunft": "8:fünf", "drei": "9:drei",
-            "ionq": "10:IonQ", "umsatz": "11:halbe", "vier": "12:Fast", "fabrik": "12:Chipfabrik", "quantinuum": "13:Quantinuum", "juni": "14:Juni", "wert": "15:15", "rekord": "15:Rekord", "honeywell": "16:Honeywell",
-            "dwave": "17:D", "verkauf": "18:verkaufen", "juelich": "19:Jülich", "staat": "20:US", "mio": "20:100", "dafuer": "20:bekommt",
+            "ionq": "10:IonQ", "umsatz": "11:halbe", "vier": "12:Fast", "fabrik": "12:zugekauften", "quantinuum": "13:Quantinuum", "juni": "14:Juni", "wert": "15:15", "rekord": "15:Rekord", "honeywell": "16:Industrie",
+            "dwave": "17:D", "verkauf": "18:verkaufen", "juelich": "19:Jülich", "staat": "20:US", "mio": "20:100", "dafuer": "20:und",
             "haken": "21:Haken", "aus": "22:Geld", "runter": "23:steil", "boom": "24:KI", "blase": "25:Blase", "folg": "26:Folg"},
  "gestures": [["0:Steckt", "praes"], ["0:nächste", "offen"], ["1:Quanten", "oben"], ["2:Markt", "praes"], ["2:42", "finger"], ["3:Dann", "oben"], ["3:sechsmal", "hoch"], ["3:2025", "offen"],
               ["4:Ein", "ruhe"], ["4:Google", "oben"], ["4:Rechnung", "links"], ["4:fünf", "links"], ["5:Super", "oben"], ["5:Universum", "hoch"],
@@ -16,7 +16,7 @@
               ["10:Nummer", "ruhe"], ["10:IonQ", "finger"], ["11:Rund", "praes"], ["11:plant", "links"], ["12:Fast", "hoch"], ["12:letztes", "offen"], ["12:zugekauften", "oben"],
               ["13:Nummer", "ruhe"], ["13:Quantinuum", "oben"], ["14:Seit", "links"], ["15:Zum", "praes"], ["15:15", "hoch"], ["15:Rekord", "jubel"], ["16:Dahinter", "stopp"], ["16:Honeywell", "oben"],
               ["17:Nummer", "ruhe"], ["17:D", "oben"], ["18:Die", "praes"], ["18:heute", "links"], ["19:Einer", "finger"], ["19:Jülich", "oben"], ["19:mitten", "offen"],
-              ["20:Auch", "ruhe"], ["20:US", "links"], ["20:bis", "praes"], ["20:Millionen", "hoch"], ["20:bekommt", "oben"],
+              ["20:Auch", "ruhe"], ["20:US", "links"], ["20:bis", "praes"], ["20:Millionen", "hoch"], ["20:bekommen", "oben"],
               ["21:Aber", "stopp"], ["21:Haken", "finger"], ["22:Alle", "offen"], ["22:mehr", "oben"], ["22:einnehmen", "links"], ["23:Und", "praes"], ["23:steil", "runter"],
               ["24:Für", "ruhe"], ["24:der", "links"], ["25:Für", "oben"], ["25:nächste", "stopp"], ["26:Folg", "praes"], ["26:bleibst", "jubel"], ["26:Laufenden", "offen"]]
 }

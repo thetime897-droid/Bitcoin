@@ -16,7 +16,7 @@ const REST: ArmPose = { a1: 74, a2: 88, h: "faust", hr: 0 };
 const HIP: ArmPose = { a1: 58, a2: 118, h: "faust", hr: 0 };
 // Gesten (Bildseite r = rechts im Bild = Seite der Einblendung, l = links)
 export const GEST: Record<string, Gesture> = {
-  blatt: { r: { a1: 58, a2: 193, h: "faust", hr: 70, prop: "PICHAI" }, l: HIP, lean: -1, turn: -1, tilt: 2 },
+  blatt: { r: { a1: 62, a2: 132, h: "faust", hr: 78, prop: "PICHAI" }, l: HIP, lean: -1, turn: -1, tilt: 2 },
   ruhe: { r: REST, l: HIP },
   praes: { r: { a1: 40, a2: -14, h: "offen", hr: 8 }, l: HIP, lean: 1.5, turn: 2 },
   oben: { r: { a1: 14, a2: -62, h: "finger", hr: 6 }, l: HIP, lean: -2, turn: 2, tilt: -2 },
@@ -69,10 +69,10 @@ const Arm: React.FC<{ side: 1 | -1; sh: number[]; a: ArmPose; hs: number }> = ({
       <path d={c.lo} fill="none" stroke="#131315" strokeWidth={20} strokeLinecap="round" opacity={0.75} />
       <path d={c.hi} fill="none" stroke="#55555c" strokeWidth={2.6} strokeLinecap="round" opacity={0.65} />
       {a.prop && (
-        <g transform={`translate(${W[0] - 22},${W[1] - 34}) rotate(${-4})`}>
+        <g transform={`translate(${W[0] - 112},${W[1] - 58}) rotate(${-4}) scale(1.08)`}>
           <path d="M-76,-92 H52 L78,-66 V96 H-76 Z" fill="#FFFDF6" stroke="#080808" strokeWidth={7} strokeLinejoin="round" /><path d="M52,-92 V-66 H78" fill="#E8E2D2" stroke="#080808" strokeWidth={5} strokeLinejoin="round" />
-          <text x={-2} y={-18} textAnchor="middle" fontFamily="Anton" fontSize={46} fill="#111318">{a.prop}</text>
-          {[14, 34, 54].map((y, i) => <rect key={y} x={-56} y={y} width={i === 2 ? 70 : 112} height={7} rx={3.5} fill="#C9C3B4" />)}
+          <text x={-2} y={-34} textAnchor="middle" fontFamily="Anton" fontSize={42} fill="#111318">{a.prop}</text>
+          {[-6, 14, 34].map((y, i) => <rect key={y} x={-56} y={y} width={i === 2 ? 70 : 112} height={7} rx={3.5} fill="#C9C3B4" />)}
         </g>
       )}
       <g transform={`translate(${W[0]},${W[1]}) rotate(${a.a2 + a.hr - H.ang}) scale(${hs})`}><Pic p={H} x={-H.ax} y={-H.ay} /></g>

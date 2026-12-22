@@ -576,7 +576,7 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   Neue Geste = eine Zeile in `GEST` (Winkel a1 Oberarm, a2 Unterarm: 0 = außen, −90 = oben; Hand `finger|offen|faust|zeig`).
   Prüfbild aller Gesten: Composition `PuppetTest`. Kopf liegt immer über dem Kragen → keine Lücke möglich.
 - **Räume aus Blender** (`tools/blender/linerooms.py`, 10 Stationen, Kamerabahn in `linecam.py`): Blender baut die Welt und
-  exportiert sie (`--export` → `world.npz`), `tools/linerender.py` (pip `moderngl`) rendert ~0,1 s statt ~4,5 s pro Bild.
+  exportiert sie (`--export` → `world.npz`), `tools/linerender.py` (pip `moderngl`) rendert 2400 Bilder in ~9 min (4 Prozesse) statt ~3 h.
   Der Panda steht mit derselben Kamera im Raum (Größe + Fußpunkt aus `linecam.panda`), läuft bei Kameraflügen.
   Goldener Kryostat: `tools/blender/kryostat.py` (Cycles, 20 Bilder → `assets/quant/kryo/`).
 - Ablauf: Skript → Stimmklon → `python3 tools/prep_quant.py examples/quanten.json` (Orte als `Satz:Wort`; Stationen, Ereignisse,
