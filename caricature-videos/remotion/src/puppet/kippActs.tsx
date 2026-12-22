@@ -50,7 +50,7 @@ k(E.sicher - 0.46, { r: ["ganzOben", "greif"], l: ["huefte", "faust"], f: "ernst
 k(E.sicher - 0.18, { r: ["praesHoch", "greif"], l: ["huefte", "faust"], f: "ernst", gx: 0.7, gy: 1, nod: 2, y: 34, lean: 4, x: 0 });
 
 // ---- 7 Turm nah: schleicht an, packt den Stein, zieht ihn rückwärts heraus, erstarrt
-k(ST.garten.t0, { r: ["praes", "greif"], l: ["praes", "greif"], f: "schelm", x: 45, gx: 0.8 }); walks.push({ a: ST.garten.t0 + 0.05, b: E.zieht + 0.05, from: -760, to: 45, c: 250, sneak: true });
+k(ST.garten.t0, { r: ["praes", "greif"], l: ["praes", "greif"], f: "schelm", x: 45, gx: 0.8 }); walks.push({ a: ST.garten.t0 + 0.36, b: E.zieht + 0.08, from: -760, to: 45, c: 250, sneak: true });
 k(E.zieht + 0.02, { r: ["breit", "greif"], l: ["huefte", "faust"], f: "ernst", lean: 6, turn: 3, gx: 1, gy: 0.2, y: 26, wx: 26, x: 45 });
 k(E.stein - 0.1, { r: ["breit", "greif"], l: ["schulter", "faust"], f: "wut", lean: -10, turn: 2, gx: 0.8, y: 34, x: -240 }); walks.push({ a: E.stein - 0.08, b: E.stein + 0.72, from: 45, to: -240, c: 230, free: true });
 k(E.stein + 0.72, { r: ["breit", "greif"], l: ["wange", "offen"], f: "panik", lean: -4, turn: 3, gx: 0.7, gy: -1, nod: -2, x: -240 }); hops.push({ t: E.stein + 0.75, h: 14, d: 0.2 });
@@ -64,7 +64,7 @@ k(E.qe + 0.1, { r: ["praesHoch", "flach"], l: ["huefte", "faust"], f: "schelm", 
 
 // ---- 10 Markt: kommt mit Ballon, wird hochgezogen, Schuldenkugel reißt ihn herunter, zählt Münzen, springt der fünften nach
 const m0 = ST.markt.t0;
-k(m0, { r: ["haeng", "locker"], l: ["hoch", "faust"], f: "froh", x: 0 }); walks.push({ a: m0 + 0.02, b: E.inflation - 0.12, from: 1050, to: 0, c: 420, free: true });
+k(m0, { r: ["haeng", "locker"], l: ["hoch", "faust"], f: "froh", x: 0 }); walks.push({ a: m0 + 0.26, b: E.inflation - 0.08, from: 1050, to: 0, c: 420, free: true });
 k(E.inflation - 0.05, { r: ["huefte", "faust"], l: ["ganzOben", "faust"], f: "staun", gx: -0.8, gy: -1, nod: -2, turn: -4, x: 0 });
 k(E.inflation + 0.35, { r: ["breit", "offen"], l: ["ganzOben", "faust"], f: "panik", gx: 0, gy: 1, nod: 2, x: 0 }); wob(E.inflation + 0.35, E.schulden, "ra1", 16, 3.2);
 k(E.schulden + 0.1, { r: ["runter", "offen"], l: ["ganzOben", "faust"], f: "sorge", gx: 0.6, gy: 1, nod: 2, y: 46, lean: 4, x: 0 });
@@ -75,9 +75,10 @@ k(E.fuenfte - 0.45, { r: ["zaehl", "offen"], l: ["huefte", "faust"], f: "ernst",
 k(E.fuenfte + 0.12, { r: ["ganzOben", "offen"], l: ["ganzOben", "offen"], f: "panik", gx: 0.7, gy: -1, nod: -2, toe: 1.2, x: 30 }); hops.push({ t: E.fuenfte + 0.3, h: 62, d: 0.44 });
 k(E.fuenfte + 0.92, { r: ["schulter", "flach", -14], l: ["schulter", "flach", -14], f: "sorge", hy: 10, tilt: 6, x: 0 });
 
+// Regel: Der Panda kommt erst, wenn die Kamera am neuen Ort angekommen ist (nie mit dem Schwenk durchs Bild).
 // ---- 11 Turm kippt: Last kracht oben drauf, er duckt sich, entdeckt die Lücken, zieht den EINEN Stein – Flucht – Band zurück
 const z0 = ST.kipp.t0;
-k(z0, { r: ["salut", "flach"], l: ["huefte", "faust"], f: "staun", turn: 3, gx: 0.6, gy: -1, nod: -2, x: 0 });
+k(z0, { r: ["salut", "flach"], l: ["huefte", "faust"], f: "staun", turn: 3, gx: 0.6, gy: -1, nod: -2, x: 0 }); walks.push({ a: z0 + 0.42, b: z0 + 0.98, from: -640, to: 0, c: 380 });
 k(E.schwerer - 0.72, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", y: 58, hy: 10, gx: 0.6, gy: -0.9, x: -10 }); hops.push({ t: E.schwerer - 0.66, h: 16, d: 0.2 });
 k(E.schwerer + 0.17, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", y: 82, hy: 14, gx: 0.6, gy: -0.6, x: -20 }); hops.push({ t: E.schwerer + 0.2, h: 18, d: 0.2 });
 k(E.unten - 0.05, { r: ["runter", "eins", -50], l: ["huefte", "faust"], f: "skeptisch", y: 40, lean: 6, turn: 3, gx: 0.9, gy: 0.9, nod: 2, x: 0 });
@@ -102,11 +103,12 @@ k(E.kaum + 0.95, { r: ["like", "daumen"], l: ["like", "daumen"], f: "stolz", lea
 const pop = (t: number, a: number) => -760 * (1 - clamp(spring(t - a, 2.1, 0.62), 0, 1.12));
 const lift: Program["lift"] = (t) => {
   if (t >= ST.buero.t0 && t < ST.buero.t1) return { up: pop(t, E.jobs - 0.08), dangle: 0, sway: 0 };
-  if (t >= ST.buero2.t0) return { up: pop(t, ST.buero2.t0 + 0.16), dangle: 0, sway: 0 };
+  if (t >= ST.paket.t0 && t < ST.paket.t1) return { up: pop(t, ST.paket.t0 + 0.34), dangle: 0, sway: 0 };
+  if (t >= ST.buero2.t0) return { up: pop(t, ST.buero2.t0 + 0.42), dangle: 0, sway: 0 };
   if (t > E.inflation && t < E.schulden + 0.6) { const u = t < E.schulden + 0.08 ? 190 * (1 - Math.exp(-Math.max(0, t - E.inflation - 0.12) * 2.6)) : 0, last = 190 * (1 - Math.exp(-(E.schulden + 0.08 - E.inflation - 0.12) * 2.6)), q = clamp((t - E.schulden - 0.08) / 0.16); const up = t < E.schulden + 0.08 ? u : last * (1 - q * q); return { up, dangle: clamp(up / 60), sway: clamp(up / 60) * 4 * Math.sin(t * 5.5) }; }
   return { up: 0, dangle: 0, sway: 0 };
 };
-export const SHOW: [number, number][] = [[0, ST.turm.t1], [E.jobs - 0.1, ST.buero.t1], [h0, ST.halle.t1], [ST.paket.t0, ST.paket.t1], [ST.garten.t0, ST.garten.t1], [E.drucken - 1.25, ST.notenbank.t1], [m0, ST.markt.t1], [z0, E.stopp], [E.szenario - 0.12, ST.kipp.t1], [ST.buero2.t0, 99]];
+export const SHOW: [number, number][] = [[0, ST.turm.t1], [E.jobs - 0.1, ST.buero.t1], [h0, ST.halle.t1], [ST.paket.t0 + 0.32, ST.paket.t1], [ST.garten.t0 + 0.5, ST.garten.t1], [E.drucken - 1.25, ST.notenbank.t1], [m0 + 0.42, ST.markt.t1], [z0 + 0.4, E.stopp], [E.szenario - 0.12, ST.kipp.t1], [ST.buero2.t0 + 0.4, 99]];
 export const PROGRAM: Program = { keys, hops, osc, walks, lift, alive: true, resets: SHOW.slice(1).map((s) => s[0]), beats: [E.wirtschaft, E.gut + 0.15, E.sicher + 0.3, E.qe + 0.5, E.kaum + 0.2], looks: [E.zinsen - 0.7, E.szenario - 0.06] };
 
 // ------------------------------------------------------------------------------------------------ Requisiten in der Hand (aufrecht gehalten)

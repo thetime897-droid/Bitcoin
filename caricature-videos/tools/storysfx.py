@@ -102,9 +102,11 @@ def score(plan, E, baked):
     pop(E["jahr08"] - 0.08, False, 400)
     # 6 Paket: Stempel auf Wort
     for k, g in (("gebuendelt", 0.085), ("sicher", 0.10)): a("stempel", E[k] + 0.02, g)
+    a("hopp", st["paket"] + 0.36, 0.04); a("hopp", st["buero2"] + 0.44, 0.04)
+    for i in range(3): a("schritt", st["kipp"] + 0.5 + 0.17 * i, 0.025, (-0.6 + 0.1 * i, 0), seed=i)
     a("hopp", E["angeblich"] - 0.05, 0.03); pop(E["fonds"] - 0.3)
     # 7 Stein ziehen
-    for i in range(4): a("schritt", E["platzt"] - 0.05 + 0.17 * i, 0.022, (-0.6 + 0.1 * i, 0), seed=i)
+    for i in range(4): a("schritt", E["platzt"] + 0.12 + 0.19 * i, 0.022, (-0.6 + 0.1 * i, 0), seed=i)
     a("schub", E["stein"] - 0.12, 0.07, (0.2, -0.2), d=0.75); a("holz", E["stein"] + 0.68, 0.06, f=340); a("knarz", E["stein"] + 0.72, 0.045)
     # 8 Presse
     for i in range(6): a("schritt", E["drucken"] - 1.2 + 0.125 * i, 0.03, (-0.7 + 0.13 * i, 0), seed=i)
