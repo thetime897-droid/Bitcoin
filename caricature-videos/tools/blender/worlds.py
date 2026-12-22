@@ -489,7 +489,7 @@ def tresor(r):
         for i in range(2):
             c = (sx * 2.8, 3.2, 1.7)
             with r.part(("orbit", c, 0.55, 0.45, 0.35 + 0.1 * i, i * 3 + sx)): r.poly([(c[0], c[1], c[2]), (c[0] - 0.13, c[1], c[2] + 0.12), (c[0] - 0.13, c[1], c[2] - 0.05)], "#8C7BE8", 0.5); r.poly([(c[0], c[1], c[2]), (c[0] + 0.13, c[1], c[2] + 0.12), (c[0] + 0.13, c[1], c[2] - 0.05)], "#8C7BE8", 0.5)
-    for x in (-7.5, 0, 7.5): r.box(x - 0.5, x + 0.5, 6, 6.6, 11.6, 12.0, "#FFFFFF")
+    for x in (-7.5, 7.5): r.box(x - 0.5, x + 0.5, 6, 6.6, 11.6, 12.0, "#FFFFFF")
 
 
 @room("achterbahn", top="#FFB79A", bot="#FFF1DA", gnd="#C9E6A2", tile=0, line="#A3D586")

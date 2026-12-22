@@ -176,7 +176,7 @@ export const Signs: React.FC<{ t: number }> = ({ t }) => {
     <S a={W("21:Aber") - 0.05} b={W("21:der")} x={-290} y={-620} r={-8}><text textAnchor="middle" fontFamily="Bangers" fontSize={160} y={56} {...O("#DB2B45", 18)}>!</text></S>
     {[[-250, -640, 0], [246, -680, 0.4], [-262, -560, 0.6]].map(([x, y, d]) => drop(x, y, pan, W("23:Und") - 0.35, d))}{[[-250, -640, 0], [246, -680, 0.4], [-262, -560, 0.6]].map(([x, y, d]) => drop(x, y, W("23:Quantenaktien"), W("23:unten") + 0.3, d))}
     {[[pan, 1], [W("22:aus") - 0.02, -1]].map(([a, s], j) => t > a && t < a + 1.15 && Array.from({ length: 12 }).map((_, i) => { const u = (t - a - (i % 3) * 0.05) / 1.05; if (u < 0) return null; const sd = i % 2 ? 1 : -1, vx = 200 + ((i * 71) % 200), vy = 330 + ((i * 47) % 190); return <g key={`${j}${i}`} transform={`translate(${sd * (110 + vx * u)},${-400 - vy * u + 620 * u * u}) rotate(${sd * (u * 300 + i * 30) * s}) scale(${0.9 * clamp(u * 8)},${0.9 * clamp(u * 8) * (0.55 + 0.45 * Math.cos(t * 9 + i))})`} opacity={clamp((1 - u) * 5)}><rect x={-44} y={-25} width={88} height={50} rx={5} fill="#5FD0A4" stroke={INK} strokeWidth={6} /><circle r={14} fill="#fff" stroke={INK} strokeWidth={4} /><text textAnchor="middle" y={8} fontSize={23} fontFamily="Anton">$</text></g>; }))}
-    {t > pop && t < pop + 0.4 && <g opacity={1 - clamp((t - pop - 0.2) / 0.2)}>{rays(48, -520, 80 + 150 * (t - pop), 130 + 260 * (t - pop), 0, 324, 10, "#F27BB1")}</g>}
+    {t > pop && t < pop + 0.4 && <g opacity={1 - clamp((t - pop - 0.2) / 0.2)}>{rays(48, -520, 80 + 150 * (t - pop), 130 + 260 * (t - pop), -8, 188, 8, "#F27BB1")}</g>}
   </g>);
 };
 // Konfetti beim Rekord-Sprung (hinter dem Panda, Augen bleiben frei)

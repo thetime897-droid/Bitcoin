@@ -43,14 +43,16 @@ export const QuantShort: React.FC = () => {
       <Img src={staticFile(`quant/bg/f_${String(Math.min(f, D.frames - 1)).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920 }} />
       <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>
         <defs><radialGradient id="sh"><stop offset="0" stopColor="#3a3a58" stopOpacity={0.34} /><stop offset="0.6" stopColor="#3a3a58" stopOpacity={0.16} /><stop offset="1" stopColor="#3a3a58" stopOpacity={0} /></radialGradient>
-          <linearGradient id="veil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.6} /><stop offset="0.12" stopColor="#fff" stopOpacity={0.6} /><stop offset="0.72" stopColor="#fff" stopOpacity={0.6} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient></defs>
+          <linearGradient id="veil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.6} /><stop offset="0.12" stopColor="#fff" stopOpacity={0.6} /><stop offset="0.72" stopColor="#fff" stopOpacity={0.6} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
+          <linearGradient id="kg" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="196" y2="250"><stop offset="0" stopColor="#000" /><stop offset="1" stopColor="#fff" /></linearGradient><mask id="unter" maskUnits="userSpaceOnUse" x="0" y="0" width="1080" height="1920"><rect width={1080} height={1920} fill="url(#kg)" /></mask></defs>
         <rect width={1080} height={1080} fill="url(#veil)" opacity={veil(t) * (1 - 0.7 * io(D.fly[f] ?? 0))} />
         <FlyClouds t={t} cuts={D.cuts} fl={0.9} />
         <text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
         <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text>
+        <g mask="url(#unter)"><g transform={`translate(${px},${py}) scale(${k})`}><CraneHook t={t} /></g></g>
         <g transform={`translate(${px},${py}) scale(${k})`}>
           <ellipse cx={s.x + s.wx * 0.5} cy={-4} rx={250 * (1 - Math.min(0.45, s.air / 260))} ry={34 * (1 - Math.min(0.45, s.air / 260))} fill="url(#sh)" opacity={(1 - s.air / 300) * (rd ? 1 - rd.on : 1)} />
-          <CraneHook t={t} /><Confetti t={t} />
+          <Confetti t={t} />
           <g transform={rd ? `rotate(${rd.ang},0,-60) translate(0,${rd.sh - 34 * rd.on})` : undefined}>
             {rd && <Rails r={rd} />}
             <PandaActor s={{ ...s, rProp: P.rProp, lProp: P.lProp, rTop: P.rTop, lTop: P.lTop }} beard={P.beard} helmet={P.helmet} head={<Gum t={t} />} />

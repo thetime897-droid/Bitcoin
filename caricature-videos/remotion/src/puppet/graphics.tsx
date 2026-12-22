@@ -214,7 +214,7 @@ const Haken: React.FC<T & { m: number; b: number }> = ({ t, E, m, b }) => {
 const Finale: React.FC<T & { b: number }> = ({ t, E, b }) => {
   const f = E.folg, on = spring(t - f - 0.95, 3, 0.5), fol = t > f + 0.95;
   return (<g>
-    <Pop t={t} a={E.boom - 0.12} b={f - 0.2} x={300} y={300} r={-3}><g><Tx s={116} c={C.green} halo={20}>KI-BOOM?</Tx></g></Pop>
+    <Pop t={t} a={E.boom - 0.12} b={E.boom + 1.35} x={300} y={300} r={-3}><g><Tx s={116} c={C.green} halo={20}>KI-BOOM?</Tx></g></Pop>
     <Pop t={t} a={E.blase - 0.1} b={f - 0.2} x={730} y={440} r={3}><g><Tx s={124} c={C.red} halo={20}>BLASE?</Tx></g></Pop>
     <Pop t={t} a={f - 0.05} x={540} y={510}><Card w={740} h={430} r={34}><clipPath id="av"><circle cx={-246} cy={-72} r={84} /></clipPath><circle cx={-246} cy={-72} r={88} fill="#DDF3E9" stroke={C.ink} strokeWidth={7} /><g clipPath="url(#av)"><image href={staticFile("fox/3d/avatar.png")} x={-338} y={-152} width={184} height={162} /></g>
       <Tx x={-132} y={-102} s={52} a="start" f={I} w={800} ls={-1}>Panda_investiert</Tx><Tx x={-132} y={-44} s={30} a="start" c={C.mute} f={I} w={700}>Börse einfach erklärt</Tx>
