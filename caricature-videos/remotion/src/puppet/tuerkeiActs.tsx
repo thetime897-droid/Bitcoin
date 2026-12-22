@@ -14,6 +14,11 @@ const k = (t: number, s: Spec) => keys.push({ t: Math.max(0, t), p: pose(s) });
 const wob = (a: number, b: number, ch: any, amp: number, hz: number, ph = 0) => osc.push({ a, b, ch, amp, hz, ph });
 const WALL: [string, string, number] = ["breit", "flach", -74];
 
+// ---- 1 Einstieg: steht vorm Parlament, zeigt hoch zur Flagge, reißt die Augen auf – und duckt sich, als die Kamera über ihn hinwegfliegt
+k(0, { r: ["ganzOben", "eins"], l: ["breit", "offen"], f: "staun", lean: -3, turn: 2, gx: 0, x: 0 }); hops.push({ t: 0.06, h: 34, d: 0.3 }); wob(0.1, 0.7, "ra2", 9, 3.4);
+k(0.62, { r: ["breit", "offen"], l: ["breit", "offen"], f: "staun", lean: 4, gx: 0, gy: 0.1, y: 10, x: 0 });
+k(E.zwanzig - 0.34, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", gy: -1, nod: -2, y: 74, x: 0 });
+
 // ---- 3 Eisblock: kommt gelaufen, drückt mit aller Kraft, nichts bewegt sich, rauft sich die Haare
 const e0 = E.halbe + 0.42;
 k(ST.eis.t0, { f: "sorge", x: 20 }); walks.push({ a: e0, b: E.nicht - 0.22, from: -720, to: 20, c: 330 });
@@ -88,7 +93,7 @@ export const base = (t: number) => {
   const u = clamp((t - SL[0]) / (SL[1] - SL[0])), q = u * u * (1.6 - 0.6 * u), X = -1.75 + (2.75 + 1.75) * q, v = clamp((X + 0.9) / 2.8), z = 5 - 3.5 * v * v * (3 - 2 * v);
   return { dx: X * M, z: z * M };
 };
-export const SHOW: [number, number][] = [[e0, ST.eis.t1], [ST.studio.t0 + 0.2, ST.studio.t1], [f0, ST.koffer.t1], [ST.grenze.t0 + 0.4, ST.grenze.t1], [h0, E.jets + 0.15], [r0 + 0.5, ST.rutsche.t1], [ST.zins.t0 + 0.38, ST.zins.t1], [u0, 99]];
+export const SHOW: [number, number][] = [[-1, E.zwanzig + 0.6], [e0, ST.eis.t1], [ST.studio.t0 + 0.2, ST.studio.t1], [f0, ST.koffer.t1], [ST.grenze.t0 + 0.4, ST.grenze.t1], [h0, E.jets + 0.15], [r0 + 0.5, ST.rutsche.t1], [ST.zins.t0 + 0.38, ST.zins.t1], [u0, 99]];
 export const PROGRAM: Program = { keys, hops, osc, walks, lift, alive: true, resets: SHOW.map((s) => s[0]), beats: [E.erdo + 0.5, E.ausreisen], looks: [] };
 
 // ------------------------------------------------------------------------------------------------ Hammer in der Hand

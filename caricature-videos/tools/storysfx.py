@@ -144,11 +144,12 @@ def score_tuerkei(plan, E, baked):
         if e == "hoch": wh(t - 0.62, 0.8, 0.10, (0, 0), 150, 2600, 0.72, i * 3); wh(t - 0.02, 0.8, 0.075, (0, 0), 120, 1800, 0.2, i * 3 + 1)
         elif e == "rein": wh(t - 0.55, 0.95, 0.12, (0, 0), 200, 4200, 0.6, i * 3)
         else: d = 1 if e[-1] == "+" else -1; wh(t - 0.42, 0.85, 0.12, (0.7 * d, -0.7 * d), 220, 4800, 0.5, i * 3)
-    # 1 Flagge knattert im Wind, wird gehisst, 20 Bündel stapeln sich hoch, Kamera fliegt zum Palast
-    for i in range(3): wh(-0.05 + 0.33 * i, 0.5, 0.055, (-0.4 + 0.4 * i, 0.3), 110, 1500, 0.4, 60 + i)
-    wh(E["hoch0"] - 0.05, 0.95, 0.13, (0, 0), 160, 4200, 0.55, 63)
+    # 1 Schlagzeile schlägt ein, Flagge knattert, Überflug über den Panda, 20 Bündel krachen auf die Treppe, Tür springt auf
+    stamp(-0.02, 0.10); a("hopp", 0.08, 0.03)
+    for i in range(3): wh(0.05 + 0.33 * i, 0.5, 0.035, (-0.4 + 0.4 * i, 0.3), 110, 1500, 0.4, 60 + i)
+    wh(E["zwanzig"] - 0.26, 1.05, 0.15, (0, 0), 150, 4800, 0.42, 63)
     for i in range(20): a("holz", E["zwanzig"] + 0.03 + 0.05 * i, 0.030 + 0.0007 * i, (0.12 * (-1) ** i, 0), f=300 + 26 * i, seed=i, d=0.09)
-    pop(E["zwanzig"] - 0.08, True, 450); stamp(E["skandal"] - 0.02, 0.11); wh(E["reicht"] + 0.1, 1.15, 0.11, (0, 0), 150, 3600, 0.6, 64); stamp(E["politik"] - 0.42, 0.11)
+    pop(E["zwanzig"] - 0.04, True, 450); a("holz", E["skandal"] - 0.06, 0.09, f=210, d=0.3, dull=0.5); a("presse", E["skandal"] - 0.02, 0.05, d=1.2); stamp(E["skandal"] - 0.02, 0.12); wh(E["reicht"] + 0.1, 1.15, 0.11, (0, 0), 150, 3600, 0.6, 64); stamp(E["politik"] - 0.42, 0.11)
     # 2 Saal
     for k, f in (("minist", 330), ("chef", 300)): a("kugel", E[k] + 0.16, 0.07); wh(E[k] - 0.3, 0.6, 0.05, (0.3, -0.3), 200, 3200, 0.5, 65)
     wh(E["boerse"] - 0.3, 0.6, 0.05, (0.3, -0.3), 200, 3200, 0.5, 66); [a("holz", E["boerse"] + 0.2 + 0.1 * i, 0.05, (0, 0), f=560 - 70 * i, seed=i) for i in range(5)]; pop(E["blutet"] - 0.08, True, 380)

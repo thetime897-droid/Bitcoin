@@ -628,9 +628,10 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 ### Zweites Video im Story-Stil: Türkei-Skandal (Nutzer: „genau dieser Style“, Einstieg immer sehr visuell und catchy)
 - `demo/tuerkei_skandal_panda.mp4`, Composition `TuerkeiShort`, Config `examples/tuerkei.json` (Quellen im Feld `quellen`), Orte
   `tools/blender/worlds3.py W` (13 Orte), Regie `tuerkeiActs.tsx`, Grafiken `tuerkeiGraphics.tsx`, Partitur `storysfx.score_tuerkei`.
-- **Einstieg-Regel:** erstes Bild = ein bildfüllendes, sofort erkennbares Symbol des Themas (hier die wehende Flagge), Schlagzeile steht ab Bild 0,
-  nach ~1,3 s öffnet sich dahinter die Welt (Flagge wird gehisst → Istanbul → Treppe aus 20 Geldbündeln = 20 Mrd. $ → Kamera fährt zum Palast).
-  Der Panda muss im Einstieg nicht dabei sein.
+- **Einstieg-Regel** (Nutzer: Flagge allein bildfüllend war „nicht catchy genug“): Bild 0 zeigt schon alles auf einmal – großes Gebäude zum Thema
+  (Parlament, Riesenflagge auf dem Dach), **Panda groß unten davor**, Schlagzeile mit dem stärksten Wort („KORRUPTIONSSKANDAL“), etwas fliegt durchs
+  Bild (Geldscheine). Nach ~1 s fliegt die Kamera **über den Panda hinweg** nach oben (er schaut hoch und duckt sich), Geldtreppe kracht herunter
+  (20 Bündel = 20 Mrd. $), auf das Schlüsselwort springt die Tür auf und Geld schießt heraus, dann durch die Tür in die nächste Szene.
 - **Neues Video in diesem Stil:** `StoryShort.tsx` (`story({name, data, program, show, base, props, Signs, Graphics})`) enthält Bild, Untertitel, Panda,
   Schatten, Datum. Neu schreiben nur: Orte (worldsN.py), Config, Regiebuch, Grafiken, `score_<name>` (Config-Feld `score`).
 - **Zahlen als zählbare Dinge zeigen:** 1 Stufe / 1 Barren = 1 Mrd. $, 678 Figuren = 678 Verdächtige, davon 140 rot hinter Gittern.
