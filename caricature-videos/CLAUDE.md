@@ -1,5 +1,8 @@
 # Panda_investiert Video-Vorlage (vom Nutzer abgenommen – so beibehalten!)
 
+> **AKTUELLER STIL (Nutzer, 22.12.2026: „genau so weitermachen“): der Story-Stil** – Türkei-Skandal, KI-Geldkreislauf. Für jedes neue Video gilt
+> der Abschnitt „So bleibt es“ im Kapitel „Story-Stil“ weiter unten. Ältere Kapitel nur als Archiv lesen.
+
 Referenz: `demo/sap_panda_news_FINAL.mp4`, Plan `examples/sap_panda_news.plan.json`,
 Engine `toonfin/pandanews.py` + Illustrationen `toonfin/illus.py`.
 Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 1080×1920).
@@ -640,3 +643,21 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Sound-Regel (Nutzer: dumpfe Geräusche weg, kein „Miau“-Knarzen, am Anfang höchstens 1–2 Whooshs):** in neuen Partituren nur weiche Pops (`blase`), Schimmer,
   Münzen, helle leise Klicks und Whooshs ab 420 Hz. **Nicht mehr** verwenden: `knarz`, `kugel`, `krach`, `presse`, `hopp`, `stempel`, `schritt`, `knopf`, tiefes `holz`.
   Stempel-Grafiken bekommen einen Pop. Nur Ton geändert → Bildspur kopieren (`ffmpeg -c:v copy`), nicht neu rendern.
+
+### So bleibt es (Nutzer ausdrücklich: „speichere dir das genauso ab, dass das genauso weitergemacht werden soll“)
+- **Panda-Charakter unverändert:** Original-Look, Anzug, Mimik und Gestik aus `PandaActor`; er handelt zum Text und nicht dekorativ.
+- **Jeder Szenenwechsel bekommt eine andere Kamerafahrt** (hoch / schwenk+ / schwenk− / rein im Wechsel, nie zweimal dieselbe hintereinander); Kamera zuerst,
+  Ort baut sich auf, dann kommt der Panda. In jeder Szene bewegt sich die Kamera weiter und **zoomt auf das Schlüsselwort**, danach leicht zurück.
+- **Immer flüssig, guter Flow, gutes Tempo:** keine harten Schnitte, kein Stillstand, neue Bildidee etwa alle 3–5 s, Wortpausen im Klon höchstens ~0,26 s.
+- **Skript** (wenn wir es schreiben): Aufreger im ersten Satz → „betrifft dich“ → Alltagsvergleich → Fakten als Geschichte mit Auflösung → Gegenseite
+  („Klar: …“) → was heißt das für dich → Frage für die Kommentare. Kurze Sätze, jeder versteht es, 40–65 s je nach Thema.
+- **Einstieg catchy** (Einstieg-Regel oben) und Sound-Regel oben gelten immer.
+
+### Drittes Video im Story-Stil: KI-Geldkreislauf (eigenes Skript, geklonte Nutzerstimme auf seinen Wunsch)
+- `demo/ki_geldkreislauf_panda.mp4`, Composition `KreislaufShort`, Config `examples/kreislauf.json` (Quellen im Feld `quellen`), Orte `tools/blender/worlds4.py W`
+  (15 Orte), Regie `kreislaufActs.tsx`, Grafiken `kreislaufGraphics.tsx`, Partitur `score_kreislauf`.
+- **Stimmklon** `tools/clone_story.py` (Chatterbox, lokal): Text phonetisch in `examples/<name>_script.txt` (eine Zeile = ein Satz), Anzeige in
+  `<name>_anzeige.txt` (`Anzeige=gesprochen`, `_` = Leerzeichen gesprochen, `~` = Leerzeichen in der Anzeige). Beste Referenz = Kipp-Turm-Aufnahme.
+  3 Fassungen je Satz, `tools/clone_pick.py` lässt Whisper mitlesen und nimmt die klarste und ähnlichste; undeutliche Sätze umformulieren statt nur neu würfeln
+  („Fairerweise“ → „Klar“, „ETF“ → „E Te Eff“, „Cent“ → „Zent“). Keine Klang-Nachbearbeitung, nur Tempo und Pegel.
+- **Zählbare Zahlen:** 30 Bündel = 30 Mrd. $, 300 Schränke = 300 Mrd. $, 100 Würfel = MSCI World, davon 5 Nvidia. Kritik als „Kritiker sagen“, Annahmen als „Szenario“.
