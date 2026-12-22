@@ -27,7 +27,7 @@ export const Card: React.FC<{ w: number; h: number; head?: string; hc?: string; 
     {children}
   </g>
 );
-const Pill: React.FC<{ w: number; c?: string; children: React.ReactNode; s?: number; h?: number }> = ({ w, c = C.green, children, s = 40, h = 68 }) => (
+export const Pill: React.FC<{ w: number; c?: string; children: React.ReactNode; s?: number; h?: number }> = ({ w, c = C.green, children, s = 40, h = 68 }) => (
   <g><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={h / 2} fill={c} stroke={C.ink} strokeWidth={6} /><Tx s={s} c="#fff" f={I} w={800}>{children}</Tx></g>
 );
 const Stamp: React.FC<{ w: number; h?: number; c?: string; children: React.ReactNode; s?: number }> = ({ w, h = 96, c = C.red, children, s = 62 }) => (
@@ -48,7 +48,7 @@ export const Kryo: React.FC<{ t: number; w: number }> = ({ t, w }) => {
   return <Img s={`quant/kryo/k_${String(f).padStart(2, "0")}.webp`} x={0} y={0} w={w} h={(w * 760) / 560} />;
 };
 const Arrow: React.FC<{ d: string; k: number; len: number; c?: string; w?: number }> = ({ d, k, len, c = C.red, w = 9 }) => <path d={d} fill="none" stroke={c} strokeWidth={w} strokeLinecap="round" strokeLinejoin="round" strokeDasharray={len} strokeDashoffset={len * (1 - cl(k))} />;
-const Src: React.FC<{ t: number; a: number; b: number; children: string }> = ({ t, a, b, children }) => {
+export const Src: React.FC<{ t: number; a: number; b: number; children: string }> = ({ t, a, b, children }) => {
   const o = cl((t - a) / 0.3) * (1 - cl((t - b) / 0.2));
   if (o <= 0) return null;
   const w = children.length * 11.6 + 40;

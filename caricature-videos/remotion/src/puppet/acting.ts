@@ -54,7 +54,9 @@ export const pose = ({ r = ["haeng", "locker"], l = ["huefte", "faust"], f = "ne
 // ------------------------------------------------------------------------------------------------ Zusatz-Bewegungen
 export type Hop = { t: number; h: number; d?: number };
 export type Osc = { a: number; b: number; ch: keyof Num; amp: number; hz: number; ph?: number };        // rhythmisch: winken, reiben, wippen, schütteln
-export type Program = { keys: Key[]; hops: Hop[]; osc: Osc[]; lift?: (t: number) => { up: number; dangle: number; sway: number }; run?: { a: number; b: number }[]; beats: number[]; looks?: number[] };
+export type Program = { keys: Key[]; hops: Hop[]; osc: Osc[]; lift?: (t: number) => { up: number; dangle: number; sway: number }; run?: { a: number; b: number }[]; beats: number[]; looks?: number[]; alive?: boolean; walks?: Walk[]; resets?: number[] };
+// Gehen/Laufen: von a bis b in Panda-Einheiten; c = Weg je Doppelschritt, free = Arme gehören der Pose (trägt/zieht etwas), back = rückwärts
+export type Walk = { a: number; b: number; from: number; to: number; c?: number; free?: boolean; sneak?: boolean };
 const FQ: Partial<Record<keyof Num, [number, number]>> = {
   x: [1.7, 0.85], wx: [1.25, 0.8], y: [2.3, 0.6], lean: [1.8, 0.62], turn: [2.4, 0.72], nod: [2.7, 0.62], tilt: [2.0, 0.58], hx: [2.2, 0.6], hy: [2.4, 0.6], gx: [6, 0.95], gy: [6, 0.95], ra1: [2.2, 0.66], la1: [2.0, 0.66], ra2: [2.6, 0.56], la2: [2.4, 0.56], rh: [3, 0.48], lh: [2.8, 0.48],
 };
@@ -73,6 +75,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
   const out: ActorState[] = [], keys = [...pr.keys].sort((a, b) => a.t - b.t), SUB = 4, dt = 1 / fps / SUB;
   let i = -1, cur: Part = {};
   const foot = { l: { p: -72, from: -72, to: -72, t0: -9 }, r: { p: 72, from: 72, to: 72, t0: -9 } }, SD = 0.24;
+  let resetI = 0, pX = 0;
   let eL = 0, eR = 0, dL = 0, dR = 0, pTilt = 0, pY = 0, disc: Disc = {}, first = true;
   for (let f = 0; f < frames; f++) {
     const T = f / fps, F = clamp(fly(f)), L = lev[f] ?? 0;
@@ -100,11 +103,37 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
         m("ra1", 70 + sw * 22); m("ra2", 48 + sw * 40); m("la1", 70 - sw * 22); m("la2", 48 - sw * 40); m("rh", 0); m("lh", 0); m("rk", 1); m("lk", 1); m("wx", sw * 9); m("lean", sw * 2); m("turn", 0.6); m("tilt", sw * 2.5); m("y", 8 - Math.abs(Math.cos(ph)) * 9);
         const g = SIGN.faust; ["T", "I", "M", "R", "P", "A", "S"].forEach((c, q) => { m("r" + c, g[q]); m("l" + c, g[q]); });
       }
+      // --- Leben 2 (nur Story-Shorts): Ausholen vor jeder neuen Pose, unregelmäßiges Wiegen, spielende Finger, Hände ziehen nach
+      if (pr.alive) {
+        const nx = keys[i + 1], q = nx ? nx.t - t : 9;
+        if (q < 0.15 && q > 0) for (const c of ["ra1", "ra2", "la1", "la2", "lean", "turn", "tilt"] as const) { const z = (nx.p as any)[c]; if (z !== undefined) tg[c] += clamp((tg[c] - z) * 0.16, -11, 11); }
+        if (q < 0.15 && q > 0) tg.y += 6;
+        const n = (h: number, p: number) => Math.sin(t * h + p) * 0.6 + Math.sin(t * h * 1.73 + p * 2.1) * 0.4;
+        tg.wx += 9 * n(0.61, 1.3); tg.lean += 1.1 * n(0.47, 0.2); tg.hx += 3 * n(0.9, 2) + d.x * 0.004; tg.hy += 2 * n(1.1, 0.7); tg.tilt += 1.6 * n(0.71, 3) - clamp(d.x * 0.012, -5, 5) + clamp(-d.wx * 0.03, -2.5, 2.5);
+        tg.ra1 += 2.4 * n(0.83, 0.4); tg.la1 += 2.4 * n(0.77, 2.4); tg.ra2 += 3 * n(1.07, 1.1); tg.la2 += 3 * n(0.97, 3.2);
+        for (const [c, p] of [["rI", 0], ["rM", 0.5], ["rR", 1], ["rP", 1.5], ["lI", 2.6], ["lM", 3.1], ["lR", 3.6], ["lP", 4.1]] as const) if (tg[c] > 0.3 && tg[c] < 0.95) tg[c] += 0.07 * n(2.1, p);
+        tg.rh += clamp(-d.ra2 * 0.055 - d.ra1 * 0.03, -24, 24); tg.lh += clamp(-d.la2 * 0.055 - d.la1 * 0.03, -24, 24);                       // Handgelenk schleppt nach
+      }
+      const wk = (pr.walks ?? []).find((z) => t >= z.a && t < z.b);
+      let W = 0, X = 0, C = 300;
+      if (wk) {
+        const u = (t - wk.a) / (wk.b - wk.a), z = u - Math.sin(2 * Math.PI * u) / (2 * Math.PI) * 0.62; C = wk.c ?? 300; X = wk.from + (wk.to - wk.from) * z; W = clamp((t - wk.a) / 0.12) * clamp((wk.b - t) / 0.2);
+        const ph = (X / C) * 2 * Math.PI, dr = Math.sign(wk.to - wk.from), sp = clamp(Math.abs(X - pX) / dt / 900, 0, 1.2), m = (k: string, z2: number, w = W) => (tg[k] = tg[k] + (z2 - tg[k]) * w), sw = Math.sin(ph + 0.6);
+        tg.lean += dr * W * (wk.sneak ? 3 : 3 + 6 * sp); tg.turn += dr * 3.4 * W; tg.y += W * (wk.sneak ? 26 : 10 + 13 * Math.cos(2 * ph)); tg.wx += 12 * Math.cos(ph) * W; tg.tilt += (2.6 * Math.sin(ph) + dr * 2) * W; tg.gx += dr * 0.35 * W;
+        if (!wk.free) { const A0 = wk.sneak ? 9 : 16 + 20 * sp; m("ra1", 72 + sw * A0); m("ra2", (wk.sneak ? 78 : 62 - 46 * sp) + sw * A0 * 1.4); m("la1", 72 - sw * A0); m("la2", (wk.sneak ? 78 : 62 - 46 * sp) - sw * A0 * 1.4); m("rh", 0); m("lh", 0); const g = SIGN[sp > 0.55 ? "faust" : "locker"]; ["T", "I", "M", "R", "P", "A", "S"].forEach((c, q) => { m("r" + c, g[q]); m("l" + c, g[q]); }); }
+      }
+      if (pr.resets && resetI < pr.resets.length && t >= pr.resets[resetI]) { resetI++; ks.forEach((k) => { v[k] = tg[k]; d[k] = 0; }); const x0 = wk ? X : (tg.x as number); v.x = x0; v._x = wk ? wk.to : cur.x; for (const c of ["l", "r"] as const) { const p = x0 + (c === "l" ? -1 : 1) * tg.fs; Object.assign(foot[c], { p, from: p, to: p, t0: -9 }); } eL = eR = dL = dR = 0; pY = -v.y; pTilt = v.tilt; }
       if (first) { ks.forEach((k) => (v[k] = tg[k])); first = false; }
       for (const k of ks) { const [q, z] = fq(k), w = 2 * Math.PI * q * (F > 0.3 && /a[12]$/.test(k) ? 2 : 1); d[k] += (w * w * (tg[k] - v[k]) - 2 * z * w * d[k]) * dt; v[k] += d[k] * dt; }
+      if (wk) { d.x = (X - pX) / dt; if (Math.abs(d.x) > 4000) d.x = 0; v.x = X; cur = { ...cur, x: wk.to }; v._x = wk.to; } pX = wk ? X : v.x;
       // Schritte: erst der Fuß in Laufrichtung, dann der andere
       const goal = { l: (cur.x ?? 0) - (tg.fs as number), r: (cur.x ?? 0) + (tg.fs as number) }, dir = goal.l + goal.r > foot.l.to + foot.r.to ? "r" : "l";
-      for (const c of (dir === "r" ? ["r", "l"] : ["l", "r"]) as ("l" | "r")[]) {
+      if (wk) for (const c of ["l", "r"] as const) {                                                                         // Stand (Fuß klebt am Boden) / Schwung
+        const o = foot[c], off = c === "l" ? 0 : 0.5, sd = (c === "l" ? -1 : 1) * 40, dr = Math.sign(wk.to - wk.from), q = (dr * X) / C + off, n = Math.floor(q), u = q - n, at = (m: number) => dr * (m - off + 0.29) * C + sd;
+        const e = clamp((u - 0.58) / 0.42), want = at(n) + (at(n + 1) - at(n)) * e * e * (3 - 2 * e), sd2 = X + (c === "l" ? -1 : 1) * (tg.fs as number); o.p = want * W + (Math.abs(want - o.p) < 260 ? o.p : sd2) * (1 - W); o.from = o.to = o.p; o.t0 = -9; (o as any).sw = u > 0.58 ? Math.sin(e * Math.PI) * W : 0;
+      }
+      else { (foot.l as any).sw = (foot.r as any).sw = 0; }
+      if (!wk) for (const c of (dir === "r" ? ["r", "l"] : ["l", "r"]) as ("l" | "r")[]) {
         const o = foot[c], q = foot[c === "l" ? "r" : "l"], step = clamp(goal[c] - o.to, -78, 78);
         if (Math.abs(step) > 5 && t > o.t0 + SD && t > q.t0 + SD * 0.72) { o.from = o.p; o.to = o.p + step; o.t0 = t; }
         const u = clamp((t - o.t0) / SD), e = u * u * (3 - 2 * u); o.p = o.from + (o.to - o.from) * e;
@@ -113,7 +142,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
       const yy = air - v.y - cr - v.nod * 3, vy = (yy - pY) / dt, vt = (v.tilt - pTilt) / dt; pY = yy; pTilt = v.tilt;
       const w = 2 * Math.PI * 3.1; dL += (w * w * (clamp(-vt * 0.1 - vy * 0.03, -13, 13) - eL) - 2 * 0.24 * w * dL) * dt; eL += dL * dt; dR += (w * w * (clamp(-vt * 0.1 + vy * 0.03, -13, 13) - eR) - 2 * 0.24 * w * dR) * dt; eR += dR * dt;
     }
-    const lf = (o: any) => { const u = clamp((T - o.t0) / SD); return u > 0 && u < 1 ? Math.sin(u * Math.PI) * 24 : 0; };
+    const lf = (o: any) => { const u = clamp((T - o.t0) / SD); if (o.sw) return o.sw * 46; return u > 0 && u < 1 ? Math.sin(u * Math.PI) * 24 : 0; };
     const run = (pr.run ?? []).find((q) => T >= q.a && T < q.b), RK = Math.max(F, run ? clamp((T - run.a) / 0.15) * clamp((run.b - T) / 0.15) : 0), ph = T * Math.PI * 2 * (run ? 2.6 : 1.75);
     const L2f = pr.lift?.(T) ?? { up: 0, dangle: 0, sway: 0 };
     const bl = blinks.reduce((a, b) => Math.max(a, 0.55 * clamp(1 - Math.abs(T - b - 0.07) / 0.09)), 0);
@@ -128,7 +157,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
       ...st, mouth: m, air: air + L2f.up, dangle: hang, sway: L2f.sway, mouthK: 1 + 0.05 * L,
       flx: foot.l.p + Math.sin(L2f.sway * 0.4 + T * 7) * 9 * hang, frx: foot.r.p + Math.sin(L2f.sway * 0.4 + T * 7 + 1.7) * 9 * hang,
       fly: lf(foot.l) + Math.max(0, Math.sin(ph)) * 44 * RK, fry: lf(foot.r) + Math.max(0, -Math.sin(ph)) * 44 * RK,
-      flr: -Math.max(0, Math.sin(ph)) * 10 * RK + hang * (12 + 8 * Math.sin(T * 7)) - air * 0.12, frr: Math.max(0, -Math.sin(ph)) * 10 * RK - hang * (12 + 8 * Math.sin(T * 7 + 1.2)) + air * 0.12,
+      flr: -Math.max(0, Math.sin(ph)) * 10 * RK + hang * (12 + 8 * Math.sin(T * 7)) - air * 0.12 - ((foot.l as any).sw ?? 0) * 13 * Math.sign(d.x || 1), frr: Math.max(0, -Math.sin(ph)) * 10 * RK - hang * (12 + 8 * Math.sin(T * 7 + 1.2)) + air * 0.12 - ((foot.r as any).sw ?? 0) * 13 * Math.sign(d.x || 1),
       earL: eL, earR: eR, breath: Math.sin(T * 2.1),
     });
   }

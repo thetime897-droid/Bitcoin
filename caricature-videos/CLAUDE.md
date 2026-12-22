@@ -586,7 +586,7 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - Layout: Datum oben, Grafik y 200–835, Quellenzeile y 856, gelbes Comic-Wort (Bangers, OFL) y ≈ 960, Panda darunter.
 
 ## Panda-Schauspieler in farbigen 3D-Orten (Nutzer: Hintergründe wie die 2 Referenz-Videos, „nicht generische Bewegungen“,
-## neue Mimik/Gestik/Zeichen, Panda handelt zum Skript) – aktueller Stand
+## neue Mimik/Gestik/Zeichen, Panda handelt zum Skript)
 - `demo/quanten_panda_v2.mp4`, Composition `QuantShort`, Config `examples/quanten_v2.json` (gleiche Stimme/Fakten wie v1).
 - **Aus den Referenzen gelernt:** pro Aussage ein eigener, erkennbarer Ort mit eigener Farbwelt + Himmel; immer bewegt sich etwas;
   dünne dunkle Konturen, flache Farben, Bodenschatten; heller Schleier hinter den Grafiken; Figur steht fest auf den Füßen, verlagert
@@ -606,3 +606,21 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   Requisit: Chip hochhalten, Uhr + wachsender Bart, Blatt vorlesen, Glocke, Bauhelm, Fähnchen, Haken zieht hoch, Geld fliegt raus,
   Achterbahnwagen, Kaugummi platzt, Folgen-Knopf antippen, auf „Laufenden“ laufen. Leise eigene Geräusche dazu (`foley` in prep_quant.py).
 - Ablauf: `prep_quant.py examples/quanten_v2.json` → `worlds.py W` → `worldrender.py` → Remotion wie v1.
+
+## Story-Stil mit Originalton (Nutzer: eigenes Video umbauen, Panda nicht dauernd im Bild, echtere Bewegungen, schönere SFX) – aktueller Stand
+- `demo/kipp_turm_panda.mp4`, Composition `KippShort`, Config `examples/kipp.json`, Wortzeiten `examples/kipp_words.json`.
+  Ton = Aufnahme des Nutzers inkl. seiner Effekte (nur Gain −15 LUFS + Spitzen-Limiter). Pops, die schon in der Aufnahme sind,
+  stehen in `baked` → dort setzt der Mix keinen zweiten Pop.
+- **Szenenwechsel ohne Panda:** erst schwenkt die Kamera (`enter`: hoch / schwenk± / rein / staub), der Ort baut sich auf, dann läuft
+  der Panda ins Bild (oder taucht hinter dem Tisch auf). Szenen, in denen die Info zählt, sind ganz ohne Panda (`"panda": null`:
+  Dominoreihe, Häuserberg, Geldstapel). `SHOW` in kippActs.tsx = Zeiten, in denen er zu sehen ist.
+- **Kamera** `tools/blender/storycam.py` (Keys pro Ort in `cam`, Zeiten als Ereignis-Text wie `"zug-0.7"`), **Orte**
+  `tools/blender/worlds2.py W` (12 Orte, ~10 s; Turm-Einsturz mit Bullet-Physik → `phys.npz`), **Render** `tools/storyrender.py W plan.json bg
+  --frames a:b --step 4` (4 Prozesse; `--at sek,sek` = Standbilder). Aufbau-Bewegungen als Teile: auf, ab, domino, kipp, weg, stempel, phys …
+- **Panda** (`acting.ts`, optionale Felder `alive`, `walks`, `resets`; ältere Shorts bleiben unverändert): echter Gang mit stehenden Füßen,
+  Ausholen vor jeder Geste, unregelmäßiges Atmen/Wippen, Finger spielen, Handgelenk zieht nach. Er fasst Dinge an: Stein ziehen,
+  Knopf drücken, Paket stempeln, am Ballon hängen, Kugel ziehen (Hand auf den Punkt in der 3D-Welt legen, im Standbild prüfen).
+- **Ton** `tools/prep_story.py cfg.json` + `tools/storysfx.py` (alles synthetisch): Zahl = weicher Pop (`blase`), Karte = Pop, Kamerafahrt =
+  leiser Whoosh, Handlungen eigene Geräusche (Holz, Stempel, Presse, Münze, Schritte, Einsturz, Rückspulen). `fx_gain` = Gesamtpegel.
+- **Grafiken** `kippGraphics.tsx`: höchstens 1–2 große Aussagen je Szene; Beschriftungen, wo möglich, als 3D-Text im Ort oder am Anker
+  (`anker`). `cap`/`capx`/`caps` = Platz des gelben Worts, `veil` = Stärke des hellen Schleiers pro Ort. Szenarien als solche kennzeichnen.

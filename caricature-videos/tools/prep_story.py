@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""Story-Short (Originalton + Orte aus blender/worlds2.py + Panda-Schauspieler): Zeiten, Kameraplan, Mund, Untertitel, Ton.
+
+    python3 tools/prep_story.py examples/kipp.json [--ohne-ton]     → generated/<name>.json, public/<name>/audio.wav, public/<name>/plan.json
+"""
+import json
+import math
+import re
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+import numpy as np
+
+ROOT = Path(__file__).resolve().parents[1]
+for p in (ROOT, ROOT / "tools", ROOT / "tools/blender"): sys.path.insert(0, str(p))
+import storycam as sc  # noqa: E402
+import storysfx  # noqa: E402
+from prep_fox import chunks, nkey  # noqa: E402
+from prep_quant import lufs  # noqa: E402
+from toonfin import pandarig as rig  # noqa: E402
+from toonfin.cine import SR, _load_ui, cine_whoosh, place  # noqa: E402
+
+FPS = 30
+
+
+def main():
+    cfg = json.loads(Path(sys.argv[1]).read_text()); name = cfg["name"]; pub = ROOT / "remotion/public" / name; gen = ROOT / "remotion/src/generated"
+    pub.mkdir(parents=True, exist_ok=True); gen.mkdir(parents=True, exist_ok=True)
+    for a, b in (("fox", "fox"), ("actor", "actor"), ("quant", "quant")): shutil.copytree(ROOT / "assets" / a, ROOT / "remotion/public" / b, dirs_exist_ok=True)
+    shutil.copy(ROOT / "toonfin/fonts/InterDisplay-ExtraBold.otf", ROOT / "remotion/public/fox/inter.otf"); shutil.copy(ROOT / "assets/actor/rig.json", gen / "actor.json")
+    words = json.loads((ROOT / cfg["words"]).read_text()); n = 0
+    for w in words:
+        w["n"] = n; n += bool(re.search(r"[.!?]$", w["w"]))
+
+    def at(ref):
+        q, k = ref.split(":")
+        for w in words:
+            if w["n"] == int(q) and nkey(w["w"]).startswith(nkey(k)): return w["s"]
+        raise SystemExit(f"Wort fehlt: {ref}")
+    E = {k: round(at(r) + cfg.get("shift", {}).get(k, 0), 3) for k, r in cfg["events"].items()}
+
+    def T(x, t0=0.0):
+        if not isinstance(x, str): return t0 + x
+        m = re.fullmatch(r"([a-zA-Z_]\w*)([+-][\d.]+)?", x); return E[m[1]] + float(m[2] or 0)
+    for k, r in cfg.get("derived", {}).items(): E[k] = round(T(r), 3)
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", cfg["voice"], "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
+    v2 = np.frombuffer(pcm, np.float32).reshape(-1, 2).astype(float); v = v2.mean(1); total = len(v) / SR + cfg["tail"]; nfr = int(math.ceil(total * FPS))
+
+    st = []
+    for s in cfg["stations"]:
+        t0 = 0.0 if s["at"] is None else round(at(s["at"]) - s.get("lead", 0.1), 3)
+        if st: st[-1]["t1"] = t0
+        st.append({**s, "t0": t0, "cam": [[round(T(c[0], t0), 3), *c[1:]] for c in s["cam"]]})
+    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st); (pub / "plan.json").write_text(json.dumps(plan))
+    # Bild-Lage des Pandas (Fußpunkt, Maßstab, Tischkante) und der Zahlen-Anker je Bild
+    panda, anker = [], {k: [] for k in cfg.get("anker", {})}
+    for f in range(nfr):
+        c = sc.camera(plan, f / FPS); s = st[c[5]]; q = None
+        if s["panda"]:
+            x, y = s["panda"]; a = sc.project(c, (x, y, 0)); b = sc.project(c, (x, y, sc.PANDA_M))
+            if a and b: q = [round(a[0], 1), round(a[1], 1), round((a[1] - b[1]) / sc.UNITS, 4)]
+            if q and s.get("kante"): e = sc.project(c, (x, *s["kante"])); q.append(round(e[1], 1))
+        panda.append(q)
+        for k, P in cfg.get("anker", {}).items(): a = sc.project(c, P); anker[k].append([round(z, 1) for z in a] if a else None)
+
+    hop = SR / FPS; db = np.array([10 * math.log10(np.mean(v[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-12) if int((i + 1) * hop) < len(v) else -90 for i in range(nfr)])
+    lev = np.convolve(np.clip((db - (np.percentile(db, 97) - 30)) / 24, 0, 1), np.ones(3) / 3, mode="same")
+    say = lambda s: s.replace("13,4", "dreizehnkommavier").replace("2008", "zweitausendacht").replace("AAA", "Tripl Ä").replace("USA", "UESA").replace("US-", "UES").replace("KI", "Kai") if s != "9" else "neun"
+    vis, opn = rig.lipsync([dict(w=say(w["w"]), s=w["s"], e=w["e"]) for w in words], lev, FPS); base = {"X": 0, "MBP": 0, "FV": 1, "A": 3, "E": 2, "I": 1, "O": 4, "U": 4}; mouth = []
+    for a, o in zip(vis, opn):
+        m = base.get(a, 1); m = 2 if m == 3 and o < 0.86 else m; mouth.append(1 if m in (2, 4) and o < 0.5 else m)
+    for i in range(0, nfr - 1, 2):
+        mouth[i + 1] = mouth[i]
+        if i >= 2 and mouth[i - 1] == 0 and mouth[i] == 3: mouth[i] = mouth[i + 1] = 2
+    sm = np.convolve(np.clip((lev - 0.45) / 0.55, 0, 1), np.hanning(9) / np.hanning(9).sum(), mode="same")
+    caps = [dict(s=c[0]["s"], e=c[-1]["e"], w=" ".join(re.sub(r"[.,!?:;]+$", "", x["w"]) for x in c).upper()) for c in chunks(words, maxc=20, maxn=3)]
+    for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45), 3)
+    blinks, t = [], 1.7
+    while t < total - 0.4: blinks.append(round(t, 2)); t += 2.3 + 1.5 * ((len(blinks) * 7919) % 10) / 10
+    out = dict(fps=FPS, frames=nfr, date=cfg["date"], E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), panda=bool(s["panda"])) for s in st],
+               panda=panda, anker=anker, mouth=mouth, lev=[round(float(x), 3) for x in sm], blinks=blinks, caps=caps)
+    (gen / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    print(f"{total:.2f} s, {nfr} Bilder", [(s["room"], s["t0"]) for s in st])
+    if "--ohne-ton" in sys.argv: return
+
+    # Ton: Originalspur (nur Pegel) + eigene Effekte; Pops weichen den schon enthaltenen aus
+    N = int(total * SR); mix = np.zeros((N, 2)); fx = np.zeros((N, 2)); gv = 10 ** ((cfg["voice_lufs"] - lufs(cfg["voice"])) / 20); mix[:len(v2)] += v2[:N] * gv
+
+    def put(x, tt, g, p0=0.0, p1=None):
+        s_ = place(x, p0, p1); i = int(max(0, tt) * SR); s_ = s_[:max(0, N - i)] * g; fx[i:i + len(s_)] += s_ * cfg.get("fx_gain", 2.0)
+    log = []
+    for kind, tt, g, pan, x in storysfx.score(plan, E, cfg.get("baked", [])):
+        if kind == "whoosh": put(cine_whoosh(x["d"], seed=x["seed"], lo=x["lo"], hi=x["hi"], peak=x["peak"]), tt, g, *pan)
+        elif kind.startswith("ui:"): put(_load_ui(kind[3:]), tt, g, *pan)
+        else: put(storysfx.make(kind, **x), tt, g, *pan)
+        log.append((round(tt, 2), kind))
+    mix += fx; mix[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]
+    import soundfile as sf
+    tmp = pub / "mix_raw.wav"; sf.write(tmp, mix, SR, subtype="FLOAT"); g = cfg["mix_lufs"] - lufs(tmp)
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f"volume={g:.2f}dB,alimiter=limit=0.84:attack=1:release=40:level=disabled", "-c:a", "pcm_s16le", str(pub / "audio.wav")], check=True); tmp.unlink()
+    sf.write(pub.parent / f"{name}_fx.wav", fx * 10 ** (g / 20), SR); r = lambda z: 20 * math.log10(np.sqrt((z ** 2).mean()) + 1e-9)
+    print(f"Mix {lufs(pub / 'audio.wav'):.1f} LUFS, Effekte {r(fx) - r(mix):.1f} dB zur Mischung, {len(log)} Effekte")
+
+
+if __name__ == "__main__":
+    main()

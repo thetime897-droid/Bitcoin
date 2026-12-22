@@ -1,0 +1,125 @@
+"""Eigene, synthetisierte Geräusche für Story-Shorts (Holz, Dominos, Stempel, Geldpresse, Ballon, Band zurück …) + Partitur des Kipp-Shorts."""
+import numpy as np
+from scipy.signal import butter, sosfilt
+
+from toonfin.cine import SR
+
+
+def _t(d): return np.arange(int(d * SR)) / SR
+def _bp(x, lo, hi, o=2): return sosfilt(butter(o, [lo, hi], "band", fs=SR, output="sos"), x)
+def _norm(x): return x / (np.abs(x).max() + 1e-9)
+
+
+def wood(f=520, d=0.16, seed=0, dull=1.0):
+    r = np.random.default_rng(seed); t = _t(d); x = sum(a * np.sin(2 * np.pi * f * q * t + p) * np.exp(-t * k * dull) for q, a, k, p in ((1, 1, 38, 0), (2.42, 0.55, 60, 1), (3.9, 0.3, 95, 2)))
+    return _norm(x + 0.5 * _bp(r.normal(0, 1, len(t)), 700, 5200) * np.exp(-t * 170))
+
+
+def make(kind, **a):
+    r = np.random.default_rng(a.get("seed", 1))
+    if kind == "holz": return wood(a.get("f", 520), a.get("d", 0.16), a.get("seed", 0), a.get("dull", 1.0))
+    if kind == "blase":                                     # weicher, runder Pop für Zahlen
+        t = _t(0.13); f = a.get("f", 430); return _norm(np.sin(2 * np.pi * (f * t + f * 1.9 * (t - 0.05 * (1 - np.exp(-t / 0.05))))) * np.exp(-t * 34) * np.minimum(1, t / 0.0025) + 0.18 * _bp(r.normal(0, 1, len(t)), 2500, 9000) * np.exp(-t * 260))
+    if kind == "glanz":                                     # feiner Schimmer nach einer großen Zahl
+        t = _t(0.7); return _norm(sum(np.where(t > i * 0.045, np.sin(2 * np.pi * f * (t - i * 0.045)) * np.exp(-(t - i * 0.045) * 8), 0) for i, f in enumerate((1568, 1976, 2349, 3136))))
+    if kind == "schub":                                     # Stein gleitet über Holz
+        d = a.get("d", 0.6); t = _t(d); g = 0.6 + 0.4 * np.sin(2 * np.pi * 31 * t + 3 * np.sin(2 * np.pi * 3 * t)); return _norm(_bp(r.normal(0, 1, len(t)), 380, 1900) * g * np.sin(np.pi * np.minimum(1, t / d)) ** 0.6)
+    if kind == "knarz":
+        t = _t(0.7); ph = np.cumsum(60 + 50 * np.sin(np.pi * t / 0.7)) / SR; return _norm(_bp((np.mod(ph, 1) < 0.08).astype(float), 260, 1500) * np.sin(np.pi * t / 0.7))
+    if kind == "krach":                                     # viele Hölzer, heller werdend, bricht bei „Halt“ ab
+        d = a.get("d", 1.2); x = np.zeros(int((d + 0.05) * SR))
+        for i in range(46):
+            q = d * (i / 46) ** 0.62 + r.uniform(0, 0.02); w = wood(r.uniform(260, 900), 0.14, i, 0.9) * r.uniform(0.35, 1) * (0.35 + 0.65 * q / d); j = int(q * SR); m = min(len(w), len(x) - j); x[j:j + m] += w[:m] if m > 0 else 0
+        n = _bp(r.normal(0, 1, len(x)), 120, 900) * np.linspace(0, 1, len(x)) ** 2 * 0.5; x = x / np.abs(x).max() + n; x[-int(0.03 * SR):] *= np.linspace(1, 0, int(0.03 * SR)); return _norm(x)
+    if kind == "zurueck":                                   # Band spult zurück
+        d = a.get("d", 1.0); t = _t(d); f = 500 + 1500 * np.sin(np.pi * t / d) ** 1.4; x = _bp(r.normal(0, 1, len(t)), 500, 5000) * (0.45 + 0.55 * np.sin(2 * np.pi * np.cumsum(16 + 26 * np.sin(np.pi * t / d)) / SR)) + 0.32 * np.sin(2 * np.pi * np.cumsum(f) / SR); return _norm(x * np.sin(np.pi * t / d) ** 0.7)
+    if kind == "halt":
+        t = _t(0.28); return _norm(np.sin(2 * np.pi * np.cumsum(620 * np.exp(-t * 9) + 60) / SR) * np.exp(-t * 11) + 0.25 * _bp(r.normal(0, 1, len(t)), 900, 4000) * np.exp(-t * 60))
+    if kind == "stempel":
+        t = _t(0.2); return _norm(np.sin(2 * np.pi * (150 * t + 700 * (1 - np.exp(-t * 70)) / 70)) * np.exp(-t * 26) + 0.55 * _bp(r.normal(0, 1, len(t)), 500, 3500) * np.exp(-t * 95))
+    if kind == "knopf":
+        t = _t(0.18); x = np.sin(2 * np.pi * 240 * t) * np.exp(-t * 45) + 0.6 * _bp(r.normal(0, 1, len(t)), 1500, 6000) * np.exp(-t * 200); k = int(0.075 * SR); x[k:] += 0.5 * np.sin(2 * np.pi * 390 * t[:-k]) * np.exp(-t[:-k] * 70); return _norm(x)
+    if kind == "presse":                                    # Drucker-Rhythmus + Papier
+        d = a.get("d", 1.8); t = _t(d); x = np.zeros(len(t))
+        for i in range(int(d / 0.115)):
+            j = int(i * 0.115 * SR); w = _bp(r.normal(0, 1, int(0.09 * SR)), 1400 if i % 2 else 700, 5200 if i % 2 else 2600) * np.hanning(int(0.09 * SR)); m = min(len(w), len(x) - j); x[j:j + m] += w[:m]
+        return _norm(x * np.minimum(1, t / 0.05) * np.minimum(1, (d - t) / 0.5))
+    if kind == "ballon":
+        d = a.get("d", 0.75); t = _t(d); return _norm(_bp(r.normal(0, 1, len(t)), 900, 4200) * np.sin(np.pi * t / d) ** 0.8 + 0.4 * np.sin(2 * np.pi * np.cumsum(260 + 520 * (t / d) ** 1.5 + 18 * np.sin(2 * np.pi * 17 * t)) / SR) * np.sin(np.pi * t / d))
+    if kind == "kugel":
+        t = _t(0.45); return _norm(np.sin(2 * np.pi * (92 * t + 5 * (1 - np.exp(-t * 30)))) * np.exp(-t * 13) + 0.3 * sum(np.sin(2 * np.pi * f * t) * np.exp(-t * 22) for f in (540, 811, 1290)))
+    if kind == "muenze":
+        t = _t(0.55); return _norm(sum(b * np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, b, k in ((2093, 1, 9), (3136, 0.8, 12), (5274, 0.35, 20))) * np.minimum(1, t / 0.002))
+    if kind == "schritt":
+        t = _t(0.07); return _norm(np.sin(2 * np.pi * 130 * t) * np.exp(-t * 60) + 0.5 * _bp(r.normal(0, 1, len(t)), 500, 2600) * np.exp(-t * 110))
+    if kind == "hopp":
+        t = _t(0.26); return _norm(np.sin(2 * np.pi * (190 * t + 620 * t * t)) * np.exp(-t * 10) * np.minimum(1, t / 0.01))
+    if kind == "plopp_auf":                                 # Aufbau: kurze Folge steigender, leiser Klötze
+        n = a.get("n", 5); x = np.zeros(int((0.07 * n + 0.2) * SR))
+        for i in range(n): w = wood(380 + 70 * i, 0.12, i + 3, 1.3); j = int(i * 0.07 * SR); x[j:j + len(w)] += w * (0.6 + 0.08 * i)
+        return _norm(x)
+    raise SystemExit(kind)
+
+
+def score(plan, E, baked):
+    """→ (Art, Zeit, Pegel, (Pan von, nach), Parameter)"""
+    S = []; st = {s["room"]: s["t0"] for s in plan["stations"]}
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=170, hi=3600, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    last = [-9.0]
+    def pop(t, big=False, f=430):
+        if any(abs(t - b) < 0.2 for b in baked): return
+        g = 0.115 if big else 0.085; a("blase", t, g if t - last[0] > 0.3 else g * 0.55, f=f); last[0] = t
+        if big: a("glanz", t + 0.05, 0.022)
+    # Übergänge: jeder klingt nach seiner Bewegung
+    for i, s in enumerate(plan["stations"][1:], 1):
+        t, e = s["t0"], s["enter"]
+        if e == "hoch": wh(t - 0.62, 0.8, 0.10, (0, 0), 150, 2600, 0.72, i * 3); wh(t - 0.02, 0.8, 0.075, (0, 0), 120, 1800, 0.2, i * 3 + 1)
+        elif e == "rein": wh(t - 0.55, 0.95, 0.12, (0, 0), 200, 4200, 0.6, i * 3)
+        else: d = 1 if e[-1] == "+" else -1; wh(t - 0.42, 0.85, 0.12, (0.7 * d, -0.7 * d), 220, 4800, 0.5, i * 3)
+    for r in ("buero", "domino", "halle", "paket", "markt"): a("plopp_auf", st[r] + 0.18, 0.030, n=6)
+    # 1 Turm
+    wh(0.0, 1.1, 0.10, (-0.3, 0.3), 160, 3000, 0.45, 40); pop(0.12)
+    a("knarz", E["kippen"] - 0.35, 0.05); a("knarz", E["kippen"] + 0.9, 0.04, seed=3); pop(E["bank"] - 0.08); pop(E["ki"] - 0.08, True, 480); wh(E["turm"] - 0.45, 1.2, 0.09, (0, 0), 140, 2400, 0.45, 41)
+    # 2 Büro
+    pop(E["chef"] - 0.12); pop(E["haelfte"] - 0.06, True, 470)
+    for i in range(6): a("blase", E["haelfte"] + 0.2 + 0.13 * i, 0.03, (0.5 - 0.2 * i, 0), f=520 + 40 * i)
+    a("hopp", E["jobs"] - 0.05, 0.05); pop(E["vernichten"] - 0.25)
+    # 3 Dominos: jeder Schlag ein Holz, die großen tiefer
+    for i, k in enumerate(("job", "aktien", "erspart", "hypo")):
+        a("holz", E[k] + 0.44, 0.10, (0, 0), f=300 - 20 * i, d=0.24, dull=0.7)
+        if k != "hypo": [a("holz", E[k] + 0.44 + 0.115 * q, 0.045, (0.15 - 0.1 * q, 0), f=620 + 45 * q, seed=q) for q in range(1, 5)]
+    a("holz", E["haus"] + 0.05, 0.12, f=190, d=0.35, dull=0.5); a("knarz", E["haus"] + 0.1, 0.05, seed=5)
+    # 4 Halle
+    for i in range(5): a("schritt", E["mensch"] - 0.62 + 0.21 * i, 0.03, (-0.5 + 0.12 * i, 0), seed=i)
+    for i in range(4): a("blase", E["schuldner"] + 0.05 + 0.11 * i, 0.04, (-0.4 + 0.27 * i, 0), f=440 + 60 * i)
+    pop(E["gut"] - 0.05); wh(E["aaa"] - 0.3, 0.6, 0.06, (0, 0), 200, 3000, 0.7, 42)
+    for i in range(3): a("kugel", E["aaa"] + 0.27 + 0.17 * i, 0.085, (-0.35 + 0.35 * i, 0)); a("muenze", E["aaa"] + 0.28 + 0.17 * i, 0.022, (-0.35 + 0.35 * i, 0))
+    # 5 Häuser prasseln leise, Zahlen ploppen
+    for i in range(27): a("holz", E["berg"] + 0.26 + 0.075 * i, 0.022 + 0.0006 * i, (0.3 * (-1) ** i, 0), f=430 + (i * 53) % 300, seed=i, d=0.09)
+    pop(E["bio"] - 0.08, True, 450); wh(E["mehr"] - 0.35, 1.2, 0.10, (0.3, -0.4), 150, 2600, 0.5, 43)
+    for i in range(10): a("holz", E["mehr"] - 0.05 + 0.06 * i, 0.018, (-0.4, 0), f=380 + 40 * (i % 4), seed=i, d=0.09)
+    pop(E["jahr08"] - 0.08, False, 400)
+    # 6 Paket: Stempel auf Wort
+    for k, g in (("gebuendelt", 0.085), ("sicher", 0.10)): a("stempel", E[k] + 0.02, g)
+    a("hopp", E["angeblich"] - 0.05, 0.03); pop(E["fonds"] - 0.3)
+    # 7 Stein ziehen
+    for i in range(4): a("schritt", E["platzt"] - 0.05 + 0.17 * i, 0.022, (-0.6 + 0.1 * i, 0), seed=i)
+    a("schub", E["stein"] - 0.12, 0.07, (0.2, -0.2), d=0.75); a("holz", E["stein"] + 0.68, 0.06, f=340); a("knarz", E["stein"] + 0.72, 0.045)
+    # 8 Presse
+    for i in range(6): a("schritt", E["drucken"] - 1.2 + 0.125 * i, 0.03, (-0.7 + 0.13 * i, 0), seed=i)
+    a("knopf", E["drucken"], 0.12, (0.2, 0.2)); a("presse", E["drucken"] + 0.1, 0.05, (0, 0), d=1.75); pop(E["qe"] - 0.1)
+    # 9 Bilanz: Geldstapel laufen hoch, Tonhöhe steigt mit
+    for i in range(3): a("holz", E["einer"] - 0.23 + 0.09 * i, 0.045, (-0.3, 0), f=330 + 30 * i, seed=i)
+    for i in range(15): a("holz", E["auf"] + 0.2 + 0.072 * i, 0.028, (0.25, 0), f=340 + 42 * i, seed=i, d=0.08)
+    pop(E["einer"] - 0.05, False, 400); wh(E["auf"] - 0.15, 1.35, 0.10, (0, 0), 160, 4200, 0.75, 44); pop(E["neun"] + 0.05, True, 520)
+    # 10 Markt: Ballon hebt ab, Kugel zieht runter, fünfte Münze weg
+    a("ballon", E["inflation"] - 0.15, 0.06, d=0.8); a("kugel", E["schulden"] + 0.12, 0.10); a("hopp", E["inflation"] + 0.35, 0.03)
+    [a("muenze", E["zinsen"] - 0.6 + 0.1 * i, 0.026, (-0.4 + 0.2 * i, 0)) for i in range(5)]; pop(E["zinsen"] - 0.95, True, 460); wh(E["fuenfte"] + 0.1, 0.8, 0.075, (0.3, 0.6), 300, 5000, 0.35, 45); pop(E["fuenfte"] - 0.1)
+    # 11 Turm: schwerer, Zug, Krach, Halt, zurück
+    a("kugel", E["schwerer"] - 0.95 + 0.27, 0.10); a("kugel", E["schwerer"] - 0.1 + 0.27, 0.115); a("knarz", E["fehlen"] - 0.05, 0.05); pop(E["fehlen"] - 0.05)
+    a("schub", E["zug"] - 0.02, 0.07, (0, -0.3), d=0.34); a("krach", E["zug"] + 0.2, 0.13, (0, 0), d=E["stopp"] - E["zug"] - 0.2); a("halt", E["stopp"], 0.12); a("zurueck", E["zurueck"] - 0.02, 0.075, (0.3, -0.3), d=E["heil"] - E["zurueck"]); a("holz", E["heil"] - 0.02, 0.07, f=420)
+    pop(E["szenario"] - 0.08); pop(E["prognose"] - 0.35)
+    # 12 Büro
+    pop(E["oekonomen"] - 0.1); pop(E["kaum"] - 0.05); a("ui:confirm", E["kaum"] + 0.75, 0.05)
+    return S

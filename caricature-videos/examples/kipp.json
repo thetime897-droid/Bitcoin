@@ -1,0 +1,27 @@
+{
+ "_doc": "Kipp-Turm-Short: Originalton des Nutzers, 12 Orte, Panda nur wo er etwas tut. Zeiten: Zahl = Sekunden ab Ankunft, 'ereignis+0.3' = Wort-Ereignis. Kamera [Zeit, x, y, z, Neigung, Gier]. Quellen: NY Fed Q3 2026 (Hypotheken 13,37 Bio. $), NY Fed Q3 2008 (9,3 Bio. $), Fed H.4.1 (Bilanz Aug. 2008 0,9 / Apr. 2022 8,97 Bio. $), Treasury FY2026 (Zinsen 1,05 Bio. $, 19,5 % der Einnahmen), Axios 28.05.2025 (Amodei).",
+ "name": "kipp", "words": "examples/kipp_words.json", "voice": "/tmp/claude-0/tt/neu/roh.wav", "voice_lufs": -15, "mix_lufs": -14, "tail": 0.55, "date": "22. Dezember 2026",
+ "events": {"kippen": "0:kippen", "bank": "0:Bank", "ki": "0:künstliche", "turm": "1:Turm", "wirtschaft": "1:Wirtschaft", "chef": "2:KI", "haelfte": "2:Hälfte", "jobs": "2:Einstieg", "vernichten": "2:vernichten",
+  "kette": "3:Ketten", "job": "4:verliert", "aktien": "4:Aktien", "erspart": "4:Ersparte", "hypo": "4:Hypothek", "haus": "4:zahlen", "mensch": "5:Menschen", "schuldner": "5:Schuldner", "gut": "5:gut", "aaa": "5:AAA",
+  "berg": "6:Berg", "usa": "7:USA", "bio": "7:13", "mehr": "7:deutlich", "jahr08": "7:2008", "gebuendelt": "8:gebündelt", "fonds": "8:Pension", "angeblich": "8:angeblich", "sicher": "8:sichere", "platzt": "9:geplatzte", "zieht": "9:zieht", "stein": "9:Stein",
+  "staat": "10:Staat", "wie08": "11:2008", "drucken": "11:drucken", "qe": "11:quantitative", "bilanz": "12:Bilanz", "einer": "12:einer", "auf": "12:auf", "neun": "12:9", "haken": "13:Haken", "inflation": "13:Inflation", "schulden": "13:Schulden", "zinsen": "13:Zinsen", "fuenfte": "13:fünfte",
+  "oben": "14:oben", "schwerer": "14:schwerer", "unten": "14:unten", "fehlen": "14:fehlen", "zug": "15:ein", "stopp": "16:wichtig", "zurueck": "16:das", "szenario": "16:Szenario", "prognose": "16:Prognose", "oekonomen": "17:Ökonomen", "kaum": "17:kaum"},
+ "shift": {"sicher": 0.22, "aaa": -0.52, "stopp": 0.12, "zurueck": 0.12, "drucken": -0.05},
+ "derived": {"heil": "szenario+0.72"},
+ "stations": [
+  {"room": "turm", "veil": 0.2, "at": null, "enter": "", "panda": [-1.75, 1.0], "cap": "kopf", "capx": [310, 540], "cam": [[0, -0.5, -5.2, 2.5, 97, 0], ["ki", -0.35, -5.6, 2.8, 97, 0], ["turm-0.5", -0.3, -5.9, 3.0, 96.5, 0], ["turm+0.75", 0.3, -10.0, 4.7, 94, 0], [8.4, 0.3, -10.4, 4.8, 94, 0]]},
+  {"room": "buero", "at": "2:Ausgerechnet", "enter": "schwenk+", "panda": [0, 1.75], "kante": [1.25, 1.28], "cap": 955, "cam": [[0, 0, -5.6, 3.7, 88, 0], [4.7, 0, -4.7, 3.55, 88.5, 0]]},
+  {"room": "domino", "veil": 0.4, "at": "3:Dann", "enter": "hoch", "panda": null, "cap": 700, "cam": [[0, 1.7, -11, 4.9, 85, 8], ["job", 1.6, -9.2, 4.7, 84, 8], ["aktien-0.25", 1.7, -0.4, 4.7, 84, 8], ["erspart-0.1", 1.7, 7.6, 4.7, 84, 8], ["hypo-0.1", 1.7, 16.2, 4.8, 84.5, 7], ["haus-0.05", 1.6, 20.0, 5.0, 87, 5], [7.4, 1.5, 19.0, 5.2, 88, 4.5]]},
+  {"room": "halle", "at": "5:Das", "enter": "rein", "panda": [0, 0], "cap": "kopf", "cam": [[0, 0, -7.2, 3.7, 92, 0], ["schuldner", 0, -6.3, 3.55, 91.5, 0], ["aaa-0.35", 0, -6.2, 3.55, 91.5, 0], ["aaa+0.35", 0, -7.4, 3.6, 92.5, 0]]},
+  {"room": "berg", "at": "6:Und", "lead": -0.3, "enter": "hoch", "panda": null, "cap": 1450, "cam": [[0, 3.6, -7.2, 3.4, 93, 0], ["bio+0.4", 4.0, -6.0, 3.8, 93, 0], ["mehr-0.35", 4.0, -6.2, 3.9, 93, 0], ["mehr+0.75", -0.6, -15.6, 5.6, 90, 0], [7.4, -0.6, -16, 5.7, 90, 0]]},
+  {"room": "paket", "at": "8:Diese", "enter": "schwenk-", "panda": [-1.0, 1.85], "kante": [1.35, 1.24], "cap": 912, "cam": [[0, 0.1, -5.0, 3.5, 90.5, 0], [4.6, 0.35, -4.5, 3.5, 90.5, 0]]},
+  {"room": "garten", "veil": 0.3, "at": "9:Jeder", "enter": "schwenk+", "panda": [-1.75, 0.9], "cap": "kopf", "capx": [310, 540], "cam": [[0, -0.2, -8.8, 3.8, 92, 0], [3, -0.25, -8.1, 3.6, 92, 0]]},
+  {"room": "notenbank", "at": "10:Und", "enter": "hoch", "panda": [-0.5, 0], "cap": "kopf", "capmin": 955, "cam": [[0, 0, -9.0, 4.6, 94, 0], ["wie08", 0, -8.0, 4.2, 93.5, 0], ["drucken+0.1", 0, -6.7, 3.6, 92, 0], [5, 0, -7.1, 3.7, 92.5, 0]]},
+  {"room": "bilanz", "veil": 0.6, "at": "12:Die", "enter": "rein", "panda": null, "cap": 1450, "caps": [["auf+0.25", 99, 330, 1090, 520]], "cam": [[0, -1.6, -4.2, 2.6, 93, 0], ["einer", -1.7, -2.4, 2.2, 92, 0], ["auf-0.1", -1.6, -2.4, 2.3, 92, 0], ["auf+1.15", 0.1, -10.2, 8.6, 90, 0], [4.6, 0.1, -10.6, 8.7, 90, 0]]},
+  {"room": "markt", "at": "13:Der", "lead": -0.3, "enter": "schwenk-", "panda": [0, 0], "cap": "kopf", "caps": [["inflation-0.1", "schulden+0.75", 700, 905, 460]], "cam": [[0, 0, -6.9, 3.65, 92, 0], ["zinsen-0.8", 0, -6.4, 3.55, 92, 0], ["zinsen", 0, -7.4, 3.8, 93, 0], [8.4, 0, -7.0, 3.7, 93, 0]]},
+  {"room": "kipp", "veil": 0.25, "at": "14:Heißt", "enter": "hoch", "panda": [-2.3, 0.9], "cap": [630, 1650, 600], "cam": [[0, 0.2, -9.2, 4.6, 95, 0], ["schwerer+0.4", 0.1, -9.9, 4.8, 95.5, 0], ["zug-0.7", -0.2, -9.7, 4.2, 97, 0], ["stopp", 0, -10.4, 3.4, 97, 0], ["zurueck", 0, -10.5, 3.5, 97, 0], ["heil", -0.1, -9.2, 4.3, 93.5, 0], [7.6, -0.3, -8.6, 4.1, 92.5, 0]]},
+  {"room": "buero2", "at": "17:Bisher", "enter": "schwenk+", "panda": [0, 1.75], "kante": [1.25, 1.28], "cap": 955, "cam": [[0, 0, -5.6, 3.7, 88, 0], [4, 0, -4.8, 3.55, 88.5, 0]]}
+ ],
+ "anker": {"stapel08": [-2.0, 6.2, 2.0], "stapel22": [2.0, 6.2, 14.9], "haeuser08": [-5.5, 7.6, 6.2], "haeuser26": [4.0, 7.6, 7.6]},
+ "baked": [6.35, 12.81, 19.98, 27.76, 34.5, 41.55, 50.6, 58.71, 64.35]
+}
