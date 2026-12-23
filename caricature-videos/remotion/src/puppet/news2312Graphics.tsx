@@ -39,7 +39,7 @@ const Western: React.FC<G> = ({ t, E }) => { const b = ST.western.t1 - 0.18; ret
   <Pop t={t} a={E.clint - 0.06} b={b} x={500} y={346}><Big s={122}>CLINT EASTWOOD</Big></Pop><Pop t={t} a={E.tot - 0.08} b={E.jahre - 0.2} x={500} y={466}><Big s={78} c="#A85C12">1930 – 2026</Big></Pop><Pop t={t} a={E.jahre - 0.06} b={b} x={500} y={466}><Big s={90} c="#A85C12">{Math.round(60 + 36 * eo((t - E.jahre + 0.06) / 0.6))} JAHRE</Big></Pop></g>); };
 
 const Kino: React.FC<G> = ({ t, E }) => { const b = ST.kino.t1 - 0.18, m = E.mehr - 0.16, n = E.aera - 0.2; return (<g>
-  <Pop t={t} a={E.vier - 0.02} b={m} x={500} y={362}><Big s={150} c="#C98A12">{Math.max(1, Math.min(4, 1 + Math.floor((t - E.vier) / 0.13)))} OSCARS</Big></Pop>
+  <Pop t={t} a={E.vier - 0.02} b={m} x={500} y={362}><Big s={150} c="#C98A12">{Math.max(1, Math.min(4, 1 + Math.floor((t - E.vier) / 0.13)))} OSCAR{t - E.vier < 0.13 ? "" : "S"}</Big></Pop>
   <Pop t={t} a={E.mehr - 0.02} b={n} x={500} y={334}><Big s={112}>ÜBER 60 ROLLEN</Big></Pop><Pop t={t} a={E.mehr + 0.3} b={n} x={500} y={444}><Pill w={740} c="#A85C12" s={40} h={76}>und Regie bei über 40 Filmen</Pill></Pop>
   <Pop t={t} a={E.aera - 0.04} b={b} x={500} y={336}><Big s={126}>EINE ÄRA ENDET</Big></Pop></g>); };
 
@@ -68,7 +68,7 @@ const Handy: React.FC<G> = ({ t, E }) => { const b = ST.handy.t1 - 0.18; return 
   <Pop t={t} a={E.social - 0.06} b={b} x={500} y={344}><Big s={98}>SOCIAL MEDIA AB <tspan fill={RED}>13?</tspan></Big></Pop></g>); };
 
 const Umfrage: React.FC<G> = ({ t, E }) => { const m = E.darunter + 0.36; return (<g>
-  <Pop t={t} a={ST.umfrage.t0 + 0.3} b={E.einund - 0.2} x={500} y={346}><Big s={126}>NEUE UMFRAGE</Big></Pop>
+  <Pop t={t} a={ST.umfrage.t0 + 0.3} b={E.einund - 0.32} x={500} y={346}><Big s={126}>NEUE UMFRAGE</Big></Pop>
   <Pop t={t} a={E.einund - 0.08} x={500} y={362}><Big s={210} c={C.green}>{Math.round(81 * eo((t - E.einund + 0.08) / 0.75))} %</Big></Pop><Pop t={t} a={E.verbot - 0.3} b={m} x={500} y={516}><Pill w={640} c={C.ink} s={42} h={76}>für ein Verbot unter 13</Pill></Pop>
   <Pop t={t} a={m + 0.12} x={500} y={516}><Pill w={420} c={RED} s={52} h={90}>Und du?</Pill></Pop><Q t={t} a={E.einund + 0.4} b={99} y={606}>IW-Umfrage, 5.425 Erwachsene</Q></g>); };
 
@@ -85,13 +85,15 @@ const Taube: React.FC<{ t: number }> = ({ t }) => { const w = Math.sin(t * 20); 
 const HutG = () => <g stroke={INK} strokeWidth={8} strokeLinejoin="round"><path d="M-110,20 Q-120,-14 -84,0 Q-50,8 -46,-6 L-34,-70 Q-14,-86 0,-70 Q14,-86 34,-70 L46,-6 Q50,8 84,0 Q120,-14 110,20 Q0,56 -110,20 Z" fill="#B9824F" /><path d="M-46,-6 Q0,14 46,-6 L42,-26 Q0,-8 -42,-26 Z" fill="#6B4226" /></g>;
 const Blatt = () => <g><rect x={-62} y={-84} width={124} height={168} rx={8} fill="#FFFDF4" stroke={INK} strokeWidth={8} /><rect x={-40} y={-60} width={80} height={16} fill={C.ink} />{[0, 1, 2, 3].map((i) => <path key={i} d={`M-40,${-22 + i * 24} H${i % 2 ? 22 : 40}`} stroke="#A7AEBD" strokeWidth={8} strokeLinecap="round" />)}</g>;
 const Herz: React.FC<{ c: string }> = ({ c }) => <path d="M0,42 C-60,2 -52,-44 -22,-44 C-8,-44 0,-32 0,-24 C0,-32 8,-44 22,-44 C52,-44 60,2 0,42 Z" fill={c} stroke={INK} strokeWidth={8} strokeLinejoin="round" />;
+const Stimme = () => <g><rect x={-66} y={-84} width={132} height={168} rx={8} fill="#fff" stroke={INK} strokeWidth={8} />{[-36, 36].map((y, i) => <g key={y}><rect x={-46} y={y - 20} width={40} height={40} fill="#fff" stroke={INK} strokeWidth={6} /><path d={`M8,${y} H46`} stroke="#A7AEBD" strokeWidth={9} strokeLinecap="round" />{i === 0 && <path d={`M-42,${y - 2} l13,15 l26,-36`} fill="none" stroke={C.green} strokeWidth={12} strokeLinecap="round" strokeLinejoin="round" />}</g>)}</g>;
 const Boten: React.FC<{ t: number }> = ({ t }) => (<g>
-  <Bote t={t} at={ST.ruhe.t0} p={[[-120, 1500, 1.5], [420, 820, 1.7], [1240, 420, 1.3]]} dreh={-14}><Taube t={t} /></Bote>
+  <Bote t={t} at={ST.ruhe.t0} p={[[640, 880, 0.15], [700, 760, 1.9], [1260, 400, 1.4]]} dreh={-14}><Taube t={t} /></Bote>
   <Bote t={t} at={ST.western.t0} p={[[1240, 620, 1.3], [560, 380, 1.9], [-190, 900, 1.6]]} dreh={-420}><HutG /></Bote>
   <Ring t={t} at={ST.kino.t0} reel /><Ring t={t} at={ST.berlin.t0} />
   <Bote t={t} at={ST.robo.t0} p={[[-170, 560, 1.6], [520, 380, 2.4], [1240, 980, 1.8]]} dreh={300}><ChipG /></Bote>
   <Bote t={t} at={ST.unterschrift.t0} p={[[1220, 1100, 1.3], [560, 620, 2.0], [-190, 520, 1.5]]} dreh={-200}><Blatt /></Bote>
-  {[[180, RED, 0], [470, "#F78FB3", 0.1], [760, "#8E6BE8", 0.05]].map(([x, c, d]: any) => <Bote key={x} t={t - d} at={ST.handy.t0} p={[[x, 2050, 1.5], [x + 70, 900, 2.1], [x - 30, -160, 1.7]]} dreh={26}><Herz c={c} /></Bote>)}
+  <Bote t={t} at={ST.umfrage.t0} p={[[-190, 640, 1.5], [560, 620, 2.3], [1240, 1080, 1.7]]} dreh={24}><Stimme /></Bote>
+  {[[110, RED, 0], [650, "#F78FB3", 0.1], [880, "#8E6BE8", 0.05]].map(([x, c, d]: any) => <Bote key={x} t={t - d - 0.16} at={ST.handy.t0} p={[[x, 2050, 1.5], [x + 70, 900, 2.1], [x - 30, -160, 1.7]]} dreh={26}><Herz c={c} /></Bote>)}
 </g>);
 
 export const NewsGraphics: React.FC<G> = (p) => (<g><Heute {...p} /><Kiew {...p} /><Ruhe {...p} /><Western {...p} /><Kino {...p} /><Robo {...p} /><Kongress {...p} /><Gesetz {...p} /><Berlin {...p} /><Fahrt {...p} /><Handy {...p} /><Umfrage {...p} /><Zaehler t={p.t} /><Boten t={p.t} /></g>);
