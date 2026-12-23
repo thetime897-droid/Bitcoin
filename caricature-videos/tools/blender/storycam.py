@@ -1,6 +1,7 @@
 """Story-Kamera (ohne bpy): jede Station hat eigene Kamera-Schlüssel (Zeit, x, y, z, Neigung, Gier) und einen eigenen Auftritt.
 Der Panda steht fest in der Welt – fährt die Kamera weg, bleibt er zurück (er fliegt nie mit). Übergänge am Schnitt:
   hoch     Kamera schwenkt in den Himmel, im neuen Ort wieder herunter        schwenk+/-  Reißschwenk nach rechts/links
+  tief     Kamera senkt sich nach unten durch                        plan["weich"] = kurze Schwenks, längere Mischung
   rein     Kamera stößt nach vorn durch (Staub/Blitz), neuer Ort zieht auf    staub       nur helle Überblendung (Wolke füllt das Bild)
 """
 import math
@@ -37,11 +38,14 @@ def camera(plan, t, i=None):
     c = np.array(c, float); c[0] += 0.05 * math.sin(t * 0.7); c[2] += 0.035 * math.sin(t * 0.9 + 1)          # lebt minimal
     nx = st[i + 1]["enter"] if i + 1 < len(st) else ""; u = max(0.0, 1 - (s["t1"] - t) / OUT); v = 1 - out3((t - s["t0"]) / IN)
     ya = math.radians(c[4]); fw = np.array([-math.sin(ya), math.cos(ya), 0])
-    if nx == "hoch": c[3] += 62 * u ** 2.3; c[2] += 1.5 * u ** 2
-    if nx[:7] == "schwenk": c[4] += (-1 if nx[-1] == "+" else 1) * 78 * u ** 2.4
+    q = 0.5 if plan.get("weich") else 1                                                                      # weich: kürzerer Schwenk, kein leerer Himmel
+    if nx == "hoch": c[3] += (22 if q < 1 else 62) * u ** 2.3; c[2] += 1.5 * u ** 2
+    if nx == "tief": c[3] -= 22 * u ** 2.3; c[2] -= 1.2 * u ** 2
+    if nx[:7] == "schwenk": c[4] += (-1 if nx[-1] == "+" else 1) * 78 * q * u ** 2.4
     if nx == "rein": c[:3] += fw * 6.5 * u ** 2.4
-    if s["enter"] == "hoch": c[3] += 60 * v ** 1.25
-    if s["enter"][:7] == "schwenk": c[4] += (1 if s["enter"][-1] == "+" else -1) * 78 * v ** 1.2
+    if s["enter"] == "hoch": c[3] += (24 if q < 1 else 60) * v ** 1.25
+    if s["enter"] == "tief": c[3] += 9 * v ** 1.25; c[2] += 3.4 * v
+    if s["enter"][:7] == "schwenk": c[4] += (1 if s["enter"][-1] == "+" else -1) * 78 * q * v ** 1.2
     if s["enter"] == "rein": c[:3] -= fw * 7 * v
     return (*c, i)
 

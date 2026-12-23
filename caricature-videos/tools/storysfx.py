@@ -215,3 +215,34 @@ def score_kreislauf(plan, E, baked):
     pop(st["welt"] + 0.34); pop(E["msci"] - 0.03); [a("blase", E["fuenf"] - 0.12 + 0.06 * i, 0.03, (0.1 * i - 0.2, 0), f=430 + 40 * i) for i in range(5)]; pop(E["fuenf"] - 0.05, True, 470); pop(E["fuenf"] + 0.38)
     pop(E["genial"] - 0.08, True, 500); pop(E["riesig"] - 0.1, True, 380); pop(E["schreib"] - 0.03, False, 460); [a("blase", E["komm"] - 0.3 + 0.11 * i, 0.034, (0.35 * (-1) ** i, 0), f=430 + 34 * i) for i in range(6)]
     return S
+
+
+def score_news2312(plan, E, baked):
+    """Partitur „Tagesnews 23.12.“: leise und je Thema andere Farbe (Glöckchen, Klicks, Münzen); beim Krieg und beim Todesfall fast nichts."""
+    S = []; st = {s["room"]: s["t0"] for s in plan["stations"]}
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    last = [-9.0, 0]
+    def pop(t, big=False, f=430):                                                        # Tonhöhe wechselt leicht, damit sich nichts wiederholt
+        last[1] += 1; g = 0.105 if big else 0.075; a("blase", t, g if t - last[0] > 0.3 else g * 0.55, (0.12 * (-1) ** last[1], 0), f=f + (last[1] * 37 % 5 - 2) * 14); last[0] = t
+        if big: a("glanz", t + 0.05, 0.020)
+    def coins(t, n, dt, g=0.018, w=0.25): [a("muenze", t + dt * i, g, (w * (-1) ** i, 0), seed=i) for i in range(n)]
+    def klick(t, n, dt, f0=880, df=18, g=0.024, p=0.12): [a("holz", t + dt * i, g, (p * (-1) ** i, 0), f=f0 + df * i, d=0.07, dull=1.8, seed=i) for i in range(n)]
+    for i, s in enumerate(plan["stations"][1:], 1):
+        t, e = s["t0"], s["enter"]; q = 0.6 if s["room"] in ("kiew", "ruhe", "western") else 1.0
+        if e in ("hoch", "tief"): wh(t - 0.45, 0.9, 0.075 * q, (-0.3, 0.3), 420, 3000, 0.55, i * 3)
+        elif e == "rein": wh(t - 0.45, 0.85, 0.085 * q, (0, 0), 420, 4000, 0.6, i * 3)
+        else: d = 1 if e[-1] == "+" else -1; wh(t - 0.38, 0.8, 0.085 * q, (0.7 * d, -0.7 * d), 420, 4400, 0.5, i * 3)
+    pop(0.02, False, 440); pop(E["holly"] - 0.03, False, 420); pop(E["ki"] - 0.05, True, 470); klick(E["wackelt"], 4, 0.09, 1100, -40, 0.022)
+    pop(E["schwer"] - 0.05, False, 390); a("glanz", E["kiew2"] - 0.1, 0.010)
+    pop(E["acht"] - 0.07, True, 450); klick(E["acht"], 8, 0.07, 1250, 0, 0.014); a("glanz", E["schweigen"] + 0.1, 0.016)
+    pop(E["clint"] - 0.05, False, 400); pop(E["jahre"] - 0.05, False, 430)
+    [a("glanz", E["vier"] - 0.04 + 0.13 * i, 0.016, (-0.45 + 0.3 * i, 0)) for i in range(4)]; pop(E["mehr"] - 0.01); pop(E["mehr"] + 0.31, False, 470); wh(E["aera"] - 0.05, 0.9, 0.05, (0, 0), 420, 2600, 0.5, 91); pop(E["aera"] - 0.03, False, 400)
+    pop(st["robo"] + 0.32, False, 460); klick(E["ohne"], 2, 0.06, 1500, 300, 0.04); pop(E["keine"], True, 380); klick(E["keine"] + 0.12, 4, 0.1, 900, -60, 0.02)
+    pop(E["us"]); pop(E["us"] + 0.41, False, 470); klick(st["kongress"] + 0.6, int((E["verbieten"] - st["kongress"] - 0.7) / 0.17), 0.17, 1050, 0, 0.012, 0.3); klick(E["verbieten"] + 0.02, 2, 0.08, 1300, -200, 0.045); pop(E["verbieten"] - 0.02, True, 400); pop(E["verbieten"] + 0.12)
+    klick(st["unterschrift"] + 0.1, 7, 0.09, 1300, -70, 0.022); pop(st["unterschrift"] + 0.32, False, 380); pop(E["trump"] + 0.02); pop(E["unter"] - 0.04, True, 390); pop(E["mal"] - 0.06, False, 500)
+    pop(E["berlin"]); wh(E["robotaxis"] - 0.3, 1.2, 0.045, (0.7, 0.15), 420, 2400, 0.45, 77); a("glanz", E["robotaxis"] + 0.95, 0.018, (0.2, 0)); pop(E["fruehjahr"] - 0.12, True, 470); pop(E["testfahrten"]); a("muenze", E["testfahrten"] + 0.1, 0.035); pop(E["ohne2"] - 0.02, False, 380)
+    pop(E["bis"] - 0.04, True, 450); pop(E["ganz"] - 0.02, True, 480); [pop(E["uber"] - 0.28 + 0.12 * i, False, 430 + 40 * i) for i in range(3)]
+    [a("blase", st["handy"] - 0.1 + 0.11 * i, 0.028, (0.35 * (-1) ** i, 0), f=520 + 40 * i) for i in range(5)]; pop(E["social"] - 0.04); pop(E["dreizehn"] + 0.1, True, 400)
+    pop(st["umfrage"] + 0.32); klick(E["einund"] - 0.1, 27, 0.0255, 900, 22, 0.013, 0.35); pop(E["einund"] - 0.06, True, 480); pop(E["verbot"] - 0.28); a("glanz", E["darunter"] + 0.1, 0.018); pop(E["darunter"] + 0.5, True, 500)
+    return S

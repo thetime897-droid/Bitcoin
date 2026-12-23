@@ -654,7 +654,8 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Skript** (wenn wir es schreiben): Aufreger im ersten Satz → „betrifft dich“ → Alltagsvergleich → Fakten als Geschichte mit Auflösung → Gegenseite
   („Klar: …“) → was heißt das für dich → Frage für die Kommentare. Kurze Sätze, jeder versteht es, 40–65 s je nach Thema.
 - **Einstieg catchy** (Einstieg-Regel oben) und Sound-Regel oben gelten immer.
-- **Stimme:** Der Nutzer liefert ab jetzt immer seine eigene Aufnahme (Klang unverändert lassen). Klon nur, wenn er es ausdrücklich will.
+- **Stimme:** Der Nutzer liefert ab jetzt immer seine eigene Aufnahme. Klon nur, wenn er es ausdrücklich will. Klang: Für die Tagesnews wollte er
+  ausdrücklich Mikrofonklang (cleaner, deutlicher, bassiger) → `tools/voice_studio.py roh.wav voice.wav`; ohne solchen Wunsch unverändert lassen.
 - **Werkzeug:** `tools/story.sh NAME COMPOSITION worldsN.py welt|ton|check|bg|video` macht alle Schritte (Erklärung im Dateikopf).
 
 ### Drittes Video im Story-Stil: KI-Geldkreislauf (eigenes Skript, geklonte Nutzerstimme auf seinen Wunsch)
@@ -665,3 +666,19 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   3 Fassungen je Satz, `tools/clone_pick.py` lässt Whisper mitlesen und nimmt die klarste und ähnlichste; undeutliche Sätze umformulieren statt nur neu würfeln
   („Fairerweise“ → „Klar“, „ETF“ → „E Te Eff“, „Cent“ → „Zent“). Keine Klang-Nachbearbeitung, nur Tempo und Pegel.
 - **Zählbare Zahlen:** 30 Bündel = 30 Mrd. $, 300 Schränke = 300 Mrd. $, 100 Würfel = MSCI World, davon 5 Nvidia. Kritik als „Kritiker sagen“, Annahmen als „Szenario“.
+
+### Tagesnews-Format im Story-Stil (Nutzer, 23.12.2026: „News-Channel mit dem Panda, das ist heute passiert“, eigene Aufnahme)
+- `demo/tagesnews_2312_panda.mp4`, Composition `News2312Short`, Config `examples/news2312.json` (Quellen im Feld `quellen`), Orte `tools/blender/worlds5.py`,
+  Regie `news2312Acts.tsx`, Grafiken `news2312Graphics.tsx`, Partitur `score_news2312`. 5 Themen, 12 Orte, 47,7 s.
+- **Fester Rahmen:** Einstieg „DAS WAR HEUTE“ mit Weltkugel und Inseln der wichtigsten Themen (Panda groß davor, Kamera fliegt über ihn zu den Inseln) →
+  je Thema 1–3 Orte → oben **Themenzähler** (5 Felder, das aktive wächst und trägt den Namen, je Thema eine Farbe) → Schluss mit Frage „Und du?“.
+- **Sammlung in `worlds5.py` wiederverwenden** statt neu bauen: `fassade` (Rahmen, Sims, Spiegelung, Gesims, Dach), `kapitol`, `brandenburger`, `fernsehturm`,
+  `kirche` (Kiew), `saloon`, `taxi`, `handy`, `regiestuhl`, `hut`, `kanone`, `taube`, `rakete`, `rauchsaeule`, `schneefall`, `insel`.
+- **Weiche Übergänge:** `"weich": true` in der Config = kurze Schwenks ohne leeren Himmel, längere Mischung; neuer Auftritt `tief`. **Boten** (`Bote`, `Ring` in den
+  Grafiken) tragen den Blick über den Schnitt: Taube, Hut, Filmrolle, Chip, Gesetzesblatt, Reifen, Herzen.
+- **Panda:** `lead: true` im Programm = Augen und Kopf sind vor der Geste am Ziel, Gewicht geht vor dem ersten Schritt aufs Standbein, nach dem Gehen weich auslaufen.
+- **Ernste Themen:** keine Explosionen, keine Opferbilder, kein lächelnder Panda (`mood: "ernst"`, `mouth: "traurig"`), fast keine Geräusche. Verstorbene nie als Porträt,
+  sondern über Gegenstände (leerer Regiestuhl, Hut, Rose).
+- **Jede Aussage der Aufnahme vor dem Bauen prüfen.** Stimmt eine Zahl nicht, zeigt das Bild die richtige, der Untertitel lässt die falsche Stelle weg, und der
+  Nutzer erfährt es in der Antwort (hier „mehr als hunderte Filme“ → „über 60 Rollen, Regie bei über 40 Filmen“).
+- Drehsinn im Weltrenderer: `kipp`/`rollen` um y positiv = gegen den Uhrzeigersinn, `tilt` um y positiv = im Uhrzeigersinn.

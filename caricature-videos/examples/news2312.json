@@ -1,0 +1,28 @@
+{
+ "_doc": "Tagesnews-Short vom 23.12.2026: eigene Aufnahme des Nutzers (Klang mit tools/voice_studio.py bearbeitet), 5 Themen, 12 Orte (blender/worlds5.py). Themenzähler oben, keine Porträts, keine Logos.",
+ "quellen": "Kiew + Waffenruhe: euronews 23.12.2026, Handelsblatt 23.12.2026; Clint Eastwood: ZDFheute und Euronews 23.12.2026, Filmografie Wikipedia (über 60 Rollen, über 40 Regiearbeiten); Chip-Gesetz: NBC News 21.12.2026, Fortune 22.12.2026, FinanceFeeds (Nvidia −4,6 % am 22.12.); Robotaxis Berlin: Handelsblatt, Berliner Zeitung 23.12.2026; Umfrage: IW, 5.425 Erwachsene, Rheinische Post 23.12.2026",
+ "name": "news2312", "words": "examples/news2312_words.json", "voice": "/tmp/claude-0/story/news2312/voice.wav", "voice_lufs": -15, "mix_lufs": -14, "tail": 1.0, "date": "23. Dezember 2026", "score": "news2312", "weich": true,
+ "events": {"kiew0": "0:Kiew", "holly": "0:Hollywood", "tot0": "0:tot", "ki": "0:KI-Welt", "wackelt": "0:wackelt", "heute": "0:heute",
+  "stunden": "1:Stunden", "russ": "1:Russland", "ukr": "1:Ukraine", "schwer": "1:schweren", "kiew2": "1:Kiew", "tote": "1:Tote", "acht": "2:48", "waffen": "2:Waffen", "schweigen": "2:schweigen",
+  "nachricht": "3:Nachricht", "clint": "3:Clint", "tot": "3:tot", "held": "3:Westernheld", "jahre": "3:96", "vier": "4:Vier", "oscars": "4:Oscars", "mehr": "4:mehr", "filme": "4:Filme", "aera": "4:Ära", "ende": "4:Ende",
+  "chips0": "5:Chips", "ohne": "5:ohne", "keine": "5:keine", "laeuft": "5:läuft", "us": "5:US", "verkauf": "5:Verkauf", "chips": "5:KI-Chips", "china": "5:China", "verbieten": "5:verbieten",
+  "aktien": "6:Chip", "rutschen": "6:rutschen", "trump": "6:Trump", "noch": "6:noch", "unter": "6:unterschrieben", "mal": "6:mal", "sehen": "6:sehen",
+  "berlin": "7:Berlin", "robotaxis": "7:Robotaxis", "fruehjahr": "7:Frühjahr", "testfahrten": "7:Testfahrten", "ohne2": "7:ohne", "gaeste": "7:Gäste",
+  "bis": "8:Ende", "ganz": "8:ganz", "fahrer": "8:Fahrer", "uber": "8:Uber", "dabei": "8:dabei", "social": "9:Social", "dreizehn": "9:13", "umfrage": "9:Umfrage", "einund": "9:81", "verbot": "9:Verbot", "darunter": "9:darunter"},
+ "derived": {},
+ "stations": [
+  {"room": "heute", "veil": 0.0, "at": null, "enter": "", "panda": [0, 0], "cap": 1560, "caps": [[0, "holly-0.05", 540, 1800, 800], ["holly-0.05", 9, 540, 1600, 760]], "cam": [[0, 0, -7.0, 2.5, 101, 0], ["holly-0.5", 0, -6.3, 2.5, 101, 0], ["holly+0.1", 0, -2.6, 5.7, 101, 0], ["tot0+0.05", 0, 1.2, 8.3, 96, 0], ["ki+0.12", 3.0, 2.0, 9.4, 95, 0], ["wackelt+0.25", 3.7, 2.9, 9.4, 95, 0], ["heute+0.1", 1.2, 0.4, 9.8, 94, 0]]},
+  {"room": "kiew", "at": "1:Stunden", "enter": "rein", "panda": [-1.55, 1.3], "cap": 1745, "cam": [[0, 0, -7.0, 8.4, 91, 0], ["russ", 0, -5.0, 8.0, 91, 0], ["schwer+0.55", 0, -4.4, 7.4, 91, 0], ["kiew2+0.05", 0.2, -7.2, 3.6, 92, 0], ["tote+0.4", 0.2, -6.5, 3.4, 91, 0]]},
+  {"room": "ruhe", "at": "2:Ab", "enter": "hoch", "panda": [-1.65, 1.0], "cap": 1745, "cam": [[0, 0, -8.8, 4.1, 95, 0], ["waffen-0.2", 0, -8.0, 4.0, 95, 0], ["schweigen+0.4", 0, -7.4, 3.9, 95, 0]]},
+  {"room": "western", "at": "3:Und", "enter": "schwenk+", "panda": [-1.6, 1.3], "cap": 1745, "cam": [[0, 0.1, -8.8, 4.1, 95, 0], ["clint", 0.1, -7.8, 3.9, 94, 0], ["held", 0.35, -6.9, 3.7, 93, 0], ["jahre+0.8", 0.2, -7.4, 3.8, 94, 0]]},
+  {"room": "kino", "at": "4:Vier", "enter": "rein", "panda": null, "cap": 1690, "caps": [["mehr-0.1", "filme+0.5", 540, -400, 800]], "cam": [[0, 0, -7.4, 3.3, 93, 0], ["oscars+0.25", 0, -7.0, 3.3, 93, 0], ["filme", 0, -7.8, 4.4, 94, 0], ["aera+0.3", 0, -6.6, 5.2, 94, 0], ["ende+0.3", 0, -5.8, 5.5, 94, 0]]},
+  {"room": "robo", "at": "5:Jetzt", "enter": "schwenk-", "panda": [-1.45, 1.3], "cap": 1745, "cam": [[0, 0, -8.6, 4.0, 95, 0], ["ohne", 0, -7.5, 3.8, 95, 0], ["laeuft+0.2", 0, -7.9, 3.9, 95, 0]]},
+  {"room": "kongress", "at": "5:der", "enter": "hoch", "panda": [-1.75, 0.9], "cap": 1745, "cam": [[0, 0, -9.6, 4.6, 96, 0], ["verkauf", 0, -9.0, 4.4, 95, 0], ["verbieten-0.25", 0.5, -7.9, 4.0, 94, 0], ["verbieten+0.5", 0.3, -8.3, 4.1, 94, 0]]},
+  {"room": "unterschrift", "at": "6:Chip", "enter": "schwenk+", "panda": [-1.7, 1.2], "cap": 1745, "cam": [[0, -10.2, -6.6, 4.6, 92, 0], ["rutschen+0.3", -10.0, -5.9, 4.5, 92, 0], ["trump+0.35", -0.6, -8.0, 4.0, 94, 0], ["noch+0.2", 0, -7.6, 3.9, 94, 0], ["sehen+0.3", 0, -7.1, 3.8, 94, 0]]},
+  {"room": "berlin", "at": "7:Und", "enter": "rein", "panda": [-1.95, 0.9], "cap": 1745, "cam": [[0, 0, -9.6, 4.2, 96, 0], ["robotaxis", 0, -8.8, 4.1, 95, 0], ["testfahrten", 0, -8.2, 4.0, 95, 0], ["gaeste+0.3", 0, -7.8, 3.9, 95, 0]]},
+  {"room": "fahrt", "at": "8:Bis", "enter": "tief", "panda": [-0.85, 2.3], "kante": [1.0, 1.24], "cap": 1815, "cam": [[0, 0, -8.6, 3.8, 91, 0], ["ganz-0.1", 0, -7.6, 3.6, 91, 0], ["fahrer+0.2", 0.2, -7.0, 3.4, 91, 0], ["dabei+0.2", 0, -7.8, 3.6, 91, 0]]},
+  {"room": "handy", "at": "9:Und", "enter": "hoch", "panda": [-1.75, 1.2], "cap": 1745, "cam": [[0, 0, -8.8, 4.1, 95, 0], ["dreizehn-0.2", 0.1, -7.8, 3.9, 95, 0], ["dreizehn+0.4", 0, -8.1, 3.9, 95, 0]]},
+  {"room": "umfrage", "at": "9:in", "enter": "schwenk-", "panda": [-1.75, 0.6], "cap": 1760, "cam": [[0, 0.5, -8.4, 5.6, 86, 0], ["einund-0.1", 0.5, -7.8, 6.8, 80, 0], ["verbot", 0.55, -7.8, 7.4, 78, 0], ["darunter+1.2", 0.5, -7.2, 7.0, 79, 0]]}
+ ],
+ "anker": {"chip": [4.55, 13, 9.5]}, "baked": []
+}

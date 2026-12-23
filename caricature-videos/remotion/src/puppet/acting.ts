@@ -54,7 +54,7 @@ export const pose = ({ r = ["haeng", "locker"], l = ["huefte", "faust"], f = "ne
 // ------------------------------------------------------------------------------------------------ Zusatz-Bewegungen
 export type Hop = { t: number; h: number; d?: number };
 export type Osc = { a: number; b: number; ch: keyof Num; amp: number; hz: number; ph?: number };        // rhythmisch: winken, reiben, wippen, schütteln
-export type Program = { keys: Key[]; hops: Hop[]; osc: Osc[]; lift?: (t: number) => { up: number; dangle: number; sway: number }; run?: { a: number; b: number }[]; beats: number[]; looks?: number[]; alive?: boolean; walks?: Walk[]; resets?: number[] };
+export type Program = { keys: Key[]; hops: Hop[]; osc: Osc[]; lift?: (t: number) => { up: number; dangle: number; sway: number }; run?: { a: number; b: number }[]; beats: number[]; looks?: number[]; alive?: boolean; lead?: boolean; walks?: Walk[]; resets?: number[] };
 // Gehen/Laufen: von a bis b in Panda-Einheiten; c = Weg je Doppelschritt, free = Arme gehören der Pose (trägt/zieht etwas), back = rückwärts
 export type Walk = { a: number; b: number; from: number; to: number; c?: number; free?: boolean; sneak?: boolean };
 const FQ: Partial<Record<keyof Num, [number, number]>> = {
@@ -82,7 +82,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
     let air = 0, cr = 0;
     for (let s = 0; s < SUB; s++) {
       const t = T + s * dt;
-      while (i < keys.length - 1 && keys[i + 1].t <= t) { i++; cur = keys[i].p; if (cur.x === undefined) cur = { ...cur, x: v._x ?? 0 }; v._x = cur.x; const pd = disc; disc = { rOver: cur.rOver, lOver: cur.lOver, rOk: cur.rOk, lOk: cur.lOk, mood: cur.mood, mouth: cur.mouth }; (disc as any).prev = pd; (disc as any).t = keys[i].t; }
+      while (i < keys.length - 1 && keys[i + 1].t <= t) { i++; cur = keys[i].p; if (cur.x === undefined) cur = { ...cur, x: v._x ?? 0 }; v._x = cur.x; const pd = disc; disc = { rOver: cur.rOver, lOver: cur.lOver, rOk: cur.rOk, lOk: cur.lOk, mood: cur.mood, mouth: cur.mouth }; (disc as any).prev = i ? pd : null; (disc as any).t = keys[i].t; }
       air = 0; cr = 0;
       for (const h of pr.hops) { const q = hopAt(t, h); air += q.up; cr += q.cr; }
       const tg: any = { ...NEUTRAL, ...cur };
@@ -113,6 +113,16 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
         tg.ra1 += 2.4 * n(0.83, 0.4); tg.la1 += 2.4 * n(0.77, 2.4); tg.ra2 += 3 * n(1.07, 1.1); tg.la2 += 3 * n(0.97, 3.2);
         for (const [c, p] of [["rI", 0], ["rM", 0.5], ["rR", 1], ["rP", 1.5], ["lI", 2.6], ["lM", 3.1], ["lR", 3.6], ["lP", 4.1]] as const) if (tg[c] > 0.3 && tg[c] < 0.95) tg[c] += 0.07 * n(2.1, p);
         tg.rh += clamp(-d.ra2 * 0.055 - d.ra1 * 0.03, -24, 24); tg.lh += clamp(-d.la2 * 0.055 - d.la1 * 0.03, -24, 24);                       // Handgelenk schleppt nach
+      }
+      // --- Leben 3: Augen und Kopf sind vor der Geste am Ziel, Gewicht geht vor dem ersten Schritt aufs Standbein, nach dem Gehen weich auslaufen
+      if (pr.lead) {
+        const nx = keys[i + 1], q = nx ? nx.t - t : 9;
+        if (q < 0.2 && q > 0) { const p = nx.p as any; tg.gx = p.gx ?? 0; tg.gy = p.gy ?? 0; tg.turn += ((p.turn ?? 0) - tg.turn) * 0.4; tg.nod += ((p.nod ?? 0) - tg.nod) * 0.4; }
+        for (const z of pr.walks ?? []) {
+          const dr = Math.sign(z.to - z.from), b = z.a - t, e = t - z.b;
+          if (b > 0 && b < 0.22) { const u = Math.sin((1 - b / 0.22) * Math.PI * 0.5); tg.wx -= dr * 20 * u; tg.lean -= dr * 2.5 * u; tg.y += 9 * u; }
+          if (e >= 0 && e < 0.7) { const u = Math.exp(-e * 5) * Math.cos(e * 9); tg.lean += dr * 5 * u; tg.wx += dr * 16 * u; tg.hx += dr * 9 * u; tg.y += 8 * Math.exp(-e * 7); }
+        }
       }
       const wk = (pr.walks ?? []).find((z) => t >= z.a && t < z.b);
       let W = 0, X = 0, C = 300;

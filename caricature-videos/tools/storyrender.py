@@ -80,6 +80,16 @@ def op(o, t):
         s = o[2] + (o[3] - o[2]) * sc.sm((t - when(o[4])) / o[5]); s *= 1 + 0.02 * math.sin(t * 9); return wr.around(SC(s, s, s), o[1])
     if k == "spinab": return wr.around(wr.Rot(o[1], o[3] * max(0.0, t - when(o[4]))), o[2])
     if k == "blinkab": u = t - when(o[2]); return wr.around(SC(*[1 + (0.35 * math.sin(u * 22) if u > 0 else 0)] * 3), o[1])
+    if k == "flug":          # Geschoss (Modell zeigt nach +x): Start, Weg, Bogenhöhe, Umlauf, Phase, ab
+        t0 = when(o[6])
+        if t < t0: return SC(0, 0, 0)
+        u = (t / o[4] + o[5]) % 1; v = np.array(o[2], float); z = v[2] + o[3] * 4 * (1 - 2 * u); th = math.degrees(math.atan2(z, abs(v[0]))); s = min(1, u * 7) * min(1, (1 - u) * 7); p = np.array(o[1], float) + v * u + np.array([0, 0, o[3] * 4 * u * (1 - u)])
+        return wr.T(p) @ (np.eye(4) if v[0] > 0 else wr.Rot("z", 180)) @ wr.Rot("y", th) @ SC(s, s, s)
+    if k == "rollen": return wr.around(wr.Rot("y", o[2] * sc.sm((t - when(o[3])) / o[4])), o[1])                    # Rad: Winkel, ab, Dauer (gleiche Kurve wie weg)
+    if k == "schwing": return wr.around(wr.Rot(o[1], o[3] * math.sin(math.tau * o[4] * t + o[5]) * (1 - sc.sm((t - when(o[6])) / 0.3))), o[2])   # schwingt bis zum Ereignis
+    if k == "kippvon": return wr.around(wr.Rot(o[1], o[3] * (1 - spr(t - when(o[4]), o[5], 9))), o[2])               # steht gekippt und fällt zum Ereignis in die Nulllage
+    if k == "band": e = when(o[2]); return lerpT(o[1], min(t, e) + 0.12 * (1 - math.exp(-max(0, t - e) / 0.12)))      # Förderband läuft bis zum Ereignis
+    if k == "zieh": return lerpT(o[1], ((t / o[2] + o[3]) % 1) - 0.12)                                                # Kulisse zieht endlos vorbei
     if k == "phys":          # Block i der Simulation: los, Halt, zurück ab, zurück bis (Tempo vorwärts)
         a, h, r, e = (when(x) for x in o[2:6]); v = o[6]; q = (min(t, h) - a) * v; q = max(0, q)
         if t > r: q *= 1 - sc.sm((t - r) / (e - r))
@@ -99,10 +109,11 @@ class Story(wr.Scene):
     def shot(s, plan, t):
         st = plan["stations"]; i = sc.index(plan, t); im = s.frame(plan, t)
         for k, e in ((i, st[i]["t1"]), (i - 1, st[i]["t0"])):                     # weiche Mischung um den Schnitt
-            if 0 <= k < len(st) - 1 and abs(t - e) < 0.07:
-                m = (t - e + 0.07) / 0.14; a = im if k == i else s.frame(plan, t, i - 1); b = s.frame(plan, t, k + 1) if k == i else im; im = a * (1 - m) + b * m; break
+            bw = 0.11 if plan.get("weich") else 0.07
+            if 0 <= k < len(st) - 1 and abs(t - e) < bw:
+                m = sc.sm((t - e + bw) / (2 * bw)); a = im if k == i else s.frame(plan, t, i - 1); b = s.frame(plan, t, k + 1) if k == i else im; im = a * (1 - m) + b * m; break
         for k in range(1, len(st)):
-            art = st[k]["enter"]; d = t - st[k]["t0"]; w = {"rein": 0.75, "hoch": 0.25, "staub": 0.95}.get(art, 0.12) * math.exp(-(d / (0.16 if d < 0 else 0.24)) ** 2)
+            art = st[k]["enter"]; d = t - st[k]["t0"]; w = {"rein": 0.75, "hoch": 0.25, "staub": 0.95}.get(art, 0.12) * (0.55 if plan.get("weich") else 1) * math.exp(-(d / (0.16 if d < 0 else 0.24)) ** 2)
             if w > 0.01: im = im + (np.array([255, 253, 250], "f4") - im) * w
         return im
 
