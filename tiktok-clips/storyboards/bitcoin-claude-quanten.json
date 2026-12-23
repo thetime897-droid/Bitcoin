@@ -1,0 +1,407 @@
+{
+ "name": "bitcoin-claude-quanten",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "lxSpot",
+   "duration": 6.3,
+   "script": "0:00 · Eine künstliche Intelligenz hat gerade den Bitcoin-Kurs nach oben geschossen: Claude, die KI von Anthropic. Bitcoin kratzte plötzlich an 50.000 Dollar.",
+   "params": {
+    "tag": "KI BEWEGT BITCOIN",
+    "right": "Dienstagabend",
+    "title": "Claude schießt *Bitcoin* hoch",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "brand": "BTC",
+    "label": "Bitcoin zeitweise bei fast:",
+    "value": "50.000 $",
+    "valueSize": 112,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "🤖 Auslöser: Claude",
+      "tone": "dark",
+      "at": 2.6
+     },
+     {
+      "text": "🚀 Kurssprung",
+      "tone": "green",
+      "at": 3.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "lxChart",
+   "duration": 5.8,
+   "script": "0:06 · Zur Einordnung: Bitcoin hat in einem Jahr fast die Hälfte verloren und hing seit Wochen unter 50.000 Dollar fest.",
+   "params": {
+    "tag": "DIE VORGESCHICHTE",
+    "right": "1 Jahr",
+    "title": "Bitcoin *−47 %*",
+    "accent": "#e5392f",
+    "lo": 40000,
+    "hi": 95000,
+    "marks": [
+     {
+      "value": 88600,
+      "text": "≈ 88.600 $",
+      "label": "vor 1 Jahr",
+      "tone": "dark",
+      "dashed": true,
+      "at": 0.5
+     },
+     {
+      "value": 50000,
+      "text": "50.000 $",
+      "label": "Deckel seit Wochen",
+      "tone": "gold",
+      "dashed": true,
+      "below": false,
+      "labelX": 300,
+      "at": 1.6
+     }
+    ],
+    "arrows": [
+     {
+      "from": 88600,
+      "to": 47300,
+      "text": "−47 %",
+      "tone": "red",
+      "at": 2.3,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "lxSpot",
+   "duration": 7.7,
+   "script": "0:12 · Der Grund für die Angst: Quantencomputer. Sie könnten eines Tages die Verschlüsselung knacken, die eure Bitcoin schützt. Genau diese Angst drückt seit Wochen auf den Kurs.",
+   "params": {
+    "tag": "DIE ANGST",
+    "right": "Zukunfts-Risiko",
+    "title": "Die *Quanten*-Angst",
+    "accent": "#e5392f",
+    "tone": "purple",
+    "mode": "pulse",
+    "icon": "⚛️",
+    "label": "Bedroht die Bitcoin-Verschlüsselung:",
+    "value": "Quantencomputer",
+    "countUp": false,
+    "valueSize": 76,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "🔐 Schlüssel knacken?",
+      "tone": "red",
+      "at": 2.2
+     },
+     {
+      "text": "eines Tages",
+      "tone": "dark",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "lxSpot",
+   "duration": 2.9,
+   "script": "0:19 · Anfang Dezember ließ eine Geheimdienst-Warnung den Kurs sogar einbrechen.",
+   "params": {
+    "tag": "DER SCHOCK",
+    "right": "Anfang Dezember",
+    "title": "*Geheimdienst*-Warnung",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "🕵️",
+    "label": "Reaktion am Markt:",
+    "value": "Einbruch",
+    "countUp": false,
+    "valueSize": 100,
+    "valueAt": 0.7,
+    "pills": [
+     {
+      "text": "📉 Panik",
+      "tone": "red",
+      "at": 1.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "lxNetwork",
+   "duration": 5.5,
+   "script": "0:22 · Und jetzt kommt Claude ins Spiel: Anthropic veröffentlicht 222 Forschungsnotizen auf GitHub – geschrieben von der KI selbst.",
+   "params": {
+    "tag": "DIE WENDE",
+    "right": "GitHub · 22.12.",
+    "title": "*222* KI-Notizen",
+    "accent": "#1fae5b",
+    "center": {
+     "brand": {
+      "name": "Anthropic",
+      "glyph": "✳",
+      "color": "#d97757"
+     },
+     "label": "Claude",
+     "labelSize": 28
+    },
+    "flow": "green",
+    "tagBg": "#1fae5b",
+    "nodes": [
+     {
+      "icon": "📄",
+      "name": "222 Notizen",
+      "sub": "Forschung",
+      "fact": "von Claude geschrieben",
+      "tone": "green"
+     },
+     {
+      "brand": "BTC",
+      "name": "Bitcoin",
+      "sub": "Quantenschutz",
+      "fact": "geprüft",
+      "tone": "gold"
+     },
+     {
+      "icon": "💻",
+      "name": "GitHub",
+      "sub": "öffentlich",
+      "fact": "für alle lesbar",
+      "tone": "blue"
+     },
+     {
+      "icon": "🧪",
+      "name": "Status",
+      "sub": "erste Ideen",
+      "fact": "unfertig",
+      "tone": "gold"
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "lxTiles",
+   "duration": 7.2,
+   "script": "0:28 · Eine davon prüft einen Plan von zehn Bitcoin-Entwicklern: Neue Adressen mit zwei Schlössern. Im Alltag bewährte Kryptografie – und als Reserve ein quantensicheres Verfahren.",
+   "params": {
+    "tag": "DER PLAN",
+    "right": "10 Entwickler · 7.12.",
+    "title": "Zwei *Schlösser* pro Adresse",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "blue",
+    "showBig": true,
+    "tiles": [
+     {
+      "icon": "🔑",
+      "name": "Schloss 1",
+      "sub": "im Alltag",
+      "value": "klassisch",
+      "tone": "green",
+      "size": 54,
+      "at": 0.6,
+      "spark": false,
+      "big": "⚡"
+     },
+     {
+      "icon": "🛡️",
+      "name": "Schloss 2",
+      "sub": "Reserve",
+      "value": "quantensicher",
+      "tone": "blue",
+      "size": 46,
+      "at": 2.0,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "lxSpot",
+   "duration": 7.2,
+   "script": "0:35 · Der Markt las das als Entwarnung: Quantencomputer bedrohen Bitcoin vorerst nicht unmittelbar. Shortseller mussten sich eindecken – der Kurs schnellte innerhalb von Stunden hoch.",
+   "params": {
+    "tag": "DIE REAKTION",
+    "right": "Short-Squeeze",
+    "title": "*Entwarnung* am Markt",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "✅",
+    "label": "So las es der Markt:",
+    "value": "Entwarnung",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "Shorts eingedeckt",
+      "tone": "green",
+      "at": 2.4
+     },
+     {
+      "text": "🚀 Kurssprung",
+      "tone": "green",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "lxTiles",
+   "duration": 7.7,
+   "script": "0:42 · Aber Achtung, Claude fand auch Lücken: Wallets könnten den Schutz umgehen. Und eine falsche Regeländerung würde die Prüfung eines Blocks von drei auf 33 Sekunden verlängern.",
+   "params": {
+    "tag": "DIE LÜCKEN",
+    "right": "laut den Notizen",
+    "title": "Claude findet *Lücken*",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "showBig": true,
+    "tiles": [
+     {
+      "icon": "👛",
+      "name": "Wallets",
+      "sub": "umgehen den Schutz?",
+      "value": "Lücke",
+      "tone": "red",
+      "size": 60,
+      "at": 0.6,
+      "spark": false,
+      "big": "🕳️"
+     },
+     {
+      "icon": "⏱️",
+      "name": "Blockprüfung",
+      "sub": "heute → nach Änderung",
+      "value": "3 → 33 s",
+      "tone": "red",
+      "size": 52,
+      "at": 2.2,
+      "spark": false,
+      "big": "🐢"
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "lxSpot",
+   "duration": 5.2,
+   "script": "0:50 · Und ein Teil des Sprungs ist schon wieder weg: Am Mittwochmorgen steht Bitcoin bei rund 47.000 Dollar.",
+   "params": {
+    "tag": "MITTWOCHMORGEN",
+    "right": "23.12.2026",
+    "title": "Gewinne *schmelzen*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "brand": "BTC",
+    "label": "Bitcoin am Mittwochmorgen:",
+    "value": "46.979 $",
+    "valueSize": 108,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "Hoch: fast 50.000 $",
+      "tone": "dark",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "lxSpot",
+   "duration": 6.3,
+   "script": "0:55 · Wichtig: Das ist nur ein Ideenpapier. Nichts davon ist beschlossen – der Weg zu einem quantensicheren Bitcoin braucht noch viel Arbeit.",
+   "params": {
+    "tag": "EHRLICH",
+    "right": "Einordnung",
+    "title": "Nur ein *Ideenpapier*",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "📝",
+    "label": "Status der Notizen:",
+    "value": "nicht beschlossen",
+    "countUp": false,
+    "valueSize": 72,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "keine Protokoll-Änderung",
+      "tone": "blue",
+      "at": 2.2
+     },
+     {
+      "text": "viel Detailarbeit",
+      "tone": "dark",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "lxSpot",
+   "duration": 4.9,
+   "script": "1:01 · Verrückt, oder? Eine KI bewegt den Bitcoin-Kurs. Bullish oder gefährlich? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "*Bullish* oder *gefährlich*?",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "brand": "BTC",
+    "label": "KI bewegt Bitcoin:",
+    "pills": [
+     {
+      "text": "🚀 bullish",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "⚠️ gefährlich",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "text": "🤷 egal",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 23.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}

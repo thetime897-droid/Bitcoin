@@ -1,0 +1,415 @@
+{
+ "name": "intel-china-angriff",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "lxSpot",
+   "duration": 6.0,
+   "script": "0:00 · Intel greift in China an: Bis zu 22 Milliarden Dollar – und zwar genau da, wo Nvidia gerade nicht liefert.",
+   "params": {
+    "tag": "INTEL VS. NVIDIA",
+    "right": "China",
+    "title": "Intel holt *22 Mrd. $*?",
+    "accent": "#1fae5b",
+    "tone": "blue",
+    "mode": "bounce",
+    "brand": "INTC",
+    "label": "Mögliches Volumen in China:",
+    "value": "22 Mrd. $",
+    "valueSize": 112,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "🇨🇳 China",
+      "tone": "red",
+      "at": 2.5
+     },
+     {
+      "text": "Nvidia liefert nicht",
+      "tone": "dark",
+      "at": 3.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "lxNetwork",
+   "duration": 6.3,
+   "script": "0:06 · Laut Reuters haben ByteDance – die Firma hinter TikTok –, Alibaba und Tencent zugesagt, über zwei Millionen KI-Chips von Intel abzunehmen.",
+   "params": {
+    "tag": "DIE KUNDEN",
+    "right": "laut Reuters",
+    "title": "*2 Millionen* Chips",
+    "accent": "#2f6bff",
+    "center": {
+     "brand": "INTC",
+     "label": "Intel",
+     "labelSize": 28
+    },
+    "flow": "blue",
+    "tagBg": "#2563ff",
+    "nodes": [
+     {
+      "icon": "🎵",
+      "name": "ByteDance",
+      "sub": "TikTok-Mutter",
+      "fact": "sagt zu",
+      "tone": "blue"
+     },
+     {
+      "icon": "🛒",
+      "name": "Alibaba",
+      "sub": "E-Commerce & Cloud",
+      "fact": "sagt zu",
+      "tone": "gold"
+     },
+     {
+      "icon": "🎮",
+      "name": "Tencent",
+      "sub": "WeChat & Games",
+      "fact": "sagt zu",
+      "tone": "green"
+     },
+     {
+      "icon": "📦",
+      "name": "Zusagen",
+      "sub": "zusammen",
+      "fact": "über 2 Mio. Chips",
+      "tone": "red"
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "lxSpot",
+   "duration": 4.9,
+   "script": "0:12 · Der Chip heißt Crescent Island. Intel bietet ihn als Ersatz für Nvidias RTX Pro 5500 an.",
+   "params": {
+    "tag": "DER CHIP",
+    "right": "Intel GPU",
+    "title": "*Crescent Island*",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "🔲",
+    "label": "Intels Ersatz für Nvidias RTX Pro 5500:",
+    "value": "Crescent Island",
+    "countUp": false,
+    "valueSize": 76,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "großer Speicher",
+      "tone": "blue",
+      "at": 2.2
+     },
+     {
+      "text": "passt zu Intel-CPUs",
+      "tone": "dark",
+      "at": 2.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "lxSpot",
+   "duration": 7.4,
+   "script": "0:17 · Denn Nvidia liefert diesen Chip gerade nicht nach China – die Einhaltung der US-Exportregeln steht unter Beobachtung. Vor zwei Monaten war er noch heiß begehrt.",
+   "params": {
+    "tag": "NVIDIAS PROBLEM",
+    "right": "Exportregeln",
+    "title": "Nvidia: *Lieferstopp*",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "brand": "NVDA",
+    "label": "RTX Pro 5500 nach China:",
+    "value": "gestoppt",
+    "countUp": false,
+    "valueSize": 104,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "US-Exportregeln",
+      "tone": "red",
+      "at": 2.3
+     },
+     {
+      "text": "vor 2 Monaten: heiß begehrt",
+      "tone": "dark",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "lxTiles",
+   "duration": 7.2,
+   "script": "0:24 · Beim Preis greift Intel an: 8.000 bis 11.000 Dollar pro Chip. Nvidia lag bei rund 11.400. Macht für die Zusagen 16 bis 22 Milliarden.",
+   "params": {
+    "tag": "DER PREIS",
+    "right": "pro Chip",
+    "title": "Intel *günstiger*",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "green",
+    "tiles": [
+     {
+      "brand": "INTC",
+      "name": "Intel",
+      "sub": "Crescent Island",
+      "value": "8–11 Tsd. $",
+      "tone": "green",
+      "size": 50,
+      "at": 0.5,
+      "spark": false,
+      "countUp": false
+     },
+     {
+      "brand": "NVDA",
+      "name": "Nvidia",
+      "sub": "RTX Pro 5500",
+      "value": "11.400 $",
+      "tone": "red",
+      "size": 54,
+      "at": 1.7,
+      "spark": false
+     },
+     {
+      "icon": "💰",
+      "name": "Wert der Zusagen",
+      "sub": "2 Mio. Chips",
+      "value": "16–22 Mrd. $",
+      "tone": "gold",
+      "size": 48,
+      "at": 3.0,
+      "spark": false,
+      "countUp": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "lxSpot",
+   "duration": 4.9,
+   "script": "0:31 · Und der Markt ist riesig: Laut Nvidia-Chef Jensen Huang rund 50 Milliarden Dollar – pro Jahr.",
+   "params": {
+    "tag": "DER MARKT",
+    "right": "laut Jensen Huang",
+    "title": "KI-Chips in China",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "pulse",
+    "flagIcon": "CN",
+    "icon": "🇨🇳",
+    "label": "Marktgröße pro Jahr:",
+    "value": "50 Mrd. $",
+    "valueSize": 112,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "Nvidia raus → Intel rein?",
+      "tone": "gold",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "lxSpot",
+   "duration": 4.6,
+   "script": "0:36 · Kein Wunder: Die Intel-Aktie ist in den letzten fünf Tagen um über 15 Prozent gestiegen.",
+   "params": {
+    "tag": "DIE AKTIE",
+    "right": "5 Tage",
+    "title": "Intel *+15 %*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "brand": "INTC",
+    "label": "Intel-Aktie, 5 Tage:",
+    "value": "+15 %",
+    "valueSize": 124,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "über Nacht: −2,2 %",
+      "tone": "red",
+      "at": 2.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "lxTiles",
+   "duration": 7.4,
+   "script": "0:41 · Aber der Haken: Es gibt noch keine festen Bestellungen. Intel kann anfangs nur rund 500.000 Chips pro Jahr liefern – Massenproduktion erst ab Mitte 2027.",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "ehrlich",
+    "title": "Erst *Zusagen*, keine Orders",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "tiles": [
+     {
+      "icon": "📝",
+      "name": "Bestellungen",
+      "sub": "bisher",
+      "value": "nicht fest",
+      "tone": "red",
+      "size": 52,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "🏭",
+      "name": "Kapazität",
+      "sub": "pro Jahr",
+      "value": "500.000",
+      "tone": "gold",
+      "size": 56,
+      "at": 1.8,
+      "spark": false
+     },
+     {
+      "icon": "📅",
+      "name": "Massenfertigung",
+      "sub": "Start",
+      "value": "Q2 2027",
+      "tone": "gold",
+      "size": 56,
+      "at": 3.1,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "lxSpot",
+   "duration": 6.9,
+   "script": "0:48 · Und das größte Risiko sitzt in Washington: Dieselben Exportregeln, die Nvidia ausbremsen, könnten auch Intel stoppen. Laut Berichten braucht der Chip eine Exportlizenz.",
+   "params": {
+    "tag": "DAS RISIKO",
+    "right": "US-Politik",
+    "title": "Stoppt *Washington* Intel?",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "🏛️",
+    "label": "Für China nötig:",
+    "value": "Exportlizenz",
+    "countUp": false,
+    "valueSize": 92,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "wie bei Nvidia",
+      "tone": "red",
+      "at": 2.3
+     },
+     {
+      "text": "+ Peking muss zustimmen",
+      "tone": "dark",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "lxTiles",
+   "duration": 6.0,
+   "script": "0:55 · Brisant: Die US-Regierung ist selbst mit 9,9 Prozent an Intel beteiligt. Und China bringt über 20 Prozent von Intels Umsatz.",
+   "params": {
+    "tag": "BRISANT",
+    "right": "Politik & Geld",
+    "title": "Washington *und* Peking",
+    "accent": "#b8860b",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "gold",
+    "showBig": true,
+    "tiles": [
+     {
+      "flag": "US",
+      "name": "US-Regierung",
+      "sub": "Anteil an Intel",
+      "value": "9,9 %",
+      "tone": "blue",
+      "size": 64,
+      "at": 0.5,
+      "spark": false,
+      "big": "🏛️"
+     },
+     {
+      "flag": "CN",
+      "name": "China",
+      "sub": "Anteil am Umsatz",
+      "value": "> 20 %",
+      "tone": "red",
+      "size": 64,
+      "at": 1.9,
+      "spark": false,
+      "big": "💴"
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "lxSpot",
+   "duration": 5.5,
+   "script": "1:01 · Schafft Intel den Comeback-Coup – oder platzt der Deal an der Politik? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "*Coup* oder *Luftnummer*?",
+    "accent": "#1fae5b",
+    "tone": "blue",
+    "mode": "bounce",
+    "brand": "INTC",
+    "label": "Intels China-Deal:",
+    "pills": [
+     {
+      "text": "🚀 Coup",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "💨 Luftnummer",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "text": "🤷 abwarten",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 23.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
