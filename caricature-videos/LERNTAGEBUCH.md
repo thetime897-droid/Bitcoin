@@ -1,0 +1,25 @@
+# Lerntagebuch der Videos
+
+Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zuschauerreaktionen kommen vom Nutzer; nichts schätzen oder erfinden.
+
+## So arbeiten wir
+1. Der Nutzer schickt seine Sprachaufnahme (oder Notizen).
+2. Vor dem Bauen: die offenen Punkte unten lesen und **1–2 davon** gezielt verbessern. Der Grundstil bleibt gleich.
+3. Nach dem Video: hier eintragen, was neu probiert wurde.
+4. Nach dem Posten: Rückmeldung eintragen (Aufrufe, durchschnittliche Wiedergabedauer, bis zum Ende gesehen, Kommentare, eigener Eindruck).
+5. Was gut ankam, wird feste Regel in `CLAUDE.md`. Was schlecht ankam, fliegt raus.
+
+## Videos
+| Video | Datei | Neu probiert | Rückmeldung Nutzer | Zahlen von TikTok |
+|---|---|---|---|---|
+| Kipp-Turm | `demo/kipp_turm_panda.mp4` | Kamera zuerst, dann Panda; echter Gang | Stil fortgesetzt | – |
+| Türkei-Skandal | `demo/tuerkei_skandal_panda.mp4` | Einstieg mit Parlament und Überflug | Style und Kamerafahrten gut, Zooms „super“; dumpfe Geräusche und zu viele Whooshs entfernt | – |
+| KI-Geldkreislauf | `demo/ki_geldkreislauf_panda.mp4` | eigenes Skript, Alltagsvergleich, zählbare Zahlen, Klonstimme | Aufmachung und Schnitt behalten | – |
+
+## Was besser werden soll (Nutzerwunsch, 23.12.2026)
+- **Panda echter bewegen:** Gewicht verlagern vor dem Schritt, Blick geht vor der Geste zum Ziel, Hände greifen Dinge genau (Automat: Hand liegt noch
+  unter dem Münzschlitz), Nachschwingen von Ohren und Sakko, weicheres Abbremsen.
+- **Übergänge noch flüssiger:** ein Gegenstand führt in die nächste Szene (z. B. Geldschein fliegt mit), Kamera ohne leere Zwischenbilder
+  (bei „hoch“ und „schwenk“ ist kurz nur Himmel zu sehen).
+- **Gebäude realistischer, aber hell und clean:** Fassadentiefe, Fensterrahmen, Türen, Dachkanten, Spiegelung im Glas, weichere Schatten.
+- **Sound:** feinere, räumliche Geräusche passend zur Handlung, mehr Abwechslung bei Pops; Sound-Regel in `CLAUDE.md` gilt weiter.
