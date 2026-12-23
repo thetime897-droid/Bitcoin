@@ -1,7 +1,7 @@
 {
- "_doc": "Tagesnews-Short vom 23.12.2026: eigene Aufnahme des Nutzers (Klang mit tools/voice_studio.py bearbeitet), 5 Themen, 12 Orte (blender/worlds5.py). Themenzähler oben, keine Porträts, keine Logos.",
+ "_doc": "Tagesnews-Short vom 23.12.2026: eigene Aufnahme des Nutzers (Originalklang 1:1, 0,233 s Stille vorn abgeschnitten), 5 Themen, 12 Orte (blender/worlds5.py). Themenzähler oben, keine Porträts, keine Logos.",
  "quellen": "Kiew + Waffenruhe: euronews 23.12.2026, Handelsblatt 23.12.2026; Clint Eastwood: ZDFheute und Euronews 23.12.2026, Filmografie Wikipedia (über 60 Rollen, über 40 Regiearbeiten); Chip-Gesetz: NBC News 21.12.2026, Fortune 22.12.2026, FinanceFeeds (Nvidia −4,6 % am 22.12.); Robotaxis Berlin: Handelsblatt, Berliner Zeitung 23.12.2026; Umfrage: IW, 5.425 Erwachsene, Rheinische Post 23.12.2026",
- "name": "news2312", "words": "examples/news2312_words.json", "voice": "/tmp/claude-0/story/news2312/voice.wav", "voice_lufs": -15, "mix_lufs": -14, "tail": 1.0, "date": "23. Dezember 2026", "score": "news2312", "weich": true,
+ "name": "news2312", "words": "examples/news2312_words.json", "voice": "/tmp/claude-0/story/news2312/original_ohne_vorlauf.wav", "original": true, "versatz": 0.23333333, "tail": 1.0, "date": "23. Dezember 2026", "score": "news2312", "weich": true,
  "events": {"kiew0": "0:Kiew", "holly": "0:Hollywood", "tot0": "0:tot", "ki": "0:KI-Welt", "wackelt": "0:wackelt", "heute": "0:heute",
   "stunden": "1:Stunden", "russ": "1:Russland", "ukr": "1:Ukraine", "schwer": "1:schweren", "kiew2": "1:Kiew", "tote": "1:Tote", "acht": "2:48", "waffen": "2:Waffen", "schweigen": "2:schweigen",
   "nachricht": "3:Nachricht", "clint": "3:Clint", "tot": "3:tot", "held": "3:Westernheld", "jahre": "3:96", "vier": "4:Vier", "oscars": "4:Oscars", "mehr": "4:mehr", "filme": "4:Filme", "aera": "4:Ära", "ende": "4:Ende",

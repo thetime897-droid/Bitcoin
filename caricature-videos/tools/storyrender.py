@@ -104,7 +104,7 @@ wr.op, wr.lens = op, lens
 class Story(wr.Scene):
     def frame(s, plan, t, i=None):
         c = sc.camera(plan, t, i); st = plan["stations"][c[5]]; CTX["t0"] = st["t0"]; CTX["ev"] = plan["E"]
-        return s.draw(st["room"], t - st["t0"], np.array(c[:3]), c, t)
+        return s.draw(st["room"], t - st["t0"], np.array(c[:3]), c, t + plan.get("versatz", 0))
 
     def shot(s, plan, t):
         st = plan["stations"]; i = sc.index(plan, t); im = s.frame(plan, t)

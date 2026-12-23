@@ -35,7 +35,7 @@ def camera(plan, t, i=None):
     """→ x, y, z, Neigung°, Gier° (90 = waagerecht, Gier + = nach links), Station"""
     st = plan["stations"]; i = index(plan, t) if i is None else i; s = st[i]; a, p = _path(s)
     c = a[0, 1:].copy() if p is None or t <= a[0, 0] else a[-1, 1:].copy() if t >= a[-1, 0] else p(t)
-    c = np.array(c, float); c[0] += 0.05 * math.sin(t * 0.7); c[2] += 0.035 * math.sin(t * 0.9 + 1)          # lebt minimal
+    b = t + plan.get("versatz", 0); c = np.array(c, float); c[0] += 0.05 * math.sin(b * 0.7); c[2] += 0.035 * math.sin(b * 0.9 + 1)          # lebt minimal
     nx = st[i + 1]["enter"] if i + 1 < len(st) else ""; u = max(0.0, 1 - (s["t1"] - t) / OUT); v = 1 - out3((t - s["t0"]) / IN)
     ya = math.radians(c[4]); fw = np.array([-math.sin(ya), math.cos(ya), 0])
     q = 0.5 if plan.get("weich") else 1                                                                      # weich: kürzerer Schwenk, kein leerer Himmel

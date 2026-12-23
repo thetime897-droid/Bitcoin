@@ -48,12 +48,14 @@ def main():
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", cfg["voice"], "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
     v2 = np.frombuffer(pcm, np.float32).reshape(-1, 2).astype(float); v = v2.mean(1); total = len(v) / SR + cfg["tail"]; nfr = int(math.ceil(total * FPS))
 
+    env = np.sqrt(np.convolve(v[:SR * 2] ** 2, np.ones(SR // 200) / (SR // 200), mode="same")); ein = int(np.argmax(env > env.max() * 0.03)) / SR
+    print(f"Erstes Wort nach {ein * 1000:.0f} ms" + ("  ← ZU SPÄT: Stille vorn abschneiden (Regel: Ton startet sofort)" if ein > 0.03 else ""))
     st = []
     for s in cfg["stations"]:
         t0 = 0.0 if s["at"] is None else round(at(s["at"]) - s.get("lead", 0.1), 3)
         if st: st[-1]["t1"] = t0
         st.append({**s, "t0": t0, "cam": [[round(T(c[0], t0), 3), *c[1:]] for c in s["cam"]]})
-    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False)); (pub / "plan.json").write_text(json.dumps(plan))
+    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0)); (pub / "plan.json").write_text(json.dumps(plan))
     # Bild-Lage des Pandas (Fußpunkt, Maßstab, Tischkante) und der Zahlen-Anker je Bild
     panda, anker = [], {k: [] for k in cfg.get("anker", {})}
     for f in range(nfr):
@@ -86,10 +88,11 @@ def main():
     if "--ohne-ton" in sys.argv: return
 
     # Ton: Originalspur (nur Pegel) + eigene Effekte; Pops weichen den schon enthaltenen aus
-    N = int(total * SR); mix = np.zeros((N, 2)); fx = np.zeros((N, 2)); gv = 10 ** ((cfg["voice_lufs"] - lufs(cfg["voice"])) / 20); mix[:len(v2)] += v2[:N] * gv
+    # "original": Stimme 1:1, kein Pegel, kein Limiter
+    N = int(total * SR); mix = np.zeros((N, 2)); fx = np.zeros((N, 2)); orig = cfg.get("original"); lv = lufs(cfg["voice"]); gv = 1.0 if orig else 10 ** ((cfg["voice_lufs"] - lv) / 20); mix[:len(v2)] += v2[:N] * gv
 
     def put(x, tt, g, p0=0.0, p1=None):
-        s_ = place(x, p0, p1); i = int(max(0, tt) * SR); s_ = s_[:max(0, N - i)] * g; fx[i:i + len(s_)] += s_ * cfg.get("fx_gain", 2.0)
+        s_ = place(x, p0, p1); i = int(max(0, tt) * SR); s_ = s_[:max(0, N - i)] * g; fx[i:i + len(s_)] += s_ * cfg.get("fx_gain", 2.0) * (10 ** ((lv + 15) / 20) if orig else 1)
     log = []
     for kind, tt, g, pan, x in getattr(storysfx, f"score_{cfg['score']}" if cfg.get("score") else "score")(plan, E, cfg.get("baked", [])):
         if kind == "whoosh": put(cine_whoosh(x["d"], seed=x["seed"], lo=x["lo"], hi=x["hi"], peak=x["peak"]), tt, g, *pan)
@@ -98,8 +101,8 @@ def main():
         log.append((round(tt, 2), kind))
     mix += fx; mix[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]
     import soundfile as sf
-    tmp = pub / "mix_raw.wav"; sf.write(tmp, mix, SR, subtype="FLOAT"); g = cfg["mix_lufs"] - lufs(tmp)
-    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), "-af", f"volume={g:.2f}dB,alimiter=limit=0.84:attack=1:release=40:level=disabled", "-c:a", "pcm_s16le", str(pub / "audio.wav")], check=True); tmp.unlink()
+    tmp = pub / "mix_raw.wav"; sf.write(tmp, mix, SR, subtype="FLOAT"); g = 0.0 if orig else cfg["mix_lufs"] - lufs(tmp); print(f"Spitze vor dem Schreiben {np.abs(mix).max():.3f}")
+    subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), *([] if orig else ["-af", f"volume={g:.2f}dB,alimiter=limit=0.84:attack=1:release=40:level=disabled"]), "-c:a", "pcm_s16le", str(pub / "audio.wav")], check=True); tmp.unlink()
     sf.write(pub.parent / f"{name}_fx.wav", fx * 10 ** (g / 20), SR); r = lambda z: 20 * math.log10(np.sqrt((z ** 2).mean()) + 1e-9)
     print(f"Mix {lufs(pub / 'audio.wav'):.1f} LUFS, Effekte {r(fx) - r(mix):.1f} dB zur Mischung, {len(log)} Effekte")
 

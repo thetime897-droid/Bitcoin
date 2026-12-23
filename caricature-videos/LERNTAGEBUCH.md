@@ -15,7 +15,7 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
 | Kipp-Turm | `demo/kipp_turm_panda.mp4` | Kamera zuerst, dann Panda; echter Gang | Stil fortgesetzt | – |
 | Türkei-Skandal | `demo/tuerkei_skandal_panda.mp4` | Einstieg mit Parlament und Überflug | Style und Kamerafahrten gut, Zooms „super“; dumpfe Geräusche und zu viele Whooshs entfernt | – |
 | KI-Geldkreislauf | `demo/ki_geldkreislauf_panda.mp4` | eigenes Skript, Alltagsvergleich, zählbare Zahlen, Klonstimme | Aufmachung und Schnitt behalten | – |
-| Tagesnews 23.12. | `demo/tagesnews_2312_panda.mp4` | Themenzähler, 5 Themen in 47 s, Boten über den Schnitt, kurze Schwenks, Blick vor der Geste, Häuser mit Rahmen und Spiegelung, Mikrofonklang | – | – |
+| Tagesnews 23.12. | `demo/tagesnews_2312_panda.mp4` | Themenzähler, 5 Themen in 47 s, Boten über den Schnitt, kurze Schwenks, Blick vor der Geste, Häuser mit Rahmen und Spiegelung | Stimmbearbeitung „extrem schlimm“ → Originalklang; Ton muss in der ersten Millisekunde beginnen (vorher 0,24 s Stille) | – |
 
 ## Was besser werden soll (Nutzerwunsch, 23.12.2026)
 - **Panda echter bewegen** (erster Schritt 23.12.: Blick und Kopf vor der Geste, Standbein vor dem Gehen, weiches Auslaufen): Gewicht verlagern vor dem Schritt, Blick geht vor der Geste zum Ziel, Hände greifen Dinge genau (Automat: Hand liegt noch
@@ -24,5 +24,5 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
   (bei „hoch“ und „schwenk“ ist kurz nur Himmel zu sehen).
 - **Gebäude realistischer, aber hell und clean** (erster Schritt 23.12.: `fassade`, `kapitol`; offen sind weichere Schatten): Fassadentiefe, Fensterrahmen, Türen, Dachkanten, Spiegelung im Glas, weichere Schatten.
 - **Sound:** feinere, räumliche Geräusche passend zur Handlung, mehr Abwechslung bei Pops; Sound-Regel in `CLAUDE.md` gilt weiter.
-- **Aufnahme:** Die Datei vom 23.12. hatte oberhalb von etwa 4,5 kHz fast keine Höhen mehr (vermutlich App-Rauschunterdrückung oder starker Export). Mit vollen Höhen klingt
-  das Ergebnis natürlicher als mit ergänzten.
+- **Aufnahme:** Die Datei vom 23.12. hatte oberhalb von etwa 4,5 kHz fast keine Höhen mehr (vermutlich App-Rauschunterdrückung oder starker Export). Nicht künstlich
+  ergänzen (abgelehnt); bessere Qualität nur über die Aufnahme selbst.

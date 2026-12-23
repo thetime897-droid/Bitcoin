@@ -233,7 +233,7 @@ def score_news2312(plan, E, baked):
         if e in ("hoch", "tief"): wh(t - 0.45, 0.9, 0.075 * q, (-0.3, 0.3), 420, 3000, 0.55, i * 3)
         elif e == "rein": wh(t - 0.45, 0.85, 0.085 * q, (0, 0), 420, 4000, 0.6, i * 3)
         else: d = 1 if e[-1] == "+" else -1; wh(t - 0.38, 0.8, 0.085 * q, (0.7 * d, -0.7 * d), 420, 4400, 0.5, i * 3)
-    pop(0.02, False, 440); pop(E["holly"] - 0.03, False, 420); pop(E["ki"] - 0.05, True, 470); klick(E["wackelt"], 4, 0.09, 1100, -40, 0.022)
+    pop(E["holly"] - 0.03, False, 420)                                                    # die ersten Worte gehören nur der Stimme; pop(E["ki"] - 0.05, True, 470); klick(E["wackelt"], 4, 0.09, 1100, -40, 0.022)
     pop(E["schwer"] - 0.05, False, 390); a("glanz", E["kiew2"] - 0.1, 0.010)
     pop(E["acht"] - 0.07, True, 450); klick(E["acht"], 8, 0.07, 1250, 0, 0.014); a("glanz", E["schweigen"] + 0.1, 0.016)
     pop(E["clint"] - 0.05, False, 400); pop(E["jahre"] - 0.05, False, 430)
