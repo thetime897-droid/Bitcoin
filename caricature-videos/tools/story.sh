@@ -21,7 +21,7 @@ bg) mkdir -p "$Q/bg"; F=$(frames); for a in 0 1 2 3; do LP_NUM_THREADS=1 python3
 video) F=$(frames); [ "$(ls "$Q/bg" | wc -l)" -ge "$F" ] || { echo "Weltbilder fehlen: erst bg"; exit 1; }; bundle "$Q/bg"; H=$((F/2)); cd "$R"
   for h in "a 0 $((H-1))" "b $H $((F-1))"; do set -- $h; npx remotion render "$W/b" "$C" "$W/$1.mp4" --frames=$2-$3 --muted --browser-executable="$CH" --concurrency=2 --crf=16 --log=error & done; wait
   cd "$P"; printf "file $W/a.mp4\nfile $W/b.mp4\n" > "$W/l.txt"
-  ffmpeg -y -v error -f concat -safe 0 -i "$W/l.txt" -i "$Q/audio.wav" -map 0:v -map 1:a -r 30 -c:v libx264 -preset veryfast -crf 20 -maxrate 4600k -bufsize 9200k -pix_fmt yuv420p -c:a aac -b:a 256k -movflags +faststart "$A"
+  ffmpeg -y -v error -f concat -safe 0 -i "$W/l.txt" -i "$Q/audio.wav" -map 0:v -map 1:a -r 30 -c:v libx264 -preset veryfast -crf 20 -maxrate 4600k -bufsize 9200k -pix_fmt yuv420p -c:a aac -b:a 320k -movflags +faststart "$A"
   echo "Bilder: $(ffprobe -v error -select_streams v -count_packets -show_entries stream=nb_read_packets -of csv=p=0 "$A") von $F"
   ffmpeg -hide_banner -nostats -i "$A" -af ebur128=peak=true:framelog=quiet -vf "scale=270:-2,blackdetect=d=0.05,freezedetect=n=-55dB:d=0.4" -f null - 2>&1 | grep -E "I:|Peak:|black_|freeze_";;
 *) sed -n 2,7p "$0";;
