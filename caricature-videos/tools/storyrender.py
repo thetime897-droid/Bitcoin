@@ -91,6 +91,9 @@ def op(o, t):
         a, b = when(o[6]), when(o[7]); q = (t - a) / o[4] + o[5]
         if t < a or q < 0 or t > b + (1 - q % 1) * o[4] * 0.6: return SC(0, 0, 0)
         u = q % 1; s = min(1, u * 6) * min(1, (1 - u) * 9); return wr.T(np.array(o[1], float) + np.array(o[2], float) * u + np.array([0, 0, o[3] * 4 * u * (1 - u)])) @ SC(s, s, s)
+    if k == "an": return SC(1, 1, 1) if t >= when(o[1]) else SC(0, 0, 0)                                              # ab Ereignis sichtbar
+    if k == "dreh": return wr.around(wr.Rot(o[1], o[3] * sc.sm((t - when(o[4])) / o[5])), o[2])                        # weiche Drehung: Achse, Drehpunkt, Winkel, ab, Dauer
+    if k == "druck": q = sc.sm((t - when(o[3])) / o[4]); f = 1 + (o[2] - 1) * q; b = 1 + (1 - f) * 0.35; return wr.around(SC(b, b, f), o[1])      # wird zusammengepresst: Fuß, Resthöhe, ab, Dauer
     if k == "rollen": return wr.around(wr.Rot("y", o[2] * sc.sm((t - when(o[3])) / o[4])), o[1])                    # Rad: Winkel, ab, Dauer (gleiche Kurve wie weg)
     if k == "schwing": return wr.around(wr.Rot(o[1], o[3] * math.sin(math.tau * o[4] * t + o[5]) * (1 - sc.sm((t - when(o[6])) / 0.3))), o[2])   # schwingt bis zum Ereignis
     if k == "kippvon": return wr.around(wr.Rot(o[1], o[3] * (1 - spr(t - when(o[4]), o[5], 9))), o[2])               # steht gekippt und fällt zum Ereignis in die Nulllage

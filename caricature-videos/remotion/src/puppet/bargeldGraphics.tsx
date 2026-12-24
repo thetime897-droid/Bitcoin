@@ -5,13 +5,13 @@ import { ST } from "./bargeldActs";
 
 type G = { t: number; E: Record<string, number>; K: any };
 const RED = "#E2434F", BLUE = "#2F6FDB", INK = "#080808";
-const Big: React.FC<{ s: number; c?: string; children: React.ReactNode; y?: number }> = ({ s, c = C.ink, children, y = 0 }) => <Tx y={y} s={s} c={c} halo={s * 0.16} ls={1}>{children}</Tx>;
-const Stamp: React.FC<{ t: number; a: number; b: number; y: number; w: number; s: number; c?: string; children: string }> = ({ t, a, b, y, w, s, c = RED, children }) => {
+export const Big: React.FC<{ s: number; c?: string; children: React.ReactNode; y?: number }> = ({ s, c = C.ink, children, y = 0 }) => <Tx y={y} s={s} c={c} halo={s * 0.16} ls={1}>{children}</Tx>;
+export const Stamp: React.FC<{ t: number; a: number; b: number; y: number; w: number; s: number; c?: string; children: string }> = ({ t, a, b, y, w, s, c = RED, children }) => {
   if (t < a || t > b + 0.2) return null; const u = t - a, k = 1 + 0.35 * Math.exp(-u * 17) + 0.03 * Math.exp(-u * 6) * Math.sin(u * 45), h = s * 1.62;
   return <g transform={`translate(500,${y}) rotate(-3) scale(${k})`} opacity={cl(u / 0.06) * (1 - cl((t - b) / 0.2))}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} fill="#fff" stroke={c} strokeWidth={11} /><rect x={-w / 2 + 13} y={-h / 2 + 13} width={w - 26} height={h - 26} rx={7} fill="none" stroke={c} strokeWidth={4} /><Tx s={s} c={c} ls={2}>{children}</Tx></g>;
 };
-const Q: React.FC<{ t: number; a: number; b: number; y: number; children: string }> = ({ t, a, b, y, children }) => <g transform={`translate(-40,${y - 856})`}><Src t={t} a={a} b={b}>{children}</Src></g>;
-const Kanal = () => <g transform="translate(540,216)"><rect x={-262} y={-26} width={524} height={52} rx={26} fill={C.ink} /><rect x={118} y={-26} width={144} height={52} rx={26} fill={RED} /><Tx x={-74} s={29} c="#fff" f="Inter, sans-serif" w={800}>PANDA INVESTIERT</Tx><Tx x={190} s={29} c="#fff" f="Inter, sans-serif" w={800}>TALKS</Tx></g>;
+export const Q: React.FC<{ t: number; a: number; b: number; y: number; children: string }> = ({ t, a, b, y, children }) => <g transform={`translate(-40,${y - 856})`}><Src t={t} a={a} b={b}>{children}</Src></g>;
+export const Kanal = () => <g transform="translate(540,216)"><rect x={-262} y={-26} width={524} height={52} rx={26} fill={C.ink} /><rect x={118} y={-26} width={144} height={52} rx={26} fill={RED} /><Tx x={-74} s={29} c="#fff" f="Inter, sans-serif" w={800}>PANDA INVESTIERT</Tx><Tx x={190} s={29} c="#fff" f="Inter, sans-serif" w={800}>TALKS</Tx></g>;
 
 const Start: React.FC<G> = ({ t, E }) => { const k = 1 + 0.06 * Math.exp(-t * 5) * Math.cos(t * 26), b = ST.start.t1 - 0.18; return (<g>
   <Pop t={t} a={-2} b={E.kurz - 0.1} x={500} y={374}><g transform={`rotate(-2) scale(${k * (1 + 0.01 * Math.sin(t * 9))})`}><rect x={-391} y={-83} width={800} height={184} rx={24} fill="rgba(17,19,24,0.2)" /><rect x={-400} y={-92} width={800} height={184} rx={24} fill="#fff" stroke={C.ink} strokeWidth={7} /><path d="M-400,-26 V-68 Q-400,-92 -376,-92 H376 Q400,-92 400,-68 V-26 Z" fill={RED} stroke={C.ink} strokeWidth={7} /><Tx y={-59} s={43} c="#fff" ls={3}>HAST DU GENUG?</Tx><Tx y={36} s={108} ls={2}>BARGELD ZU HAUSE</Tx></g></Pop>
@@ -59,11 +59,11 @@ const Museum: React.FC<G> = ({ t, E }) => { const b = E.frage - 0.24; return (<g
   <Pop t={t} a={E.frage} x={500} y={340}><Big s={150}>UND DU?</Big></Pop><Pop t={t} a={E.frage + 0.16} x={500} y={468}><Pill w={800} c={RED} s={42} h={84}>Wie viel Bargeld hast du daheim?</Pill></Pop></g>); };
 
 // ---- Boten: ein Gegenstand fliegt über den Schnitt in die nächste Szene (Bahn über a = Schnitt −0,42 … +0,5 s)
-const Bote: React.FC<{ t: number; at: number; p: [number, number, number][]; dreh?: number; children: React.ReactNode }> = ({ t, at, p, dreh = 0, children }) => {
+export const Bote: React.FC<{ t: number; at: number; p: [number, number, number][]; dreh?: number; children: React.ReactNode }> = ({ t, at, p, dreh = 0, children }) => {
   const u = (t - at + 0.62) / 1.35; if (u <= 0 || u >= 1) return null; const q = 1 - u, f = (i: number) => q * q * p[0][i] + 2 * q * u * p[1][i] + u * u * p[2][i];
   return <g transform={`translate(${f(0)},${f(1)}) rotate(${dreh * u}) scale(${f(2)})`}>{children}</g>;
 };
-const Note: React.FC<{ c?: string; n?: string }> = ({ c = "#F08A3C", n = "50" }) => <g><rect x={-104} y={-54} width={208} height={108} rx={9} fill={c} stroke={INK} strokeWidth={8} /><rect x={-88} y={-38} width={176} height={76} rx={5} fill="none" stroke="#fff" strokeWidth={4} opacity={0.8} /><circle cx={46} r={25} fill="#FFFDF4" stroke={INK} strokeWidth={4} /><text x={46} y={13} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={36} fill={INK}>€</text><text x={-34} y={23} textAnchor="middle" fontFamily="Anton" fontSize={64} fill="#fff">{n}</text></g>;
+export const Note: React.FC<{ c?: string; n?: string }> = ({ c = "#F08A3C", n = "50" }) => <g><rect x={-104} y={-54} width={208} height={108} rx={9} fill={c} stroke={INK} strokeWidth={8} /><rect x={-88} y={-38} width={176} height={76} rx={5} fill="none" stroke="#fff" strokeWidth={4} opacity={0.8} /><circle cx={46} r={25} fill="#FFFDF4" stroke={INK} strokeWidth={4} /><text x={46} y={13} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={36} fill={INK}>€</text><text x={-34} y={23} textAnchor="middle" fontFamily="Anton" fontSize={64} fill="#fff">{n}</text></g>;
 const Code = () => <g>{["0", "1", "1", "0"].map((c, i) => <g key={i} transform={`translate(${(i - 1.5) * 92},${i % 2 ? 14 : -14})`}><rect x={-40} y={-44} width={80} height={88} rx={12} fill={RED} stroke={INK} strokeWidth={7} /><text y={27} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={76} fill="#fff">{c}</text></g>)}</g>;
 const KarteG = () => <g><rect x={-100} y={-64} width={200} height={128} rx={16} fill={BLUE} stroke={INK} strokeWidth={9} /><rect x={-100} y={-36} width={200} height={24} fill="#1C2B52" /><rect x={-76} y={12} width={44} height={32} rx={6} fill="#F2B632" stroke={INK} strokeWidth={4} /><path d="M4,30 H72" stroke="#CFE0FF" strokeWidth={9} strokeLinecap="round" /></g>;
 const Boten: React.FC<{ t: number }> = ({ t }) => (<g>

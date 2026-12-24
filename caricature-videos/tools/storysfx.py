@@ -268,3 +268,24 @@ def score_bargeld(plan, E, baked):
     pop(E["wieviel"] - 0.14, 0.07, 440); pop(E["siebzig"] - 0.04, 0.075, 460); pop(E["hundert"] - 0.04, 0.075, 510); pop(E["drei"] - 0.05, 0.065, 480)
     wh(E["abschaffen"] + 0.3, 1.1, 0.05, (0.2, 0.1), 600, 3600, 0.5, 91); a("glanz", E["abschaffen"] + 0.75, 0.02); pop(E["frage"] + 0.02, 0.085, 480); a("muenze", E["frage"] + 0.4, 0.014, (0, 0), seed=1)
     return S
+
+
+def score_mwst(plan, E, baked):
+    """Partitur „Mehrwertsteuer“: ruhig wie „Bargeld“ – Whoosh am Ortswechsel, ein weicher Ton je Hauptaussage."""
+    S = []
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    def pop(t, g=0.075, f=430): a("blase", t, g, (0, 0), f=f)
+    for i, s in enumerate(plan["stations"][1:], 1):
+        t, e = s["t0"], s["enter"]
+        if e in ("hoch", "tief"): wh(t - 0.62, 1.3, 0.07, (-0.3, 0.3), 420, 3000, 0.5, i * 3)
+        elif e == "rein": wh(t - 0.62, 1.25, 0.08, (0, 0), 420, 3800, 0.52, i * 3)
+        else: d = 1 if e[-1] == "+" else -1; wh(t - 0.58, 1.2, 0.08, (0.7 * d, -0.7 * d), 420, 4000, 0.48, i * 3)
+    pop(E["brechen"] + 0.02, 0.085, 390); wh(E["brechen"] + 0.05, 0.9, 0.055, (-0.3, 0.3), 600, 4200, 0.35, 41); pop(E["hoehere"] + 0.08, 0.085, 480)
+    pop(E["nicht"] + 0.3, 0.08, 440); [pop(E["was"] + 0.5 + 0.26 * i, 0.05, 400 + 45 * i) for i in range(3)]
+    pop(E["grosse"] - 0.1, 0.075, 400); wh(E["luecken"] + 0.05, 1.3, 0.05, (-0.4, 0.4), 500, 3400, 0.5, 51); pop(E["mittel"], 0.055, 440); pop(E["industrie"], 0.055, 490)
+    for k in ("schraube", "drehen"): e = E[k] - (0.12 if k == "schraube" else 0.45); wh(e, 0.95, 0.04, (-0.2, 0.2), 900, 4600, 0.5, 61); [a("muenze", e + 0.42 + 0.18 * i, 0.014, (0.3 * (-1) ** i, 0), seed=i) for i in range(2)]
+    pop(E["einund"] + 0.02, 0.085, 470); a("holz", E["einund"] - 0.02, 0.04, (0, 0), f=1250, d=0.07, dull=1.6, seed=3); pop(E["tausend"] + 0.03, 0.08, 500)
+    pop(E["dreihundert"] + 0.02, 0.085, 480); a("glanz", E["rund"] - 0.05, 0.018); pop(E["haendler"] + 0.15, 0.06, 520)
+    pop(E["nichts"] - 0.1, 0.075, 440); a("glanz", E["tuer"] + 0.1, 0.022); pop(E["mitmachen"] + 0.16, 0.08, 490); pop(E["frage"], 0.07, 520)
+    return S

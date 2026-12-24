@@ -695,6 +695,10 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Weiche Schatten:** `"schatten": "weich"` in der Konfiguration (`worldrender.py`, Maske mit Entfernung verwischt). Ältere Videos bleiben ohne das Feld unverändert.
 - **Ruhiger und realistischer** (Nutzerwunsch nach Fassung 1, gilt für Talks): `"ruhig": true` (längere Kamerafahrten mit kleineren Wegen, weichere Überblendung, langsamerer Aufbau) und `"licht": "echt"` (stufenloses Licht, dünne Konturen). Ältere Videos bleiben ohne die Felder gleich.
   Menschen über `mensch(...)` statt Spielfiguren, Handy über `iphone(...)` mit echter App-Ansicht (kein Logo), Scheine mit Wert und Farbe. Whooshs bleiben, sonst nur ein weicher Ton je Hauptaussage.
+- **Zweites Talks-Video „Mehrwertsteuer“** (24.12.2026, 32 s): `examples/mwst.json`, `tools/blender/worlds7.py`, `mwstActs/Graphics/Short.tsx`, `score_mwst` → `demo/mehrwertsteuer_panda.mp4`.
+  Nur 6 Orte, dafür rund 5 s je Ort mit zwei Bildideen (ruhiger). Gemeinsame Grafikbausteine (`Big, Stamp, Q, Kanal, Bote, Note`) kommen aus `bargeldGraphics.tsx`.
+- **Atempausen:** Nutzer will den Ton ohne jede Lücke („genau durchgehen, vielleicht leicht überlappend“): Stille vorn und hinten weg, jede Pause höchstens 70 ms, 8 ms Übergang an der leisesten Stelle, Klang unverändert: `python3 tools/pausen.py EIN.wav AUS.wav`, danach neu mitschreiben.
+- **Neue Bewegungen** in `storyrender.py`: `dreh` (weiche Drehung), `druck` (zusammenpressen), `an` (ab Ereignis sichtbar), `strom`.
 - **Cyberangriff zeigen** (Nutzer: Käfer waren nicht verständlich): `angriff(r, Y)` in `worlds6.py` – Hacker im Kapuzenpulli vor drei Schirmen, Datenströme aus 0 und 1, Schutzschild bricht, Fenster „SYSTEM OFFLINE“. Sinnbilder müssen sofort das Thema zeigen, nicht um die Ecke.
 - **Europakarte:** `ringe()`/`ORT(lon, lat)` in `worlds6.py`; braucht das npm-Paket `world-atlas@2` entpackt in `/tmp/claude-0/geo/package` (oder `$GEO`). Umrisse: Natural Earth.
 - **Flächen von vorn:** Punkte über `vorn([...])` ordnen, sonst wird Weiß grau schattiert (Haken, Kreuz, Schild).

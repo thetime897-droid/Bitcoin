@@ -1,0 +1,353 @@
+{
+ "_doc": "Panda investiert Talks, 24.12.2026: Mehrwertsteuer. Aufnahme des Nutzers im Originalklang (0,083 s vorn, 39 s hinten weg, Atempausen auf höchstens 70 ms gekürzt), 6 Orte (blender/worlds7.py).",
+ "quellen": "Merz im Podcast „Machtwechsel“, 22.12.2026: MS-Aktuell, Apollo News, aktiencheck.de; frühere Absage im Wahlkampf Februar 2025: dpa/finanznachrichten.de; 21 statt 19 Prozent in Regierungskreisen diskutiert: Focus Online über ms-aktuell.de 23.12.2026; 360 Euro: eigene Rechnung 1.800 × 12 / 1,19 × 0,02 = 363",
+ "name": "mwst",
+ "words": "examples/mwst_words.json",
+ "voice": "/tmp/claude-0/story/mwst/stimme.wav",
+ "original": true,
+ "tail": 2.0,
+ "date": "24. Dezember 2026",
+ "score": "mwst",
+ "weich": true,
+ "ruhig": true,
+ "schatten": "weich",
+ "licht": "echt",
+ "events": {
+  "merz": "0:Merz",
+  "koennte": "0:könnte",
+  "versp": "0:Versprechen",
+  "brechen": "0:brechen",
+  "naechst": "0:nächstes",
+  "jahr": "0:Jahr",
+  "hoehere": "0:höhere",
+  "mwst": "0:Mehrwertsteuer",
+  "kann": "1:kann",
+  "nicht": "1:nicht",
+  "legt": "1:legt",
+  "fest": "1:fest",
+  "wisse": "1:wisse",
+  "was": "1:was",
+  "alles": "1:alles",
+  "haushalt": "2:Haushalt",
+  "grosse": "2:große",
+  "luecken": "2:Lücken",
+  "mittel": "2:Mittelstand",
+  "industrie": "2:Industrie",
+  "hoert": "2:hört",
+  "schraube": "2:Steuerschraube",
+  "ruhig": "2:ruhig",
+  "drehen": "2:drehen",
+  "disk": "3:Diskutiert",
+  "einund": "3:21",
+  "statt": "3:statt",
+  "neunz": "3:19",
+  "familie": "4:Familie",
+  "monat": "4:monatlich",
+  "tausend": "4:1.800",
+  "dinge": "4:Dinge",
+  "rund": "4:rund",
+  "dreihundert": "4:360",
+  "mehr": "4:mehr",
+  "imjahr": "4:Jahr",
+  "wenn": "4:wenn",
+  "haendler": "4:Händler",
+  "beschl": "5:Beschlossen",
+  "nichts": "5:nichts",
+  "aber": "5:aber",
+  "tuer": "5:Tür",
+  "zu": "5:zu",
+  "wuerdest": "6:Würdest",
+  "mitmachen": "6:mitmachen",
+  "schreib": "7:Schreib",
+  "komm": "7:Kommentare"
+ },
+ "derived": {
+  "frage": "komm+0.75"
+ },
+ "stations": [
+  {
+   "room": "start",
+   "veil": 0.0,
+   "at": null,
+   "enter": "",
+   "panda": [
+    0,
+    0
+   ],
+   "cap": 1560,
+   "caps": [
+    [
+     "brechen-0.05",
+     99,
+     540,
+     1770,
+     780
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     0,
+     -7.0,
+     2.5,
+     101,
+     0
+    ],
+    [
+     "versp",
+     0,
+     -6.7,
+     2.5,
+     101,
+     0
+    ],
+    [
+     "naechst-0.05",
+     0,
+     -2.9,
+     5.9,
+     99,
+     0
+    ],
+    [
+     "hoehere",
+     0,
+     -1.2,
+     5.2,
+     97,
+     0
+    ],
+    [
+     "mwst+0.6",
+     0,
+     -0.4,
+     5.2,
+     97,
+     0
+    ]
+   ]
+  },
+  {
+   "room": "kanzler",
+   "at": "1:Ausschließen",
+   "enter": "hoch",
+   "panda": [
+    -1.65,
+    1.0
+   ],
+   "cap": 1770,
+   "cam": [
+    [
+     0,
+     0,
+     -8.6,
+     4.3,
+     95,
+     0
+    ],
+    [
+     "nicht+0.5",
+     0.1,
+     -7.4,
+     4.2,
+     95,
+     0
+    ],
+    [
+     "wisse",
+     0.1,
+     -7.2,
+     4.2,
+     95,
+     0
+    ],
+    [
+     "alles+0.3",
+     -0.1,
+     -8.0,
+     4.0,
+     94,
+     0
+    ]
+   ]
+  },
+  {
+   "room": "haushalt",
+   "at": "2:Das",
+   "enter": "schwenk-",
+   "panda": [
+    9.75,
+    1.1
+   ],
+   "cap": 1770,
+   "cam": [
+    [
+     0,
+     0.2,
+     -8.0,
+     4.2,
+     95,
+     0
+    ],
+    [
+     "luecken-0.1",
+     0.5,
+     -7.0,
+     4.1,
+     95,
+     0
+    ],
+    [
+     "industrie+0.1",
+     11.35,
+     -8.6,
+     4.3,
+     96,
+     0
+    ],
+    [
+     "hoert+0.6",
+     11.5,
+     -8.3,
+     4.3,
+     96,
+     0
+    ],
+    [
+     "drehen",
+     11.35,
+     -7.6,
+     4.0,
+     95,
+     0
+    ]
+   ]
+  },
+  {
+   "room": "kasse",
+   "at": "3:Diskutiert",
+   "enter": "rein",
+   "panda": [
+    -1.6,
+    0.9
+   ],
+   "cap": 1770,
+   "cam": [
+    [
+     0,
+     0.3,
+     -7.9,
+     4.8,
+     99,
+     0
+    ],
+    [
+     "statt+0.2",
+     0.35,
+     -7.0,
+     4.7,
+     99,
+     0
+    ],
+    [
+     "familie+0.3",
+     0.5,
+     -7.6,
+     3.9,
+     96,
+     0
+    ],
+    [
+     "dinge+0.4",
+     0.55,
+     -7.0,
+     3.7,
+     97,
+     0
+    ]
+   ]
+  },
+  {
+   "room": "jahr",
+   "at": "4:wären",
+   "enter": "tief",
+   "panda": [
+    -1.6,
+    0.9
+   ],
+   "cap": 1770,
+   "cam": [
+    [
+     0,
+     0.2,
+     -8.0,
+     4.3,
+     95,
+     0
+    ],
+    [
+     "imjahr",
+     0.3,
+     -7.2,
+     4.2,
+     95,
+     0
+    ],
+    [
+     "haendler+0.5",
+     0.4,
+     -6.9,
+     3.9,
+     94,
+     0
+    ]
+   ]
+  },
+  {
+   "room": "tuer",
+   "at": "5:Beschlossen",
+   "enter": "schwenk+",
+   "panda": [
+    -1.65,
+    1.0
+   ],
+   "cap": 1770,
+   "cam": [
+    [
+     0,
+     0.1,
+     -8.4,
+     4.2,
+     95,
+     0
+    ],
+    [
+     "tuer+0.3",
+     0.2,
+     -7.3,
+     4.0,
+     95,
+     0
+    ],
+    [
+     "mitmachen",
+     0.1,
+     -7.8,
+     3.9,
+     95,
+     0
+    ],
+    [
+     "komm+1.4",
+     -0.1,
+     -7.2,
+     3.7,
+     95,
+     0
+    ]
+   ]
+  }
+ ],
+ "anker": {},
+ "baked": []
+}
