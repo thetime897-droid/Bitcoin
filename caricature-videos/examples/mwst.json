@@ -5,7 +5,7 @@
  "words": "examples/mwst_words.json",
  "voice": "/tmp/claude-0/story/mwst/stimme.wav",
  "original": true,
- "tail": 2.0,
+ "tail": 0,
  "date": "24. Dezember 2026",
  "score": "mwst",
  "weich": true,
@@ -62,7 +62,7 @@
   "komm": "7:Kommentare"
  },
  "derived": {
-  "frage": "komm+0.75"
+  "frage": "schreib-0.12"
  },
  "stations": [
   {
@@ -353,7 +353,7 @@
      0
     ],
     [
-     "komm+1.4",
+     "komm+0.7",
      -0.1,
      -7.2,
      3.7,

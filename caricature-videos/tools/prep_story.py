@@ -46,7 +46,7 @@ def main():
         m = re.fullmatch(r"([a-zA-Z_]\w*)([+-][\d.]+)?", x); return E[m[1]] + float(m[2] or 0)
     for k, r in cfg.get("derived", {}).items(): E[k] = round(T(r), 3)
     pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", cfg["voice"], "-ac", "2", "-ar", str(SR), "-f", "f32le", "-"], capture_output=True, check=True).stdout
-    v2 = np.frombuffer(pcm, np.float32).reshape(-1, 2).astype(float); v = v2.mean(1); total = len(v) / SR + cfg["tail"]; nfr = int(math.ceil(total * FPS))
+    v2 = np.frombuffer(pcm, np.float32).reshape(-1, 2).astype(float); v = v2.mean(1); tail = cfg.get("tail", 0); nfr = int(math.ceil((len(v) / SR + tail) * FPS)) if tail else int(len(v) / SR * FPS); total = len(v) / SR + tail if tail else nfr / FPS        # ohne Nachlauf: Video endet mit dem Ton
 
     env = np.sqrt(np.convolve(v[:SR * 2] ** 2, np.ones(SR // 200) / (SR // 200), mode="same")); ein = int(np.argmax(env > env.max() * 0.03)) / SR
     print(f"Erstes Wort nach {ein * 1000:.0f} ms" + ("  ← ZU SPÄT: Stille vorn abschneiden (Regel: Ton startet sofort)" if ein > 0.03 else ""))
@@ -99,7 +99,7 @@ def main():
         elif kind.startswith("ui:"): put(_load_ui(kind[3:]), tt, g, *pan)
         else: put(storysfx.make(kind, **x), tt, g, *pan)
         log.append((round(tt, 2), kind))
-    mix += fx; mix[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]
+    aus = fx if orig else mix; mix += 0 if orig else fx; aus[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]; mix += fx if orig else 0        # Originalstimme nie ausblenden, nur Effekte
     import soundfile as sf
     tmp = pub / "mix_raw.wav"; sf.write(tmp, mix, SR, subtype="FLOAT"); g = 0.0 if orig else cfg["mix_lufs"] - lufs(tmp); print(f"Spitze vor dem Schreiben {np.abs(mix).max():.3f}")
     subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(tmp), *([] if orig else ["-af", f"volume={g:.2f}dB,alimiter=limit=0.84:attack=1:release=40:level=disabled"]), "-c:a", "pcm_s16le", str(pub / "audio.wav")], check=True); tmp.unlink()
