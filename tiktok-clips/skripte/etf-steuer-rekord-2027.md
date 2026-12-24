@@ -46,7 +46,7 @@
 
 ## Faktencheck
 
-- **Basiszins 2026: 3,20 %, höchster Wert seit es die Vorabpauschale gibt; Vorjahr 2,53 %** ✔ (biallo, extraETF, finanzen.net). 2024: 2,29 % ⚠ aus Allgemeinwissen, nicht in den Quellen unten nachgeschlagen.
+- **Basiszins 2026: 3,20 %, höchster Wert seit es die Vorabpauschale gibt; Vorjahr 2,53 %** ✔ (biallo, extraETF, finanzen.net). 2024: 2,29 % ✔ (BMF-Schreiben vom 5.1.2024).
 - **Stichtag 4. Januar 2027, Abbuchung meist in den Wochen danach, ohne Zustimmung vom Verrechnungskonto** ✔.
 - **10.000 € → 224 € Basisertrag → knapp 157 € steuerpflichtig → gut 41 €** ✔ (Vorjahr knapp 33 €).
 - **100.000 € → rund 413 €** ✔ selbst gerechnet, ohne Freibetrag und ohne Kirchensteuer.
