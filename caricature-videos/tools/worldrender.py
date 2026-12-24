@@ -46,8 +46,9 @@ void main(){ vec3 r=normalize(rot*vec3(u*fov,-1.)); vec3 sky=mix(bot,top,smooths
 
 # weicher Schatten: Maske in eigener Textur, mit der Entfernung schwächer verwischt, auf den Boden gelegt
 FB = """#version 330
-in vec2 u; uniform sampler2D m; uniform vec3 sc; out vec4 o;
-void main(){ vec2 c=u*.5+.5; float a=0.,w=0.,r=mix(.0135,.0028,smoothstep(.0,.52,c.y)); for(int i=0;i<40;i++){ float k=sqrt((float(i)+.5)/40.); float t=float(i)*2.39996; float g=1.-.55*k; a+=g*texture(m,c+vec2(cos(t),sin(t)*.5625)*r*k).r; w+=g; } o=vec4(sc,a/w); }"""
+in vec2 u; uniform sampler2D m; out vec4 o;
+void main(){ vec2 c=u*.5+.5; float a=0.,w=0.,r=mix(.0135,.0028,smoothstep(.0,.52,c.y)); for(int i=0;i<40;i++){ float k=sqrt((float(i)+.5)/40.); float t=float(i)*2.39996; float g=1.-.55*k; a+=g*texture(m,c+vec2(cos(t),sin(t)*.5625)*r*k).r; w+=g; } o=vec4(a/w); }"""
+FP = "#version 330\nin vec2 u; uniform sampler2D m; uniform vec3 sc; out vec4 o; void main(){ o=vec4(sc,texture(m,u*.5+.5).r); }"
 
 
 def hexv(c): c = c.lstrip("#"); return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
@@ -93,7 +94,7 @@ class Scene:
         s.w, s.h = int(W * scale), int(H * scale); s.dir = Path(world); s.meta = json.loads((s.dir / "worlds.json").read_text()); s.ctx = c = moderngl.create_standalone_context(backend="egl")
         s.pr = c.program(vertex_shader=VS, fragment_shader=FS); s.sky = c.program(vertex_shader=VQ, fragment_shader=FQ); s.vq = c.vertex_array(s.sky, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "a")])
         s.ms = c.framebuffer([c.renderbuffer((s.w, s.h), 3, samples=4)], c.depth_renderbuffer((s.w, s.h), samples=4)); s.rs = c.simple_framebuffer((s.w, s.h), 3); s.rooms = {}
-        s.weich = False; s.shp = c.program(vertex_shader=VQ, fragment_shader=FB); s.shq = c.vertex_array(s.shp, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "a")]); s.sht = c.texture((W // 2, H // 2), 1); s.shf = c.framebuffer([s.sht])
+        s.weich = False; s.shp = c.program(vertex_shader=VQ, fragment_shader=FB); s.shq = c.vertex_array(s.shp, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "a")]); s.sht = c.texture((W // 2, H // 2), 1); s.shf = c.framebuffer([s.sht]); s.wet = c.texture((W // 2, H // 2), 1); s.wef = c.framebuffer([s.wet]); s.app = c.program(vertex_shader=VQ, fragment_shader=FP); s.apq = c.vertex_array(s.app, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "a")])
         s.big = (s.w, s.h, s.ms, s.rs); s.small = (W * 3 // 4, H * 3 // 4, c.framebuffer([c.renderbuffer((W * 3 // 4, H * 3 // 4), 3, samples=4)], c.depth_renderbuffer((W * 3 // 4, H * 3 // 4), samples=4)), c.simple_framebuffer((W * 3 // 4, H * 3 // 4), 3))
 
     def quality(s, big): s.w, s.h, s.ms, s.rs = s.big if big else s.small
@@ -119,7 +120,7 @@ class Scene:
         r["tex"].use(0); pr["tex"].value = 0; pr["mvp"].write((P @ V).T.astype("f4").tobytes()); pr["time"].value = tg
         if s.weich and not st.get("void"):
             s.shf.use(); s.shf.clear(0, 0, 0, 1); c.disable(moderngl.DEPTH_TEST); pr["mode"].value = 4; [r["va"][k].render() for k in ("flat", "smooth") if k in r["va"]]
-            s.ms.use(); s.sht.use(1); s.shp["m"].value = 1; s.shp["sc"].value = tuple(a * b for a, b in zip(hexv(st["gnd"]), (0.62, 0.64, 0.78))); c.enable(moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.shq.render(moderngl.TRIANGLE_STRIP); c.disable(moderngl.BLEND); c.enable(moderngl.DEPTH_TEST); r["tex"].use(0)
+            s.wef.use(); s.sht.use(1); s.shp["m"].value = 1; s.shq.render(moderngl.TRIANGLE_STRIP); s.ms.use(); s.wet.use(1); s.app["m"].value = 1; s.app["sc"].value = tuple(a * b for a, b in zip(hexv(st["gnd"]), (0.62, 0.64, 0.78))); c.enable(moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.apq.render(moderngl.TRIANGLE_STRIP); c.disable(moderngl.BLEND); c.enable(moderngl.DEPTH_TEST); r["tex"].use(0)
         elif not st.get("void"):
             pr["mode"].value = 3; [r["va"][k].render() for k in ("flat", "smooth") if k in r["va"]]
         for k in ("flat", "smooth"):
