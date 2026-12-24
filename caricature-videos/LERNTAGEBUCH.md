@@ -16,6 +16,7 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
 | Türkei-Skandal | `demo/tuerkei_skandal_panda.mp4` | Einstieg mit Parlament und Überflug | Style und Kamerafahrten gut, Zooms „super“; dumpfe Geräusche und zu viele Whooshs entfernt | – |
 | KI-Geldkreislauf | `demo/ki_geldkreislauf_panda.mp4` | eigenes Skript, Alltagsvergleich, zählbare Zahlen, Klonstimme | Aufmachung und Schnitt behalten | – |
 | Tagesnews 23.12. | `demo/tagesnews_2312_panda.mp4` | Themenzähler, 5 Themen in 47 s, Boten über den Schnitt, kurze Schwenks, Blick vor der Geste, Häuser mit Rahmen und Spiegelung | Stimmbearbeitung „extrem schlimm“ → Originalklang; Ton muss in der ersten Millisekunde beginnen (vorher 0,24 s Stille) | – |
+| Talks 1: Bargeld | `demo/bargeld_panda.mp4` | Erstes Video für „Panda investiert Talks“: ein Thema, 9 Orte, weiche Schatten, echte Europakarte, Requisiten wechseln in der Hand (Scheinfächer, Karte), Schlussfrage im Bild | – | – |
 
 ## Was besser werden soll (Nutzerwunsch, 23.12.2026)
 - **Panda echter bewegen** (erster Schritt 23.12.: Blick und Kopf vor der Geste, Standbein vor dem Gehen, weiches Auslaufen): Gewicht verlagern vor dem Schritt, Blick geht vor der Geste zum Ziel, Hände greifen Dinge genau (Automat: Hand liegt noch

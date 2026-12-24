@@ -689,3 +689,9 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - Themen: Geld, KI, Aktien. Gleicher Animationsstil, aber „realer“. Ein Thema je Video, rund 45 s.
 - **Ablauf:** Beitrag oder Thema vom Nutzer → jede Aussage prüfen → Skript → er spricht es ein → Video mit Originalstimme.
 - **Skript immer auch als kleine Datei schicken** (ausdrücklicher Wunsch): `skripte/JJJJ-MM-TT_thema.md` → `python3 tools/skript_pdf.py …` → PDF senden.
+- **Erstes Video „Bargeld“** (24.12.2026, 39,5 s): `examples/bargeld.json`, `tools/blender/worlds6.py`, `bargeldActs/Graphics/Short.tsx`, `score_bargeld` → `demo/bargeld_panda.mp4`.
+  Vorlage für weitere Talks-Videos: Kanal-Schild `Kanal` unter dem Datum, kein Themenzähler, rund 9 Orte, Schlussfrage im Bild (rund 1 s nach dem letzten Wort).
+- **Aufnahme:** nur die Tonspur nutzen, Stille vorn und hinten abschneiden, Klang unverändert. Gebaut wird nach dem **gesprochenen** Text, nicht nach dem Skript.
+- **Weiche Schatten:** `"schatten": "weich"` in der Konfiguration (`worldrender.py`, Maske mit Entfernung verwischt). Ältere Videos bleiben ohne das Feld unverändert.
+- **Europakarte:** `ringe()`/`ORT(lon, lat)` in `worlds6.py`; braucht das npm-Paket `world-atlas@2` entpackt in `/tmp/claude-0/geo/package` (oder `$GEO`). Umrisse: Natural Earth.
+- **Flächen von vorn:** Punkte über `vorn([...])` ordnen, sonst wird Weiß grau schattiert (Haken, Kreuz, Schild).

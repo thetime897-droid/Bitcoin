@@ -246,3 +246,32 @@ def score_news2312(plan, E, baked):
     [a("blase", st["handy"] - 0.1 + 0.11 * i, 0.028, (0.35 * (-1) ** i, 0), f=520 + 40 * i) for i in range(5)]; pop(E["social"] - 0.04); pop(E["dreizehn"] + 0.1, True, 400)
     pop(st["umfrage"] + 0.32); klick(E["einund"] - 0.1, 27, 0.0255, 900, 22, 0.013, 0.35); pop(E["einund"] - 0.06, True, 480); pop(E["verbot"] - 0.28); a("glanz", E["darunter"] + 0.1, 0.018); pop(E["darunter"] + 0.5, True, 500)
     return S
+
+
+def score_bargeld(plan, E, baked):
+    """Partitur „Bargeld“: Papier-Flattern und Münzen als Leitklang, Klicks beim Zählen; die ersten Worte gehören nur der Stimme."""
+    S = []; st = {s["room"]: s["t0"] for s in plan["stations"]}
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    last = [-9.0, 0]
+    def pop(t, big=False, f=430):
+        last[1] += 1; g = 0.105 if big else 0.075; a("blase", t, g if t - last[0] > 0.3 else g * 0.55, (0.12 * (-1) ** last[1], 0), f=f + (last[1] * 37 % 5 - 2) * 14); last[0] = t
+        if big: a("glanz", t + 0.05, 0.020)
+    def coins(t, n, dt, g=0.018, w=0.25): [a("muenze", t + dt * i, g, (w * (-1) ** i, 0), seed=i) for i in range(n)]
+    def klick(t, n, dt, f0=880, df=18, g=0.024, p=0.12): [a("holz", t + dt * i, g, (p * (-1) ** i, 0), f=f0 + df * i, d=0.07, dull=1.8, seed=i) for i in range(n)]
+    def papier(t, n=3, g=0.03, x=0.2): [wh(t + 0.075 * i, 0.13, g, (x * (-1) ** i, 0), 1500, 6500, 0.35, 200 + i) for i in range(n)]          # Schein flattert
+    for i, s in enumerate(plan["stations"][1:], 1):
+        t, e = s["t0"], s["enter"]
+        if e in ("hoch", "tief"): wh(t - 0.45, 0.9, 0.07, (-0.3, 0.3), 420, 3000, 0.55, i * 3)
+        elif e == "rein": wh(t - 0.45, 0.85, 0.08, (0, 0), 420, 4000, 0.6, i * 3)
+        else: d = 1 if e[-1] == "+" else -1; wh(t - 0.38, 0.8, 0.08, (0.7 * d, -0.7 * d), 420, 4400, 0.5, i * 3)
+    a("glanz", E["weihn"] - 0.08, 0.016); pop(E["mio"] - 0.05, True, 450); klick(E["mio"] - 0.3, 18, 0.045, 900, 20, 0.012, 0.35); pop(E["ploetz"] + 0.02, True, 380); klick(E["ploetz"] + 0.14, 8, 0.045, 1250, -30, 0.014, 0.3)
+    pop(E["groesste"] - 0.08); klick(st["bank"] + 0.15, 14, 0.13, 1500, 0, 0.012, 0.45); pop(E["angegr"] - 0.02, True, 390); klick(E["angegr"], 6, 0.06, 1300, -60, 0.02); a("glanz", E["staat"] - 0.25, 0.018); pop(E["staat"] - 0.22, False, 470)
+    pop(E["tot"] - 0.06, True, 370); papier(E["ueber"] - 0.02, 5); pop(E["ueber"] - 0.02); pop(E["keine"], True, 390); papier(E["keine"] + 0.05, 4); [pop(E["tagelang"] - 0.08 + 0.13 * i, False, 420 + 25 * i) for i in range(4)]
+    pop(E["geld"] - 0.02); klick(st["tresor"] + 0.1, 8, 0.09, 1050, 0, 0.014); a("glanz", E["sicher"] - 0.1, 0.022); [a("blase", E["karten"] + 0.18 + 0.12 * i, 0.05, (0.3, 0), f=880 + 220 * i) for i in range(2)]; pop(E["karten"] - 0.04); pop(E["jetzt"] - 0.1, True, 500)
+    pop(E["chef"] - 0.04); pop(E["habt"] - 0.14, True, 470); papier(E["habt"], 6, 0.022, 0.4); coins(E["bar2"] + 0.12, 6, 0.06, 0.016, 0.4)
+    pop(E["denkt"]); [a("blase", E["nur"] + 0.05 + 0.05 * i, 0.022, (0.4 * (-1) ** i, 0), f=520 + 22 * i) for i in range(13)]; a("glanz", E["ezb"] - 0.1, 0.02); pop(E["ezb"] - 0.06, True, 460)
+    klick(E["meldet"], 9, 0.035, 1000, 0, 0.012, 0.4); pop(E["meldet"], False, 420); klick(E["doppelt"], 30, 0.0375, 900, 22, 0.013, 0.35); pop(E["doppelt"] - 0.02, True, 480); pop(E["cyber"] - 0.02); pop(E["raet"] - 0.04); pop(E["bar3"] - 0.08, True, 500); papier(E["raet"] - 0.1, 6, 0.02, 0.4)
+    pop(E["wieviel"] - 0.14, True, 440); pop(E["oester"] - 0.06, False, 480); pop(E["finn"] - 0.06, False, 510); papier(E["siebzig"] - 0.08, 2); pop(E["siebzig"] - 0.04, True, 460); papier(E["hundert"] - 0.08, 2); pop(E["hundert"] - 0.04, True, 500); coins(E["person"], 3, 0.09); [a("blase", E["drei"] - 0.05 + 0.13 * i, 0.055, (0, 0), f=470 + 45 * i) for i in range(3)]
+    pop(E["bar4"] - 0.04, False, 390); wh(E["abschaffen"] + 0.3, 0.9, 0.05, (0.2, 0.1), 600, 3600, 0.5, 91); pop(E["abschaffen"] - 0.06, False, 480); a("glanz", E["abschaffen"] + 0.75, 0.02); pop(E["frage"] + 0.02, True, 480); pop(E["frage"] + 0.18, False, 520); papier(E["frage"], 6, 0.022, 0.4); coins(E["frage"] + 0.3, 4, 0.1, 0.014)
+    return S

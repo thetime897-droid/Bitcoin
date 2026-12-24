@@ -25,12 +25,12 @@ void main(){ int k=int(part+.5); mat4 M=mat4(texelFetch(tex,ivec2(0,k),0),texelF
  vec3 v=p; v.y+=wave*sin(time*6.-p.x*3.2+p.z*.6)*1.6; v.z+=wave*.35*sin(time*6.-p.x*3.2); vec4 w=M*vec4(v,1.); vec3 N=mat3(M)*n; float l=length(N); N=l>1e-5?N/l:N; float d=distance(w.xyz,cam);
  if(mode==1) w.xyz+=mat3(M)*off*clamp(d/8.,.35,3.2)/max(length(M[0].xyz),1e-3)*step(1e-3,length(M[0].xyz));
  if(mode==2) w.xyz+=N*clamp(d,2.,34.)*.00235*step(1e-3,l);
- if(mode==3){ float z=max(w.z,0.); w.xyz=vec3(w.x+z*.62,w.y+z*.30,.008+.0004*d*.1); }
+ if(mode>=3){ float z=max(w.z,0.); w.xyz=vec3(w.x+z*.62,w.y+z*.30,.008+.0004*d*.1); }
  q=w.xyz; nn=N; cc=c*(1.+.20*clamp(wave*5.,0.,1.)*cos(time*6.-p.x*3.2+p.z*.6)-.06*clamp(wave*5.,0.,1.)); gl_Position=mvp*w; }"""
 FS = """#version 330
 in vec3 q; in vec3 nn; in vec3 cc; uniform vec3 cam; uniform int mode; uniform vec3 top; uniform vec3 bot; uniform vec3 gnd; uniform float hz; uniform float smo; out vec4 o;
 void main(){ float d=distance(q,cam); float h=clamp((q.z+2.)/34.,0.,1.); vec3 air=mix(bot,top,h*.55); float f=clamp((d-14.)/62.,0.,1.); f=f*.78;
- vec3 c=cc; if(mode==3){ if(d>46.) discard; c=gnd*vec3(.86,.87,.93); f=clamp((d-9.)/40.,0.,1.);air=gnd; }
+ vec3 c=cc; if(mode==4){ if(d>46.) discard; o=vec4(.62*(1.-clamp((d-9.)/40.,0.,1.))); return; } if(mode==3){ if(d>46.) discard; c=gnd*vec3(.86,.87,.93); f=clamp((d-9.)/40.,0.,1.);air=gnd; }
  else if(mode==1){ f=clamp((d-8.)/46.,0.,1.)*.86; }
  else if(mode==2){ c=vec3(.165,.18,.27); f=clamp((d-8.)/46.,0.,1.)*.86; }
  else { vec3 N=normalize(nn); float l=dot(N,normalize(vec3(-.52,-.62,.60))); float s; if(smo>.5) s= l>.62?1.07:(l>.02?1.:.86); else s= N.z>.6?1.05:(l>.25?1.:(l>-.15?.91:.83)); s*=mix(.93,1.,smoothstep(0.,1.6,q.z)); c=min(c*s,vec3(1.)); if(s<.9){ float warm=smoothstep(.25,.6,cc.r-cc.b); c=mix(mix(c,c*vec3(.93,.94,1.06),.8), c*vec3(1.12,1.0,.72), warm); } }
@@ -42,6 +42,12 @@ void main(){ vec3 r=normalize(rot*vec3(u*fov,-1.)); vec3 sky=mix(bot,top,smooths
  if(r.z<-1e-4&&isvoid<.5){ float t=-cam.z/r.z; vec2 g=(cam+r*t).xy; vec3 c=gnd; if(tile>0.){ vec2 k=abs(fract(g/tile-.5)-.5)*tile; vec2 w=fwidth(g)*.9+.008; vec2 e=smoothstep(w*1.6,w*.6,k); c=mix(c,lin,max(e.x,e.y)*clamp(1.-t/40.,0.,1.)); }
   else { float s=sin(g.x*.55+sin(g.y*.31)*1.7)*sin(g.y*.42+1.3); c=mix(c,lin,smoothstep(.55,.6,s)*.55*clamp(1.-t/36.,0.,1.)); } sky=mix(c,bot,smoothstep(12.,70.,t)); }
  o=vec4(sky,1.); }"""
+
+
+# weicher Schatten: Maske in eigener Textur, mit der Entfernung schwächer verwischt, auf den Boden gelegt
+FB = """#version 330
+in vec2 u; uniform sampler2D m; uniform vec3 sc; out vec4 o;
+void main(){ vec2 c=u*.5+.5; float a=0.,w=0.,r=mix(.0135,.0028,smoothstep(.0,.52,c.y)); for(int i=0;i<40;i++){ float k=sqrt((float(i)+.5)/40.); float t=float(i)*2.39996; float g=1.-.55*k; a+=g*texture(m,c+vec2(cos(t),sin(t)*.5625)*r*k).r; w+=g; } o=vec4(sc,a/w); }"""
 
 
 def hexv(c): c = c.lstrip("#"); return tuple(int(c[i:i + 2], 16) / 255 for i in (0, 2, 4))
@@ -87,6 +93,7 @@ class Scene:
         s.w, s.h = int(W * scale), int(H * scale); s.dir = Path(world); s.meta = json.loads((s.dir / "worlds.json").read_text()); s.ctx = c = moderngl.create_standalone_context(backend="egl")
         s.pr = c.program(vertex_shader=VS, fragment_shader=FS); s.sky = c.program(vertex_shader=VQ, fragment_shader=FQ); s.vq = c.vertex_array(s.sky, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "a")])
         s.ms = c.framebuffer([c.renderbuffer((s.w, s.h), 3, samples=4)], c.depth_renderbuffer((s.w, s.h), samples=4)); s.rs = c.simple_framebuffer((s.w, s.h), 3); s.rooms = {}
+        s.weich = False; s.shp = c.program(vertex_shader=VQ, fragment_shader=FB); s.shq = c.vertex_array(s.shp, [(c.buffer(np.array([-1, -1, 1, -1, -1, 1, 1, 1], "f4").tobytes()), "2f", "a")]); s.sht = c.texture((W // 2, H // 2), 1); s.shf = c.framebuffer([s.sht])
         s.big = (s.w, s.h, s.ms, s.rs); s.small = (W * 3 // 4, H * 3 // 4, c.framebuffer([c.renderbuffer((W * 3 // 4, H * 3 // 4), 3, samples=4)], c.depth_renderbuffer((W * 3 // 4, H * 3 // 4), samples=4)), c.simple_framebuffer((W * 3 // 4, H * 3 // 4), 3))
 
     def quality(s, big): s.w, s.h, s.ms, s.rs = s.big if big else s.small
@@ -110,7 +117,10 @@ class Scene:
         t_ = lc.SENS / 2 / lc.LENS; s.sky["rot"].write(R.T.astype("f4").tobytes()); s.sky["fov"].value = (t_ * W / H, t_); s.sky["lin"].value = hexv(st["line"]); s.sky["tile"].value = float(st["tile"]); s.sky["isvoid"].value = float(st.get("void", 0))
         c.disable(moderngl.DEPTH_TEST); s.vq.render(moderngl.TRIANGLE_STRIP); c.enable(moderngl.DEPTH_TEST)
         r["tex"].use(0); pr["tex"].value = 0; pr["mvp"].write((P @ V).T.astype("f4").tobytes()); pr["time"].value = tg
-        if not st.get("void"):
+        if s.weich and not st.get("void"):
+            s.shf.use(); s.shf.clear(0, 0, 0, 1); c.disable(moderngl.DEPTH_TEST); pr["mode"].value = 4; [r["va"][k].render() for k in ("flat", "smooth") if k in r["va"]]
+            s.ms.use(); s.sht.use(1); s.shp["m"].value = 1; s.shp["sc"].value = tuple(a * b for a, b in zip(hexv(st["gnd"]), (0.62, 0.64, 0.78))); c.enable(moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.shq.render(moderngl.TRIANGLE_STRIP); c.disable(moderngl.BLEND); c.enable(moderngl.DEPTH_TEST); r["tex"].use(0)
+        elif not st.get("void"):
             pr["mode"].value = 3; [r["va"][k].render() for k in ("flat", "smooth") if k in r["va"]]
         for k in ("flat", "smooth"):
             if k in r["va"]: pr["mode"].value = 0; pr["smo"].value = float(k == "smooth"); r["va"][k].render()

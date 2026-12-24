@@ -6,6 +6,7 @@ import { KIPP, KippShort } from "./KippShort";
 import { TUERKEI, TuerkeiShort } from "./TuerkeiShort";
 import { KREISLAUF, KreislaufShort } from "./KreislaufShort";
 import { NEWS2312, News2312Short } from "./News2312Short";
+import { BARGELD, BargeldShort } from "./BargeldShort";
 import { QUANT, QuantShort } from "./QuantShort";
 
 registerRoot(() => (
@@ -15,6 +16,7 @@ registerRoot(() => (
     <Composition id="TuerkeiShort" component={TuerkeiShort} width={1080} height={1920} fps={TUERKEI.fps} durationInFrames={TUERKEI.frames} />
     <Composition id="KreislaufShort" component={KreislaufShort} width={1080} height={1920} fps={KREISLAUF.fps} durationInFrames={KREISLAUF.frames} />
     <Composition id="News2312Short" component={News2312Short} width={1080} height={1920} fps={NEWS2312.fps} durationInFrames={NEWS2312.frames} />
+    <Composition id="BargeldShort" component={BargeldShort} width={1080} height={1920} fps={BARGELD.fps} durationInFrames={BARGELD.frames} />
     <Composition id="PuppetTest" component={PuppetTest} width={2400} height={2000} fps={30} durationInFrames={1} />
   </>
 ));
