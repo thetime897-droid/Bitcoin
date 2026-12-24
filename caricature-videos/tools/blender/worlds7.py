@@ -345,12 +345,12 @@ def c5(r):
     for i, m in enumerate("JAN FEB MÄR APR MAI JUN JUL AUG SEP OKT NOV DEZ".split()):
         x, z = x0 + 1.3 * (i % 4), z0 + 1.5 * (2 - i // 4); X = x + 0.65; r.box(x + 0.06, x + 1.24, y - 0.1, y - 0.03, z + 0.06, z + 1.42, WHITE, 0.8); r.box(x + 0.06, x + 1.24, y - 0.12, y - 0.03, z + 1.0, z + 1.42, BLUE, 0.6); r.text(m, X, y - 0.14, z + 1.21, 0.31, WHITE, 0.01, edge=0)
         with r.part(("auf", (X, y - 0.15, z + 0.52), f"rund{-0.02 + 0.075 * i:+.3f}", "s")): rd(r, x + 0.1, x + 1.2, y - 0.13, z + 0.1, z + 0.97, "#FFE9E6", 0); r.text("+30 €", X, y - 0.16, z + 0.54, 0.39, RED, 0.02, edge=0)
-    r.box(-0.1, 4.2, 3.2, 4.4, 0, 1.0, "#35B98A"); r.box(-0.25, 4.35, 3.05, 4.55, 1.0, 1.15, "#F7E3C2"); [r.box(0.05 + 1.05 * i, 0.95 + 1.05 * i, 3.16, 3.2, 0.15, 0.85, "#5CCBA2", 0.6) for i in range(4)]; mensch(r, 1.35, 5.2, 0, 4, 1.32, -4, handy=False)
-    for i, (x, v) in enumerate(((0.45, 1), (2.15, 3), (3.4, 4))):                       # Waren mit Preisschild
+    r.box(-0.1, 4.2, 3.2, 4.4, 0, 1.0, "#35B98A"); r.box(-0.25, 4.35, 3.05, 4.55, 1.0, 1.15, "#F7E3C2"); [r.box(0.05 + 1.05 * i, 0.95 + 1.05 * i, 3.16, 3.2, 0.15, 0.85, "#5CCBA2", 0.6) for i in range(4)]; mensch(r, 1.22, 5.2, 0, 4, 1.32, -4, handy=False)
+    for i, (x, v) in enumerate(((0.4, 1), (1.8, 3), (2.85, 4))):                       # Waren mit Preisschild
         waren(r, v, x, 3.9, 1.15)
         with r.part(("heb", 0.3, "haendler-0.05", 0.5), ("swing", "y", (x + 0.3, 3.3, 1.95), 5, 0.8, i)): platte(r, [(x + 0.02, 1.35), (x + 0.75, 1.35), (x + 0.75, 1.75), (x + 0.38, 2.0), (x + 0.02, 1.75)], 3.28, 3.32, "#FFE27A", 0.8); r.text("€", x + 0.38, 3.25, 1.58, 0.36, INK, 0.01, edge=0)
         with r.part(("auf", (x + 0.38, 3.25, 2.3), f"haendler{0.12 + 0.12 * i:+.2f}", "s"), ("bob", (0, 0, 0.06), 1.3, i)): pfeil(r, x + 0.38, 3.22, 2.4, 0.36)
-    w6.weihnachtsbaum(r, 5.2, 7.8, 4.8)
+    w6.weihnachtsbaum(r, 4.75, 7.8, 4.8)
 
 
 # ------------------------------------------------------------------------------------------------ 6 Die Tür ist nicht zu: Spalt, Licht, 21 % dahinter; Leute antworten
@@ -364,7 +364,7 @@ def c6(r):
         r.box(a + 0.03, b, Y - 0.12, Y + 0.12, 0.05, h - 0.03, "#C98B52"); [r.box(p, q, Y - 0.17, Y + 0.17, u, v, "#D9A066", 0.8) for p, q in ((a + 0.4, a + 1.75), (b - 1.75, b - 0.4)) for u, v in ((0.5, 3.0), (5.9, 7.1))]
         r.sph(a + 0.35, Y - 0.32, 3.5, 0.2, GOLD, n=20); r.cyl(a + 0.35, 3.5, Y - 0.3, Y - 0.1, 0.08, GOLD, axis="y", n=14)
         with r.part(("auf", (0.95, Y - 0.2, 5.6), "nichts-0.15", "s"), ("swing", "y", (0.95, Y - 0.2, 5.7), 3, 0.6, 0)): r.box(-0.65, 2.55, Y - 0.32, Y - 0.2, 3.35, 5.4, WHITE); r.path([(0.1, Y - 0.26, 5.4), (0.95, Y - 0.2, 6.0), (1.8, Y - 0.26, 5.4)], 2.4, "#6B7288"); r.text("NOCH NICHT", 0.95, Y - 0.35, 4.8, 0.48, INK, 0.02, edge=0); r.text("BESCHLOSSEN", 0.95, Y - 0.35, 4.0, 0.43, RED, 0.02, edge=0)
-    for i, (x, y, k, t, c) in enumerate(((0.15, 6.5, 1.22, "NEIN", RED), (1.42, 6.0, 1.26, "JA", BLUE), (2.72, 6.4, 1.2, "?", "#6B7288"), (3.95, 6.0, 1.24, "NEIN", RED))):
+    for i, (x, y, k, t, c) in enumerate(((0.05, 6.5, 1.22, "NEIN", RED), (1.12, 6.0, 1.26, "JA", BLUE), (2.2, 6.4, 1.2, "?", "#6B7288"), (3.15, 6.0, 1.24, "NEIN", RED))):
         mensch(r, x, y, 0, i + 1, k, 10 - 6 * i); blase(r, x, y, 2.0 * k + (0.2 if i % 2 else 0.6), 0.62, t, c, f"mitmachen{0.15 + 0.17 * i:+.2f}")
     for s, x in ((-1, -4.3), (1, 5.6)): r.cyl(x, 8.0, 0, 0.8, 0.5, "#D98A5A", 0.6); r.tree(x, 8.0, 3.4, "#4DB884", s)
 
