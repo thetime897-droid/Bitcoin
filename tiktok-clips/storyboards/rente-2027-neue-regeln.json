@@ -1,0 +1,480 @@
+{
+ "name": "rente-2027-neue-regeln",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "lxJenga",
+   "duration": 6.6,
+   "script": "0:00 · Neuer Rentenbeschluss 2027: Das ändert sich – und das musst du jetzt wissen. Denn hier werden gerade Steine aus deiner Rente gezogen.",
+   "params": {
+    "tag": "RENTE 2027",
+    "right": "Das musst du wissen",
+    "title": "Was wird aus *deiner Rente*?",
+    "tone": "red",
+    "rows": 8,
+    "labels": [
+     {
+      "row": 1,
+      "col": 1,
+      "text": "MIT 63",
+      "tone": "blue"
+     },
+     {
+      "row": 2,
+      "col": 0,
+      "text": "ABSCHLAG",
+      "tone": "gold",
+      "size": 20
+     },
+     {
+      "row": 3,
+      "col": 2,
+      "text": "MIT 67",
+      "tone": "purple"
+     },
+     {
+      "row": 0,
+      "col": 1,
+      "text": "45 JAHRE",
+      "tone": "green",
+      "size": 20
+     }
+    ],
+    "meter": {
+     "label": "Deine Rente"
+    },
+    "pulls": [
+     {
+      "row": 1,
+      "col": 1,
+      "at": 2.4,
+      "say": "⏳ später in Rente",
+      "tone": "blue"
+     },
+     {
+      "row": 2,
+      "col": 0,
+      "at": 3.8,
+      "say": "📉 höhere Abschläge",
+      "tone": "gold"
+     },
+     {
+      "row": 3,
+      "col": 2,
+      "at": 5.2,
+      "say": "👴 Rentenalter steigt",
+      "tone": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "lxTiles",
+   "duration": 6.0,
+   "script": "0:06 · Die Koalition hat sich geeinigt. Kanzler Merz will den Kabinettsbeschluss noch vor Weihnachten – 2027 sollen Bundestag und Bundesrat zustimmen.",
+   "params": {
+    "tag": "DER STAND",
+    "right": "Rentenreform 2027",
+    "title": "Der *Fahrplan*",
+    "accent": "#2f6bff",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "blue",
+    "tiles": [
+     {
+      "icon": "🤝",
+      "name": "Koalition",
+      "sub": "Union & SPD",
+      "value": "Kompromiss",
+      "tone": "blue",
+      "size": 48,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "🏛️",
+      "name": "Kabinett",
+      "sub": "Kanzler Merz",
+      "value": "Dez. 2026",
+      "tone": "gold",
+      "size": 48,
+      "at": 1.9,
+      "spark": false
+     },
+     {
+      "icon": "⚖️",
+      "name": "Parlament",
+      "sub": "Bundestag & Bundesrat",
+      "value": "2027",
+      "tone": "red",
+      "size": 60,
+      "at": 3.3,
+      "spark": false,
+      "countUp": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "lxSpot",
+   "duration": 6.0,
+   "script": "0:12 · Erstens: die Rente nach 45 Beitragsjahren – also früher gehen ohne Abschläge. Gute Nachricht: Die bleibt. Aber mit einem Haken.",
+   "params": {
+    "tag": "ÄNDERUNG 1",
+    "right": "besonders langjährig Versicherte",
+    "title": "Rente nach *45 Jahren*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "🛠️",
+    "label": "Abschlagsfrei nach Beitragsjahren:",
+    "value": "45 Jahre",
+    "countUp": false,
+    "valueSize": 110,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "✔ bleibt erhalten",
+      "tone": "green",
+      "at": 2.6
+     },
+     {
+      "text": "⚠ aber mit Haken",
+      "tone": "red",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "lxTiles",
+   "duration": 7.7,
+   "script": "0:18 · Bisher darfst du damit zwei Jahre vor der Regelaltersgrenze gehen. Ab 2030 wird das Schritt für Schritt verkürzt – bis 2047 auf nur noch ein Jahr.",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "Übergang 2030–2047",
+    "title": "Aus 2 Jahren wird *1 Jahr*",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "tiles": [
+     {
+      "icon": "✅",
+      "name": "Bisher",
+      "sub": "vor Regelalter",
+      "value": "2 Jahre",
+      "tone": "green",
+      "size": 56,
+      "at": 0.5,
+      "spark": false,
+      "countUp": false
+     },
+     {
+      "icon": "✂️",
+      "name": "Ab 2030",
+      "sub": "Schritt für Schritt",
+      "value": "kürzer",
+      "tone": "gold",
+      "size": 56,
+      "at": 2.2,
+      "spark": false
+     },
+     {
+      "icon": "⛔",
+      "name": "Ab 2047",
+      "sub": "vor Regelalter",
+      "value": "1 Jahr",
+      "tone": "red",
+      "size": 56,
+      "at": 3.9,
+      "spark": false,
+      "countUp": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "lxSpot",
+   "duration": 4.3,
+   "script": "0:26 · Wer 1965 geboren ist, hat Glück: Für euch gelten noch die vollen zwei Jahre.",
+   "params": {
+    "tag": "GLÜCK GEHABT",
+    "right": "laut Kompromiss",
+    "title": "Jahrgang *1965* bleibt verschont",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "pulse",
+    "icon": "🍀",
+    "label": "Noch 2 Jahre früher abschlagsfrei:",
+    "value": "Jahrgang 1965",
+    "countUp": false,
+    "valueSize": 88,
+    "valueAt": 0.7,
+    "pills": [
+     {
+      "text": "✔ volle 2 Jahre",
+      "tone": "green",
+      "at": 2.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "lxTiles",
+   "duration": 10.3,
+   "script": "0:30 · Zweitens, und das tut weh: Wer nach 35 Jahren früher in Rente will, darf erst mit 64 statt 63 gehen. Und ab Juli 2028 steigt der Abschlag von 0,3 auf 0,4 Prozent – pro Monat.",
+   "params": {
+    "tag": "ÄNDERUNG 2",
+    "right": "Rente nach 35 Jahren",
+    "title": "Früher gehen wird *teurer*",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "tiles": [
+     {
+      "icon": "🎂",
+      "name": "Frührente",
+      "sub": "vorher ab 63",
+      "value": "ab 64",
+      "tone": "red",
+      "size": 64,
+      "at": 0.6,
+      "spark": false,
+      "countUp": false
+     },
+     {
+      "icon": "📉",
+      "name": "Abschlag",
+      "sub": "pro Monat · vorher 0,3 %",
+      "value": "0,4 %",
+      "tone": "red",
+      "size": 64,
+      "at": 3.2,
+      "spark": false,
+      "countUp": false
+     },
+     {
+      "icon": "📅",
+      "name": "Start",
+      "sub": "höherer Abschlag",
+      "value": "Juli 2028",
+      "tone": "gold",
+      "size": 48,
+      "at": 4.6,
+      "spark": false,
+      "countUp": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "lxSpot",
+   "duration": 5.8,
+   "script": "0:40 · Heißt: Drei Jahre früher in Rente kosten dich dann 14,4 Prozent – lebenslang. Bisher waren es dafür 10,8 Prozent.",
+   "params": {
+    "tag": "RECHNUNG",
+    "right": "36 Monate × 0,4 %",
+    "title": "*−14,4 %* Rente – für immer",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "shake",
+    "icon": "💸",
+    "label": "Abschlag für 3 Jahre früher:",
+    "value": "−14,4 %",
+    "valueSize": 130,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "lebenslang",
+      "tone": "red",
+      "at": 2.6
+     },
+     {
+      "text": "bisher: −10,8 %",
+      "tone": "dark",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "lxTiles",
+   "duration": 7.2,
+   "script": "0:46 · Drittens: Das Rentenalter steigt bis 2031 auf 67. Danach soll es an die Lebenserwartung gekoppelt werden – zwei Drittel der gewonnenen Zeit arbeitest du.",
+   "params": {
+    "tag": "ÄNDERUNG 3",
+    "right": "Regelaltersgrenze",
+    "title": "Rente mit *67* – und dann?",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "tiles": [
+     {
+      "icon": "🎯",
+      "name": "Bis 2031",
+      "sub": "Regelaltersgrenze",
+      "value": "67",
+      "tone": "gold",
+      "size": 72,
+      "at": 0.6,
+      "spark": false,
+      "countUp": false
+     },
+     {
+      "icon": "📈",
+      "name": "Danach",
+      "sub": "an Lebenserwartung",
+      "value": "gekoppelt",
+      "tone": "red",
+      "size": 50,
+      "at": 2.6,
+      "spark": false
+     },
+     {
+      "icon": "⚒️",
+      "name": "Mehr Lebenszeit",
+      "sub": "geht an die Arbeit",
+      "value": "⅔",
+      "tone": "red",
+      "size": 72,
+      "at": 4.6,
+      "spark": false,
+      "countUp": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "lxTiles",
+   "duration": 5.5,
+   "script": "0:53 · Dazu: Minijobs werden ab 2028 rentenpflichtig, neue Selbstständige ab 2030 – und ab 2028 startet eine renditeorientierte Kapitalrente.",
+   "params": {
+    "tag": "UND AUSSERDEM",
+    "right": "weitere Pläne",
+    "title": "Das ändert sich *noch*",
+    "accent": "#2f6bff",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "blue",
+    "tiles": [
+     {
+      "icon": "🧹",
+      "name": "Minijobs",
+      "sub": "rentenpflichtig",
+      "value": "2028",
+      "tone": "blue",
+      "size": 62,
+      "at": 0.5,
+      "spark": false,
+      "countUp": false
+     },
+     {
+      "icon": "💼",
+      "name": "Selbstständige",
+      "sub": "Pflicht für Neue",
+      "value": "2030",
+      "tone": "blue",
+      "size": 62,
+      "at": 2.0,
+      "spark": false,
+      "countUp": false
+     },
+     {
+      "icon": "📊",
+      "name": "Kapitalrente",
+      "sub": "renditeorientiert",
+      "value": "2028",
+      "tone": "green",
+      "size": 62,
+      "at": 3.6,
+      "spark": false,
+      "countUp": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "lxSpot",
+   "duration": 5.5,
+   "script": "0:59 · Aber Achtung: Noch ist nichts davon Gesetz, Details werden gerade nachverhandelt. Prüf deine Daten bei der Deutschen Rentenversicherung.",
+   "params": {
+    "tag": "WICHTIG",
+    "right": "Stand: Entwurf",
+    "title": "Noch *kein* Gesetz",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "shake",
+    "icon": "📝",
+    "label": "Status der Rentenreform:",
+    "value": "Entwurf",
+    "countUp": false,
+    "valueSize": 116,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "wird nachverhandelt",
+      "tone": "gold",
+      "at": 2.4
+     },
+     {
+      "text": "Daten bei der DRV prüfen",
+      "tone": "dark",
+      "at": 3.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "lxSpot",
+   "duration": 4.6,
+   "script": "1:04 · Würdest du trotzdem früher gehen – auch mit Abschlag? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Früher *gehen*?",
+    "accent": "#1fae5b",
+    "tone": "blue",
+    "mode": "bounce",
+    "icon": "🏖️",
+    "label": "Rente mit Abschlag:",
+    "pills": [
+     {
+      "text": "🏖️ so früh wie möglich",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "💪 lieber bis 67",
+      "tone": "blue",
+      "at": 1.8
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 24.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 2.6
+     }
+    ]
+   }
+  }
+ ]
+}
