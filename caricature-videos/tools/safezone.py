@@ -2,15 +2,15 @@
 """Prüft die TikTok-Safezone: legt die Bedienfläche über Standbilder und baut einen Kontrollbogen.
 
     python3 tools/safezone.py AUS.png BILD BILD …       (rot = von TikTok verdeckt, grüner Rahmen = alles Wichtige gehört hier hinein)
-Zone nach dem Bildschirmfoto des Nutzers vom 24.12.2026 (Handy 1080×2340, roter Rahmen), umgerechnet auf 1080×1920:
-TikTok legt das Video 102 px unter die Bildschirmkante und vergrößert 1,012-fach → Video = (Bildschirm − (−6,5; 102)) / 1,012.
+Zone: TikTok-Vorlage für 1080×1920 (tools/vorlagen/tiktok-safezone.png, Paket vertical-safe-zones, MIT; dieselben Maße nennen mehrere Seiten,
+die TikToks eigene Datei für In-Feed-Anzeigen ausgemessen haben): oben 240, unten 660, Seiten 120, ab y 840 rechts 300 frei.
 """
 import sys
 
 import cv2
 import numpy as np
 
-RAHMEN = np.array([(70, 210), (1020, 210), (1020, 765), (876, 765), (876, 1670), (70, 1670)])     # oben Suche, rechts Bild/Herz/Kommentare, unten Name und Text
+RAHMEN = np.array([(120, 240), (960, 240), (960, 840), (780, 840), (780, 1260), (120, 1260)])     # oben Reiter/Suche, rechts Knöpfe, unten Name, Text, Musik
 
 
 def main():
