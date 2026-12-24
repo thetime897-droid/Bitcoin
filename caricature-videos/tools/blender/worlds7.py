@@ -4,6 +4,7 @@
 Datentreu: 12 Monate × 30 € = 360 € (1.800 € im Monat, 19 → 21 %: 21.600 € / 1,19 × 0,02 = 363 €). Keine Porträts, keine Logos.
 """
 import math
+import random
 import sys
 from pathlib import Path
 
@@ -73,6 +74,131 @@ def reichstag(r, x, y, z, k=1.0):
     for i in range(7): a = math.pi * (0.08 + 0.84 * i / 6); r.path([(x + 2.4 * k * math.cos(a) * math.cos(q), y + 2.5 * k - 2.4 * k * math.sin(a) * math.cos(q), z + 5.8 * k + 2.64 * k * math.sin(q)) for q in [math.pi / 2 * j / 8 for j in range(9)]], 1.1, WHITE)
 
 
+# ---- Stein mit gemeißeltem Versprechen: Voronoi-Bruch, Schrift bricht mit, Fall aus der Blender-Physik
+SB, SZ0, SZ1, SY0, SY1, HIT, BRUCH = 4.2, 0.5, 11.75, 11.0, 11.5, (0.9, 9.0), "brechen-0.12"
+
+
+def clip_h(P, a, b, c):
+    """Vieleck auf a·x + b·z <= c beschneiden"""
+    Q = []
+    for p, q in zip(P, P[1:] + P[:1]):
+        d, e = a * p[0] + b * p[1] - c, a * q[0] + b * q[1] - c
+        if d <= 0: Q.append(p)
+        if d * e < 0: u = d / (d - e); Q.append((p[0] + u * (q[0] - p[0]), p[1] + u * (q[1] - p[1])))
+    return Q
+
+
+_scherben, _bleibt = [], set()
+
+
+def scherben():
+    """→ [(Mitte, Zelle (konvex), Rand mit Bruchkanten)]; am Einschlag kleine, außen große Stücke"""
+    if _scherben: return _scherben
+    U = lambda p: (0.92 * p[0] + 0.34 * p[1], 1.12 * p[1] - 0.22 * p[0]); g = random.Random(11); P = []
+    for _ in range(9000):
+        p = (g.uniform(-SB, SB), g.uniform(SZ0, SZ1)); d = math.dist(p, HIT)
+        if all(math.dist(U(p), U(q)) > (0.34 + 0.095 * min(d, 7.0)) * (0.62 + 0.55 * abs(math.sin(1.7 * p[0] + 2.3 * math.sin(0.9 * p[1]))) + 0.35 * abs(math.sin(2.1 * p[1] + p[0]))) for q in P): P.append(p)
+    aussen = [(-SB, SZ0), (SB, SZ0), (SB, 11.2), (SB - 0.35, 11.6), (SB - 1.0, SZ1), (-SB + 0.8, SZ1), (-SB + 0.25, 11.5), (-SB, 11.0)]
+    def kante(a, b):                                                                     # gemeinsame Kante, für beide Nachbarn gleich gezackt
+        am_rand = any(abs((b[0] - a[0]) * (q[1] - a[1]) - (b[1] - a[1]) * (q[0] - a[0])) < 1e-6 and abs((b[0] - a[0]) * (p[1] - a[1]) - (b[1] - a[1]) * (p[0] - a[0])) < 1e-6 for p, q in zip(aussen, aussen[1:] + aussen[:1]))
+        if am_rand: return [a]
+        k = tuple(sorted((tuple(round(v, 3) + 0.0 for v in a), tuple(round(v, 3) + 0.0 for v in b)))); h = random.Random(str(k)); L = math.dist(a, b); n = max(1, int(L / 0.2)); nx, nz = -(k[1][1] - k[0][1]) / max(L, 1e-6), (k[1][0] - k[0][0]) / max(L, 1e-6)
+        M = [(k[0][0] + (k[1][0] - k[0][0]) * (i + h.uniform(-0.25, 0.25)) / n + nx * d, k[0][1] + (k[1][1] - k[0][1]) * i / n + nz * d) for i in range(1, n) for d in [h.uniform(-1, 1) * min(0.075, 0.13 * L)]]
+        return [a] + (M if math.dist(k[0], a) < math.dist(k[1], a) else M[::-1])
+    for p in P:
+        C = list(aussen)
+        for q in P:
+            if q != p and C: (a, b), (c, d) = U(p), U(q); C = clip_h(C, 0.92 * (c - a) - 0.22 * (d - b), 0.34 * (c - a) + 1.12 * (d - b), (c * c + d * d - a * a - b * b) / 2)
+        C = [c for i, c in enumerate(C) if math.dist(c, C[i - 1]) > 1e-4]
+        if len(C) > 2: _scherben.append((p, C, [v for a, b in zip(C, C[1:] + C[:1]) for v in kante(a, b)]))
+    return _scherben
+
+
+def versprechen(r):
+    F, K, RISS = "#D6D1C6", "#B5AC9B", "#35322E"; S = scherben(); g = random.Random(5)
+    r.box(-SB - 0.55, SB + 0.55, SY0 - 0.35, SY1 + 0.35, 0, 0.28, "#BDB6A8"); r.box(-SB - 0.3, SB + 0.3, SY0 - 0.2, SY1 + 0.2, 0.28, SZ0, "#CBC5B8")
+    T = []                                                                               # Schrift, Rahmen, Körnung als Dreiecke, je Scherbe beschnitten
+    for t, z, s, c in (("VERSPROCHEN:", 10.65, 0.98, "#7B756A"), ("KEINE HÖHERE", 8.95, 1.1, "#3A3733"), ("MEHRWERTSTEUER", 7.2, 0.88, "#3A3733")):
+        for dx, d, f in ((0.035, 0.008, "#F1EDE4"), (0.0, 0.014, c)):
+            q = w.Room(); q.text(t, dx, 0, z - dx, s, f, 0.0, edge=0); V = q.flat[0][:, (0, 2)].reshape(-1, 3, 2); T += [([tuple(map(float, v)) for v in D], d, f) for D in V]
+    a, b, u, o = -SB + 0.32, SB - 0.32, SZ0 + 0.35, SZ1 - 0.42
+    for x0, x1, z0, z1 in ((a, b, o, o + 0.055), (a, b, u, u + 0.055), (a, a + 0.055, u, o), (b - 0.055, b, u, o)): n = 10; T += [([(x0 + (x1 - x0) * (j if x1 - x0 > 1 else 0) / n, z0 + (z1 - z0) * (j if z1 - z0 > 1 else 0) / n), (x0 + (x1 - x0) * (j + 1 if x1 - x0 > 1 else n) / n, z0 + (z1 - z0) * (j if z1 - z0 > 1 else 0) / n), (x0 + (x1 - x0) * (j + 1 if x1 - x0 > 1 else n) / n, z0 + (z1 - z0) * (j + 1 if z1 - z0 > 1 else n) / n), (x0 + (x1 - x0) * (j if x1 - x0 > 1 else 0) / n, z0 + (z1 - z0) * (j + 1 if z1 - z0 > 1 else n) / n)], 0.008, "#A59E90") for j in range(n)]
+    for i in range(330):                                                                 # Poren und helle Körner
+        x, z, k = g.uniform(-SB + 0.1, SB - 0.1), g.uniform(SZ0 + 0.1, SZ1 - 0.5), g.uniform(0.012, 0.045); n = 5; ph = g.uniform(0, 6); T.append(([(x + k * g.uniform(0.7, 1.5) * math.cos(ph + TAU * j / n), z + k * math.sin(ph + TAU * j / n)) for j in range(n)], 0.005, ["#BDB6A8", "#C5BFB2", "#E5E1D7", "#AAA294"][i % 4]))
+    for i, (p, C, R) in enumerate(S):
+        los = f"{BRUCH}+0.02"
+        with r.part(("phys", i, BRUCH, "mwst+9", "mwst+10", "mwst+11", 1.0), ("an", -9.0) if i in _bleibt else ("ab", (p[0], SY0, p[1]), f"{BRUCH}+{1.25 + 0.012 * (i * 7 % 30):.2f}")):
+            platte(r, R, SY0, SY1, F, 0); m = len(R); r._put(r.flat, [(x, y, z) for y in (SY0 + 0.001, SY1) for x, z in R], [t for j in range(m) for t in ((j, (j + 1) % m, m + (j + 1) % m), (j, m + (j + 1) % m, m + j))], K); platte(r, R, SY1, SY1 + 0.002, K, 0)
+            for D, d, c in T:
+                if min(math.dist(v, p) for v in D) > 3.4: continue
+                Q = D
+                for (x0, z0), (x1, z1) in zip(C, C[1:] + C[:1]):                         # Zelle läuft gegen den Uhrzeiger
+                    Q = clip_h(Q, z1 - z0, x0 - x1, (z1 - z0) * x0 + (x0 - x1) * z0)
+                    if len(Q) < 3: break
+                if len(Q) > 2: r.poly([(x, SY0 - d, z) for x, z in Q], c, 0)
+            with r.part(("an", los)): r.path([(x, SY0 - 0.004, z) for x, z in R], 1.1, "#46423B", close=True)
+    E = {}                                                                               # Risse laufen vom Einschlag nach außen: erst Hauptrisse, dann das Netz
+    for p, C, R in S:
+        for a, b in zip(R, R[1:] + R[:1]):
+            k = tuple(sorted(((round(a[0], 3), round(a[1], 3)), (round(b[0], 3), round(b[1], 3)))))
+            E[k] = E.get(k, 0) + 1
+    import heapq                                                                         # kürzeste Wege durch das Bruchnetz: zusammenhängende, verzweigte Risse
+    N, h = {}, random.Random(3)
+    for (a, b), n in E.items():
+        if n > 1: l = math.dist(a, b) * h.uniform(0.6, 1.7); N.setdefault(a, []).append((b, l)); N.setdefault(b, []).append((a, l))
+    q0 = min(N, key=lambda v: math.dist(v, HIT)); W, V, Q = {q0: 0.0}, {}, [(0.0, q0)]
+    while Q:
+        d, a = heapq.heappop(Q)
+        if d > W[a]: continue
+        for b, l in N[a]:
+            if d + l < W.get(b, 1e9): W[b] = d + l; V[b] = a; heapq.heappush(Q, (d + l, b))
+    B, D = [[] for _ in range(14)], {}
+    ziele = [(-SB, 11.0), (-1.6, SZ1), (2.3, SZ1), (SB, 9.9), (SB, 6.6), (2.6, SZ0), (-0.6, SZ0), (-SB, 6.9), (-SB, 3.4)]
+    for m, (z, haupt) in enumerate([(z, 1) for z in ziele] + [((h.uniform(-SB, SB), h.uniform(3.2, SZ1)), 0) for _ in range(34)]):
+        v = min(N, key=lambda u: math.dist(u, z) + (0 if u in W else 99))
+        while v in V: k = tuple(sorted((v, V[v]))); D[k] = max(D.get(k, 0), haupt); v = V[v]
+    for k, haupt in D.items():
+        d = math.dist(((k[0][0] + k[1][0]) / 2, (k[0][1] + k[1][1]) / 2), HIT)
+        if haupt: B[min(9, int(d / 0.95))].append((k, max(0.02, 0.066 - 0.006 * d)))
+        else: B[10 + min(3, int(d / 1.9))].append((k, max(0.012, 0.03 - 0.002 * d)))
+    for i, L in enumerate(B):
+        e = f"versp{-0.22 + 0.045 * i:+.3f}" if i < 10 else f"versp{0.26 + 0.05 * (i - 10):+.3f}"
+        with r.part(("an", e, los)):
+            for (a, b), q in L:
+                l = max(math.dist(a, b), 1e-6); nx, nz = -(b[1] - a[1]) / l * q, (b[0] - a[0]) / l * q; ex, ez = (b[0] - a[0]) / l * q * 0.5, (b[1] - a[1]) / l * q * 0.5
+                r.poly([(a[0] - ex - nx, SY0 - 0.02, a[1] - ez - nz), (b[0] + ex - nx, SY0 - 0.02, b[1] + ez - nz), (b[0] + ex + nx, SY0 - 0.02, b[1] + ez + nz), (a[0] - ex + nx, SY0 - 0.02, a[1] - ez + nz)], RISS, 0)
+                if q > 0.03: r.poly([(a[0] + 0.03 - nx, SY0 - 0.017, a[1] - 0.03 - nz), (b[0] + 0.03 - nx, SY0 - 0.017, b[1] - 0.03 - nz), (b[0] + 0.03 + nx, SY0 - 0.017, b[1] - 0.03 + nz), (a[0] + 0.03 + nx, SY0 - 0.017, a[1] - 0.03 + nz)], "#F1EDE4", 0)
+    for i in range(46):                                                                  # Splitter: erst rieselt es aus den Rissen, dann platzt es
+        frueh = i < 14; an = g.uniform(0, TAU); d = g.uniform(0.2, 2.6); p = (HIT[0] + d * math.cos(an), SY0 - 0.12, HIT[1] + 0.7 * d * math.sin(an)); k = g.uniform(0.05, 0.12) if frueh else g.uniform(0.07, 0.2)
+        v = (g.uniform(-0.5, 0.5), g.uniform(-0.9, -0.2), g.uniform(0, 0.5)) if frueh else (3.2 * math.cos(an) * g.uniform(0.5, 1.4), g.uniform(-3.2, -0.6), 2.0 + 2.6 * math.sin(an)); e = f"versp{g.uniform(-0.15, 0.3):+.2f}" if frueh else f"{BRUCH}{g.uniform(0, 0.14):+.2f}"
+        with r.part(("splitter", p, v, e, g.uniform(-500, 500), 0.06)):
+            V = [(k * g.uniform(0.6, 1.2) * a, k * g.uniform(0.6, 1.2) * b, k * g.uniform(0.5, 1.0) * c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]; r._put(r.flat, V, [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)], [K, F, "#C5BFB2"][i % 3])
+
+
+def simulate(out):
+    """Der Stein bricht: Blender/Bullet, Scherben lösen sich vom Einschlag aus, ein kurzer Druck von hinten, dann Schwerkraft"""
+    import bpy
+    import numpy as np
+    bpy.context.preferences.edit.keyframe_new_interpolation_type = "LINEAR"; sc = bpy.context.scene; [bpy.data.objects.remove(o) for o in list(bpy.data.objects)]; S = scherben(); sc.gravity = (0, 0, -25)
+    def body(V, F, kind, m=1.0):
+        c = np.mean(V, 0); me = bpy.data.meshes.new("m"); me.from_pydata([tuple(np.array(v) - c) for v in V], [], F); o = bpy.data.objects.new("b", me); o.location = c; sc.collection.objects.link(o); bpy.context.view_layer.objects.active = o; o.select_set(True); bpy.ops.rigidbody.object_add(type=kind); q = o.rigid_body; q.mass = m; q.collision_shape = "CONVEX_HULL"; q.friction = 0.45; q.restitution = 0.08; q.use_margin = True; q.collision_margin = 0.002; q.angular_damping = 0.12; o.select_set(False); return o
+    def kiste(x0, x1, y0, y1, z0, z1): body([(x, y, z) for z in (z0, z1) for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1))], [(3, 2, 1, 0), (4, 5, 6, 7), (0, 1, 5, 4), (1, 2, 6, 5), (2, 3, 7, 6), (3, 0, 4, 7)], "PASSIVE")
+    bpy.ops.rigidbody.world_add(); W = sc.rigidbody_world; W.substeps_per_frame = 20; W.solver_iterations = 30; sc.render.fps = 30; N = 100; W.point_cache.frame_start = 1; W.point_cache.frame_end = N
+    kiste(-40, 40, -20, 50, -2, 0); kiste(-SB - 0.55, SB + 0.55, SY0 - 0.35, SY1 + 0.35, 0, 0.28); kiste(-SB - 0.3, SB + 0.3, SY0 - 0.2, SY1 + 0.2, 0.28, SZ0 - 0.01); kiste(-3.7, 3.7, 12.9, 16, 0, 14); O = []
+    for i_, (p, C, R) in enumerate(S):
+        m = len(C); V = [(p[0] + 0.96 * (x - p[0]), y, p[1] + 0.96 * (z - p[1])) for y in (SY0, SY1) for x, z in C]; A = abs(sum(a[0] * b[1] - b[0] * a[1] for a, b in zip(C, C[1:] + C[:1]))) / 2
+        o = body(V, [tuple(range(m)), tuple(range(2 * m - 1, m - 1, -1))] + [(j, m + j, m + (j + 1) % m, (j + 1) % m) for j in range(m)], "ACTIVE", max(0.05, A)); O.append(o)
+        f = 3 + int(1.25 * math.dist(p, HIT) * (0.6 if p[1] > HIT[1] else 1.0) + 2 * (i_ % 3 == 0)); q = o.rigid_body; h = random.Random(i_); d = max(0.6, math.dist(p, HIT)); v = np.array([(p[0] - HIT[0]) / d * h.uniform(0.8, 2.6) + h.uniform(-0.7, 0.7), h.uniform(-3.0, -0.3) if i_ % 4 else h.uniform(0.2, 0.9), (p[1] - HIT[1]) / d * h.uniform(0.0, 1.6)]) / 30        # eigener Stoß
+        l = np.array(o.location); o.keyframe_insert("location", frame=1); o.keyframe_insert("rotation_euler", frame=1); o.keyframe_insert("location", frame=f - 1 if f > 2 else 1); o.keyframe_insert("rotation_euler", frame=f - 1 if f > 2 else 1); o.location = l + v * 2; o.rotation_euler = [h.uniform(-0.09, 0.09) for _ in range(3)]; o.keyframe_insert("location", frame=f + 1); o.keyframe_insert("rotation_euler", frame=f + 1)
+        q.kinematic = True; q.keyframe_insert("kinematic", frame=1); q.keyframe_insert("kinematic", frame=f); q.kinematic = False; q.keyframe_insert("kinematic", frame=f + 1)
+    bpy.ops.object.effector_add(type="FORCE", location=(HIT[0], SY1 + 1.6, HIT[1] - 0.4)); e = bpy.context.object; e.field.falloff_power = 1.0
+    for f, v in ((1, 260), (9, 200), (13, 0)): e.field.strength = v; e.field.keyframe_insert("strength", frame=f)
+    M = []
+    for f in range(1, N + 1): sc.frame_set(f); M.append([np.array(o.matrix_world) for o in O])
+    M = np.array(M).transpose(1, 0, 2, 3); M = M @ np.linalg.inv(M[:, :1]); Path(out).mkdir(parents=True, exist_ok=True); np.savez_compressed(Path(out) / "phys.npz", M=M.astype("f4")); C = np.array([[p[0], SY0, p[1], 1.0] for p, _, _ in S]); Z = np.einsum("nfij,nj->nfi", M, C); _bleibt.update(i for i in range(len(S)) if Z[i, 60, 1] > 10.3 and Z[i, 60, 2] < 1.1 and abs(Z[i, 60, 0]) < 7)
+    print(len(S), "Scherben, Höhe je Bild", [round(float(np.percentile(Z[:, f, 2], 90)), 1) for f in (0, 6, 12, 20, 28, 36, 50, 99)], "Tiefe", Z[:, 60, 1].min().round(1), "Breite", abs(Z[:, 60, 0]).max().round(1))
+
+
 # ------------------------------------------------------------------------------------------------ 1 Einstieg: Versprechen in Stein, bricht; dahinter fährt der Kassenbon hoch
 @room("start", top="#78C6F2", bot="#FFF1E2", gnd="#E9EDF6", tile=2.2, line="#D3DAE8")
 def c1(r):
@@ -92,24 +218,10 @@ def c1(r):
     with r.part(("auf", (x, y, z), "naechst-0.3", "s"), ("swing", "y", (x, y, z + 1.6), 2.5, 0.5, 1)):
         r.box(x - 1.05, x + 1.05, y, y + 0.2, z, z + 1.7, WHITE); r.box(x - 1.05, x + 1.05, y - 0.03, y + 0.21, z + 1.25, z + 1.7, RED); r.text("2026", x, y - 0.03, z + 0.62, 0.78, "#8A90A0", 0.02, edge=0)
         with r.part(("auf", (x, y - 0.05, z + 1.2), "jahr-0.02", "s")): rd(r, x - 1.02, x + 1.02, y - 0.06, z + 0.03, z + 1.22, WHITE, 0); r.text("2027", x, y - 0.09, z + 0.62, 0.78, RED, 0.02, edge=0)
-    b, y0, y1, S = 4.2, 11.0, 11.7, "#D9D6CE"; q1, q2 = [(-b, 9.75), (-2.6, 9.45), (-1.2, 9.95), (0.3, 9.5), (1.7, 9.9), (3.1, 9.45), (b, 9.7)], [(-b, 7.35), (-3.0, 7.75), (-1.5, 7.3), (0.0, 7.75), (1.4, 7.25), (2.9, 7.7), (b, 7.3)]        # Versprechen
-    oben = [(b, 11.3), (b - 0.5, 11.75), (-b + 0.5, 11.75), (-b, 11.3)]; T = (("VERSPROCHEN:", 10.75, 0.95, "#6B6A66"), ("KEINE HÖHERE", 8.62, 1.02, "#33343A"), ("MEHRWERTSTEUER", 6.3, 0.86, "#33343A")); E = "brechen"
-    for i, (P, mv, ax, a) in enumerate(((q1 + oben, (-5.4, -1.0, -8.6), "y", 80), (q2 + q1[::-1], (5.6, -1.4, -7.4), "y", -85), ([(-b, 0), (b, 0)] + q2[::-1], (0, 0.4, -9.2), "x", 7))):
-        c = (sum(p[0] for p in P) / len(P), y0, sum(p[1] for p in P) / len(P)); e = f"{E}{0.06 + 0.07 * i:+.2f}"
-        with r.part(("ab", c, f"{E}+0.86"), ("weg", mv, e, 0.9), ("dreh", ax, c, a, e, 0.9)): 
-            platte(r, P, y0, y1, S, 0); r.text(T[i][0], 0, y0 - 0.03, T[i][1], T[i][2], T[i][3], 0.03, edge=0)          # Naht erst nach dem Bruch sichtbar
-            if i == 0: r.path([(a, y0 - 0.004, h) for a, h in [q1[-1]] + oben + [q1[0]]], 1.0)
-            if i == 1: [r.ln((s * b, y0 - 0.004, 7.33), (s * b, y0 - 0.004, 9.72), 1.0) for s in (-1, 1)]
-            if i == 2: r.path([(a, y0 - 0.004, h) for a, h in [q2[0], (-b, 0), (b, 0), q2[-1]]], 1.0)
-            with r.part(("an", f"{E}+0.06")): r.path([(a, y0 - 0.006, h) for a, h in P], 1.0, close=True)
-    for i, q in enumerate((q1, q2)):                                                     # erst Risse, dann Bruch
-        with r.part(("blas", (0.6, y0, q[3][1]), 0.0001, 0.985, f"{E}{-0.36 + 0.1 * i:+.2f}", 0.3), ("ab", (0, y0, 8.5), f"{E}+0.02")): r.path([(a, y0 - 0.05, h) for a, h in q], 4.5, "#3A3B42"); r.path([(q[2][0], y0 - 0.05, q[2][1]), (q[2][0] + 0.4, y0 - 0.05, q[2][1] - 0.9), (q[2][0] + 0.1, y0 - 0.05, q[2][1] - 1.5)], 3, "#3A3B42")
-    for i in range(12):                                                                  # Splitter und Staub
-        a = i * 2.4; s = (2.8 * math.cos(a), y0 - 0.6, 8.2 + 1.6 * math.sin(a)); v = (3.2 * math.cos(a), -2.4 - 0.2 * i, -8.2 - 1.6 * math.sin(a) + 0.2)
-        with r.part(("auf", s, f"{E}+0.05", "s"), ("ab", (s[0] + v[0], s[1] + v[1], 0.3), f"{E}+{1.0 + 0.04 * i:.2f}"), ("weg", v, f"{E}+0.08", 0.8)): r.cb(s[0], s[1], s[2], 0.3 + 0.12 * (i % 3), 0.3, 0.25 + 0.1 * (i % 2), S)
+    versprechen(r)
     for i in range(8):                                                                   # Leute schauen vom Boden hoch
-        q = i % 4; x = (q - 1.5) * 1.75 + (0.4 if i > 3 else -0.2); y = 9.4 - 1.4 * (i // 4)
-        with r.part(("auf", (x, y, 0), f"naechst{0.05 + 0.05 * i:+.2f}", "s")): mensch(r, x, y, 0, i + 2, 1.05 + 0.07 * math.sin(i * 1.9), 14 * math.sin(i * 2.1), handy=False)
+        q = i % 4; x = (q - 1.5) * 1.75 + (0.4 if i > 3 else -0.2); y = 9.0 - 1.3 * (i // 4)
+        with r.part(("auf", (x, y, 0), f"hoehere{-0.3 + 0.05 * i:+.2f}", "s")): mensch(r, x, y, 0, i + 2, 1.05 + 0.07 * math.sin(i * 1.9), 14 * math.sin(i * 2.1), handy=False)
     fassade(r, -9.6, -5.2, 15, 0, 4, 3, "#FBE3B8", d=3.4, dach="#C9663F", laden="#3F8CF0"); fassade(r, 5.4, 9.8, 15, 0, 4, 3, "#F5C6BC", d=3.4, dach="#8C5A4A", laden="#35B98A"); w5.fernsehturm(r, -7.6, 36, 0, 1.35)
     skyline(r, 40, PASTELL, [9, 13, 8, 12, 11, 9, 13, 10, 12, 8, 13, 10], -25, 4.3, grow=False); w5.schneefall(r, 16, 6.5, (2, 12), 13); [r.tree(s * 6.2, 12.0, 3.0, "#5CC08A", s) for s in (-1, 1)]
     for x, y, z, k in ((-10, 46, 27, 2.2), (11, 48, 24, 2.3)): r.cloud(x, y, z, k, 0.7, x)
@@ -126,7 +238,8 @@ def c2(r):
     for a0, a1, c in ((0, 60, GREEN), (60, 120, "#FFC93C"), (120, 180, RED)): platte(r, [P(R, a0 + (a1 - a0) * i / 14) for i in range(15)] + [P(R * 0.42, a1 - (a1 - a0) * i / 14) for i in range(15)], cy - 0.04, cy, c, 0.7)
     for t, a, s in (("NEIN", 29, 0.62), ("JA", 151, 0.74), ("OFFEN", 90, 0.5)): x, z = P(R * 0.76, a); r.text(t, x, cy - 0.07, z, s, INK if a == 90 else WHITE, 0.02, edge=0)
     r.text("HÖHERE", cx, cy - 0.03, cz - 0.6, 0.44, INK, 0.02, edge=0); r.text("MEHRWERTSTEUER?", cx, cy - 0.03, cz - 1.07, 0.44, INK, 0.02, edge=0)
-    with r.part(("dreh", "y", (cx, cy, cz), 66, "nicht-0.05", 0.75), ("swing", "y", (cx, cy, cz), 5, 0.75, 0), ("tilt", "y", (cx, cy, cz), -22)): r.poly(vorn([(cx, cy - 0.14, cz - 0.15), (cx + R * 0.62, cy - 0.14, cz), (cx, cy - 0.14, cz + 0.15)]), INK, 0.8)
+    with r.part(("dreh", "y", (cx, cy, cz), 66, "nicht-0.05", 0.75), ("swing", "y", (cx, cy, cz), 2.2, 0.75, 0), ("tilt", "y", (cx, cy, cz), -24)): r.poly(vorn([(cx, cy - 0.14, cz - 0.15), (cx + R * 0.62, cy - 0.14, cz), (cx, cy - 0.14, cz + 0.15)]), INK, 0.8)
+    with r.part(("an", "nicht+0.62"), ("pulse", (*[P(R * 0.7, 90)[0]], cy, P(R * 0.7, 90)[1]), 0.035, 1.5, 0)): r.path([(a, cy - 0.06, b) for a, b in [P(R, 60 + 60 * i / 14) for i in range(15)] + [P(R * 0.42, 120 - 60 * i / 14) for i in range(15)]], 3.4, INK, close=True)
     r.cyl(cx, cz, cy - 0.22, cy, 0.3, "#3B4250", axis="y", n=26)
     for i, (x, y, k) in enumerate(((-0.4, 4.7, 0.95), (3.35, 4.6, 1.05), (0.75, 3.7, 0.9), (2.3, 3.6, 0.8), (3.0, 4.8, 0.8), (-0.1, 4.9, 0.7))):      # was noch alles kommt
         z = 1.07 if i == 4 else 0.96 if i == 5 else 0
@@ -257,4 +370,7 @@ def c6(r):
 
 
 if __name__ == "__main__":
+    if "--only" not in sys.argv or "start" in sys.argv[sys.argv.index("--only") + 1].split(","):
+        import bpy
+        bpy.ops.wm.read_factory_settings(use_empty=True); simulate(sys.argv[1])           # zuerst fallen lassen: danach steht fest, was liegen bleibt
     w.main()

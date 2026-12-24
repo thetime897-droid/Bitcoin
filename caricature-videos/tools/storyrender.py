@@ -91,7 +91,16 @@ def op(o, t):
         a, b = when(o[6]), when(o[7]); q = (t - a) / o[4] + o[5]
         if t < a or q < 0 or t > b + (1 - q % 1) * o[4] * 0.6: return SC(0, 0, 0)
         u = q % 1; s = min(1, u * 6) * min(1, (1 - u) * 9); return wr.T(np.array(o[1], float) + np.array(o[2], float) * u + np.array([0, 0, o[3] * 4 * u * (1 - u)])) @ SC(s, s, s)
-    if k == "an": return SC(1, 1, 1) if t >= when(o[1]) else SC(0, 0, 0)                                              # ab Ereignis sichtbar
+    if k == "staub":         # Staubwolke, einmalig: Ort, Weg, Beginn, Dauer, Größe
+        u = (t - when(o[3])) / o[4]
+        if not 0 < u < 1: return SC(0, 0, 0)
+        s = o[5] * (1 - (1 - min(1, u / 0.45)) ** 3) * (1 - sc.sm((u - 0.4) / 0.6)); return wr.T(np.array(o[1], float) + np.array(o[2], float) * (1 - (1 - u) ** 2)) @ SC(s, s, s)
+    if k == "splitter":      # Steinsplitter mit Schwerkraft: Ort, Tempo, Beginn, Drehung, Bodenhöhe; bleibt liegen
+        u = t - when(o[3])
+        if u < 0: return SC(0, 0, 0)
+        g, v = 24.0, o[2]; te = (v[2] + math.sqrt(v[2] ** 2 + 2 * g * max(0.0, o[1][2] - o[5]))) / g; q = min(u, te); w = te + 0.25 * (1 - math.exp(-4 * max(0, u - te)))
+        return wr.T((o[1][0] + v[0] * min(u, w), o[1][1] + v[1] * min(u, w), o[1][2] + v[2] * q - g * q * q / 2 + (0.12 * abs(math.sin((u - te) * 14)) * math.exp(-6 * (u - te)) if u > te else 0))) @ wr.Rot("x", o[4] * min(u, w)) @ wr.Rot("y", 0.7 * o[4] * min(u, w))
+    if k == "an": return SC(1, 1, 1) if t >= when(o[1]) and (len(o) < 3 or t < when(o[2])) else SC(0, 0, 0)                                              # ab Ereignis sichtbar
     if k == "dreh": return wr.around(wr.Rot(o[1], o[3] * sc.sm((t - when(o[4])) / o[5])), o[2])                        # weiche Drehung: Achse, Drehpunkt, Winkel, ab, Dauer
     if k == "druck": q = sc.sm((t - when(o[3])) / o[4]); f = 1 + (o[2] - 1) * q; b = 1 + (1 - f) * 0.35; return wr.around(SC(b, b, f), o[1])      # wird zusammengepresst: Fuß, Resthöhe, ab, Dauer
     if k == "rollen": return wr.around(wr.Rot("y", o[2] * sc.sm((t - when(o[3])) / o[4])), o[1])                    # Rad: Winkel, ab, Dauer (gleiche Kurve wie weg)
