@@ -18,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).parent / "blender"))
 import linecam as lc  # noqa: E402
 
 W, H, SS = lc.W, lc.H, 1.5
+VIEW = (1.0, 0.0, 0.0)            # Ausschnitt: Maßstab und Versatz der ganzen Szene im Bild (Safezone), siehe storycam.SAFE
 VS = """#version 330
 in vec3 p; in vec3 n; in vec3 c; in vec3 off; in float part; in float wave;
 uniform mat4 mvp; uniform vec3 cam; uniform float time; uniform float dick; uniform int mode; uniform sampler2D tex; out vec3 q; out vec3 nn; out vec3 cc;
@@ -39,8 +40,8 @@ void main(){ float d=distance(q,cam); float h=clamp((q.z+2.)/34.,0.,1.); vec3 ai
  o=vec4(mix(c,air,f),1.); }"""
 VQ = "#version 330\nin vec2 a; out vec2 u; void main(){ u=a; gl_Position=vec4(a,.99999,1.); }"
 FQ = """#version 330
-in vec2 u; uniform vec3 cam; uniform mat3 rot; uniform vec2 fov; uniform vec3 top; uniform vec3 bot; uniform vec3 gnd; uniform vec3 lin; uniform float tile; uniform float isvoid; out vec4 o;
-void main(){ vec3 r=normalize(rot*vec3(u*fov,-1.)); vec3 sky=mix(bot,top,smoothstep(-.02,.62,r.z)); if(r.z<0.&&isvoid>.5) sky=mix(bot,top,smoothstep(0.,.7,-r.z)*.55);
+in vec2 u; uniform vec3 cam; uniform mat3 rot; uniform vec2 fov; uniform vec3 top; uniform vec3 bot; uniform vec3 gnd; uniform vec3 lin; uniform float tile; uniform float isvoid; uniform vec2 ofs; out vec4 o;
+void main(){ vec3 r=normalize(rot*vec3((u-ofs)*fov,-1.)); vec3 sky=mix(bot,top,smoothstep(-.02,.62,r.z)); if(r.z<0.&&isvoid>.5) sky=mix(bot,top,smoothstep(0.,.7,-r.z)*.55);
  if(r.z<-1e-4&&isvoid<.5){ float t=-cam.z/r.z; vec2 g=(cam+r*t).xy; vec3 c=gnd; if(tile>0.){ vec2 k=abs(fract(g/tile-.5)-.5)*tile; vec2 w=fwidth(g)*.9+.008; vec2 e=smoothstep(w*1.6,w*.6,k); c=mix(c,lin,max(e.x,e.y)*clamp(1.-t/40.,0.,1.)); }
   else { float s=sin(g.x*.55+sin(g.y*.31)*1.7)*sin(g.y*.42+1.3); c=mix(c,lin,smoothstep(.55,.6,s)*.55*clamp(1.-t/36.,0.,1.)); } sky=mix(c,bot,smoothstep(12.,70.,t)); }
  o=vec4(sky,1.); }"""
@@ -117,7 +118,7 @@ class Scene:
         for q in (pr, s.sky):
             for k, v in dict(top=hexv(st["top"]), bot=hexv(st["bot"]), gnd=hexv(st["gnd"]), cam=tuple(pos)).items():
                 if k in q: q[k].value = v
-        t_ = lc.SENS / 2 / lc.LENS; s.sky["rot"].write(R.T.astype("f4").tobytes()); s.sky["fov"].value = (t_ * W / H, t_); s.sky["lin"].value = hexv(st["line"]); s.sky["tile"].value = float(st["tile"]); s.sky["isvoid"].value = float(st.get("void", 0))
+        k_, ox, oy = VIEW; t_ = lc.SENS / 2 / lc.LENS / k_; P = np.array([[k_, 0, 0, ox], [0, k_, 0, oy], [0, 0, 1, 0], [0, 0, 0, 1]]) @ P; s.sky["ofs"].value = (ox, oy); s.sky["rot"].write(R.T.astype("f4").tobytes()); s.sky["fov"].value = (t_ * W / H, t_); s.sky["lin"].value = hexv(st["line"]); s.sky["tile"].value = float(st["tile"]); s.sky["isvoid"].value = float(st.get("void", 0))
         c.disable(moderngl.DEPTH_TEST); s.vq.render(moderngl.TRIANGLE_STRIP); c.enable(moderngl.DEPTH_TEST)
         r["tex"].use(0); pr["tex"].value = 0; pr["mvp"].write((P @ V).T.astype("f4").tobytes()); pr["time"].value = tg; pr["dick"].value = 0.6 if s.echt else 1.0; pr["echt"].value = float(s.echt)
         if s.weich and not st.get("void"):

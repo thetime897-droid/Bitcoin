@@ -138,7 +138,9 @@ class Story(wr.Scene):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("world"); ap.add_argument("plan"); ap.add_argument("out"); ap.add_argument("--frames"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--at"); a = ap.parse_args()
-    plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); S = Story(a.world); S.weich = plan.get("schatten") == "weich"; S.echt = plan.get("licht") == "echt"; CTX["ruhe"] = 0.72 if plan.get("ruhig") else 1.0; p = Path(a.world) / "phys.npz"
+    plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); S = Story(a.world); 
+    if plan.get("safe"): k, cx, cy = plan["safe"]; wr.VIEW = (k, (cx - 540) / 540, -(cy - 960) / 960)
+    S.weich = plan.get("schatten") == "weich"; S.echt = plan.get("licht") == "echt"; CTX["ruhe"] = 0.72 if plan.get("ruhig") else 1.0; p = Path(a.world) / "phys.npz"
     if p.exists(): CTX["phys"] = np.load(p)["M"]
     sub = 0.5 / plan["fps"]
     if a.at: fr = [int(float(x) * plan["fps"]) for x in a.at.split(",")]
