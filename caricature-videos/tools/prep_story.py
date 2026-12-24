@@ -55,11 +55,11 @@ def main():
         t0 = 0.0 if s["at"] is None else round(at(s["at"]) - s.get("lead", 0.1), 3)
         if st: st[-1]["t1"] = t0
         st.append({**s, "t0": t0, "cam": [[round(T(c[0], t0), 3), *c[1:]] for c in s["cam"]]})
-    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0), schatten=cfg.get("schatten"), licht=cfg.get("licht"), ruhig=cfg.get("ruhig", False), safe=cfg.get("safe"), stoss=[[round(T(a), 3), b] for a, b in cfg.get("stoss", [])], schlieren=cfg.get("schlieren")); sc.SAFE = cfg.get("safe") or sc.SAFE; (pub / "plan.json").write_text(json.dumps(plan))
+    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0), schatten=cfg.get("schatten"), licht=cfg.get("licht"), ruhig=cfg.get("ruhig", False), safe=cfg.get("safe"), stoss=[[round(T(a), 3), b] for a, b in cfg.get("stoss", [])], schlieren=cfg.get("schlieren"), zoom=cfg.get("zoom") and [*cfg["zoom"][:2], [[round(T(a), 3), q, d] for a, q, d in cfg["zoom"][2]]]); sc.SAFE = cfg.get("safe") or sc.SAFE; (pub / "plan.json").write_text(json.dumps(plan))
     # Bild-Lage des Pandas (Fußpunkt, Maßstab, Tischkante) und der Zahlen-Anker je Bild
     panda, anker = [], {k: [] for k in cfg.get("anker", {})}
     for f in range(nfr):
-        c = sc.camera(plan, f / FPS); s = st[c[5]]; q = None
+        sc.SAFE = sc.view(plan, f / FPS); c = sc.camera(plan, f / FPS); s = st[c[5]]; q = None
         if s["panda"]:
             x, y = s["panda"]; a = sc.project(c, (x, y, 0)); b = sc.project(c, (x, y, sc.PANDA_M))
             if a and b: q = [round(a[0], 1), round(a[1], 1), round((a[1] - b[1]) / sc.UNITS, 4)]

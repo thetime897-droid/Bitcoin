@@ -175,21 +175,6 @@ def versprechen(r):
             V = [(k * g.uniform(0.6, 1.2) * a, k * g.uniform(0.6, 1.2) * b, k * g.uniform(0.5, 1.0) * c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]; r._put(r.flat, V, [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)], [K, F, "#C5BFB2"][i % 3])
 
 
-def birne(r):
-    """Abrissbirne „21 %?“: hängt an der Kette, trifft bei „Merz“, schwingt zurück, zertrümmert den Stein bei „brechen“, wird dann hochgezogen"""
-    L, R, P = 9.1, 1.5, (2.0, 2.5, 14.0); K = [(0.0, 2.05, 0.4, 0, "lin"), ("merz-0.03", 1.25, SY0 - 1.45, 0, "aus"), ("merz+0.53", 2.6, 2.0, 0, "ein"), (BRUCH, 1.15, SY0 - 1.45, 0, "durch"), (f"{BRUCH}+0.16", 0.9, 11.0, 0, "aus"), ("naechst+0.45", 2.6, 4.5, 13, "lin")]
-    with r.part(("an", -9.0, "naechst+0.6"), ("pendel", P, L, K, True)):
-        for i in range(44): z = -L + R + 0.42 + 0.34 * i; r.torus(0, 0, z, 0.2, 0.062, "#5B6372", axis="y" if i % 2 else "x", n=18, m=6)
-    with r.part(("an", -9.0, "naechst+0.6"), ("pendel", P, L, K, False)):
-        r.sph(0, 0, 0, R, "#3B4352", n=56); r.cyl(0, 0, R - 0.08, R + 0.24, 0.46, "#2B313D", n=28); r.torus(0, 0, R + 0.34, 0.24, 0.075, "#5B6372", axis="y", n=24, m=8)
-        T = []                                                                           # Schrift auf die Kugel gewölbt
-        q = w.Room(); q.text("21 %?", 0, 0, -0.05, 1.12, "#FFD93B", 0.0, edge=0); T = [tuple(tuple(map(float, v)) for v in D) for D in q.flat[0][:, (0, 2)].reshape(-1, 3, 2)]
-        while T:
-            D = T.pop(); l, j = max((math.dist(D[j], D[(j + 1) % 3]), j) for j in range(3))
-            if l > 0.22: a, b, c = D[j], D[(j + 1) % 3], D[(j + 2) % 3]; m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); T += [(a, m, c), (m, b, c)]; continue
-            r._put(r.flat, [(x, -math.sqrt(max(0.01, (R + 0.02) ** 2 - x * x - z * z)), z) for x, z in D], [(0, 1, 2)], "#FFD93B")
-
-
 def brocken(r):
     """Brocken, die beim Bruch auf die Kamera zufliegen"""
     g = random.Random(21); Z = [(-1.6, 3.2, 0.62), (1.9, 4.4, 0.68), (-0.9, 5.2, 0.78), (1.1, 2.2, 0.7), (-2.4, 4.6, 0.84), (2.7, 3.0, 0.8), (0.4, 6.2, 0.92), (2.0, 6.0, 0.96), (-1.9, 2.4, 0.9), (3.2, 5.4, 0.88)]
@@ -246,7 +231,7 @@ def c1(r):
     with r.part(("auf", (x, y, z), "naechst-0.3", "s"), ("swing", "y", (x, y, z + 1.6), 2.5, 0.5, 1)):
         r.box(x - 1.05, x + 1.05, y, y + 0.2, z, z + 1.7, WHITE); r.box(x - 1.05, x + 1.05, y - 0.03, y + 0.21, z + 1.25, z + 1.7, RED); r.text("2026", x, y - 0.03, z + 0.62, 0.78, "#8A90A0", 0.02, edge=0)
         with r.part(("auf", (x, y - 0.05, z + 1.2), "jahr-0.02", "s")): rd(r, x - 1.02, x + 1.02, y - 0.06, z + 0.03, z + 1.22, WHITE, 0); r.text("2027", x, y - 0.09, z + 0.62, 0.78, RED, 0.02, edge=0)
-    versprechen(r); birne(r); brocken(r)
+    versprechen(r); brocken(r)
     for i in range(8):                                                                   # Leute schauen vom Boden hoch
         q = i % 4; x = (q - 1.5) * 1.75 + (0.4 if i > 3 else -0.2); y = 9.0 - 1.3 * (i // 4)
         with r.part(("auf", (x, y, 0), f"hoehere{-0.3 + 0.05 * i:+.2f}", "s")): mensch(r, x, y, 0, i + 2, 1.05 + 0.07 * math.sin(i * 1.9), 14 * math.sin(i * 2.1), handy=False)

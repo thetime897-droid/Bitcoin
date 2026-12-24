@@ -66,6 +66,16 @@ def project(cam, P):
     k, cx, cy = SAFE; return None if d < 0.4 else (cx + k * F * v[0] / d, cy - k * F * v[1] / d, k * F / d)
 
 
+def view(plan, t):
+    """Safezone-Ausschnitt mit kleinen Zooms: plan["zoom"] = [Bildpunkt x, y, [[Beginn, Zielwert, Dauer], …]] → Maßstab, Bildmitte"""
+    k, cx, cy = plan.get("safe") or (1.0, W / 2, H / 2); z = 1.0
+    if not plan.get("zoom"): return k, cx, cy
+    x, y, Z = plan["zoom"]
+    for a, q, d in Z:
+        if t > a: u = min(1, (t - a) / d); z += (q - z) * (1 - (1 - u) ** 3 if d < 0.7 else sm(u))
+    return k * z, x + z * (cx - x), y + z * (cy - y)
+
+
 def speed(plan, t, dt=0.5 / 30):
     """Bildverschiebung in Pixeln während der Belichtung (steuert die Bewegungsunschärfe)"""
     a = camera(plan, t); b = camera(plan, t + dt, a[5]); return F * math.radians(abs(b[3] - a[3]) + abs(b[4] - a[4])) + F * math.dist(a[:3], b[:3]) / 11
