@@ -14,6 +14,7 @@ const geh = (a: number, b: number, from = -700, c = 340) => walks.push({ a, b, f
 
 // ---- 1 Einstieg: Kassenbon in der Hand, zeigt aufs Versprechen; mit jedem kleinen Zoom eine neue Geste, duckt sich beim Bruch
 k(0, { r: ["praesHoch", "greif"], l: ["ganzOben", "eins"], f: "staun", lean: 3, turn: 1, x: 0 }); wob(0, 0.8, "la2", 9, 2.8); wob(0, 2, "ra2", 4, 2);
+k(E.merz - 0.46, { r: ["praesHoch", "greif", 6], l: ["kinn", "eins"], f: "denk", lean: -4, tilt: -6, gx: 0.3, gy: -0.8, x: 0 });
 k(E.merz - 0.12, { r: ["praesHoch", "greif", 6], l: ["stopp", "offen"], f: "skeptisch", lean: 7, tilt: 6, nod: 3, gx: 0, x: 0 });
 k(E.versp - 0.14, { r: ["praesHoch", "greif", 6], l: ["wange", "offen"], f: "staun", lean: -5, tilt: -5, gx: 0.4, gy: -0.9, x: 0 });
 k(E.brechen - 0.16, { r: ["kopf", "greif"], l: ["kopf", "offen"], f: "panik", nod: -2, gy: -1, y: 20, x: 0 });
