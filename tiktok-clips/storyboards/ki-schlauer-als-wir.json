@@ -1,0 +1,368 @@
+{
+ "name": "ki-schlauer-als-wir",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "lxBreaking",
+   "duration": 7.2,
+   "script": "0:00 · Breaking News: KI ist schlauer als wir – und zwar schon jetzt. Und das sagt nicht irgendein Spinner – sondern der Mann hinter ChatGPT.",
+   "params": {
+    "tag": "BREAKING",
+    "right": "23.12.2026",
+    "title": "KI *schlauer* als wir?",
+    "ticker": "OPENAI-CHEF: KI SCHON JETZT SCHLAUER ALS MENSCHEN",
+    "aiAt": 0.6,
+    "growDur": 2.6,
+    "crossAt": 2.1,
+    "stampAt": 2.35
+   }
+  },
+  {
+   "id": "02",
+   "type": "lxSpot",
+   "duration": 4.9,
+   "script": "0:07 · Sam Altman, Chef von OpenAI, schreibt am 23. Dezember: Das ist ein dringender Moment für KI.",
+   "params": {
+    "tag": "WER SAGT DAS?",
+    "right": "Post auf X",
+    "title": "*Sam Altman* schlägt Alarm",
+    "accent": "#e5392f",
+    "tone": "red",
+    "mode": "siren",
+    "icon": "📢",
+    "label": "OpenAI-Chef Sam Altman:",
+    "value": "„Dringend“",
+    "countUp": false,
+    "valueSize": 104,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "„urgent moment for AI“",
+      "tone": "dark",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "lxSpot",
+   "duration": 7.4,
+   "script": "0:12 · Seine Modelle seien in einigen wichtigen Bereichen schon jetzt schlauer als Menschen. Ein qualitativer Wandel, sagt er. Klingt nach Science-Fiction – ist aber sein Ernst.",
+   "params": {
+    "tag": "DER SATZ",
+    "right": "Zitat Altman",
+    "title": "Schlauer als *Menschen*",
+    "accent": "#e5392f",
+    "tone": "purple",
+    "mode": "pulse",
+    "icon": "🧠",
+    "label": "Laut Altman sind KI-Modelle:",
+    "value": "schlauer",
+    "countUp": false,
+    "valueSize": 116,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "in einigen wichtigen Bereichen",
+      "tone": "purple",
+      "at": 2.4
+     },
+     {
+      "text": "„qualitativer Wandel“",
+      "tone": "dark",
+      "at": 3.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "lxTiles",
+   "duration": 5.8,
+   "script": "0:19 · Und dann der Satz, der aufhorchen lässt: OpenAI habe sein eigenes Tempo freiwillig deutlich gebremst – für mehr Sicherheit.",
+   "params": {
+    "tag": "DAS GESTÄNDNIS",
+    "right": "laut Altman",
+    "title": "OpenAI tritt *auf die Bremse*",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "gold",
+    "tiles": [
+     {
+      "icon": "🐢",
+      "name": "Tempo",
+      "sub": "KI-Fortschritt",
+      "value": "gebremst",
+      "tone": "gold",
+      "size": 52,
+      "at": 1.6,
+      "spark": false
+     },
+     {
+      "icon": "🛡️",
+      "name": "Fokus",
+      "sub": "statt Tempo",
+      "value": "Sicherheit",
+      "tone": "blue",
+      "size": 50,
+      "at": 3.2,
+      "spark": false
+     },
+     {
+      "icon": "✋",
+      "name": "Warum?",
+      "sub": "eigene Initiative",
+      "value": "freiwillig",
+      "tone": "green",
+      "size": 50,
+      "at": 4.6,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "lxSpot",
+   "duration": 8.0,
+   "script": "0:25 · Seine Forderung: eine neue US-Bundesbehörde nur für KI. Zuständig für die Handvoll Firmen mit den stärksten Systemen – und nur für KI, die katastrophalen Schaden anrichten könnte.",
+   "params": {
+    "tag": "DIE FORDERUNG",
+    "right": "neue US-Behörde",
+    "title": "Eine *KI-Behörde* für die USA",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "bounce",
+    "icon": "🏛️",
+    "label": "Nur für die Top-Labs und Systeme mit Risiko für:",
+    "value": "Katastrophen",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 1.0,
+    "pills": [
+     {
+      "text": "Handvoll Firmen",
+      "tone": "blue",
+      "at": 3.4
+     },
+     {
+      "text": "nur die stärksten Systeme",
+      "tone": "dark",
+      "at": 5.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "lxTiles",
+   "duration": 5.5,
+   "script": "0:33 · Diese Behörde soll Grenzwerte festlegen, die Firmen von innen prüfen dürfen und sogar die Sicherheit der Rechenzentren kontrollieren.",
+   "params": {
+    "tag": "DIE REGELN",
+    "right": "Altmans Plan",
+    "title": "Was die Behörde *darf*",
+    "accent": "#2f6bff",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "blue",
+    "tiles": [
+     {
+      "icon": "📏",
+      "name": "Grenzwerte",
+      "sub": "für Top-KI",
+      "value": "festlegen",
+      "tone": "blue",
+      "size": 50,
+      "at": 0.7,
+      "spark": false
+     },
+     {
+      "icon": "🔍",
+      "name": "Prüfungen",
+      "sub": "in den Firmen",
+      "value": "von innen",
+      "tone": "blue",
+      "size": 50,
+      "at": 2.2,
+      "spark": false
+     },
+     {
+      "icon": "🖥️",
+      "name": "Rechenzentren",
+      "sub": "Sicherheit",
+      "value": "kontrolliert",
+      "tone": "red",
+      "size": 46,
+      "at": 3.8,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "lxBreaking",
+   "duration": 8.3,
+   "script": "0:38 · Jetzt der krasseste Punkt: Die Behörde soll irgendwann festlegen, wie schlau KI im Vergleich zu uns überhaupt sein darf – damit Menschen die Kontrolle über die Zukunft behalten.",
+   "params": {
+    "tag": "DER HAMMER",
+    "right": "Punkt 3 im Plan",
+    "title": "Ein *Deckel* für KI-Intelligenz",
+    "badge": "PLAN",
+    "ticker": "OBERGRENZE: WIE SCHLAU DARF KI SEIN?",
+    "aiAt": 0.3,
+    "growDur": 1.8,
+    "crossAt": 1.3,
+    "stampAt": 1.5,
+    "seal": "KI > MENSCH",
+    "cap": {
+     "at": 4.6,
+     "level": 0.7,
+     "text": "OBERGRENZE"
+    }
+   }
+  },
+  {
+   "id": "08",
+   "type": "lxSpot",
+   "duration": 6.3,
+   "script": "0:47 · Und der Twist: Dieser Deckel soll mitwachsen, wenn wir Menschen schlauer werden. Die KI darf uns also nie zu weit davonziehen.",
+   "params": {
+    "tag": "DER TWIST",
+    "right": "laut Altman",
+    "title": "Die Grenze *wächst mit*",
+    "accent": "#1fae5b",
+    "tone": "green",
+    "mode": "bounce",
+    "icon": "📈",
+    "label": "Die Obergrenze für KI steigt, wenn:",
+    "value": "wir wachsen",
+    "countUp": false,
+    "valueSize": 100,
+    "valueAt": 0.8
+   }
+  },
+  {
+   "id": "09",
+   "type": "lxTiles",
+   "duration": 5.2,
+   "script": "0:53 · Außerdem will er ein Gesetz für ganz Amerika statt fünfzig verschiedener Regeln. Und jetzt muss Trump liefern.",
+   "params": {
+    "tag": "DER BALL",
+    "right": "Washington",
+    "title": "Jetzt ist *Trump* dran",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "tiles": [
+     {
+      "flag": "US",
+      "name": "Ein Gesetz",
+      "sub": "für ganz Amerika",
+      "value": "✔ ja",
+      "tone": "green",
+      "size": 56,
+      "at": 0.6,
+      "spark": false
+     },
+     {
+      "icon": "🧩",
+      "name": "50 Staaten",
+      "sub": "eigene Regeln",
+      "value": "✖ nein",
+      "tone": "red",
+      "size": 56,
+      "at": 2.0,
+      "spark": false
+     },
+     {
+      "icon": "🏛️",
+      "name": "Trump",
+      "sub": "muss handeln",
+      "value": "?",
+      "tone": "gold",
+      "size": 72,
+      "at": 3.8,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "lxSpot",
+   "duration": 5.5,
+   "script": "0:58 · Aber Achtung: Eine neue Behörde braucht den Kongress. Und das Weiße Haus findet, bestehende Gesetze reichen schon aus.",
+   "params": {
+    "tag": "ABER",
+    "right": "Einordnung",
+    "title": "Kommt die Behörde *wirklich*?",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "shake",
+    "icon": "⚖️",
+    "label": "Status der KI-Behörde:",
+    "value": "offen",
+    "countUp": false,
+    "valueSize": 120,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "Kongress muss zustimmen",
+      "tone": "gold",
+      "at": 2.4
+     },
+     {
+      "text": "Weißes Haus skeptisch",
+      "tone": "dark",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "lxSpot",
+   "duration": 5.8,
+   "script": "1:04 · Brauchen wir eine Obergrenze für KI – oder bremst das nur den Fortschritt? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "*Deckel* für KI?",
+    "accent": "#1fae5b",
+    "tone": "purple",
+    "mode": "bounce",
+    "icon": "🤖",
+    "label": "Obergrenze für KI:",
+    "pills": [
+     {
+      "text": "✔ unbedingt",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "✖ bremst Fortschritt",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 24.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 2.6
+     }
+    ]
+   }
+  }
+ ]
+}

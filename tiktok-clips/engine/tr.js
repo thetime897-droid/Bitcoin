@@ -6156,6 +6156,75 @@
     };
   };
 
+  // --------------------------------------------------------- lxBreaking ---
+  // Cinematic duel: red BREAKING ticker, "Mensch" vs "KI" bars; the KI bar
+  // overtakes the human level (flash + shake + stamp). Optional cap: a heavy
+  // "Obergrenze" bar slams down and presses the KI bar under a limit.
+  S.lxBreaking = (st, p, ctx) => {
+    const F = lxFrame(st, p, ctx, 'red', p.stageH || 680), { stage, W, SH } = F;
+    stage.style.overflow = 'hidden';
+    const world = C.h('div', { style: { position: 'absolute', inset: 0, zIndex: 2, transformOrigin: '50% 60%' } }, stage);
+    // ticker
+    const TK = 58, tk = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: 0, height: TK + 'px', background: LX.red, overflow: 'hidden', zIndex: 5, opacity: 0 } }, stage);
+    const run = C.h('div', { style: { position: 'absolute', left: '200px', top: 0, height: TK + 'px', lineHeight: TK + 'px', whiteSpace: 'nowrap', fontSize: '28px', fontWeight: 900, color: '#fff', letterSpacing: '1px' } }, tk, (' +++ ' + (p.ticker || 'KI SCHLAUER ALS MENSCHEN')).repeat(6));
+    C.h('div', { class: 'ctr', style: { position: 'absolute', left: 0, top: 0, height: TK + 'px', padding: '0 22px', background: LX.dark, color: '#fff', fontSize: '28px', fontWeight: 900, letterSpacing: '2px', gap: '10px', zIndex: 2 } }, tk, '<span style="width:14px;height:14px;border-radius:50%;background:#ff3b30;display:inline-block"></span>' + (p.badge || 'BREAKING'));
+    // bars
+    const BT = TK + 70, BB = SH - 96, BH = BB - BT, BW = p.barW || 190;
+    const mk = (cx, col, icon, name) => {
+      const tr = C.h('div', { style: { position: 'absolute', left: cx - BW / 2 + 'px', top: BT + 'px', width: BW + 'px', height: BH + 'px', borderRadius: '26px', background: '#e9ebef', overflow: 'hidden' } }, world);
+      const fill = C.h('div', { style: { position: 'absolute', left: 0, right: 0, bottom: 0, height: '0px', borderRadius: '26px', background: `linear-gradient(180deg, ${col}, ${lxTint(col, 0.75)})`, boxShadow: `0 0 30px ${lxTint(col, 0.5)}` } }, tr);
+      const lab = C.h('div', { class: 'ctr', style: { position: 'absolute', left: cx - 160 + 'px', width: '320px', top: BB + 16 + 'px', justifyContent: 'center', gap: '12px', fontSize: '34px', fontWeight: 900, color: col } }, world);
+      C.h('span', { style: { fontSize: '40px' } }, lab, icon); C.h('span', {}, lab, name);
+      return { tr, fill, lab };
+    };
+    const hx = W * 0.3, ax = W * 0.7;
+    const Hm = mk(hx, LX.blue, '🧠', p.human || 'Mensch'), Ai = mk(ax, LX.red, '🤖', p.ai || 'KI');
+    const hv = p.humanLevel ?? 0.62, aEnd = p.aiLevel ?? 0.9, aAt = p.aiAt ?? 0.8, cross = p.crossAt ?? 2.6, grow = p.growDur ?? 3.0;
+    // human level line
+    const hy = BB - BH * hv;
+    const line = C.h('div', { style: { position: 'absolute', left: '40px', right: '40px', top: hy + 'px', height: '0', borderTop: `4px dashed ${LX.blue}`, opacity: 0, zIndex: 3 } }, world);
+    const lt = C.h('div', { style: { position: 'absolute', left: '40px', top: hy - 40 + 'px', fontSize: '22px', fontWeight: 900, color: LX.blue, background: '#fff', padding: '2px 10px', borderRadius: '10px', opacity: 0, zIndex: 3 } }, world, p.lineText || 'Mensch-Niveau');
+    // cap
+    const cap = p.cap, cy = cap ? BB - BH * (cap.level ?? 0.7) : 0;
+    const capEl = cap ? C.h('div', { class: 'ctr', style: { position: 'absolute', left: ax - BW / 2 - 50 + 'px', width: BW + 100 + 'px', top: '0px', height: '54px', justifyContent: 'center', gap: '10px', borderRadius: '14px', background: LX.dark, color: '#fff', fontSize: '24px', fontWeight: 900, boxShadow: '0 14px 30px rgba(17,19,23,.35)', zIndex: 4, opacity: 0 } }, world, '🔒 ' + (cap.text || 'OBERGRENZE')) : null;
+    // stamp + flash
+    const stamp = C.h('div', { style: { position: 'absolute', left: '50%', top: BT + BH * 0.3 + 'px', transform: 'translate(-50%,-50%)', padding: '10px 28px', border: `7px solid ${LX.red}`, borderRadius: '18px', color: LX.red, background: 'rgba(255,255,255,.92)', fontSize: (p.stampSize || 64) + 'px', fontWeight: 900, whiteSpace: 'nowrap', letterSpacing: '-1px', zIndex: 6, opacity: 0 } }, stage, p.seal || 'KI > MENSCH');
+    const flash = C.h('div', { style: { position: 'absolute', inset: 0, background: '#fff', zIndex: 7, opacity: 0, pointerEvents: 'none' } }, stage);
+    const burst = lxBurst(stage, ax, hy, LX.red, 14);
+    const sAt = p.stampAt ?? cross + 0.25, cAt = cap ? cap.at : 99;
+    ctx.cue('alert', 0.15, 0.4); ctx.cue('whoosh', aAt, 0.35); ctx.cue('riser', aAt + 0.2, 0.3);
+    ctx.cue('impact', cross, 0.7); ctx.cue('alert', cross + 0.05, 0.4); ctx.cue('stamp', sAt, 0.5);
+    if (cap) { ctx.cue('whoosh', cAt - 0.25, 0.4); ctx.cue('impact', cAt + 0.25, 0.7); ctx.cue('downer', cAt + 0.35, 0.45); }
+    const row = C.h('div', { style: { position: 'absolute', left: '16px', right: '16px', bottom: '14px', textAlign: 'center', zIndex: 6 } }, stage);
+    const pills = (p.pills || []).map((q) => { const el = lxPill(row, q); ctx.cue('pop', q.at, 0.35); return { el, at: q.at }; });
+    F.cues(99, 99);
+    // ai level over time: ease up, crossing human level exactly at `cross`
+    const aiLv = (t) => {
+      const u = C.k(t, aAt, grow, 'out'); let v = aEnd * u;
+      if (cap && t > cAt + 0.2) { const k = spring(t, cAt + 0.2, 0.7); const lim = cap.level - 0.03; v = v + (Math.min(v, lim) - v) * k; }
+      return v;
+    };
+    return (t) => {
+      T.enter(F.card, t); F.blob(t);
+      world.style.transform = `scale(${1 + 0.035 * C.k(t, 0, 7, 'inOut')})`;
+      tk.style.opacity = C.k(t, 0.1, 0.15); run.style.transform = `translateX(${-t * 150}px)`;
+      Hm.fill.style.height = BH * hv * C.k(t, 0.3, 0.9, 'out') + 'px';
+      const av = aiLv(t); Ai.fill.style.height = BH * av + 'px';
+      Ai.fill.style.background = av > hv ? `linear-gradient(180deg, ${LX.red}, ${lxTint(LX.red, 0.75)})` : `linear-gradient(180deg, ${LX.gold}, ${lxTint(LX.gold, 0.7)})`;
+      line.style.opacity = lt.style.opacity = C.k(t, 1.0, 0.2);
+      [Hm, Ai].forEach((b, i) => { b.lab.style.opacity = C.k(t, 0.3 + i * 0.2, 0.15); });
+      const fl = t > cross ? Math.exp(-(t - cross) * 7) : 0; flash.style.opacity = 0.75 * fl;
+      burst(t, cross);
+      F.extraShake = (t > cross && t < cross + 0.6 ? Math.sin(t * 80) * 12 * (cross + 0.6 - t) / 0.6 : 0) + (cap && t > cAt + 0.2 && t < cAt + 0.7 ? Math.sin(t * 90) * 10 * (cAt + 0.7 - t) / 0.5 : 0);
+      const sk = spring(t, sAt, 0.55); stamp.style.opacity = C.k(t, sAt, 0.06) * (cap && t > cAt - 0.3 ? 1 - C.k(t, cAt - 0.3, 0.2) : 1);
+      stamp.style.transform = `translate(-50%,-50%) rotate(-8deg) scale(${2.2 - 1.2 * sk})`;
+      if (capEl) { const k = C.k(t, cAt - 0.2, 0.4, 'in'); capEl.style.opacity = C.k(t, cAt - 0.25, 0.08); const yy = -60 + (cy - 54 - -60) * k; const b = t > cAt + 0.2 ? Math.exp(-(t - cAt - 0.2) * 6) * Math.sin((t - cAt - 0.2) * 30) * 8 : 0; capEl.style.top = yy + b + 'px'; }
+      Ai.tr.style.transform = cap && t > cAt + 0.2 ? `scaleX(${1 + 0.08 * Math.exp(-(t - cAt - 0.2) * 5)})` : 'none';
+      pills.forEach((q) => { q.el.style.opacity = C.k(t, q.at, 0.1); q.el.style.transform = `translateY(${(1 - spring(t, q.at, 0.6)) * 40}px)`; });
+      F.fin(t);
+    };
+  };
+
   // ------------------------------------------------------------ lxTiles ---
   S.lxTiles = (st, p, ctx) => {
     const tone0 = (p.tiles || [])[0]?.tone || 'green';
