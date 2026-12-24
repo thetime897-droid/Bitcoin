@@ -16,3 +16,7 @@
 - **Clips nie generisch und nie abgeschnitten:** Flaggen als echte wehende Flagge am Mast
   (`trFlag`), Animationen (Wellen, Funken, Wackeln) bleiben immer komplett innerhalb der
   Karte – nichts darf über den Rand ragen oder vom Export abgeschnitten werden.
+- **Szenen-Standard (cx):** Neue Videos mit den gezeichneten Filmszenen aus `engine/cx.js` bauen
+  (`cxDrain`, `cxSwitch`, `cxTimeline`, `cxColumns`, `cxFlow`, `cxDial`, `cxGhost`, `cxCheck`, `cxVote`, `cxScale`,
+  `cxOrbit`, `cxGate`, `cxCandles`, `cxBalloon`, `cxPoll`), weiterhin auf hellem Hintergrund. **Keine echten Fotos.**
+  Clip 01 braucht immer eine prägnante Aussage und die stärkste, sofort laufende Animation.

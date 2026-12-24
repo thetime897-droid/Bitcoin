@@ -1,0 +1,281 @@
+{
+ "name": "china-seltene-erden-schalter",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxSwitch",
+   "duration": 4.9,
+   "script": "0:00 · China hat einen Schalter, der Amerika lahmlegen könnte. Und diese Woche lag der Finger schon drauf.",
+   "params": {
+    "tag": "CHINA VS. USA",
+    "right": "Seltene Erden",
+    "title": "Ein *Schalter.* Alles aus?",
+    "offAt": 1.9,
+    "seal": {
+     "text": "CHINAS WAFFE",
+     "at": 3.5,
+     "size": 62,
+     "x": 330,
+     "y": 790,
+     "rot": -4
+    }
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxVote",
+   "duration": 6.3,
+   "script": "0:04 · Der Auslöser: 331 zu null. So einstimmig stimmt das US-Repräsentantenhaus für ein Gesetz, das China noch härter von KI-Chips abschneiden soll.",
+   "params": {
+    "tag": "DER AUSLÖSER",
+    "right": "21.12. · Repräsentantenhaus",
+    "title": "*331 : 0* gegen China",
+    "tone": "green",
+    "at": 0.7,
+    "dur": 1.7,
+    "yesText": "JA-STIMMEN",
+    "pills": [
+     {
+      "text": "KI-Chip-Gesetz",
+      "tone": "dark",
+      "at": 5.0,
+      "y": 50
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxScale",
+   "duration": 5.2,
+   "script": "0:11 · Peking droht sofort mit Gegenmaßnahmen. Denn ja, Amerika hat die Chips. Aber China hat die Seltenen Erden.",
+   "params": {
+    "tag": "DER HEBEL",
+    "right": "Wer braucht wen?",
+    "title": "Chips gegen *Seltene Erden*",
+    "leftAt": 1.9,
+    "tipAt": 4.0
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxOrbit",
+   "duration": 6.9,
+   "script": "0:16 · Das sind Metalle, ohne die fast nichts läuft: Handys, E-Autos, Windräder – sogar Kampfjets. Und bei der Verarbeitung hängen die USA an China.",
+   "params": {
+    "tag": "WARUM WICHTIG?",
+    "right": "steckt überall drin",
+    "title": "Ohne sie *läuft nichts*",
+    "items": [
+     {
+      "dev": "phone",
+      "name": "Handys",
+      "tone": "blue",
+      "at": 1.9
+     },
+     {
+      "dev": "car",
+      "name": "E-Autos",
+      "tone": "green",
+      "at": 2.4
+     },
+     {
+      "dev": "turbine",
+      "name": "Windräder",
+      "tone": "gold",
+      "at": 3.0
+     },
+     {
+      "dev": "jet",
+      "name": "Kampfjets",
+      "tone": "red",
+      "at": 3.8
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxGate",
+   "duration": 5.8,
+   "script": "0:23 · Laut Reuters prüft China sogar ein komplettes Exportverbot. Beschlossen ist nichts – aber an der Börse bricht Goldrausch aus.",
+   "params": {
+    "tag": "DIE DROHUNG",
+    "right": "laut Reuters",
+    "title": "Macht China *komplett dicht?*",
+    "at": 2.2,
+    "seal": {
+     "text": "EXPORTVERBOT?",
+     "at": 3.0,
+     "size": 74,
+     "y": 300
+    }
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxColumns",
+   "duration": 6.3,
+   "script": "0:29 · Allein am Dienstag: MP Materials plus 14 Prozent. NioCorp plus 17. Und US Antimony: plus 36 Prozent. An einem einzigen Tag!",
+   "params": {
+    "tag": "DIE RALLYE",
+    "right": "Dienstag, 22.12.",
+    "title": "*+36 %* an einem Tag",
+    "tone": "green",
+    "max": 37,
+    "items": [
+     {
+      "name": "MP Materials",
+      "value": 14,
+      "text": "+14 %",
+      "tone": "blue",
+      "at": 0.9,
+      "nameSize": 36
+     },
+     {
+      "name": "NioCorp",
+      "value": 17.1,
+      "text": "+17 %",
+      "tone": "blue",
+      "at": 3.0,
+      "nameSize": 36
+     },
+     {
+      "name": "US Antimony",
+      "value": 36.2,
+      "text": "+36 %",
+      "tone": "green",
+      "at": 4.6,
+      "nameSize": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxCandles",
+   "duration": 8.0,
+   "script": "0:35 · Doch dann die Wendung: Washington und Peking verlängern ihre Waffenruhe um sechs Monate. Und die Rakete kippt. MP Materials fällt am Donnerstag zeitweise wieder rund fünf Prozent.",
+   "params": {
+    "tag": "DIE WENDUNG",
+    "right": "MP Materials",
+    "title": "Und dann *kippt* die Rakete",
+    "lo": 35,
+    "hi": 41.5,
+    "points": [
+     {
+      "v": 35.83,
+      "label": "Mo",
+      "price": "35,83 $",
+      "at": 0.5
+     },
+     {
+      "v": 40.83,
+      "label": "Di",
+      "price": "40,83 $",
+      "text": "+14 %",
+      "at": 1.6,
+      "dx": -40
+     },
+     {
+      "v": 40.08,
+      "label": "Mi",
+      "price": "40,08 $",
+      "at": 4.6
+     },
+     {
+      "v": 38.1,
+      "label": "Do",
+      "price": "≈ 38 $",
+      "text": "−5 %",
+      "at": 6.5,
+      "dx": -10,
+      "dy": 96
+     }
+    ],
+    "pills": [
+     {
+      "text": "Waffenruhe verlängert",
+      "tone": "dark",
+      "at": 3.6,
+      "x": 600,
+      "y": 52
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxTimeline",
+   "duration": 7.7,
+   "script": "0:43 · Vorbei ist es trotzdem nicht. Trump muss über das Chip-Gesetz noch entscheiden. Unterschreibt er, will Peking zurückschlagen. Und am 10. Juli 2027 läuft die Waffenruhe aus.",
+   "params": {
+    "tag": "DIE UHR TICKT",
+    "right": "nächste Termine",
+    "title": "*Vorbei* ist das nicht",
+    "events": [
+     {
+      "day": "?",
+      "month": "TRUMP",
+      "text": "Chip-Gesetz offen",
+      "prev": "…",
+      "tone": "gold",
+      "at": 0.8
+     },
+     {
+      "day": "10.",
+      "month": "JULI 2027",
+      "text": "Waffenruhe endet",
+      "prev": "?",
+      "tone": "red",
+      "at": 6.2
+     }
+    ],
+    "toEnd": true
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxBalloon",
+   "duration": 7.7,
+   "script": "0:51 · Und Vorsicht bei den Aktien: Viele dieser Firmen haben noch kaum laufendes Geschäft. USA Rare Earth kommt auf gerade mal 16 Millionen Dollar Umsatz im Jahr.",
+   "params": {
+    "tag": "VORSICHT",
+    "right": "USA Rare Earth",
+    "title": "Viel *Hype*, wenig Umsatz",
+    "tone": "red",
+    "value": "16,2 Mio. $",
+    "label": "Umsatz in 12 Monaten",
+    "boxAt": 5.4
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxPoll",
+   "duration": 7.4,
+   "script": "0:58 · Was glaubst du: Drückt China am Ende den Schalter – oder ist alles nur Poker? Schreib’s in die Kommentare. Und folge für mehr. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare",
+    "title": "Drückt China *den Schalter?*",
+    "a": {
+     "text": "JA",
+     "sub": "China macht ernst",
+     "tone": "red"
+    },
+    "b": {
+     "text": "NEIN",
+     "sub": "nur Poker",
+     "tone": "blue"
+    },
+    "note": "Keine Anlageberatung · Stand: 24.12.2026"
+   }
+  }
+ ]
+}
