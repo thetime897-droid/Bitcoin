@@ -87,6 +87,10 @@ def op(o, t):
         if t < t0: return SC(0, 0, 0)
         u = (t / o[4] + o[5]) % 1; v = np.array(o[2], float); z = v[2] + o[3] * 4 * (1 - 2 * u); th = math.degrees(math.atan2(z, abs(v[0]))); s = min(1, u * 7) * min(1, (1 - u) * 7); p = np.array(o[1], float) + v * u + np.array([0, 0, o[3] * 4 * u * (1 - u)])
         return wr.T(p) @ (np.eye(4) if v[0] > 0 else wr.Rot("z", 180)) @ wr.Rot("y", th) @ SC(s, s, s)
+    if k == "strom":         # Datenstrom: Start, Weg, Bogenhöhe, Umlauf, Phase, von, bis (Teile bleiben zur Kamera gedreht)
+        a, b = when(o[6]), when(o[7]); q = (t - a) / o[4] + o[5]
+        if t < a or q < 0 or t > b + (1 - q % 1) * o[4] * 0.6: return SC(0, 0, 0)
+        u = q % 1; s = min(1, u * 6) * min(1, (1 - u) * 9); return wr.T(np.array(o[1], float) + np.array(o[2], float) * u + np.array([0, 0, o[3] * 4 * u * (1 - u)])) @ SC(s, s, s)
     if k == "rollen": return wr.around(wr.Rot("y", o[2] * sc.sm((t - when(o[3])) / o[4])), o[1])                    # Rad: Winkel, ab, Dauer (gleiche Kurve wie weg)
     if k == "schwing": return wr.around(wr.Rot(o[1], o[3] * math.sin(math.tau * o[4] * t + o[5]) * (1 - sc.sm((t - when(o[6])) / 0.3))), o[2])   # schwingt bis zum Ereignis
     if k == "kippvon": return wr.around(wr.Rot(o[1], o[3] * (1 - spr(t - when(o[4]), o[5], 9))), o[2])               # steht gekippt und fällt zum Ereignis in die Nulllage

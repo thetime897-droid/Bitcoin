@@ -64,10 +64,10 @@ const Bote: React.FC<{ t: number; at: number; p: [number, number, number][]; dre
   return <g transform={`translate(${f(0)},${f(1)}) rotate(${dreh * u}) scale(${f(2)})`}>{children}</g>;
 };
 const Note: React.FC<{ c?: string; n?: string }> = ({ c = "#F08A3C", n = "50" }) => <g><rect x={-104} y={-54} width={208} height={108} rx={9} fill={c} stroke={INK} strokeWidth={8} /><rect x={-88} y={-38} width={176} height={76} rx={5} fill="none" stroke="#fff" strokeWidth={4} opacity={0.8} /><circle cx={46} r={25} fill="#FFFDF4" stroke={INK} strokeWidth={4} /><text x={46} y={13} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={36} fill={INK}>€</text><text x={-34} y={23} textAnchor="middle" fontFamily="Anton" fontSize={64} fill="#fff">{n}</text></g>;
-const Kaefer = () => <g stroke={INK} strokeWidth={8} strokeLinecap="round">{[-34, 0, 34].map((x) => <path key={x} d={`M${x},-40 l-14,-34 M${x},40 l-14,34`} fill="none" />)}<ellipse rx={74} ry={48} fill={RED} /><circle cx={78} r={28} fill="#3A2A3C" /><path d="M-70,0 H52" /><circle cx={-24} cy={-20} r={8} fill={INK} stroke="none" /><circle cx={20} cy={20} r={8} fill={INK} stroke="none" /></g>;
+const Code = () => <g>{["0", "1", "1", "0"].map((c, i) => <g key={i} transform={`translate(${(i - 1.5) * 92},${i % 2 ? 14 : -14})`}><rect x={-40} y={-44} width={80} height={88} rx={12} fill={RED} stroke={INK} strokeWidth={7} /><text y={27} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={76} fill="#fff">{c}</text></g>)}</g>;
 const KarteG = () => <g><rect x={-100} y={-64} width={200} height={128} rx={16} fill={BLUE} stroke={INK} strokeWidth={9} /><rect x={-100} y={-36} width={200} height={24} fill="#1C2B52" /><rect x={-76} y={12} width={44} height={32} rx={6} fill="#F2B632" stroke={INK} strokeWidth={4} /><path d="M4,30 H72" stroke="#CFE0FF" strokeWidth={9} strokeLinecap="round" /></g>;
 const Boten: React.FC<{ t: number }> = ({ t }) => (<g>
-  {([[-210, 980, 0, 22]] as const).map(([x, y, d, w]) => <Bote key={y} t={t - d} at={ST.bank.t0} p={[[x, y, 1.3], [520, y - 180, 2.1], [1260, y + 60, 1.4]]} dreh={w}><Kaefer /></Bote>)}
+  {([[-210, 980, 0, 22]] as const).map(([x, y, d, w]) => <Bote key={y} t={t - d} at={ST.bank.t0} p={[[x, y, 1.3], [520, y - 180, 2.1], [1260, y + 60, 1.4]]} dreh={w}><Code /></Bote>)}
   <Bote t={t} at={ST.tresor.t0} p={[[1250, 1250, 1.2], [600, 640, 2.0], [-220, 420, 1.3]]} dreh={-200}><KarteG /></Bote>
   <Bote t={t} at={ST.museum.t0} p={[[330, 2060, 1.3], [820, 900, 2.1], [820, -170, 1.4]]} dreh={30}><Note /></Bote>
 </g>);

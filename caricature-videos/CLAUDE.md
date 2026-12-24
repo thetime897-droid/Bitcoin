@@ -695,5 +695,6 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Weiche Schatten:** `"schatten": "weich"` in der Konfiguration (`worldrender.py`, Maske mit Entfernung verwischt). Ältere Videos bleiben ohne das Feld unverändert.
 - **Ruhiger und realistischer** (Nutzerwunsch nach Fassung 1, gilt für Talks): `"ruhig": true` (längere Kamerafahrten mit kleineren Wegen, weichere Überblendung, langsamerer Aufbau) und `"licht": "echt"` (stufenloses Licht, dünne Konturen). Ältere Videos bleiben ohne die Felder gleich.
   Menschen über `mensch(...)` statt Spielfiguren, Handy über `iphone(...)` mit echter App-Ansicht (kein Logo), Scheine mit Wert und Farbe. Whooshs bleiben, sonst nur ein weicher Ton je Hauptaussage.
+- **Cyberangriff zeigen** (Nutzer: Käfer waren nicht verständlich): `angriff(r, Y)` in `worlds6.py` – Hacker im Kapuzenpulli vor drei Schirmen, Datenströme aus 0 und 1, Schutzschild bricht, Fenster „SYSTEM OFFLINE“. Sinnbilder müssen sofort das Thema zeigen, nicht um die Ecke.
 - **Europakarte:** `ringe()`/`ORT(lon, lat)` in `worlds6.py`; braucht das npm-Paket `world-atlas@2` entpackt in `/tmp/claude-0/geo/package` (oder `$GEO`). Umrisse: Natural Earth.
 - **Flächen von vorn:** Punkte über `vorn([...])` ordnen, sonst wird Weiß grau schattiert (Haken, Kreuz, Schild).

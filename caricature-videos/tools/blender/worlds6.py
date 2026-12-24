@@ -202,10 +202,67 @@ def tram(r, x, y, z, k=1.0):
     for q in (-1.2, 1.2): r.cyl(x + q * k, z + 0.32 * k, y - 0.06, y + 0.2 * k, 0.32 * k, "#3E4860", axis="y", n=24)
 
 
-def kaefer(r, k=1.0, c=RED):
-    r.sph(0, 0, 0, 0.42 * k, c, 0.8, sx=1.25, n=18); r.sph(0.56 * k, 0, 0.02 * k, 0.23 * k, "#3A2A3C", n=14); r.ln((-0.5 * k, -0.02, 0.34 * k), (0.42 * k, -0.02, 0.3 * k), 1.6)
-    for q in (-0.28, 0.02, 0.3): r.path([(q * k, -0.36 * k, -0.1 * k), ((q + 0.05) * k, -0.62 * k, 0.05 * k), ((q + 0.1) * k, -0.72 * k, -0.34 * k)], 2.2, "#3A2A3C")
-    [r.sph((0.7) * k, s * 0.12 * k, 0.1 * k, 0.055 * k, "#FFF3B0", n=8) for s in (-1, 1)]; [r.sph(q * k, -0.33 * k, 0.12 * k, 0.075 * k, "#3A2A3C", n=8) for q in (-0.22, 0.14)]
+def hacker(r, x, y, k=1.0):
+    """Hacker im Kapuzenpulli von hinten, tippt"""
+    H, D = "#2C3142", "#232736"; Z = lambda v: v * k
+    r.cyl(x, y, 0, Z(0.06), 0.3 * k, "#4A5064", n=24); r.cyl(x, y, Z(0.06), Z(0.48), 0.045 * k, "#6B7288", n=12); r.box(x - 0.27 * k, x + 0.27 * k, y - 0.24 * k, y + 0.26 * k, Z(0.46), Z(0.55), "#4A5064", 0.7)
+    for q in (-1, 1): r.pipe([(x + q * 0.12 * k, y, Z(0.6)), (x + q * 0.15 * k, y + 0.5 * k, Z(0.6))], 0.085 * k, "#3E5C86", n=14); r.pipe([(x + q * 0.15 * k, y + 0.5 * k, Z(0.6)), (x + q * 0.16 * k, y + 0.45 * k, Z(0.08))], 0.07 * k, "#3E5C86", n=14)
+    loft(r, [(Z(0.54), 0.2 * k, 0.15 * k, x, y), (Z(0.6), 0.25 * k, 0.19 * k, x, y), (Z(0.85), 0.24 * k, 0.17 * k, x, y + 0.02 * k), (Z(1.05), 0.265 * k, 0.17 * k, x, y + 0.05 * k), (Z(1.17), 0.23 * k, 0.15 * k, x, y + 0.07 * k), (Z(1.25), 0.12 * k, 0.11 * k, x, y + 0.09 * k)], H, 28)
+    r.text("</>", x, y - 0.165 * k, Z(0.9), 0.2 * k, "#FF5A5F", 0.01, edge=0)
+    for q in (-1, 1):
+        S, E, F = (x + q * 0.225 * k, y + 0.06 * k, Z(1.1)), (x + q * 0.33 * k, y + 0.2 * k, Z(0.84)), (x + q * 0.15 * k, y + 0.52 * k, Z(0.86)); r.sph(*S, 0.085 * k, H, n=16); r.pipe([S, E], 0.072 * k, H, n=16); r.sph(*E, 0.072 * k, H, n=14)
+        with r.part(("bob", (0, 0, 0.012 * k), 5.0, q)): r.pipe([E, F], 0.06 * k, H, n=16); r.sph(*F, 0.055 * k, "#E3AE86", n=12)
+    with r.part(("swing", "z", (x, y, 0), 5, 0.45, 0)): r.sph(x, y + 0.08 * k, Z(1.4), 0.185 * k, H, sx=0.96, sy=1.05, sz=1.16, n=30); r.torus(x, y + 0.07 * k, Z(1.225), 0.15 * k, 0.05 * k, D, axis="z", n=28, m=10); r.path([(x + 0.0 * k, y + 0.08 * k - 0.196 * k * math.cos(a), Z(1.4) + 0.216 * k * math.sin(a)) for a in [-0.6 + 0.2 * q for q in range(9)]], 0.7, "#161926")
+
+
+def schirm(r, x, y, z, b, h, dreh=0.0):
+    """Bildschirm auf Fuß; gibt Zeichen-Hilfen zurück"""
+    r.box(x - 0.05, x + 0.05, y + 0.06, y + 0.14, z - 0.3, z + 0.1, "#6B7288", 0.6); r.box(x - 0.3, x + 0.3, y - 0.12, y + 0.25, z - 0.3, z - 0.26, "#6B7288", 0.6)
+    r.box(x - b / 2 - 0.05, x + b / 2 + 0.05, y, y + 0.09, z - 0.05, z + h + 0.05, "#2F3546"); rd(r, x - b / 2, x + b / 2, y - 0.01, z, z + h, "#141A2C", 0)
+
+
+def angriff(r, Y):
+    """Cyberangriff: Hacker mit drei Schirmen, Datenströme zur Bank, Schutzschild bricht, Bank geht offline"""
+    x, y = 0.0, 2.6
+    with r.part(("ab", (x, y, 0), "gehoert-0.42")):
+        r.box(-2.35, 2.35, y - 0.45, y + 0.5, 1.04, 1.13, "#C98B52"); [r.box(q - 0.05, q + 0.05, y - 0.35, y + 0.4, 0, 1.04, "#8A6A4A", 0.6) for q in (-2.2, 2.2)]; r.box(-0.42, 0.42, y - 0.38, y - 0.14, 1.13, 1.17, "#3A4056", 0.6)
+        for X, b in ((-1.55, 1.25), (0, 1.6), (1.55, 1.25)): schirm(r, X, y + 0.2, 1.43, b, 1.15)
+        f = y + 0.18
+        for q in range(9):                                                               # links: Code läuft
+            z = 2.47 - 0.115 * q; u = -2.08
+            with r.part(("blink", (-1.55, f, z), 0.5, q * 1.9)):
+                for n in range(3): l = 0.12 + 0.05 * ((q * 5 + n * 3) % 5); r.box(u, u + l, f - 0.012, f, z - 0.024, z + 0.024, ["#FF5A5F", "#5AD1A0", "#FFC93C", "#8FB4F0"][(q + n * 2) % 4], 0); u += l + 0.05
+        r.text("ANGRIFF LÄUFT", 0, f - 0.02, 2.4, 0.165, "#FF5A5F", 0.01, edge=0); r.path([(-0.68, f - 0.015, 2.1), (0.68, f - 0.015, 2.1), (0.68, f - 0.015, 2.27), (-0.68, f - 0.015, 2.27)], 0.6, "#8A93B0", close=True)
+        for q in range(12):
+            X = -0.605 + 0.11 * q
+            with r.part(("auf", (X, f, 2.185), f"hacker{0.1 + 0.15 * q:+.2f}", "s")): rd(r, X - 0.044, X + 0.044, f - 0.02, 2.13, 2.24, "#FF5A5F", 0)
+        P = [(1.55 + a * 0.36, f - 0.02, 2.0 + b_ * 0.36) for a, b_ in ((0, 1.1), (0.95, 0.75), (0.9, -0.3), (0, -1.15), (-0.9, -0.3), (-0.95, 0.75))]; r.poly(vorn(P), "#3F8CF0", 0)            # rechts: Ziel im Fadenkreuz
+        r.text("€", 1.55, f - 0.04, 2.0, 0.42, WHITE, 0.01, edge=0)
+        with r.part(("pulse", (1.55, f, 2.0), 0.06, 1.4, 0)): r.path([(1.55 + 0.47 * math.cos(TAU * q / 32), f - 0.045, 2.0 + 0.47 * math.sin(TAU * q / 32)) for q in range(32)], 1.5, "#FF5A5F", close=True); [r.ln((1.55 + a * 0.36, f - 0.045, 2.0 + c * 0.36), (1.55 + a * 0.56, f - 0.045, 2.0 + c * 0.56), 1.5, "#FF5A5F") for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1))]
+        hacker(r, 0, 1.55, 1.38)
+    A = [(-1.75, 2.7, 3.0), (0, 2.7, 3.0), (1.75, 2.7, 3.0)]; B = [(-1.75, Y - 3.3, 3.5), (0, Y - 3.3, 5.3), (1.75, Y - 3.3, 3.5)]
+    for i, (a, b, h) in enumerate(((0, 0, 2.5), (0, 1, 3.5), (2, 1, 3.5), (2, 2, 2.5))):                                             # Leitungen und Ströme aus 0 und 1
+        S, V = A[a], [B[b][q] - A[a][q] for q in range(3)]; bahn = [(S[0] + V[0] * u, S[1] + V[1] * u, S[2] + V[2] * u + h * 4 * u * (1 - u) - 0.34) for u in [q / 22 for q in range(23)]]
+        with r.part(("ab", (0, 8, 3), "gehoert-0.5"), ("auf", (S[0], S[1], S[2]), f"hacker{0.12 + 0.06 * i:+.2f}", "s")): r.pipe(bahn, 0.022, "#FF8A8D", n=8)
+        for n in range(4):
+            with r.part(("strom", S, V, h, 1.3, -n / 4, f"hacker{0.2 + 0.06 * i:+.2f}", "gehoert-0.9")): c = RED if n % 3 else "#B92E3A"; r.box(-0.23, 0.23, -0.05, 0.12, -0.23, 0.23, c, 0.7); r.text(str((n + i) % 2), 0, -0.07, 0, 0.4, WHITE, 0.01, edge=0)
+    y0, k, cz = Y - 3.0, 2.05, 3.55; H = [(0, 1.12), (0.2, 1.07), (0.45, 0.97), (0.72, 0.88), (0.98, 0.83)] + [(0.98 * (1 - max(0.0, (0.25 - v) / 1.45) ** 2.1), v) for v in [0.8 - 0.1 * q for q in range(20)]] + [(0, -1.2)]; R = [(0.0, 1.12), (0.16, 0.7), (-0.12, 0.35), (0.14, -0.1), (-0.1, -0.5), (0.0, -1.2)]   # Schild mit Zickzack-Bruch
+    for s in (-1, 1):
+        kante = [(s * a, b) for a, b in H]; T = kante + R[::-1][1:-1]
+        with r.part(("weg", (s * 2.6, -0.4, -1.2), "angegr+0.12", 0.6), ("ab", (s * 1.0, y0, cz), "angegr+0.42"), ("kipp", "y", (0, y0, cz - 2), -s * 26, "angegr+0.05", 4)):
+            with r.part(("auf", (0, y0, cz), 0.35, "s"), ("swing", "y", (0, y0, cz), 1.6, 3.2, 0)):
+                for g, c, d in ((1.12, WHITE, 0.0), (1.0, "#3F8CF0", 0.03), (0.8, "#6FACF6", 0.05)):
+                    # Hälfte aus Trapezen (nicht konvex): je Höhenstreifen von der Bruchkante zur Außenkante
+                    ro = lambda v, L: next((L[q][0] + (L[q + 1][0] - L[q][0]) * (L[q][1] - v) / (L[q][1] - L[q + 1][1] + 1e-9) for q in range(len(L) - 1) if L[q + 1][1] - 1e-6 <= v <= L[q][1] + 1e-6), 0.0); N = sorted({b for _, b in H + R} | {1.05, 0.9, 0.55, -0.8}, reverse=True)
+                    for v0, v1 in zip(N, N[1:]):
+                        q4 = [(ro(v0, R), v0), (s * max(ro(v0, H) * g, 0.0) if abs(v0) < 1.119 or v0 < 0 else 0.0, v0), (s * ro(v1, H) * g, v1), (ro(v1, R), v1)]; q4 = [((min if s < 0 else max)(a, ro(v, R)) if n in (1, 2) else a, v) for n, (a, v) in enumerate(q4)]
+                        P = vorn([(a * k, y0 - d, cz + v * k * g) for a, v in q4]); [r.poly([P[0], P[m], P[m + 1]], c, 0) for m in (1, 2)]
+                r.path([(a * k * 1.12, y0 - 0.01, cz + b * k * 1.12) for a, b in kante], 1.6)
+                r.box(*sorted((0, s * 0.62)), y0 - 0.12, y0 - 0.06, cz - 0.62, cz + 0.18, WHITE, 0); r.torus(0, y0 - 0.09, cz + 0.2, 0.36, 0.085, WHITE, a0=0 if s > 0 else math.pi / 2, a1=math.pi / 2 if s > 0 else math.pi, n=16, m=10)
+    with r.part(("auf", (0, y0, cz), "angegr+0.05", "s"), ("ab", (0, y0, cz), "angegr+0.34")): r.poly([((1.9 if q % 2 == 0 else 0.95) * math.sin(TAU * q / 18), y0 - 0.3, cz + (1.9 if q % 2 == 0 else 0.95) * math.cos(TAU * q / 18)) for q in range(18)], "#FFD54A")          # Einschlag
+    with r.part(("ab", (0, y0, cz), "staat-0.45"), ("auf", (0, y0, cz), "angegr+0.42", "s")):                             # Fehlerfenster
+        r.box(-2.35, 2.35, y0 - 0.1, y0, 2.1, 5.0, WHITE); r.box(-2.35, 2.35, y0 - 0.13, y0, 4.4, 5.0, RED); [r.disc(1.95 - 0.36 * q, y0 - 0.15, 4.7, 0.11, WHITE, n=16, edge=0) for q in range(3)]; r.text("WARNUNG", -1.05, y0 - 0.15, 4.7, 0.36, WHITE, 0.01, edge=0)
+        r.poly([(-1.95, y0 - 0.12, 2.75), (-0.75, y0 - 0.12, 2.75), (-1.35, y0 - 0.12, 3.85)], "#FFC93C", 1); r.text("!", -1.35, y0 - 0.14, 3.17, 0.68, INK, 0.01, edge=0); r.text("SYSTEM", 0.75, y0 - 0.12, 3.62, 0.56, INK, 0.01, edge=0); r.text("OFFLINE", 0.75, y0 - 0.12, 2.93, 0.56, RED, 0.01, edge=0)
 
 
 def fahne_pt(r, x, y, z, b, h, n=12):
@@ -223,11 +280,10 @@ def b2(r):
     Y = 15; bank(r, 0, Y, 0, 0.98)
     for i, (x, z) in enumerate([(s * (4.65 + 1.225 * a), 1.35 + 1.81 * j) for s in (-1, 1) for a in range(3) for j in (0, 1)]):
         with r.part(("auf", (x, Y + 0.3, z + 0.55), f"angegr{-0.1 + 0.05 * (i % 6):+.2f}", "s"), ("pulse", (x, Y + 0.3, z + 0.55), 0.06, 2.2, i)): rd(r, x - 0.34, x + 0.34, Y + 0.3, z, z + 1.2, "#FF5A5F", 0.8); r.text("!", x, Y + 0.27, z + 0.6, 0.85, WHITE, 0.02, edge=0)
-    for i, (a, v, h, T, p) in enumerate((((-7.5, 11, 2.0), (6.2, 2.6, 1.4), 1.0, 1.5, 0.35), ((-8, 10, 5.5), (6.4, 3.6, -1.0), 0.8, 1.7, 0.8), ((-6.5, 9, 0.8), (4.6, 3.6, 1.0), 0.5, 1.6, 0.1), ((7.5, 11, 2.4), (-6.2, 2.6, 1.0), 1.0, 1.6, 0.55), ((8, 10, 6.0), (-6.4, 3.6, -1.4), 0.8, 1.5, 0.05), ((6.5, 9, 0.8), (-4.6, 3.6, 1.2), 0.5, 1.7, 0.75), ((-5, 9, 7.6), (3.8, 4.4, -2.6), 0.6, 1.8, 0.5), ((5, 9, 7.8), (-3.8, 4.4, -2.6), 0.6, 1.8, 0.2))):
-        with r.part(("ab", (0, Y, 3), "gehoert+0.0"), ("flug", a, v, h, T, p, 0.0)): kaefer(r, 1.15 + 0.15 * (i % 3))
+    angriff(r, Y)
     with r.part(("auf", (0, Y + 1.0, 7.6), "staat-0.3", "z")): fahne_pt(r, 0, Y + 1.0, 9.0, 3.2, 2.1)
     for x0, b, f, c, Y2, d in ((-12.6, 3.9, 4, "#F9D9A8", 13.5, "#C9663F"), (-16.5, 3.8, 5, "#BFD9F2", 15, "#B9573A"), (8.8, 3.9, 4, "#F5C6BC", 13.5, "#C9663F"), (12.9, 3.8, 5, "#FBEFC6", 15, "#B9573A")): fassade(r, x0, x0 + b, Y2, 0, f, 3, c, dach=d)
-    for i, (x, y, g) in enumerate(((-2.3, 11.6, 24), (-1.6, 11.9, -20), (2.2, 11.5, 14))): mensch(r, x, y, 0, i + 3, 1.05, g)
+    for i, (x, y, g) in enumerate(((-2.1, 11.6, 24), (-1.45, 11.9, -20), (2.0, 11.5, 14))): mensch(r, x, y, 0, i + 3, 1.05, g)
     r.box(-30, 30, 7.0, 9.4, 0, 0.02, "#B9BFCC", 0.6); [r.box(-30, 30, q, q + 0.08, 0.02, 0.05, "#8791A5", 0) for q in (7.7, 8.7)]
     with r.part(("weg", (-7.4, 0, 0), "gehoert-0.25", 1.6)): tram(r, 13.0, 7.5, 0.03, 0.95)
     for s in (-1, 1): r.cyl(s * 3.7, 11.2, 0, 0.6, 0.42, "#D98A5A", 0.5); r.tree(s * 3.7, 11.2, 2.6, "#4DB884", s); w2.lamp(r, s * 5.4, 10.4, 4.0)
