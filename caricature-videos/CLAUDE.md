@@ -684,3 +684,8 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Jede Aussage der Aufnahme vor dem Bauen prüfen.** Stimmt eine Zahl nicht, zeigt das Bild die richtige, der Untertitel lässt die falsche Stelle weg, und der
   Nutzer erfährt es in der Antwort (hier „mehr als hunderte Filme“ → „über 60 Rollen, Regie bei über 40 Filmen“).
 - Drehsinn im Weltrenderer: `kipp`/`rollen` um y positiv = gegen den Uhrzeigersinn, `tilt` um y positiv = im Uhrzeigersinn.
+
+### Zweiter Kanal „Panda investiert Talks“ (Nutzer, 24.12.2026; Name von ihm vorgeschlagen)
+- Themen: Geld, KI, Aktien. Gleicher Animationsstil, aber „realer“. Ein Thema je Video, rund 45 s.
+- **Ablauf:** Beitrag oder Thema vom Nutzer → jede Aussage prüfen → Skript → er spricht es ein → Video mit Originalstimme.
+- **Skript immer auch als kleine Datei schicken** (ausdrücklicher Wunsch): `skripte/JJJJ-MM-TT_thema.md` → `python3 tools/skript_pdf.py …` → PDF senden.
