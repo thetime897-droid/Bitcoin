@@ -69,6 +69,13 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   dann fliegt der Chart rein und zeichnet sich live; Laufband oben, Riser zur Enthüllung.
 - Gestapelte Illustrationen (z. B. `stack`) so niedrig halten, dass sie nie in die Headline wachsen.
 
+## Storyboard zuerst (Nutzerwunsch 24.12.2026)
+- Wenn der Nutzer ein Storyboard möchte: Ton 1:1 ausschneiden und lückenlos machen (`tools/pausen.py`), mitschreiben, Fakten im Netz prüfen, Orte bauen, Standbilder mit `story.sh … check`,
+  dann `python3 tools/storyboard_pdf.py storyboards/JJJJ-MM-TT_thema.json BILDERORDNER` → PDF senden. **Das Endvideo erst rendern, wenn der Nutzer zusagt.**
+- Aufbau: Übersicht, je Szene eine Seite (echte Bilder, Zeit, gesprochener Text, was passiert, Panda, Ton), Faktencheck am Ende.
+- Behauptet die Aufnahme mehr als die Quelle: im Bild klarstellen (Fragezeichen im Titel, kleine Quellenzeile) und dem Nutzer sagen.
+- Ist im hochgeladenen Bildschirmvideo das Depot zu sehen: nur den Ton verwenden, nie Werte zeigen oder nennen.
+
 ## Longform 16:9 (1920×1080)
 - Aus dem fertigen Short-Plan erzeugen: `python3 tools/to_longform.py short.plan.json long.plan.json`,
   dann rendern. Referenz: `demo/sap_panda_news_LONGFORM.mp4`.

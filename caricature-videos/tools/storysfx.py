@@ -294,3 +294,18 @@ def score_mwst(plan, E, baked):
     pop(E["dreihundert"] + 0.02, 0.085, 480); a("glanz", E["rund"] - 0.05, 0.018); pop(E["haendler"] + 0.15, 0.06, 520)
     pop(E["nichts"] - 0.1, 0.075, 440); a("glanz", E["tuer"] + 0.1, 0.022); pop(E["mitmachen"] + 0.16, 0.08, 490); pop(E["frage"], 0.07, 520)
     return S
+
+
+def score_super(plan, E, baked):
+    """Partitur „Super-KI“: Whoosh am Ortswechsel, ein weicher Ton je Hauptaussage, helles Bremsen, Schachfigur aus Holz."""
+    S = []
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    def pop(t, g=0.075, f=430): a("blase", t, g, (0, 0), f=f)
+    for i, s in enumerate(plan["stations"][1:], 1):
+        e = s["enter"]; d = {"+": 1, "-": -1}.get(e[-1], 0); wh(s["t0"] - 0.6, 1.25, 0.075, (0.7 * d, -0.7 * d), 420, 3800, 0.5, i * 3)
+    pop(E["super"], 0.08, 460); a("glanz", E["super"] + 0.02, 0.02); a("holz", E["klueger"] + 0.05, 0.05, (0.1, 0.1), f=1250, d=0.07, dull=1.6, seed=3); pop(E["zumind"], 0.07, 480)
+    pop(E["geschr"] - 0.4, 0.07, 500); pop(E["dringend"], 0.085, 430); wh(E["modelle"], 1.4, 0.05, (0.3, 0), 1400, 5200, 0.35, 41); pop(E["gebremst"], 0.08, 420)
+    pop(E["behoerde"], 0.075, 470); a("holz", E["grenzen"], 0.04, (0.1, 0.1), f=1400, d=0.07, dull=1.6, seed=5); pop(E["kontrolle"], 0.08, 500); pop(E["dann"], 0.07, 450); pop(E["uebertr"], 0.085, 520)
+    pop(E["zweifeln"], 0.06, 460); pop(E["sorgen"], 0.08, 490); pop(E["frage"], 0.07, 520)
+    return S

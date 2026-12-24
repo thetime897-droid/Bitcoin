@@ -8,6 +8,7 @@ import { KREISLAUF, KreislaufShort } from "./KreislaufShort";
 import { NEWS2312, News2312Short } from "./News2312Short";
 import { BARGELD, BargeldShort } from "./BargeldShort";
 import { MWST, MwstShort } from "./MwstShort";
+import { SUPER, SuperShort } from "./SuperShort";
 import { QUANT, QuantShort } from "./QuantShort";
 
 registerRoot(() => (
@@ -18,6 +19,7 @@ registerRoot(() => (
     <Composition id="KreislaufShort" component={KreislaufShort} width={1080} height={1920} fps={KREISLAUF.fps} durationInFrames={KREISLAUF.frames} />
     <Composition id="News2312Short" component={News2312Short} width={1080} height={1920} fps={NEWS2312.fps} durationInFrames={NEWS2312.frames} />
     <Composition id="BargeldShort" component={BargeldShort} width={1080} height={1920} fps={BARGELD.fps} durationInFrames={BARGELD.frames} />
+    <Composition id="SuperShort" component={SuperShort} width={1080} height={1920} fps={SUPER.fps} durationInFrames={SUPER.frames} />
     <Composition id="MwstShort" component={MwstShort} width={1080} height={1920} fps={MWST.fps} durationInFrames={MWST.frames} />
     <Composition id="PuppetTest" component={PuppetTest} width={2400} height={2000} fps={30} durationInFrames={1} />
   </>

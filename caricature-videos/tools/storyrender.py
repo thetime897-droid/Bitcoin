@@ -100,6 +100,7 @@ def op(o, t):
         if u < 0: return SC(0, 0, 0)
         g, v = 24.0, o[2]; te = (v[2] + math.sqrt(v[2] ** 2 + 2 * g * max(0.0, o[1][2] - o[5]))) / g; q = min(u, te); w = te + 0.25 * (1 - math.exp(-4 * max(0, u - te)))
         return wr.T((o[1][0] + v[0] * min(u, w), o[1][1] + v[1] * min(u, w), o[1][2] + v[2] * q - g * q * q / 2 + (0.12 * abs(math.sin((u - te) * 14)) * math.exp(-6 * (u - te)) if u > te else 0))) @ wr.Rot("x", o[4] * min(u, w)) @ wr.Rot("y", 0.7 * o[4] * min(u, w))
+    if k == "blinkzu": u = (t + 0.37 * o[3]) % o[2]; return wr.around(SC(1, 1, 1 - 0.93 * math.sin(math.pi * u / 0.16) if u < 0.16 else 1), o[1])     # Augen blinzeln: Mitte, Abstand, Phase
     if k == "an": return SC(1, 1, 1) if t >= when(o[1]) and (len(o) < 3 or t < when(o[2])) else SC(0, 0, 0)                                              # ab Ereignis sichtbar
     if k == "dreh": return wr.around(wr.Rot(o[1], o[3] * sc.sm((t - when(o[4])) / o[5])), o[2])                        # weiche Drehung: Achse, Drehpunkt, Winkel, ab, Dauer
     if k == "druck": q = sc.sm((t - when(o[3])) / o[4]); f = 1 + (o[2] - 1) * q; b = 1 + (1 - f) * 0.35; return wr.around(SC(b, b, f), o[1])      # wird zusammengepresst: Fuß, Resthöhe, ab, Dauer
@@ -139,7 +140,7 @@ class Story(wr.Scene):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("world"); ap.add_argument("plan"); ap.add_argument("out"); ap.add_argument("--frames"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--at"); a = ap.parse_args()
     plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); S = Story(a.world); 
-    S.weich = plan.get("schatten") == "weich"; S.echt = plan.get("licht") == "echt"; CTX["ruhe"] = 0.72 if plan.get("ruhig") else 1.0; p = Path(a.world) / "phys.npz"
+    S.weich = plan.get("schatten") == "weich"; S.echt = {"echt": 1, "glanz": 2}.get(plan.get("licht"), 0); CTX["ruhe"] = 0.72 if plan.get("ruhig") else 1.0; p = Path(a.world) / "phys.npz"
     if p.exists(): CTX["phys"] = np.load(p)["M"]
     sub = 0.5 / plan["fps"]
     if a.at: fr = [int(float(x) * plan["fps"]) for x in a.at.split(",")]

@@ -35,7 +35,8 @@ void main(){ float d=distance(q,cam); float h=clamp((q.z+2.)/34.,0.,1.); vec3 ai
  else if(mode==1){ f=clamp((d-8.)/46.,0.,1.)*.86; }
  else if(mode==2){ c=vec3(.165,.18,.27); f=clamp((d-8.)/46.,0.,1.)*.86; }
  else if(echt>.5){ vec3 N=normalize(nn); vec3 V=normalize(cam-q); if(smo<.5&&dot(N,V)<0.) N=-N; vec3 L=normalize(vec3(-.52,-.62,.60)); float w=.5+.5*dot(N,L); float s=mix(.70,1.0,smoothstep(.12,.80,w))+.03*max(N.z,0.); s*=mix(.86,1.,smoothstep(0.,1.3,q.z)); float g=pow(max(dot(N,normalize(L+V)),0.),36.)*(smo>.5?.16:.05);
-  vec3 k=c*s; k=mix(k*vec3(.90,.94,1.08),k*vec3(1.006,1.0,.996),smoothstep(.72,1.,s)); c=min(k+g,vec3(1.)); }
+  vec3 k=c*s; k=mix(k*vec3(.90,.94,1.08),k*vec3(1.006,1.0,.996),smoothstep(.72,1.,s)); if(echt>1.5&&smo>.5){ vec3 R=reflect(-V,N); float F=.05+.60*pow(1.-max(dot(N,V),0.),4.); vec3 hi=mix(gnd*.80,mix(bot,top,smoothstep(.05,.8,R.z)),smoothstep(-.10,.14,R.z)); hi+=vec3(.9)*smoothstep(.90,.975,dot(R,normalize(vec3(-.45,-.55,.70)))); k=mix(k,hi,min(F+.05,.62)); }
+  c=min(k+g,vec3(1.)); }
  else { vec3 N=normalize(nn); float l=dot(N,normalize(vec3(-.52,-.62,.60))); float s; if(smo>.5) s= l>.62?1.07:(l>.02?1.:.86); else s= N.z>.6?1.05:(l>.25?1.:(l>-.15?.91:.83)); s*=mix(.93,1.,smoothstep(0.,1.6,q.z)); c=min(c*s,vec3(1.)); if(s<.9){ float warm=smoothstep(.25,.6,cc.r-cc.b); c=mix(mix(c,c*vec3(.93,.94,1.06),.8), c*vec3(1.12,1.0,.72), warm); } }
  o=vec4(mix(c,air,f),1.); }"""
 VQ = "#version 330\nin vec2 a; out vec2 u; void main(){ u=a; gl_Position=vec4(a,.99999,1.); }"

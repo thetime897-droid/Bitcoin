@@ -1,0 +1,410 @@
+{
+ "_doc": "Panda investiert Talks, 24.12.2026: Super-KI (Storyboard). Aufnahme des Nutzers im Originalklang, Pausen auf höchstens 70 ms gekürzt, 7 Orte (blender/worlds8.py).",
+ "quellen": "Altman auf X, 23.12.2026: TechCrunch, TheWrap, finanzen.ch, Investing.com; AI Futures Project, Prognose vom 10.11.2026. „Superintelligenz erreicht“ sagt Altman nicht: Er schreibt, Modelle seien in einigen wichtigen Punkten klüger als Menschen → im Bild mit Fragezeichen.",
+ "name": "super",
+ "words": "examples/super_words.json",
+ "voice": "/tmp/claude-0/story/super/stimme.wav",
+ "original": true,
+ "tail": 0,
+ "date": "24. Dezember 2026",
+ "score": "super",
+ "weich": true,
+ "ruhig": true,
+ "schatten": "weich",
+ "licht": "glanz",
+ "events": {
+  "eil": "0:Eilmeldung",
+  "super": "0:Superintelligenz",
+  "erreicht": "0:erreicht",
+  "chef": "0:Chef",
+  "sagt": "0:sagt",
+  "ki": "0:KI",
+  "klueger": "0:klüger",
+  "menschK": "0:Menschen",
+  "zumind": "0:zumindest",
+  "einigen": "0:einigen",
+  "punkten": "0:Punkten",
+  "tag": "1:Tag",
+  "sam": "1:Sam",
+  "wichtiges": "1:Wichtiges",
+  "geschr": "1:geschrieben",
+  "dringend": "2:dringender",
+  "moment": "2:Moment",
+  "firma": "2:Firma",
+  "fortschr": "2:Fortschritt",
+  "modelle": "2:Modelle",
+  "deutlich": "2:deutlich",
+  "gebremst": "2:gebremst",
+  "sicher": "2:Sicherheit",
+  "fordert": "3:fordert",
+  "neue": "3:neue",
+  "behoerde": "3:US-Behörde",
+  "grenzen": "3:Grenzen",
+  "zitat": "3:Zitat",
+  "menschen": "3:Menschen",
+  "kontrolle": "3:Kontrolle",
+  "zukunft": "3:Zukunft",
+  "jahr27": "4:2027",
+  "forscher": "4:Forscher",
+  "wahrsch": "4:wahrscheinlich",
+  "dann": "4:dann",
+  "besten": "4:besten",
+  "uebertr": "4:übertrifft",
+  "niemand": "4:niemand",
+  "bremst": "4:bremst",
+  "andere": "5:Andere",
+  "zweifeln": "5:zweifeln",
+  "macht": "6:Macht",
+  "sorgen": "6:Sorgen",
+  "schreib": "7:Schreib",
+  "komm": "7:Kommentare"
+ },
+ "derived": {
+  "frage": "schreib-0.12"
+ },
+ "anker": {},
+ "baked": [],
+ "safe": [
+  0.82,
+  496,
+  874
+ ],
+ "zoom": [
+  500,
+  640,
+  [
+   [
+    -0.03,
+    1.05,
+    0.4
+   ],
+   [
+    "super-0.45",
+    1.09,
+    0.35
+   ],
+   [
+    "super-0.05",
+    1.14,
+    0.3
+   ],
+   [
+    "erreicht-0.05",
+    1.18,
+    0.3
+   ],
+   [
+    "chef",
+    1.0,
+    0.9
+   ]
+  ]
+ ],
+ "stations": [
+  {
+   "room": "start",
+   "veil": 0.0,
+   "at": null,
+   "enter": "",
+   "panda": [
+    -1.0,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     0,
+     -8.8,
+     3.2,
+     99,
+     0
+    ],
+    [
+     "super",
+     0,
+     -8.0,
+     3.6,
+     100.5,
+     0
+    ],
+    [
+     "chef",
+     0,
+     -7.4,
+     3.8,
+     101,
+     0
+    ],
+    [
+     "sagt",
+     0,
+     -7.0,
+     3.9,
+     101,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "schach",
+   "at": "0:KI",
+   "enter": "rein",
+   "panda": [
+    -1.2,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     0.2,
+     -8.4,
+     6.2,
+     87,
+     0
+    ],
+    [
+     "klueger+0.3",
+     0.35,
+     -6.9,
+     6.4,
+     84.5,
+     -2
+    ],
+    [
+     "punkten",
+     0.2,
+     -7.7,
+     6.2,
+     86,
+     1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "post",
+   "at": "1:Ein",
+   "enter": "schwenk+",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     0,
+     -8.4,
+     4.4,
+     95,
+     0
+    ],
+    [
+     "geschr",
+     0.25,
+     -6.9,
+     4.7,
+     95.4,
+     0
+    ],
+    [
+     "moment",
+     0.1,
+     -7.8,
+     4.6,
+     95.5,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "bremse",
+   "at": "2:und",
+   "enter": "tief",
+   "panda": [
+    -1.45,
+    1.6
+   ],
+   "cam": [
+    [
+     0,
+     0.2,
+     -7.6,
+     3.0,
+     95,
+     3
+    ],
+    [
+     "gebremst",
+     0,
+     -7.0,
+     3.7,
+     93.5,
+     0
+    ],
+    [
+     "sicher+0.4",
+     0,
+     -7.6,
+     3.9,
+     94,
+     -1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "behoerde",
+   "at": "3:Und",
+   "enter": "hoch",
+   "panda": [
+    -1.2,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     0,
+     -9.0,
+     4.3,
+     96,
+     0
+    ],
+    [
+     "grenzen",
+     0.05,
+     -7.9,
+     4.4,
+     95.5,
+     0
+    ],
+    [
+     "kontrolle",
+     0.25,
+     -6.9,
+     4.1,
+     95.5,
+     -1
+    ],
+    [
+     "zukunft+0.6",
+     0.2,
+     -7.4,
+     4.2,
+     95.5,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "treppe",
+   "at": "4:Und",
+   "enter": "schwenk-",
+   "panda": [
+    -1.35,
+    0.8
+   ],
+   "cam": [
+    [
+     0,
+     -0.2,
+     -8.8,
+     4.5,
+     95.5,
+     2
+    ],
+    [
+     "forscher",
+     0,
+     -8.0,
+     4.6,
+     95.5,
+     0
+    ],
+    [
+     "uebertr",
+     0.15,
+     -7.6,
+     5.2,
+     95.5,
+     -1
+    ],
+    [
+     "bremst+0.4",
+     0.1,
+     -7.9,
+     5.2,
+     95.5,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "frage",
+   "at": "5:Andere",
+   "enter": "rein",
+   "panda": [
+    -1.45,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     0,
+     -8.6,
+     4.0,
+     95,
+     0
+    ],
+    [
+     "sorgen",
+     0,
+     -7.4,
+     3.8,
+     95,
+     0
+    ],
+    [
+     "komm+0.6",
+     0,
+     -6.9,
+     3.7,
+     95,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  }
+ ]
+}
