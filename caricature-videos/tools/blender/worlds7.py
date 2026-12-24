@@ -75,7 +75,7 @@ def reichstag(r, x, y, z, k=1.0):
 
 
 # ---- Stein mit gemeißeltem Versprechen: Voronoi-Bruch, Schrift bricht mit, Fall aus der Blender-Physik
-SB, SZ0, SZ1, SY0, SY1, HIT, BRUCH = 4.2, 0.5, 11.75, 11.0, 11.5, (0.9, 9.0), "brechen-0.12"
+SB, SZ0, SZ1, SY0, SY1, HIT, BRUCH = 4.2, 0.5, 11.75, 11.0, 11.5, (1.1, 8.0), "brechen-0.12"
 
 
 def clip_h(P, a, b, c):
@@ -162,17 +162,45 @@ def versprechen(r):
         if haupt: B[min(9, int(d / 0.95))].append((k, max(0.02, 0.066 - 0.006 * d)))
         else: B[10 + min(3, int(d / 1.9))].append((k, max(0.012, 0.03 - 0.002 * d)))
     for i, L in enumerate(B):
-        e = f"versp{-0.22 + 0.045 * i:+.3f}" if i < 10 else f"versp{0.26 + 0.05 * (i - 10):+.3f}"
+        e = f"merz{-0.03 + 0.03 * i:+.3f}" if i < 10 else f"versp{0.26 + 0.05 * (i - 10):+.3f}"
         with r.part(("an", e, los)):
             for (a, b), q in L:
                 l = max(math.dist(a, b), 1e-6); nx, nz = -(b[1] - a[1]) / l * q, (b[0] - a[0]) / l * q; ex, ez = (b[0] - a[0]) / l * q * 0.5, (b[1] - a[1]) / l * q * 0.5
                 r.poly([(a[0] - ex - nx, SY0 - 0.02, a[1] - ez - nz), (b[0] + ex - nx, SY0 - 0.02, b[1] + ez - nz), (b[0] + ex + nx, SY0 - 0.02, b[1] + ez + nz), (a[0] - ex + nx, SY0 - 0.02, a[1] - ez + nz)], RISS, 0)
                 if q > 0.03: r.poly([(a[0] + 0.03 - nx, SY0 - 0.017, a[1] - 0.03 - nz), (b[0] + 0.03 - nx, SY0 - 0.017, b[1] - 0.03 - nz), (b[0] + 0.03 + nx, SY0 - 0.017, b[1] - 0.03 + nz), (a[0] + 0.03 + nx, SY0 - 0.017, a[1] - 0.03 + nz)], "#F1EDE4", 0)
-    for i in range(46):                                                                  # Splitter: erst rieselt es aus den Rissen, dann platzt es
-        frueh = i < 14; an = g.uniform(0, TAU); d = g.uniform(0.2, 2.6); p = (HIT[0] + d * math.cos(an), SY0 - 0.12, HIT[1] + 0.7 * d * math.sin(an)); k = g.uniform(0.05, 0.12) if frueh else g.uniform(0.07, 0.2)
-        v = (g.uniform(-0.5, 0.5), g.uniform(-0.9, -0.2), g.uniform(0, 0.5)) if frueh else (3.2 * math.cos(an) * g.uniform(0.5, 1.4), g.uniform(-3.2, -0.6), 2.0 + 2.6 * math.sin(an)); e = f"versp{g.uniform(-0.15, 0.3):+.2f}" if frueh else f"{BRUCH}{g.uniform(0, 0.14):+.2f}"
+    for i in range(64):                                                                  # Splitter: erst rieselt es aus den Rissen, dann platzt es
+        frueh = i < 32; an = g.uniform(0, TAU); d = g.uniform(0.2, 2.6); p = (HIT[0] + d * math.cos(an), SY0 - 0.12, HIT[1] + 0.7 * d * math.sin(an)); k = g.uniform(0.06, 0.15) if frueh else g.uniform(0.07, 0.2)
+        v = (2.6 * math.cos(an) * g.uniform(0.3, 1.3), g.uniform(-3.4, -0.5), 1.6 + 2.2 * math.sin(an)) if frueh else (3.2 * math.cos(an) * g.uniform(0.5, 1.4), g.uniform(-3.2, -0.6), 2.0 + 2.6 * math.sin(an)); e = f"merz{g.uniform(-0.03, 0.1):+.2f}" if frueh else f"{BRUCH}{g.uniform(0, 0.14):+.2f}"
         with r.part(("splitter", p, v, e, g.uniform(-500, 500), 0.06)):
             V = [(k * g.uniform(0.6, 1.2) * a, k * g.uniform(0.6, 1.2) * b, k * g.uniform(0.5, 1.0) * c) for a in (-1, 1) for b in (-1, 1) for c in (-1, 1)]; r._put(r.flat, V, [(0, 1, 3), (0, 3, 2), (4, 6, 7), (4, 7, 5), (0, 4, 5), (0, 5, 1), (2, 3, 7), (2, 7, 6), (0, 2, 6), (0, 6, 4), (1, 5, 7), (1, 7, 3)], [K, F, "#C5BFB2"][i % 3])
+
+
+def birne(r):
+    """Abrissbirne „21 %?“: hängt an der Kette, trifft bei „Merz“, schwingt zurück, zertrümmert den Stein bei „brechen“, wird dann hochgezogen"""
+    L, R, P = 9.1, 1.5, (2.0, 2.5, 14.0); K = [(0.0, 2.05, 0.4, 0, "lin"), ("merz-0.03", 1.25, SY0 - 1.45, 0, "aus"), ("merz+0.53", 2.6, 2.0, 0, "ein"), (BRUCH, 1.15, SY0 - 1.45, 0, "durch"), (f"{BRUCH}+0.16", 0.9, 11.0, 0, "aus"), ("naechst+0.45", 2.6, 4.5, 13, "lin")]
+    with r.part(("an", -9.0, "naechst+0.6"), ("pendel", P, L, K, True)):
+        for i in range(44): z = -L + R + 0.42 + 0.34 * i; r.torus(0, 0, z, 0.2, 0.062, "#5B6372", axis="y" if i % 2 else "x", n=18, m=6)
+    with r.part(("an", -9.0, "naechst+0.6"), ("pendel", P, L, K, False)):
+        r.sph(0, 0, 0, R, "#3B4352", n=56); r.cyl(0, 0, R - 0.08, R + 0.24, 0.46, "#2B313D", n=28); r.torus(0, 0, R + 0.34, 0.24, 0.075, "#5B6372", axis="y", n=24, m=8)
+        T = []                                                                           # Schrift auf die Kugel gewölbt
+        q = w.Room(); q.text("21 %?", 0, 0, -0.05, 1.12, "#FFD93B", 0.0, edge=0); T = [tuple(tuple(map(float, v)) for v in D) for D in q.flat[0][:, (0, 2)].reshape(-1, 3, 2)]
+        while T:
+            D = T.pop(); l, j = max((math.dist(D[j], D[(j + 1) % 3]), j) for j in range(3))
+            if l > 0.22: a, b, c = D[j], D[(j + 1) % 3], D[(j + 2) % 3]; m = ((a[0] + b[0]) / 2, (a[1] + b[1]) / 2); T += [(a, m, c), (m, b, c)]; continue
+            r._put(r.flat, [(x, -math.sqrt(max(0.01, (R + 0.02) ** 2 - x * x - z * z)), z) for x, z in D], [(0, 1, 2)], "#FFD93B")
+
+
+def brocken(r):
+    """Brocken, die beim Bruch auf die Kamera zufliegen"""
+    g = random.Random(21); Z = [(-1.6, 3.2, 0.62), (1.9, 4.4, 0.68), (-0.9, 5.2, 0.78), (1.1, 2.2, 0.7), (-2.4, 4.6, 0.84), (2.7, 3.0, 0.8), (0.4, 6.2, 0.92), (2.0, 6.0, 0.96), (-1.9, 2.4, 0.9), (3.2, 5.4, 0.88)]
+    for i, (zx, zz, T) in enumerate(Z):                                                  # Ziel neben der Kamera, Flugzeit
+        p = (HIT[0] + g.uniform(-1.6, 1.6), SY0 - 0.4, HIT[1] + g.uniform(-1.5, 1.8)); v = ((zx - p[0]) / T, (-6.0 - p[1]) / T, (zz - p[2]) / T + 12.0 * T); k = g.uniform(0.2, 0.42)
+        with r.part(("splitter", p, v, f"{BRUCH}{0.02 + 0.015 * i:+.3f}", g.uniform(260, 480) * (-1) ** i, 0.2), ("an", -9.0, "hoehere-0.2")):
+            r_ = random.Random(i); import bmesh; B = bmesh.new()                         # unregelmäßiger Splitter: Hülle um Zufallspunkte, flach wie eine Platte
+            for _ in range(15): a, b = r_.uniform(0, TAU), math.asin(r_.uniform(-1, 1)); q = k * r_.uniform(0.95, 1.35); B.verts.new((1.35 * q * math.cos(a) * math.cos(b), 0.7 * q * math.sin(a) * math.cos(b), q * math.sin(b)))
+            bmesh.ops.convex_hull(B, input=B.verts); B.normal_update(); C = ("#D6D1C6", "#B5AC9B", "#C8C1B3", "#E1DCD2", "#A79E8D", "#CFC9BD")
+            for n, f in enumerate(B.faces): r._put(r.flat, [tuple(v.co) for v in f.verts], [(0, 1, 2)], C[n % 6 if f.normal.y > -0.5 else 0])
+            [r.ln(tuple(e.verts[0].co), tuple(e.verts[1].co), 1.2, "#46423B") for e in B.edges if len(e.link_faces) == 2 and e.calc_face_angle(0) > 0.5]; B.free()
 
 
 def simulate(out):
@@ -218,7 +246,7 @@ def c1(r):
     with r.part(("auf", (x, y, z), "naechst-0.3", "s"), ("swing", "y", (x, y, z + 1.6), 2.5, 0.5, 1)):
         r.box(x - 1.05, x + 1.05, y, y + 0.2, z, z + 1.7, WHITE); r.box(x - 1.05, x + 1.05, y - 0.03, y + 0.21, z + 1.25, z + 1.7, RED); r.text("2026", x, y - 0.03, z + 0.62, 0.78, "#8A90A0", 0.02, edge=0)
         with r.part(("auf", (x, y - 0.05, z + 1.2), "jahr-0.02", "s")): rd(r, x - 1.02, x + 1.02, y - 0.06, z + 0.03, z + 1.22, WHITE, 0); r.text("2027", x, y - 0.09, z + 0.62, 0.78, RED, 0.02, edge=0)
-    versprechen(r)
+    versprechen(r); birne(r); brocken(r)
     for i in range(8):                                                                   # Leute schauen vom Boden hoch
         q = i % 4; x = (q - 1.5) * 1.75 + (0.4 if i > 3 else -0.2); y = 9.0 - 1.3 * (i // 4)
         with r.part(("auf", (x, y, 0), f"hoehere{-0.3 + 0.05 * i:+.2f}", "s")): mensch(r, x, y, 0, i + 2, 1.05 + 0.07 * math.sin(i * 1.9), 14 * math.sin(i * 2.1), handy=False)

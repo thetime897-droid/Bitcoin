@@ -12,11 +12,12 @@ const k = (t: number, s: Spec) => keys.push({ t: Math.max(0, t), p: pose(s) });
 const wob = (a: number, b: number, ch: any, amp: number, hz: number, ph = 0) => osc.push({ a, b, ch, amp, hz, ph });
 const geh = (a: number, b: number, from = -700, c = 340) => walks.push({ a, b, from, to: 0, c });
 
-// ---- 1 Einstieg: Kassenbon in der Hand, zeigt nach oben aufs Versprechen, duckt sich, als der Stein bricht
-k(0, { r: ["praesHoch", "greif"], l: ["ganzOben", "eins"], f: "skeptisch", lean: 3, turn: 1, x: 0 }); wob(0.1, 1.3, "la2", 7, 2.4); wob(0.05, 2, "ra2", 4, 2);
-k(E.versp - 0.2, { r: ["praesHoch", "greif", 6], l: ["huefte", "faust"], f: "ernst", tilt: 4, gx: 0.3, gy: -0.8, x: 0 });
-k(E.brechen - 0.16, { r: ["kopf", "greif"], l: ["kopf", "offen"], f: "panik", nod: -2, gy: -1, y: 70, x: 0 });
-k(E.brechen + 0.3, { r: ["kopf", "greif"], l: ["kopf", "offen"], f: "panik", nod: -2, gy: -1, y: 240, x: 0 });   // duckt sich ganz aus dem Bild
+// ---- 1 Einstieg: Abrissbirne fliegt an ihm vorbei auf das Versprechen, er reißt die Arme hoch, zuckt beim Treffer, duckt sich beim Bruch
+k(0, { r: ["stopp", "offen", -6], l: ["ganzOben", "offen"], f: "panik", lean: -7, turn: 3, tilt: -5, gx: 0.8, gy: -0.6, x: -8 }); wob(0, E.merz, "la2", 9, 3.4); wob(0, E.merz, "ra2", 7, 3.1);
+k(E.merz - 0.06, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: 0, nod: 5, gx: 0.2, gy: -0.9, y: 34, x: 0 });
+k(E.koennte + 0.05, { r: ["breit", "offen"], l: ["wange", "offen"], f: "staun", lean: -5, turn: 3, tilt: 4, gx: 0.7, gy: -0.8, x: 0 });
+k(E.brechen - 0.2, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", nod: -2, gy: -1, y: 70, x: 0 });
+k(E.brechen + 0.1, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", nod: -2, gy: -1, y: 240, x: 0 });   // duckt sich ganz aus dem Bild
 
 // ---- 2 Kanzleramt: kommt herein, folgt dem Zeiger, zuckt mit den Schultern, weicht den Paketen aus
 const c0 = ST.kanzler.t0 + 0.12;
@@ -50,7 +51,7 @@ k(E.aber + 0.02, { r: ["zeig", "eins"], l: ["mund", "flach"], f: "skeptisch", le
 k(E.wuerdest - 0.05, { r: ["huefte", "faust"], l: ["zeig", "eins"], f: "schelm", lean: 5, tilt: -4, gx: 0, x: 0 }); wob(E.wuerdest, E.schreib, "la2", 7, 2.2);
 k(E.schreib - 0.05, { r: ["like", "daumen"], l: ["huefte", "faust"], f: "begeistert", lean: 2, tilt: 4, gx: 0, x: 0 }); wob(E.komm, 99, "ra2", 5, 1.8);
 
-export const PROGRAM: Program = { keys, hops, osc, walks, alive: true, lead: true, beats: [E.brechen, E.nicht, E.grosse, E.einund, E.dreihundert, E.tuer], resets: Object.values(ST).slice(1).map((s) => s.t0) };
+export const PROGRAM: Program = { keys, hops, osc, walks, alive: true, lead: true, beats: [E.merz, E.brechen, E.nicht, E.grosse, E.einund, E.dreihundert, E.tuer], resets: Object.values(ST).slice(1).map((s) => s.t0) };
 export const SHOW: [number, number][] = [[0, E.brechen + 0.9], [c0, ST.kanzler.t1], [h0, ST.haushalt.t1], [ST.kasse.t0, ST.kasse.t1], [ST.jahr.t0, ST.jahr.t1], [ST.tuer.t0, 99]];
 export const base = () => ({ dx: 0, z: 0 });
 
@@ -59,7 +60,7 @@ const Bon = () => <g><path d="M-52,-8 L-39,4 L-26,-8 L-13,4 L0,-8 L13,4 L26,-8 L
 const Tuete = () => <g><path d="M-26,34 V8 Q-26,-6 0,-6 Q26,-6 26,8 V34" fill="none" stroke={INK} strokeWidth={8} /><path d="M-66,30 H66 L76,190 H-76 Z" fill="#E8773C" stroke={INK} strokeWidth={8} strokeLinejoin="round" /><circle cy={112} r={36} fill="#fff" stroke={INK} strokeWidth={6} /><text y={129} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={48} fill={INK}>€</text></g>;
 export const props = (t: number, s: ActorState): Partial<ActorState> => {
   const up = -(s.ra2 + s.rh + 90);
-  if (t < E.brechen + 0.95) return { rProp: <g transform={`translate(-4,-34) rotate(${up + 6}) scale(1.0)`}><Bon /></g> };
+  if (t < 0) return { rProp: <g transform={`translate(-4,-34) rotate(${up + 6}) scale(1.0)`}><Bon /></g> };
   if (t >= E.familie - 0.12 && t < ST.kasse.t1) return { rProp: <g transform={`translate(0,-40) rotate(${up + 4 * Math.sin(t * 5)})`}><Tuete /></g> };
   return {};
 };

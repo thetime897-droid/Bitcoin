@@ -38,6 +38,9 @@ def camera(plan, t, i=None):
     c = a[0, 1:].copy() if p is None or t <= a[0, 0] else a[-1, 1:].copy() if t >= a[-1, 0] else p(t)
     b = t + plan.get("versatz", 0); c = np.array(c, float); c[0] += 0.05 * math.sin(b * 0.7); c[2] += 0.035 * math.sin(b * 0.9 + 1)          # lebt minimal
     R = plan.get("ruhig"); o_, i_, g = (0.60, 1.10, 0.66) if R else (OUT, IN, 1.0)                              # ruhig: längere Fahrten, kleinere Wege
+    for t_, amp in plan.get("stoss") or []:                                                                     # Einschlag: kurzer, abklingender Ruck
+        d = t - t_
+        if 0 <= d < 0.9: f = amp * math.exp(-7 * d) * min(1, d / 0.02); c[3] += f * math.sin(62 * d); c[4] += 0.7 * f * math.sin(47 * d + 1.2)
     nx = st[i + 1]["enter"] if i + 1 < len(st) else ""; u = max(0.0, 1 - (s["t1"] - t) / o_); v = 1 - out3((t - s["t0"]) / i_)
     ya = math.radians(c[4]); fw = np.array([-math.sin(ya), math.cos(ya), 0])
     q = 0.5 * (0.84 if R else 1) if plan.get("weich") else 1                                                                      # weich: kürzerer Schwenk, kein leerer Himmel

@@ -20,6 +20,10 @@ def make(kind, **a):
     if kind == "holz": return wood(a.get("f", 520), a.get("d", 0.16), a.get("seed", 0), a.get("dull", 1.0))
     if kind == "blase":                                     # weicher, runder Pop für Zahlen
         t = _t(0.13); f = a.get("f", 430); return _norm(np.sin(2 * np.pi * (f * t + f * 1.9 * (t - 0.05 * (1 - np.exp(-t / 0.05))))) * np.exp(-t * 34) * np.minimum(1, t / 0.0025) + 0.18 * _bp(r.normal(0, 1, len(t)), 2500, 9000) * np.exp(-t * 260))
+    if kind == "krume":                                     # Stein bröselt: helle, feine Körner, kein tiefer Anteil
+        d = a.get("d", 0.5); x = np.zeros(int((d + 0.08) * SR)); n = a.get("n", 60)
+        for i in range(n): m = int(r.uniform(0.006, 0.03) * SR); f = r.uniform(1100, 3800); w = _bp(r.normal(0, 1, m), f, f * 1.9) * np.exp(-np.arange(m) / m * 5); j = int(d * r.uniform(0, 1) ** 2.2 * SR); x[j:j + m] += w * r.uniform(0.25, 1) * (1 - 0.6 * j / (d * SR))
+        return _norm(x)
     if kind == "glanz":                                     # feiner Schimmer nach einer großen Zahl
         t = _t(0.7); return _norm(sum(np.where(t > i * 0.045, np.sin(2 * np.pi * f * (t - i * 0.045)) * np.exp(-(t - i * 0.045) * 8), 0) for i, f in enumerate((1568, 1976, 2349, 3136))))
     if kind == "schub":                                     # Stein gleitet über Holz
@@ -281,7 +285,8 @@ def score_mwst(plan, E, baked):
         if e in ("hoch", "tief"): wh(t - 0.62, 1.3, 0.07, (-0.3, 0.3), 420, 3000, 0.5, i * 3)
         elif e == "rein": wh(t - 0.62, 1.25, 0.08, (0, 0), 420, 3800, 0.52, i * 3)
         else: d = 1 if e[-1] == "+" else -1; wh(t - 0.58, 1.2, 0.08, (0.7 * d, -0.7 * d), 420, 4000, 0.48, i * 3)
-    pop(E["brechen"] + 0.02, 0.085, 390); wh(E["brechen"] + 0.05, 0.9, 0.055, (-0.3, 0.3), 600, 4200, 0.35, 41); pop(E["hoehere"] + 0.08, 0.085, 480)
+    wh(0.0, 0.85, 0.075, (0.5, 0.1), 420, 3400, 0.72, 40); m, q = E["merz"] - 0.03, E["brechen"] - 0.12                       # Birne schwingt heran, trifft, trifft noch einmal
+    a("krume", m, 0.075, (0.1, 0.1), d=0.45, n=45, seed=4); pop(m, 0.08, 520); a("krume", q, 0.10, (-0.2, 0.2), d=1.0, n=130, seed=5); pop(q, 0.085, 460); wh(q - 0.02, 0.95, 0.06, (-0.3, 0.3), 600, 4200, 0.3, 41); pop(E["hoehere"] + 0.08, 0.085, 480)
     pop(E["nicht"] + 0.3, 0.08, 440); [pop(E["was"] + 0.5 + 0.26 * i, 0.05, 400 + 45 * i) for i in range(3)]
     pop(E["grosse"] - 0.1, 0.075, 400); wh(E["luecken"] + 0.05, 1.3, 0.05, (-0.4, 0.4), 500, 3400, 0.5, 51); pop(E["mittel"], 0.055, 440); pop(E["industrie"], 0.055, 490)
     for k in ("schraube", "drehen"): e = E[k] - (0.12 if k == "schraube" else 0.45); wh(e, 0.95, 0.04, (-0.2, 0.2), 900, 4600, 0.5, 61); [a("muenze", e + 0.42 + 0.18 * i, 0.014, (0.3 * (-1) ** i, 0), seed=i) for i in range(2)]

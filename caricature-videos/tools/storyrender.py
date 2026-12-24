@@ -100,6 +100,10 @@ def op(o, t):
         if u < 0: return SC(0, 0, 0)
         g, v = 24.0, o[2]; te = (v[2] + math.sqrt(v[2] ** 2 + 2 * g * max(0.0, o[1][2] - o[5]))) / g; q = min(u, te); w = te + 0.25 * (1 - math.exp(-4 * max(0, u - te)))
         return wr.T((o[1][0] + v[0] * min(u, w), o[1][1] + v[1] * min(u, w), o[1][2] + v[2] * q - g * q * q / 2 + (0.12 * abs(math.sin((u - te) * 14)) * math.exp(-6 * (u - te)) if u > te else 0))) @ wr.Rot("x", o[4] * min(u, w)) @ wr.Rot("y", 0.7 * o[4] * min(u, w))
+    if k == "pendel":        # Abrissbirne: Aufhängung, Seil, Schlüssel [(Ereignis, x, y, Hub, Tempo-Art zum nächsten)], ganz (Kette) oder nur halb mitgedreht (Kugel, Schrift bleibt lesbar)
+        K = [(when(q[0]), *q[1:]) for q in o[3]]; i = max([j for j, q in enumerate(K) if t >= q[0]] or [0]); a, b = K[i], K[min(i + 1, len(K) - 1)]; u = 1.0 if b[0] <= a[0] else min(1, max(0, (t - a[0]) / (b[0] - a[0])))
+        u = {"lin": u, "aus": 1 - (1 - u) ** 2, "ein": u ** 1.9, "durch": u * (1.25 - 0.25 * u)}[a[4]]; x, y, h = (a[j] + (b[j] - a[j]) * u for j in (1, 2, 3)); P = np.array(o[1], float); d = np.array([x - P[0], y - P[1], 0.0]); d[2] = -math.sqrt(max(1.0, o[2] ** 2 - d[0] ** 2 - d[1] ** 2)); q = 1.0 if o[4] else 0.3
+        return wr.T(P + (0, 0, h)) @ wr.Rot("x", q * math.degrees(math.atan2(d[1], -d[2]))) @ wr.Rot("y", -q * math.degrees(math.atan2(d[0], math.hypot(d[1], d[2])))) if o[4] else wr.T(P + (0, 0, h) + d) @ wr.Rot("x", q * math.degrees(math.atan2(d[1], -d[2]))) @ wr.Rot("y", 5 * math.sin(3 * t))
     if k == "an": return SC(1, 1, 1) if t >= when(o[1]) and (len(o) < 3 or t < when(o[2])) else SC(0, 0, 0)                                              # ab Ereignis sichtbar
     if k == "dreh": return wr.around(wr.Rot(o[1], o[3] * sc.sm((t - when(o[4])) / o[5])), o[2])                        # weiche Drehung: Achse, Drehpunkt, Winkel, ab, Dauer
     if k == "druck": q = sc.sm((t - when(o[3])) / o[4]); f = 1 + (o[2] - 1) * q; b = 1 + (1 - f) * 0.35; return wr.around(SC(b, b, f), o[1])      # wird zusammengepresst: Fuß, Resthöhe, ab, Dauer
@@ -146,7 +150,7 @@ def main():
     if a.at: fr = [int(float(x) * plan["fps"]) for x in a.at.split(",")]
     else: x, y = map(int, a.frames.split(":")) if a.frames else (0, plan["frames"]); fr = range(x, min(y, plan["frames"]), a.step)
     for f in fr:
-        t = f / plan["fps"]; v = sc.speed(plan, t); n = int(min(12, max(1, v / 7))); S.quality(n < 4); im = S.shot(plan, t)
+        t = f / plan["fps"]; v = sc.speed(plan, t); n = int(min(12, max(1, v / 7))); n = max([n] + [q[2] for q in plan.get("schlieren") or [] if q[0] <= t < q[1]]); S.quality(n < 4); im = S.shot(plan, t)
         for k in range(1, n): im = im + S.shot(plan, t + k / n * sub)
         cv2.imwrite(str(out / f"f_{f:04d}.jpg"), np.clip(im / n + 0.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 92])
     print("fertig", len(fr))
