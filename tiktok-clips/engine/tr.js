@@ -6076,6 +6076,86 @@
     };
   };
 
+  // ---------------------------------------------------------- lxInsider ---
+  // CEO buys his own stock in N tranches (receipts stack in green), the price
+  // line crashes, every receipt flips red with a shake, and the loss counter
+  // either scrambles ("−?.???.??? €", hidden) or resolves (reveal: true).
+  S.lxInsider = (st, p, ctx) => {
+    const F = lxFrame(st, p, ctx, 'red', p.stageH || 700), { stage, W, SH } = F;
+    stage.style.overflow = 'hidden';
+    // background crash line
+    const svg = C.s('svg', { width: W, height: SH, viewBox: `0 0 ${W} ${SH}`, style: 'position:absolute;left:0;top:0;z-index:1' }, stage);
+    const N = 30, pts = [...Array(N)].map((_, i) => { const u = i / (N - 1); const up = u < 0.45 ? u / 0.45 : 1 - (u - 0.45) / 0.55; return [20 + u * (W - 40), SH * 0.62 - up * SH * 0.38 + Math.sin(i * 1.9) * 14 + (u > 0.45 ? (u - 0.45) * SH * 0.5 : 0)]; });
+    const d = pts.map((q, i) => (i ? 'L' : 'M') + q[0].toFixed(1) + ' ' + q[1].toFixed(1)).join(' ');
+    const ln = C.s('path', { d, fill: 'none', stroke: LX.red, 'stroke-width': 7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round', opacity: 0.22 }, svg);
+    const len = ln.getTotalLength(); ln.setAttribute('stroke-dasharray', len); ln.setAttribute('stroke-dashoffset', len);
+    // CEO chip
+    const ceo = C.h('div', { class: 'ctr', style: { position: 'absolute', left: '28px', top: '22px', gap: '16px', padding: '10px 24px 10px 10px', borderRadius: '44px', background: '#fff', border: '2px solid #e8eaee', boxShadow: '0 10px 26px rgba(17,19,23,.10)', zIndex: 4, opacity: 0 } }, stage);
+    const av = C.h('div', { class: 'ctr', style: { width: '64px', height: '64px', borderRadius: '50%', background: LX.dark, justifyContent: 'center', fontSize: '36px', flex: 'none' } }, ceo, p.avatar || '👔');
+    const ct = C.h('div', {}, ceo);
+    C.h('div', { style: { fontSize: '28px', fontWeight: 900, color: LX.dark, lineHeight: 1.1, whiteSpace: 'nowrap' } }, ct, p.who || 'Der Chef');
+    C.h('div', { style: { fontSize: '20px', fontWeight: 700, color: '#8b9099', whiteSpace: 'nowrap' } }, ct, p.role || 'CEO');
+    if (p.brand) { const bx = C.h('div', { class: 'ctr', style: { position: 'absolute', right: '28px', top: '22px', width: '84px', height: '84px', borderRadius: '24px', background: '#fff', border: '2px solid #e8eaee', justifyContent: 'center', boxShadow: '0 10px 26px rgba(17,19,23,.10)', zIndex: 4 } }, stage); C.chip(p.brand, 60, bx); }
+    // receipts grid
+    const NB = p.buys || 9, CW = 196, CH = 84, GP = 16, GW = 3 * CW + 2 * GP, GX = (W - GW) / 2, GY = 124;
+    const bAt = p.buyAt ?? 0.5, bStep = p.buyStep ?? 0.28, flipAt = p.flipAt ?? bAt + NB * bStep + 0.5;
+    const R = [...Array(NB)].map((_, i) => {
+      const x = GX + (i % 3) * (CW + GP), y = GY + Math.floor(i / 3) * (CH + GP);
+      const el = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', width: CW + 'px', height: CH + 'px', zIndex: 3, perspective: '600px', opacity: 0 } }, stage);
+      const inner = C.h('div', { style: { position: 'absolute', inset: 0, transformStyle: 'preserve-3d' } }, el);
+      const face = (bg, col, txt, sub, back) => { const f = C.h('div', { class: 'ctr', style: { position: 'absolute', inset: 0, borderRadius: '18px', background: bg, border: `3px solid ${col}`, boxShadow: `0 8px 20px ${lxTint(col, 0.22)}`, gap: '12px', padding: '0 14px', boxSizing: 'border-box', backfaceVisibility: 'hidden', transform: back ? 'rotateX(180deg)' : 'none' } }, inner);
+        C.h('div', { class: 'ctr', style: { width: '44px', height: '44px', borderRadius: '50%', background: col, color: '#fff', justifyContent: 'center', fontSize: '24px', fontWeight: 900, flex: 'none' } }, f, back ? '▼' : '▲');
+        const tt = C.h('div', {}, f); C.h('div', { style: { fontSize: '25px', fontWeight: 900, color: col, whiteSpace: 'nowrap', lineHeight: 1.1 } }, tt, txt); C.h('div', { style: { fontSize: '18px', fontWeight: 700, color: '#8b9099', whiteSpace: 'nowrap' } }, tt, sub); };
+      face('#fff', LX.green, (p.buyWord || 'KAUF') + ' #' + (i + 1), p.buySub || 'eigene Aktie', false);
+      face('#fff5f4', LX.red, 'MINUS', p.lossSub || 'im Minus', true);
+      const at = bAt + i * bStep; ctx.cue('pop', at, 0.32); ctx.cue('ding', at + 0.05, 0.16);
+      return { el, inner, at, i };
+    });
+    ctx.cue('whoosh', flipAt - 0.1, 0.45); ctx.cue('downer', flipAt + 0.2, 0.55); ctx.cue('impact', flipAt + 0.35, 0.6);
+    // counter
+    const CY = GY + 3 * (CH + GP) + 14;
+    const lab = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: CY + 'px', textAlign: 'center', fontSize: '28px', fontWeight: 800, color: '#6b7079', zIndex: 4, opacity: 0 } }, stage, p.label || 'Buchverlust des Chefs:');
+    const VS = p.valueSize || 100;
+    const val = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: CY + 40 + 'px', textAlign: 'center', fontSize: VS + 'px', fontWeight: 900, color: LX.red, letterSpacing: '-3px', lineHeight: 1, whiteSpace: 'nowrap', fontVariantNumeric: 'tabular-nums', zIndex: 4, opacity: 0 } }, stage, '');
+    const cAt = p.counterAt ?? flipAt + 0.5, reveal = !!p.reveal, vEnd = cAt + (reveal ? 0.9 : 0.1);
+    const burst = lxBurst(stage, W / 2, CY + 40 + VS / 2, LX.red, 14);
+    if (reveal) { T.countSfx(ctx, p.value, cAt, 0.9); ctx.cue('impact', vEnd, 0.6); ctx.cue('alert', vEnd + 0.1, 0.35); }
+    else { for (let s = 0; s < 1.6; s += 0.2) ctx.cue('tick', cAt + s, 0.22); ctx.cue('blip', cAt + 1.7, 0.35); }
+    const row = C.h('div', { style: { position: 'absolute', left: '16px', right: '16px', bottom: '18px', textAlign: 'center', zIndex: 5 } }, stage);
+    const pills = (p.pills || []).map((q) => { const el = lxPill(row, q); ctx.cue('pop', q.at, 0.35); return { el, at: q.at }; });
+    F.cues(99, 99);
+    const hidden = p.hidden || '−?.???.??? €';
+    return (t) => {
+      T.enter(F.card, t); F.blob(t);
+      ln.setAttribute('stroke-dashoffset', len * (1 - C.k(t, 0.2, flipAt + 0.4, 'inOut')));
+      ceo.style.opacity = C.k(t, 0.15, 0.15); ceo.style.transform = `translateX(${(1 - spring(t, 0.15, 0.6)) * -80}px)`;
+      av.style.transform = t > flipAt + 0.2 ? `rotate(${Math.sin(t * 24) * 6 * Math.exp(-(t - flipAt - 0.2) * 1.5)}deg)` : 'none';
+      R.forEach((r) => {
+        const k = spring(t, r.at, 0.55); r.el.style.opacity = C.k(t, r.at, 0.08);
+        const fl = C.k(t, flipAt + r.i * 0.04, 0.45, 'inOut');
+        const sh = t > flipAt + 0.4 ? Math.sin(t * 40 + r.i) * 4 * Math.exp(-(t - flipAt - 0.4) * 3) : 0;
+        r.el.style.transform = `translateY(${(1 - k) * -70 + sh}px) scale(${0.7 + 0.3 * k})`;
+        r.inner.style.transform = `rotateX(${fl * 180}deg)`;
+      });
+      lab.style.opacity = C.k(t, cAt - 0.2, 0.15);
+      val.style.opacity = C.k(t, cAt, 0.1);
+      if (reveal) {
+        val.textContent = C.count(p.value, C.k(t, cAt, 0.9, 'out'));
+        val.style.filter = 'none';
+        val.style.transform = `scale(${t > vEnd ? 1 + 0.14 * Math.exp(-(t - vEnd) * 7) * Math.cos((t - vEnd) * 22) : 0.8 + 0.2 * spring(t, cAt, 0.6)})`;
+        burst(t, vEnd);
+      } else {
+        const fr = Math.floor(t * 18);
+        val.textContent = hidden.replace(/\?/g, (_, o) => (t < cAt + 1.7) ? String((fr * 7 + o * 3) % 10) : '?');
+        val.style.filter = t < cAt + 1.7 ? 'blur(3px)' : 'none';
+        val.style.transform = `scale(${t > cAt + 1.7 ? 1 + 0.1 * Math.exp(-(t - cAt - 1.7) * 7) * Math.cos((t - cAt - 1.7) * 22) : 1}) rotate(${t > cAt + 1.7 ? Math.sin(t * 20) * 1.5 : 0}deg)`;
+      }
+      F.extraShake = t > flipAt + 0.3 && t < flipAt + 0.8 ? Math.sin(t * 85) * 10 * (flipAt + 0.8 - t) / 0.5 : 0;
+      pills.forEach((q) => { q.el.style.opacity = C.k(t, q.at, 0.1); q.el.style.transform = `translateY(${(1 - spring(t, q.at, 0.6)) * 40}px) scale(${0.6 + 0.4 * spring(t, q.at, 0.5)})`; });
+      F.fin(t);
+    };
+  };
+
   // ------------------------------------------------------------ lxTiles ---
   S.lxTiles = (st, p, ctx) => {
     const tone0 = (p.tiles || [])[0]?.tone || 'green';

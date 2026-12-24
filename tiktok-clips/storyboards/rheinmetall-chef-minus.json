@@ -1,0 +1,427 @@
+{
+ "name": "rheinmetall-chef-minus",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "lxInsider",
+   "duration": 7.4,
+   "script": "0:00 · Der Chef von Rheinmetall kauft neunmal seine eigene Aktie – und sitzt jetzt auf einem Millionen-Minus. Wie viel genau? Die Zahl hat sogar mich überrascht.",
+   "params": {
+    "who": "Armin Papperger",
+    "role": "Rheinmetall-Chef",
+    "brand": "RHM",
+    "tag": "INSIDER-DRAMA",
+    "right": "Rheinmetall",
+    "title": "Der Chef *verzockt* sich?",
+    "buyAt": 0.6,
+    "buyStep": 0.3,
+    "flipAt": 3.8,
+    "counterAt": 4.4,
+    "pills": [
+     {
+      "text": "💸 Millionen im Minus",
+      "tone": "red",
+      "at": 6.3
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "lxSpot",
+   "duration": 4.3,
+   "script": "0:07 · Es geht um Armin Papperger – den Mann, der Rheinmetall zum Börsenstar gemacht hat.",
+   "params": {
+    "tag": "WER IST DAS?",
+    "right": "CEO seit 2013",
+    "title": "*Armin Papperger*",
+    "accent": "#e5392f",
+    "tone": "blue",
+    "mode": "pulse",
+    "icon": "👔",
+    "label": "Rheinmetall-Chef:",
+    "value": "Papperger",
+    "countUp": false,
+    "valueSize": 96,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "CEO seit 2013",
+      "tone": "dark",
+      "at": 2.0
+     },
+     {
+      "text": "⭐ Rüstungs-Boom",
+      "tone": "blue",
+      "at": 2.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "lxTiles",
+   "duration": 6.9,
+   "script": "0:11 · 2026 kauft er Aktien seines eigenen Konzerns – nicht auf einmal, sondern in neun Tranchen. Ein klares Signal: Ich glaube an meine Firma.",
+   "params": {
+    "tag": "DIE KÄUFE",
+    "right": "Directors' Dealings",
+    "title": "*9 Tranchen* in einem Jahr",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "green",
+    "tiles": [
+     {
+      "icon": "🧾",
+      "name": "Käufe",
+      "sub": "eigene Aktie",
+      "value": "9×",
+      "tone": "green",
+      "size": 72,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "📅",
+      "name": "Zeitraum",
+      "sub": "Schritt für Schritt",
+      "value": "2026",
+      "tone": "blue",
+      "size": 66,
+      "at": 1.7,
+      "spark": false,
+      "countUp": false
+     },
+     {
+      "icon": "🤝",
+      "name": "Signal",
+      "sub": "an die Börse",
+      "value": "Vertrauen",
+      "tone": "green",
+      "size": 52,
+      "at": 3.0,
+      "spark": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "lxChart",
+   "duration": 5.2,
+   "script": "0:18 · Doch die Aktie macht nicht mit. Seit Jahresanfang hat sie sich etwa halbiert – auf 796 Euro.",
+   "params": {
+    "tag": "DER ABSTURZ",
+    "right": "Xetra · 2026",
+    "title": "Aktie *halbiert*",
+    "accent": "#e5392f",
+    "lo": 650,
+    "hi": 1750,
+    "marks": [
+     {
+      "value": 1590,
+      "text": "≈ 1.600 €",
+      "label": "Jahresanfang",
+      "tone": "dark",
+      "dashed": true,
+      "at": 0.5
+     },
+     {
+      "value": 796,
+      "text": "796 €",
+      "label": "Dienstag",
+      "tone": "red",
+      "now": true,
+      "below": true,
+      "at": 1.6
+     }
+    ],
+    "arrows": [
+     {
+      "from": 1590,
+      "to": 796,
+      "text": "−50 %",
+      "tone": "red",
+      "at": 2.3,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "lxInsider",
+   "duration": 7.2,
+   "script": "0:23 · Und jetzt die Zahl: Für 14,6 Millionen Euro hat er gekauft. Heute ist das Paket nur noch 10,3 Millionen wert. Minus 4,3 Millionen Euro.",
+   "params": {
+    "who": "Armin Papperger",
+    "role": "Rheinmetall-Chef",
+    "brand": "RHM",
+    "tag": "DIE ZAHL",
+    "right": "laut Financial Times",
+    "title": "*−4,3 Mio. €* für den Chef",
+    "buyAt": 0.2,
+    "buyStep": 0.08,
+    "flipAt": 1.3,
+    "counterAt": 1.8,
+    "reveal": true,
+    "value": "−4,3 Mio. €",
+    "label": "Buchverlust:",
+    "pills": [
+     {
+      "text": "gekauft: 14,6 Mio. €",
+      "tone": "dark",
+      "at": 3.0
+     },
+     {
+      "text": "heute: 10,3 Mio. €",
+      "tone": "red",
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "lxSpot",
+   "duration": 7.4,
+   "script": "0:31 · Verkauft hat er nicht – der Verlust steht nur auf dem Papier. Und wehtun dürfte er kaum: Seine bekannten Aktien sind rund 159 Millionen wert.",
+   "params": {
+    "tag": "ABER",
+    "right": "laut FT",
+    "title": "Nur ein *Papierverlust*",
+    "accent": "#2f6bff",
+    "tone": "blue",
+    "mode": "bounce",
+    "icon": "💼",
+    "label": "Seine bekannten Rheinmetall-Aktien:",
+    "value": "159 Mio. €",
+    "valueSize": 104,
+    "valueAt": 0.9,
+    "pills": [
+     {
+      "text": "nichts verkauft",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Verlust nur auf dem Papier",
+      "tone": "dark",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "lxTiles",
+   "duration": 6.0,
+   "script": "0:38 · Das Verrückte: Das Geschäft läuft. 8,4 Milliarden Euro Umsatz in neun Monaten und 1,3 Milliarden operativer Gewinn – beides Rekorde.",
+   "params": {
+    "tag": "DAS PARADOX",
+    "right": "9 Monate 2026",
+    "title": "Rekorde – *trotzdem* Absturz",
+    "accent": "#1fae5b",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "green",
+    "showBig": true,
+    "tiles": [
+     {
+      "icon": "📈",
+      "name": "Umsatz",
+      "sub": "9 Monate",
+      "value": "8,4 Mrd. €",
+      "tone": "green",
+      "size": 54,
+      "at": 0.6,
+      "spark": false,
+      "big": "🏆"
+     },
+     {
+      "icon": "💶",
+      "name": "Operativ",
+      "sub": "9 Monate",
+      "value": "1,3 Mrd. €",
+      "tone": "green",
+      "size": 54,
+      "at": 2.0,
+      "spark": false,
+      "big": "🏆"
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "lxTiles",
+   "duration": 8.6,
+   "script": "0:44 · Warum fällt die Aktie trotzdem? Ein Fregatten-Auftrag über 15 Milliarden ist geplatzt, ein Radpanzer-Deal verzögert sich. Und das Umsatzziel für 2030 wurde gekürzt – auf 33 bis 37 Milliarden.",
+   "params": {
+    "tag": "DIE GRÜNDE",
+    "right": "laut FT & JPMorgan",
+    "title": "Warum die Börse *zweifelt*",
+    "accent": "#e5392f",
+    "stageH": 420,
+    "rocket": false,
+    "tagTone": "red",
+    "tiles": [
+     {
+      "icon": "🚢",
+      "name": "Fregatten",
+      "sub": "≈ 15 Mrd. € Auftrag",
+      "value": "geplatzt",
+      "tone": "red",
+      "size": 54,
+      "at": 0.5,
+      "spark": false
+     },
+     {
+      "icon": "🛞",
+      "name": "Radpanzer",
+      "sub": "Großauftrag",
+      "value": "verzögert",
+      "tone": "red",
+      "size": 54,
+      "at": 1.8,
+      "spark": false
+     },
+     {
+      "icon": "🎯",
+      "name": "Ziel 2030",
+      "sub": "vorher 40–50 Mrd. €",
+      "value": "33–37 Mrd.",
+      "tone": "red",
+      "size": 48,
+      "at": 3.2,
+      "spark": false,
+      "countUp": false
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "lxChart",
+   "duration": 8.0,
+   "script": "0:53 · Jetzt die Wende? Die Aktie kostet nur noch rund das 17-Fache des erwarteten Gewinns 2027. 16 von 22 Analysten sagen Kaufen – Kursziel im Schnitt 1.147 Euro.",
+   "params": {
+    "tag": "DIE CHANCE?",
+    "right": "Ø von 22 Analysten",
+    "title": "*+44 %* bis zum Kursziel",
+    "accent": "#1fae5b",
+    "lo": 650,
+    "hi": 1250,
+    "marks": [
+     {
+      "value": 1147,
+      "text": "1.147 €",
+      "label": "Ø Kursziel",
+      "tone": "green",
+      "dashed": true,
+      "at": 0.6
+     },
+     {
+      "value": 796,
+      "text": "796 €",
+      "label": "Kurs",
+      "tone": "red",
+      "now": true,
+      "below": true,
+      "at": 1.2
+     }
+    ],
+    "arrows": [
+     {
+      "from": 796,
+      "to": 1147,
+      "text": "+44 %",
+      "tone": "green",
+      "at": 2.2,
+      "x": 620,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "lxSpot",
+   "duration": 5.8,
+   "script": "1:01 · Aber Achtung: Käufe vom Chef sind keine Garantie. Rheinmetall muss 2027 liefern – am 11. März kommen die Jahreszahlen.",
+   "params": {
+    "tag": "ACHTUNG",
+    "right": "nächster Termin",
+    "title": "Chef-Käufe = *keine Garantie*",
+    "accent": "#b8860b",
+    "tone": "gold",
+    "mode": "shake",
+    "icon": "📊",
+    "label": "Jahreszahlen voraussichtlich am:",
+    "value": "11. März",
+    "countUp": false,
+    "valueSize": 104,
+    "valueAt": 0.8,
+    "pills": [
+     {
+      "text": "2027 muss liefern",
+      "tone": "gold",
+      "at": 2.3
+     },
+     {
+      "text": "Berenberg: Halten, 900 €",
+      "tone": "dark",
+      "at": 2.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "lxSpot",
+   "duration": 4.1,
+   "script": "1:06 · Würdest du dem Chef folgen und kaufen? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare 👇",
+    "title": "Dem *Chef* folgen?",
+    "accent": "#1fae5b",
+    "tone": "red",
+    "mode": "bounce",
+    "brand": "RHM",
+    "label": "Rheinmetall bei 796 €:",
+    "pills": [
+     {
+      "text": "🛒 kaufen",
+      "tone": "green",
+      "at": 1.2
+     },
+     {
+      "text": "🙅 Finger weg",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "text": "👀 abwarten",
+      "tone": "blue",
+      "at": 2.4
+     },
+     {
+      "text": "Keine Anlageberatung · Stand: 24.12.2026",
+      "tone": "dark",
+      "size": 20,
+      "at": 3.0
+     }
+    ]
+   }
+  }
+ ]
+}
