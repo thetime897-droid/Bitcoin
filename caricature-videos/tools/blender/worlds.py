@@ -137,8 +137,8 @@ class Room:
     def disc(s, x, y, z, r, c, n=40, edge=1.0, a0=0, a1=TAU, sz=1.0):
         P = [(x + r * math.cos(a0 + (a1 - a0) * i / n), y, z + sz * r * math.sin(a0 + (a1 - a0) * i / n)) for i in range(n + (a1 - a0 < TAU - 1e-6))]; s.poly(P, c, edge)
 
-    def text(s, txt, x, y, z, size, c, depth=0.06, edge=0.6, back=None):
-        cu = bpy.data.curves.new("t", "FONT"); cu.body = txt; cu.font = bpy.data.fonts.load(FONT, check_existing=True); cu.size = size; cu.align_x = "CENTER"; cu.align_y = "CENTER"; cu.extrude = depth / 2; cu.resolution_u = 3
+    def text(s, txt, x, y, z, size, c, depth=0.06, edge=0.6, back=None, align="CENTER"):
+        cu = bpy.data.curves.new("t", "FONT"); cu.body = txt; cu.font = bpy.data.fonts.load(FONT, check_existing=True); cu.size = size; cu.align_x = align; cu.align_y = "CENTER"; cu.extrude = depth / 2; cu.resolution_u = 3
         ob = bpy.data.objects.new("t", cu); bpy.context.collection.objects.link(ob); dg = bpy.context.evaluated_depsgraph_get(); me = ob.evaluated_get(dg).to_mesh(); me.calc_loop_triangles()
         V = [(x + v.co.x, y - v.co.z, z + v.co.y) for v in me.vertices]; s._put(s.flat, V, [t.vertices[:] for t in me.loop_triangles], c)
         bpy.data.objects.remove(ob); bpy.data.curves.remove(cu)

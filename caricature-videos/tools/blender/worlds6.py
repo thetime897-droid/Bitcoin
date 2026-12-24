@@ -1,4 +1,4 @@
-"""Story-Orte „Panda investiert Talks: Bargeld“ (9 Stationen) + Bausteine: bankapp (Handy, geht aus), bank, tram, europakarte (Natural Earth), kasten.
+"""Story-Orte „Panda investiert Talks: Bargeld“ (9 Stationen) + Bausteine: iphone (Konto, wird gesperrt), mensch, bank, tram, europakarte (Natural Earth), kasten.
 
     /tmp/claude-0/bpyenv/bin/python tools/blender/worlds6.py OUTDIR [--only a,b]     (Karte: npm-Paket world-atlas@2 in /tmp/claude-0/geo/package oder $GEO)
 Datentreu: 45 und 90 Warnschilder = gemeldete Cybervorfälle, Scheine 50+20 = 70, +20+10 = 100. Keine Logos, keine Porträts, Scheine frei gezeichnet.
@@ -31,19 +31,99 @@ def kreuz(r, x, y, z, k=1.0, c=RED, zeichen="x"):
     else: r.poly(vorn([(x - 0.52 * k, y - 0.03, z), (x - 0.36 * k, y - 0.03, z + 0.15 * k), (x - 0.12 * k, y - 0.03, z - 0.1 * k), (x - 0.12 * k, y - 0.03, z - 0.42 * k)]), WHITE, 0); r.poly(vorn([(x - 0.12 * k, y - 0.031, z - 0.42 * k), (x + 0.52 * k, y - 0.031, z + 0.3 * k), (x + 0.36 * k, y - 0.031, z + 0.46 * k), (x - 0.12 * k, y - 0.031, z - 0.1 * k)]), WHITE, 0)
 
 
-def bankapp(r, x, y, z, b, h, aus=None):
-    """Riesen-Handy mit neutraler Banking-App; zum Ereignis fällt das Bild in sich zusammen, dahinter „OFFLINE“"""
-    r.box(x - b / 2 - 0.16, x + b / 2 + 0.16, y, y + 0.4, z, z + h, "#2F3546"); s0, s1 = z + 0.18, z + h - 0.18; X0, X1 = x - b / 2, x + b / 2; H = s1 - s0
-    rd(r, X0, X1, y - 0.02, s0, s1, "#47506A")
+def glatt(r, V, N, T, c):
+    """Glatte Fläche; Dreiecke werden nach außen gedreht"""
+    V, N = [tuple(map(float, v)) for v in V], [tuple(map(float, n)) for n in N]; O = []
+    for t in T:
+        a, b, q = (V[k] for k in t); u, v = [b[k] - a[k] for k in range(3)], [q[k] - a[k] for k in range(3)]; m = [N[t[0]][k] + N[t[1]][k] + N[t[2]][k] for k in range(3)]
+        O.append(t if (u[1] * v[2] - u[2] * v[1]) * m[0] + (u[2] * v[0] - u[0] * v[2]) * m[1] + (u[0] * v[1] - u[1] * v[0]) * m[2] >= 0 else (t[0], t[2], t[1]))
+    r._put(r.smooth, V, O, c, n=N)
+
+
+def loft(r, R, c, n=20):
+    """Körper aus Ellipsen übereinander: (z, rx, ry, cx, cy)"""
+    V, N, m = [], [], len(R)
+    for k, (z, a, b, x, y) in enumerate(R):
+        p, q = R[max(0, k - 1)], R[min(m - 1, k + 1)]; st = ((p[1] + p[2]) - (q[1] + q[2])) / 2 / max(1e-6, q[0] - p[0])
+        for i in range(n): u, v = math.cos(TAU * i / n), math.sin(TAU * i / n); V.append((x + a * u, y + b * v, z)); l = math.sqrt(1 + st * st); N.append((u / l, v / l, st / l))
+    glatt(r, V, N, [t for k in range(m - 1) for i in range(n) for t in ((k * n + i, k * n + (i + 1) % n, (k + 1) * n + (i + 1) % n), (k * n + i, (k + 1) * n + (i + 1) % n, (k + 1) * n + i))], c)
+
+
+HAUT, HAAR = ["#F1C7A5", "#E3AE86", "#C98D63", "#8E5B3C", "#F5D3B6"], ["#3A2A22", "#6B4530", "#1F1C22", "#B98A4E", "#8C8F98", "#7A3B24"]
+JACKE, HOSE = ["#3E5C86", "#A8443F", "#4C7A5B", "#C79A3E", "#6A5688", "#3B4250", "#B96F4A", "#5F8FA8"], ["#2E3850", "#4A4F5C", "#3A3230", "#5B6B86"]
+
+
+def mensch(r, x, y, z=0.0, i=0, k=1.0, dreh=0.0, handy=True, schau=None, schal=True):
+    """Kleiner Mensch: Schuhe, Hose, Jacke, Arme mit Handy, Gesicht, Frisur/Mütze. schau = Ereignis, zu dem der Kopf vom Handy hochgeht"""
+    hs, hr, jc, ho = HAUT[i * 3 % 5], HAAR[i * 5 % 6], JACKE[i * 3 % 8], HOSE[i % 4]; frau = i % 2 == 1; Z = lambda v: z + v * k; b = (0.92 if frau else 1.05) * k
+    with r.part(("tilt", "z", (x, y, z), dreh)):
+        for q in (-1, 1):
+            X = x + q * 0.092 * k; r.sph(X, y - 0.05 * k, Z(0.05), 0.075 * k, "#2B2A30", sy=1.7, sz=0.72, n=14); loft(r, [(Z(0.05), 0.066 * k, 0.074 * k, X, y), (Z(0.45), 0.074 * k, 0.08 * k, X, y), (Z(0.88), 0.10 * k, 0.11 * k, X * 0.6 + x * 0.4, y)], ho, 16)
+        s0 = 0.66 if frau else 0.78                                                       # Mantel oder Jacke
+        loft(r, [(Z(s0), 0.02 * b, 0.02 * b, x, y), (Z(s0 + 0.001), 0.215 * b, 0.15 * b, x, y), (Z(s0 + 0.03), 0.222 * b, 0.156 * b, x, y), (Z(1.02), (0.178 if frau else 0.2) * b, 0.133 * b, x, y), (Z(1.2), 0.205 * b, 0.138 * b, x, y), (Z(1.32), 0.208 * b, 0.128 * b, x, y), (Z(1.39), 0.17 * b, 0.108 * b, x, y), (Z(1.43), 0.11 * b, 0.085 * b, x, y), (Z(1.46), 0.065 * b, 0.065 * b, x, y)], jc, 26)
+        r.path([(x, y - 0.158 * b, Z(s0 + 0.04)), (x, y - 0.139 * b, Z(1.02)), (x, y - 0.143 * b, Z(1.2)), (x, y - 0.133 * b, Z(1.32))], 0.5, "#23283A")
+        for q in (-1, 1):                                                                 # Arme
+            S, E, H = (x + q * 0.168 * b, y, Z(1.31)), (x + q * 0.25 * b, y - 0.03 * k, Z(1.07)), (x + q * (0.055 if handy else 0.245) * k, y - (0.27 if handy else 0.08) * k, Z(1.17 if handy else 0.84))
+            r.sph(*S, 0.068 * k, jc, n=16); r.pipe([S, E], 0.056 * k, jc, n=16); r.sph(*E, 0.056 * k, jc, n=14); M = tuple(e + 0.82 * (h - e) for e, h in zip(E, H)); r.pipe([E, M], 0.05 * k, jc, n=16); r.sph(*H, 0.042 * k, hs, sz=1.15, n=14)
+        if handy: r.box(x - 0.047 * k, x + 0.047 * k, y - 0.325 * k, y - 0.308 * k, Z(1.13), Z(1.33), "#23262F", 0.4); r.disc(x - 0.022 * k, y - 0.327 * k, Z(1.298), 0.012 * k, "#5E6472", n=12, edge=0)
+        loft(r, [(Z(1.40), 0.055 * k, 0.055 * k, x, y), (Z(1.58), 0.05 * k, 0.05 * k, x, y)], hs, 14)
+        if schal and i % 3 != 1: r.torus(x, y, Z(1.455), 0.074 * k, 0.04 * k, JACKE[(i * 3 + 3) % 8], axis="z", n=26, m=12)
+        with r.part(*([("kippvon", "x", (x, y, Z(1.52)), 14, schau, 4)] if schau else [("tilt", "x", (x, y, Z(1.52)), 3)])):
+            kz, R = 1.69, 0.15 * k; r.sph(x, y, Z(kz), R, hs, sx=0.9, sy=0.94, sz=1.08, n=32)                                       # Kopf etwas größer als echt, damit man das Gesicht liest
+            F = lambda u, v: y - 0.94 * R * math.sqrt(max(0.0, 1 - (u / 0.9) ** 2 - (v / 1.08) ** 2)); P = lambda u, v, d=0.0: (x + u * R, F(u, v) - d * k, Z(kz) + v * R)
+            for q in (-1, 1):
+                r.sph(x + q * 0.9 * R, y + 0.01 * k, Z(kz - 0.008), 0.03 * k, hs, sx=0.5, sz=1.25, n=12)
+                for c, e, d in (("#FFFFFF", 0.0235, 0.0), ("#4A3226", 0.0145, 0.0105)): X, Y, q2 = P(q * 0.36, 0.06); r.disc(X, Y - 0.008 * k - d * k * 0.4, q2, e * k, c, n=18, edge=0)
+                r.disc(P(q * 0.36, 0.06)[0] - 0.004 * k, P(q * 0.36, 0.06)[1] - 0.016 * k, Z(kz) + 0.06 * R + 0.005 * k, 0.0045 * k, "#FFFFFF", n=8, edge=0)
+                r.path([P(q * (0.36 + a), 0.34 - 0.05 * (a / 0.16) ** 2, 0.006) for a in (-0.16, 0.0, 0.16)], 0.8, hr)
+            r.sph(P(0, -0.12)[0], P(0, -0.12)[1] - 0.004 * k, P(0, -0.12)[2], 0.019 * k, tuple(min(1, a * 0.97) for a in w.rgb(hs)), sz=1.1, n=14)
+            r.path([P(0.23 * a, -0.47 - 0.05 * (1 - a * a), 0.004) for a in (-1, -0.5, 0, 0.5, 1)], 0.65, "#9A4A42")
+            if i % 4 == 2:                                                               # Mütze
+                c = JACKE[(i * 3 + 5) % 8]; r.sph(x, y + 0.012 * k, Z(kz + 0.055), 0.152 * k, c, sx=0.95, sz=0.98, n=28); r.torus(x, y + 0.004 * k, Z(kz + 0.082), 0.127 * k, 0.026 * k, "#F2EDE4", axis="z", n=30, m=10); r.sph(x, y + 0.012 * k, Z(kz + 0.22), 0.04 * k, "#F2EDE4", n=14)
+            else: r.sph(x, y + 0.034 * k, Z(kz + 0.034), 0.153 * k, hr, sx=0.97, sz=1.04, n=30); r.sph(x + 0.03 * k * (1 if i % 4 else -1), y - 0.05 * k, Z(kz + 0.118), 0.085 * k, hr, sx=1.3, sy=0.95, sz=0.5, n=18)
+            if frau: loft(r, [(Z(1.40), 0.03 * k, 0.02 * k, x, y + 0.09 * k), (Z(1.41), 0.12 * k, 0.045 * k, x, y + 0.09 * k), (Z(1.55), 0.145 * k, 0.07 * k, x, y + 0.075 * k), (Z(1.72), 0.146 * k, 0.1 * k, x, y + 0.05 * k)], hr, 22)
+            elif i % 6 == 4: r.sph(x, y - 0.012 * k, Z(kz - 0.112), 0.1 * k, hr, sx=1.14, sy=1.0, sz=0.6, n=20)                       # Bart
+
+
+def rrect(x, z, b, h, q, n=9):
+    P = []
+    for cx, cz, a in ((b / 2 - q, h / 2 - q, 0), (-b / 2 + q, h / 2 - q, 90), (-b / 2 + q, -h / 2 + q, 180), (b / 2 - q, -h / 2 + q, 270)): P += [(x + cx + q * math.cos(math.radians(a + 90 * i / n)), z + cz + q * math.sin(math.radians(a + 90 * i / n))) for i in range(n + 1)]
+    return P
+
+
+def blatt(r, y, P, c, edge=0): r.poly(vorn([(a, y, b) for a, b in P]), c, edge)
+
+
+def iphone(r, x, y, z, b, h, aus=None):
+    """iPhone (ohne Logo): Titanrahmen, Tasten, Insel, Banking-App mit Konto; zum Ereignis fährt das gesperrte Konto hoch, das Schloss schnappt zu"""
+    X, Z, C = (lambda u: x - b / 2 + u * b), (lambda v: z + v * h), z + h / 2; d = 0.105 * b; P = rrect(x, C, b, h, 0.165 * b, 12); m = len(P); T = "#A8A39B"
+    N = [(math.cos(math.radians(90 * (i // 13) + 90 * (i % 13) / 12)), 0, math.sin(math.radians(90 * (i // 13) + 90 * (i % 13) / 12))) for i in range(m)]
+    glatt(r, [(a, y, q) for a, q in P] + [(a, y + d, q) for a, q in P], N * 2, [t for i in range(m) for t in ((i, (i + 1) % m, m + (i + 1) % m), (i, m + (i + 1) % m, m + i))], T); r.path([(a, y, q) for a, q in P], 1.2, close=True)
+    for u, v0, v1 in ((0, 0.70, 0.735), (0, 0.615, 0.675), (0, 0.535, 0.595), (1, 0.60, 0.695)): r.box(X(u) - 0.018 * b, X(u) + 0.018 * b, y + d * 0.32, y + d * 0.66, Z(v0), Z(v1), "#8F8A82", 0.4)
+    blatt(r, y - 0.004, P, "#C9C4BB"); blatt(r, y - 0.012, rrect(x, C, b * 0.976, h - b * 0.024, 0.155 * b, 12), "#0B0C10"); bb, hh = b * 0.925, h - b * 0.075; S = rrect(x, C, bb, hh, 0.13 * b, 12); f = y - 0.02
+    Tx = lambda t, u, v, g, c, e=0.03, al="CENTER": r.text(t, X(u), f - e, Z(v), g * b, c, 0.006, edge=0, align=al); karte = lambda u0, u1, v0, v1, c, e, q=0.045: blatt(r, f - e, rrect((X(u0) + X(u1)) / 2, (Z(v0) + Z(v1)) / 2, (u1 - u0) * b, (v1 - v0) * h, q * b), c)
+    def leiste(c, e):
+        Tx("10:24", 0.19, 0.957, 0.052, c, e, "CENTER"); karte(0.79, 0.86, 0.950, 0.963, c, e, 0.012); [karte(0.70 + 0.019 * i, 0.713 + 0.019 * i, 0.950, 0.954 + 0.003 * i, c, e, 0.003) for i in range(4)]
+    blatt(r, f, S, "#F2F3F8"); leiste("#14161C", 0.02)
+    Tx("Girokonto", 0.09, 0.885, 0.078, "#14161C", 0.02, "LEFT"); r.disc(X(0.87), f - 0.02, Z(0.887), 0.045 * b, "#C9D6EE", n=22, edge=0); r.sph(X(0.87), f - 0.02, Z(0.892), 0.016 * b, "#6E84AE", sy=0.2, n=10)
+    karte(0.075, 0.925, 0.685, 0.848, "#2458C9", 0.02, 0.055); Tx("Kontostand", 0.13, 0.818, 0.042, "#CFDDFB", 0.04, "LEFT"); Tx("2.483,50 €", 0.13, 0.767, 0.108, WHITE, 0.04, "LEFT"); Tx("PT50 •••• 4821", 0.13, 0.716, 0.040, "#CFDDFB", 0.04, "LEFT")
+    for i, t in enumerate(("Senden", "Karten", "Sparen")): u = 0.21 + 0.29 * i; karte(u - 0.115, u + 0.115, 0.612, 0.662, "#E1E8F8", 0.02, 0.035); Tx(t, u, 0.637, 0.044, "#2458C9", 0.035)
+    karte(0.075, 0.925, 0.175, 0.585, WHITE, 0.02, 0.055); Tx("Umsätze", 0.13, 0.553, 0.046, "#8A90A0", 0.035, "LEFT")
+    for i, (t, w_, c) in enumerate((("Supermarkt", "-54,20 €", "#F3A33B"), ("Gehalt", "+2.150,00 €", GREEN), ("Miete", "-780,00 €", "#8E6BE8"), ("Geschenke", "-89,90 €", RED))):
+        v = 0.497 - 0.085 * i; r.disc(X(0.165), f - 0.035, Z(v), 0.035 * b, c, n=20, edge=0); Tx(t, 0.235, v, 0.047, "#1B1E27", 0.035, "LEFT"); Tx(w_, 0.89, v, 0.045, "#1F9A6B" if w_[0] == "+" else "#1B1E27", 0.035, "RIGHT")
+        if i < 3: r.ln((X(0.235), f - 0.032, Z(v - 0.042)), (X(0.9), f - 0.032, Z(v - 0.042)), 0.4, "#DDE1EA")
+    karte(0.075, 0.925, 0.085, 0.15, "#2458C9", 0.02, 0.05); Tx("Überweisen", 0.5, 0.117, 0.052, WHITE, 0.04); karte(0.34, 0.66, 0.038, 0.045, "#14161C", 0.02, 0.008)
     if aus:
-        with r.part(("auf", (x, y, s0 + H * 0.6), f"{aus}+0.12", "s")): kreuz(r, x, y - 0.05, s0 + H * 0.6, b * 0.3)
-        with r.part(("auf", (x, y, s0 + H * 0.3), f"{aus}+0.22", "s")): r.text("OFFLINE", x, y - 0.06, s0 + H * 0.3, b * 0.2, WHITE, 0.02, edge=0)
-    with r.part(*([("ab", (x, y - 0.1, s0 + H * 0.5), aus)] if aus else [])):
-        f = y - 0.08; rd(r, X0, X1, f, s0, s1, "#F5F8FF"); rd(r, X0, X1, f - 0.01, s0 + H * 0.74, s1, BLUE, 0.6); r.text("MEINE BANK", x, f - 0.03, s0 + H * 0.9, b * 0.12, WHITE, 0.02, edge=0); r.text("KONTO", x, f - 0.03, s0 + H * 0.81, b * 0.15, "#CFE0FF", 0.02, edge=0)
-        for i, c in enumerate((GREEN, "#FFB03B", "#8E6BE8")): r.disc(x + (i - 1) * b * 0.29, f - 0.02, s0 + H * 0.63, b * 0.105, c, n=26); r.ln((x + (i - 1) * b * 0.29 - b * 0.05, f - 0.04, s0 + H * 0.63), (x + (i - 1) * b * 0.29 + b * 0.05, f - 0.04, s0 + H * 0.63), 2.6, WHITE)
-        for i in range(3): Z = s0 + H * (0.48 - 0.09 * i); r.disc(X0 + b * 0.13, f - 0.02, Z, b * 0.05, ["#BFD4F5", "#F9DFC4", "#CDEBDD"][i], n=16, edge=0.5); r.ln((X0 + b * 0.24, f - 0.02, Z), (X0 + b * (0.62 - 0.08 * (i % 2)), f - 0.02, Z), 2.6, "#B8C2D6"); r.ln((X1 - b * 0.24, f - 0.02, Z), (X1 - b * 0.08, f - 0.02, Z), 2.6, GREEN if i % 2 else "#8A93A8")
-        r.box(X0 + b * 0.1, X1 - b * 0.1, f - 0.06, f, s0 + H * 0.07, s0 + H * 0.19, GREEN, 0.8); r.text("ÜBERWEISEN", x, f - 0.08, s0 + H * 0.13, b * 0.105, WHITE, 0.02, edge=0)
-    r.box(x - b * 0.12, x + b * 0.12, y - 0.13, y - 0.1, s1 - 0.2, s1 - 0.06, "#2F3546", 0.5)
+        with r.part(("auf", (x, y, Z(0.02)), aus, "r")):
+            blatt(r, f - 0.07, S, "#AEB4C2"); leiste("#3A3F4C", 0.085); Tx("Girokonto", 0.09, 0.885, 0.078, "#6A7080", 0.085, "LEFT"); karte(0.075, 0.925, 0.685, 0.848, "#8B94A8", 0.085, 0.055); Tx("•••••• €", 0.13, 0.767, 0.108, "#C6CCD8", 0.1, "LEFT")
+            karte(0.075, 0.925, 0.085, 0.15, "#9AA2B4", 0.085, 0.05); [karte(0.13, 0.62 - 0.1 * (i % 2), 0.20 + 0.03 * i, 0.212 + 0.03 * i, "#9AA2B4", 0.085, 0.01) for i in range(2)]
+        with r.part(("auf", (x, y - 0.1, Z(0.45)), f"{aus}+0.32", "s")):
+            e = 0.12; karte(0.085, 0.915, 0.27, 0.655, "#FFFFFF", e, 0.075); r.path([(a, f - e - 0.002, q) for a, q in rrect(x, Z(0.4625), 0.83 * b, 0.385 * h, 0.075 * b)], 0.7, "#8A90A0", close=True)
+            u, v = X(0.5), Z(0.565); r.disc(u, f - e - 0.015, v, 0.115 * b, "#FBE3E4", n=40, edge=0)
+            with r.part(("weg", (0, 0, -0.035 * b), f"{aus}+0.75", 0.16)): r.torus(u, f - e - 0.03, v + 0.05 * b, 0.036 * b, 0.0105 * b, "#B9313C", a0=0, a1=math.pi, n=24, m=10); [r.pipe([(u + q * 0.036 * b, f - e - 0.03, v + 0.052 * b), (u + q * 0.036 * b, f - e - 0.03, v + 0.0 * b)], 0.0105 * b, "#B9313C") for q in (-1, 1)]
+            blatt(r, f - e - 0.05, rrect(u, v - 0.03 * b, 0.118 * b, 0.09 * b, 0.018 * b), RED); r.disc(u, f - e - 0.06, v - 0.024 * b, 0.013 * b, WHITE, n=14, edge=0); r.ln((u, f - e - 0.062, v - 0.026 * b), (u, f - e - 0.062, v - 0.05 * b), 1.0, WHITE)
+            Tx("Zugriff gesperrt", 0.5, 0.468, 0.082, "#14161C", e + 0.02); Tx("Dein Konto ist gerade", 0.5, 0.418, 0.050, "#5A6070", e + 0.02); Tx("nicht erreichbar.", 0.5, 0.387, 0.050, "#5A6070", e + 0.02); r.ln((X(0.085), f - e - 0.01, Z(0.342)), (X(0.915), f - e - 0.01, Z(0.342)), 0.5, "#D5D9E2"); Tx("OK", 0.5, 0.306, 0.062, "#2458C9", e + 0.02)
+    blatt(r, f - 0.2 if aus else f - 0.06, rrect(x, Z(0.957), 0.27 * b, 0.075 * b, 0.0374 * b), "#050608"); r.disc(X(0.59), (f - 0.2 if aus else f - 0.06) - 0.01, Z(0.957), 0.016 * b, "#1B2440", n=16, edge=0)
 
 
 def weihnachtsbaum(r, x, y, h):
@@ -61,10 +141,25 @@ def euro(r, x, y, z, k, wert, c):
     b, h = 0.62 * k, 0.33 * k; rd(r, x - b, x + b, y, z - h, z + h, c); rd(r, x - b + 0.05 * k, x + b - 0.05 * k, y - 0.01, z - h + 0.05 * k, z + h - 0.05 * k, "#FFFFFF", 0.4); rd(r, x - b + 0.08 * k, x + b - 0.08 * k, y - 0.02, z - h + 0.08 * k, z + h - 0.08 * k, c, 0); r.disc(x + 0.3 * k, y - 0.03, z, 0.15 * k, "#FFFDF4", n=22, edge=0.6); r.text("€", x + 0.3 * k, y - 0.05, z, 0.2 * k, INK, 0.01, edge=0); r.text(str(wert), x - 0.18 * k, y - 0.04, z, 0.42 * k, WHITE, 0.02, edge=0.4)
 
 
+_n = [0]
+
+
+def schein(r, k=1.0):
+    """Fliegender Euro-Schein (frei gezeichnet), von beiden Seiten"""
+    v, c = ((50, "#E8904A"), (20, "#4C86D6"), (10, "#D9645A"), (50, "#E8904A"), (100, "#5BAF7C"))[_n[0] % 5]; _n[0] += 1; q = 0.82 * k; euro(r, 0, -0.012, 0, q, v, c); b, h = 0.62 * q, 0.33 * q
+    r.poly([(b, 0.0, -h), (-b, 0.0, -h), (-b, 0.0, h), (b, 0.0, h)], c, 0); r.poly([(b * 0.86, 0.012, -h * 0.74), (-b * 0.86, 0.012, -h * 0.74), (-b * 0.86, 0.012, h * 0.74), (b * 0.86, 0.012, h * 0.74)], "#FFF6E6", 0); r.poly([(b * 0.8, 0.018, -h * 0.64), (-b * 0.8, 0.018, -h * 0.64), (-b * 0.8, 0.018, h * 0.64), (b * 0.8, 0.018, h * 0.64)], c, 0)
+
+
+def segel(r, n, xs, ys, z=6.4, k=0.95):
+    for i in range(n):
+        x = (-1) ** i * (xs[0] + (i * 7 % n) / n * (xs[1] - xs[0]))
+        with r.part(("schein", (x, ys[0] + (i * 5 % n) / n * (ys[1] - ys[0]), z), (0, 0, 0.2), -6.0, 3.2, i / n, i * 1.7)): schein(r, k)
+
+
 # ------------------------------------------------------------------------------------------------ 1 Einstieg: Haus voller Scheine, Riesen-Handy, Weihnachtsbaum, Panda davor
 @room("start", top="#78C6F2", bot="#FFF1E2", gnd="#EFF4FB", tile=0, line="#DCE7F4")
 def b1(r):
-    r.cyl(0, 14, 0, 0.35, 3.6, WHITE, n=56); r.cyl(0, 14, 0.35, 0.6, 3.1, "#DCE6F6", n=56); r.box(-1.1, 1.1, -9, 10, 0.004, 0.03, "#D8434F", 0.6); bankapp(r, 0, 14, 0.6, 4.7, 9.4, "ploetz+0.05")
+    r.cyl(0, 14, 0, 0.35, 3.6, WHITE, n=56); r.cyl(0, 14, 0.35, 0.6, 3.1, "#DCE6F6", n=56); r.box(-1.1, 1.1, -9, 10, 0.004, 0.03, "#D8434F", 0.6); iphone(r, 0, 14, 0.6, 4.5, 9.4, "ploetz+0.0")
     fassade(r, -7.6, -3.4, 13, 0, 3, 3, "#FBE3B8", d=3.4, dach="#C9663F", laden="#3F8CF0"); r.box(-5.0, -4.3, 13.6, 14.4, 5.4, 6.9, "#B9603F")
     for i in range(6): r.sph(-7.3 + i * 0.75, 12.8, 5.35, 0.3, WHITE, 0.5, n=12)
     for i in range(7):                                                                   # Scheine steigen aus dem Schornstein
@@ -72,14 +167,15 @@ def b1(r):
             with r.part(("weg", (-4.65, 13.7, 7.0), FEST, 0.1), ("swing", "y", (0, 0, 0), 26, 0.7, i)): schein(r, 1.35)
     weihnachtsbaum(r, 5.1, 13, 7.6)
     for i, (x, y, c) in enumerate(((4.0, 11.2, RED), (4.9, 10.8, BLUE), (5.9, 11.3, GOLD))): r.cb(x, y, 0, 0.8, 0.7, 0.62 + 0.1 * i, c); r.box(x - 0.08, x + 0.08, y - 0.37, y + 0.36, 0, 0.63 + 0.1 * i, WHITE, 0.6)
-    for i in range(18):                                                                  # Menschenmenge vor dem Handy, danach rote Fragezeichen
-        q = i % 9; x = (q - 4) * 0.98 + (0.45 if i > 8 else 0); y = 9.6 - 1.2 * (i // 9) - 0.12 * abs(q - 4); c = ["#FF8A3D", "#3F8CF0", GREEN, "#8E6BE8", GOLD, "#F07F9A"][i * 5 % 6]
-        with r.part(("auf", (x, y, 0), f"mio{-0.35 + 0.045 * i:+.3f}", "s"), ("swing", "y", (x, y, 0), 4, 0.8, i)):
-            peg(r, x, y, 0, c, 1.15); r.box(x + 0.22, x + 0.44, y - 0.5, y - 0.45, 0.75, 1.12, "#2F3546", 0.6)
-            with r.part(("auf", (x + 0.33, y - 0.5, 1.0), f"ploetz{0.12 + 0.02 * i:+.2f}", "s")): kreuz(r, x + 0.33, y - 0.55, 1.95, 0.24)
-    skyline(r, 34, PASTELL, [9, 13, 8, 12, 11, 9, 13, 10, 12, 8, 13, 10], -25, 4.3, grow=False); w5.schneefall(r, 46, 6.5, (0, 12), 13)
+    for i in range(14):                                                                  # Menschen vor dem Handy: erst Blick aufs Handy, dann hoch
+        q = i % 7; x = (q - 3) * 1.12 + (0.5 if i > 6 else -0.1) + 0.12 * math.sin(i * 2.3); y = 9.8 - 1.55 * (i // 7) - 0.1 * abs(q - 3); g = 1.02 + 0.09 * math.sin(i * 1.9)
+        with r.part(("auf", (x, y, 0), f"mio{-0.35 + 0.05 * i:+.3f}", "s")):
+            mensch(r, x, y, 0, i, g, 16 * math.sin(i * 2.1), schau=f"ploetz{0.15 + 0.03 * i:+.2f}")
+            if i % 3 == 0:
+                with r.part(("auf", (x, y - 0.1, 2.15 * g), f"ploetz{0.45 + 0.03 * i:+.2f}", "s")): kreuz(r, x, y - 0.1, 2.15 * g, 0.17)
+    skyline(r, 34, PASTELL, [9, 13, 8, 12, 11, 9, 13, 10, 12, 8, 13, 10], -25, 4.3, grow=False); w5.schneefall(r, 24, 6.5, (0, 12), 13)
     for x, y, z, k in ((-10, 46, 27, 2.2), (11, 48, 24, 2.3)): r.cloud(x, y, z, k, 0.7, x)
-    w4.segel(r, 14, (1.7, 3.7), (0.4, 6.0), 6.4, 1.0)
+    segel(r, 10, (1.7, 3.7), (0.4, 6.0), 6.4, 1.0)
 
 
 # ------------------------------------------------------------------------------------------------ 2 Portugals größte Bank: Käfer greifen an, Alarmfenster, Fahne steigt auf
@@ -131,6 +227,7 @@ def b2(r):
         with r.part(("ab", (0, Y, 3), "gehoert+0.0"), ("flug", a, v, h, T, p, 0.0)): kaefer(r, 1.15 + 0.15 * (i % 3))
     with r.part(("auf", (0, Y + 1.0, 7.6), "staat-0.3", "z")): fahne_pt(r, 0, Y + 1.0, 9.0, 3.2, 2.1)
     for x0, b, f, c, Y2, d in ((-12.6, 3.9, 4, "#F9D9A8", 13.5, "#C9663F"), (-16.5, 3.8, 5, "#BFD9F2", 15, "#B9573A"), (8.8, 3.9, 4, "#F5C6BC", 13.5, "#C9663F"), (12.9, 3.8, 5, "#FBEFC6", 15, "#B9573A")): fassade(r, x0, x0 + b, Y2, 0, f, 3, c, dach=d)
+    for i, (x, y, g) in enumerate(((-2.3, 11.6, 24), (-1.6, 11.9, -20), (2.2, 11.5, 14))): mensch(r, x, y, 0, i + 3, 1.05, g)
     r.box(-30, 30, 7.0, 9.4, 0, 0.02, "#B9BFCC", 0.6); [r.box(-30, 30, q, q + 0.08, 0.02, 0.05, "#8791A5", 0) for q in (7.7, 8.7)]
     with r.part(("weg", (-7.4, 0, 0), "gehoert-0.25", 1.6)): tram(r, 13.0, 7.5, 0.03, 0.95)
     for s in (-1, 1): r.cyl(s * 3.7, 11.2, 0, 0.6, 0.42, "#D98A5A", 0.5); r.tree(s * 3.7, 11.2, 2.6, "#4DB884", s); w2.lamp(r, s * 5.4, 10.4, 4.0)
@@ -142,12 +239,12 @@ def b2(r):
 def b3(r):
     r.box(-14, 14, 9, 9.4, 0, 24, "#FFF3E2"); r.box(-9, 9, 8.88, 9, 0, 1.0, WHITE); r.box(-3.9, -0.7, 8.8, 9, 2.6, 7.4, WHITE); rd(r, -3.7, -0.9, 8.78, 2.8, 7.2, "#BFE0F3"); r.poly([(-3.4, 8.77, 4.2), (-1.8, 8.77, 7.1), (-1.3, 8.77, 7.1), (-2.9, 8.77, 4.2)], "#E3F3FB", 0); r.ln((-2.3, 8.76, 2.8), (-2.3, 8.76, 7.2), 3, WHITE); r.ln((-3.7, 8.76, 5.0), (-0.9, 8.76, 5.0), 3, WHITE)
     [r.cyl(-2.3 + s * 1.95, 8.65, 2.0, 7.8, 0.24, "#D8604F", n=12, edge=0.5) for s in (-1, 1)]; r.box(-5.4, -1.4, 6.3, 8.2, 0, 1.0, "#5B8FD0"); r.box(-5.4, -1.4, 7.7, 8.3, 1.0, 2.2, "#4A7CBC"); [r.box(q - 0.9, q + 0.9, 6.2, 7.7, 1.0, 1.3, "#78A7E0") for q in (-4.4, -2.45)]
-    weihnachtsbaum(r, 4.1, 7.2, 5.6); r.cyl(1.05, 3.6, 0, 0.18, 1.95, WHITE, n=50); r.cyl(1.05, 3.6, 0.18, 0.3, 1.7, "#7FB6E8", n=46); bankapp(r, 1.05, 3.5, 0.3, 2.75, 5.5, "tot-0.12")
+    weihnachtsbaum(r, 4.1, 7.2, 5.6); r.cyl(1.05, 3.6, 0, 0.18, 1.95, WHITE, n=50); r.cyl(1.05, 3.6, 0.18, 0.3, 1.7, "#7FB6E8", n=46); iphone(r, 1.05, 3.5, 0.3, 2.65, 5.5, "tot+0.05")
     with r.part(("weg", (-1.0, -0.9, -7.5), "keine-0.02", 0.6), ("bogen", (-1.7, -1.2, -0.7), 0.35, "ueber-0.05", 0.62), ("weg", (0.75, 2.6, 3.0), FEST, 0.1)):
         with r.part(("spinab", "y", (0, 0, 0), -330, "keine-0.02")): schein(r, 1.5)
     for i in range(4):
         x, z = 1.05 + (-0.72 if i % 2 == 0 else 0.72), 3.35 - 1.55 * (i // 2)
-        with r.part(("auf", (x, 3.0, z), f"tagelang{-0.1 + 0.13 * i:+.2f}", "s")): r.box(x - 0.62, x + 0.62, 2.95, 3.12, z - 0.65, z + 0.65, WHITE); r.box(x - 0.62, x + 0.62, 2.92, 3.13, z + 0.25, z + 0.65, RED); r.text("TAG", x, 2.9, z + 0.44, 0.28, WHITE, 0.02, edge=0); r.text(str(i + 1), x, 2.92, z - 0.2, 0.72, INK, 0.02, edge=0)
+        with r.part(("auf", (x, 3.0, z), f"tagelang{-0.22 + 0.10 * i:+.2f}", "s")): r.box(x - 0.62, x + 0.62, 2.95, 3.12, z - 0.65, z + 0.65, WHITE); r.box(x - 0.62, x + 0.62, 2.92, 3.13, z + 0.25, z + 0.65, RED); r.text("TAG", x, 2.9, z + 0.44, 0.28, WHITE, 0.02, edge=0); r.text(str(i + 1), x, 2.92, z - 0.2, 0.72, INK, 0.02, edge=0)
 
 
 # ------------------------------------------------------------------------------------------------ 4 Geld sicher, Karte läuft: Tresor + Kartengerät
@@ -179,6 +276,7 @@ def b5(r):
         r.pipe([(1.85, 4.0, 2.4), (1.85, 4.0, 3.1)], 0.09, "#5B6178"); r.cyl(4.0, 3.3, 0.55, 1.9, 0.98, RED, 0.3, axis="x", n=36, cap="#FFE9E6"); r.cyl(4.0, 3.3, 1.9, 2.55, 0.32, WHITE, 0.32, axis="x", n=28); r.cyl(4.0, 3.3, 2.55, 2.72, 0.38, "#5B6178", axis="x", n=28); r.torus(0.55, 4.0, 3.3, 0.98, 0.08, WHITE, axis="x", n=40, m=8)
         for i in range(3):
             with r.part(("auf", (0.3, 4.0, 3.3), f"chef{-0.1 + 0.1 * i:+.2f}", "s"), ("pulse", (0.9, 4.0, 3.3), 0.06, 1.6, -i * 1.2)): r.torus(0.9, 4.0, 3.3, 0.95 + 0.42 * i, 0.07, GOLD, axis="y", a0=0.84 * math.pi, a1=1.16 * math.pi, n=20, m=8)
+    for i, (x, y, g) in enumerate(((-0.35, 7.6, 30), (0.35, 8.1, 20), (3.35, 6.6, -34), (4.05, 7.3, -30), (-3.3, 8.2, 34))): mensch(r, x, y, 0, i + 5, 1.15, g, handy=False)
     for s in (-1, 1): r.tree(s * 5.6, 7.4, 3.4, "#5CC08A", s); r.tree(s * 3.1, 14.5, 3.8, "#6CC894", s)
     skyline(r, 34, PASTELL, [7, 10, 6, 9, 8, 7, 10, 8, 9, 6, 10, 7], -25, 4.3, grow=False); r.cloud(-9, 40, 22, 2, 0.6, 1); r.cloud(7, 42, 26, 2, 0.6, 2)
 

@@ -693,5 +693,7 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   Vorlage für weitere Talks-Videos: Kanal-Schild `Kanal` unter dem Datum, kein Themenzähler, rund 9 Orte, Schlussfrage im Bild (rund 1 s nach dem letzten Wort).
 - **Aufnahme:** nur die Tonspur nutzen, Stille vorn und hinten abschneiden, Klang unverändert. Gebaut wird nach dem **gesprochenen** Text, nicht nach dem Skript.
 - **Weiche Schatten:** `"schatten": "weich"` in der Konfiguration (`worldrender.py`, Maske mit Entfernung verwischt). Ältere Videos bleiben ohne das Feld unverändert.
+- **Ruhiger und realistischer** (Nutzerwunsch nach Fassung 1, gilt für Talks): `"ruhig": true` (längere Kamerafahrten mit kleineren Wegen, weichere Überblendung, langsamerer Aufbau) und `"licht": "echt"` (stufenloses Licht, dünne Konturen). Ältere Videos bleiben ohne die Felder gleich.
+  Menschen über `mensch(...)` statt Spielfiguren, Handy über `iphone(...)` mit echter App-Ansicht (kein Logo), Scheine mit Wert und Farbe. Whooshs bleiben, sonst nur ein weicher Ton je Hauptaussage.
 - **Europakarte:** `ringe()`/`ORT(lon, lat)` in `worlds6.py`; braucht das npm-Paket `world-atlas@2` entpackt in `/tmp/claude-0/geo/package` (oder `$GEO`). Umrisse: Natural Earth.
 - **Flächen von vorn:** Punkte über `vorn([...])` ordnen, sonst wird Weiß grau schattiert (Haken, Kreuz, Schild).

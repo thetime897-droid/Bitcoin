@@ -16,7 +16,7 @@ import numpy as np
 import worldrender as wr
 import storycam as sc
 
-CTX = dict(ev={}, t0=0.0, phys=None)
+CTX = dict(ev={}, t0=0.0, phys=None, ruhe=1.0)
 _ops, _lens = wr.op, wr.lens
 wr.lc.LENS, wr.lc.SENS = sc.LENS, sc.SENS
 
@@ -42,6 +42,8 @@ def op(o, t):
     if k == "auf":           # Aufbau: Drehpunkt, Beginn, Art (z = wächst hoch, s = ploppt, f = fällt, u = von unten), Dauer/Höhe
         u = t - when(o[2]); art = o[3]
         if u <= 0: return SC(0, 0, 0)
+        if art == "r": return wr.around(SC(1, 1, sc.sm(u / 0.45)), o[1])                      # Blatt fährt von unten hoch
+        u *= CTX["ruhe"]
         if art == "z": s = spr(u); return wr.around(SC(min(1, 0.55 + u * 2.4), min(1, 0.55 + u * 2.4), s), o[1])
         if art == "s": return wr.around(SC(*[spr(u, 8, 13)] * 3), o[1])
         if art == "f": q = bounce(u / o[4]) if len(o) > 4 else bounce(u / 0.5); h = o[5] if len(o) > 5 else 9; return wr.T((0, 0, h * (1 - q)))
@@ -109,18 +111,18 @@ class Story(wr.Scene):
     def shot(s, plan, t):
         st = plan["stations"]; i = sc.index(plan, t); im = s.frame(plan, t)
         for k, e in ((i, st[i]["t1"]), (i - 1, st[i]["t0"])):                     # weiche Mischung um den Schnitt
-            bw = 0.11 if plan.get("weich") else 0.07
+            bw = 0.20 if plan.get("ruhig") else 0.11 if plan.get("weich") else 0.07
             if 0 <= k < len(st) - 1 and abs(t - e) < bw:
                 m = sc.sm((t - e + bw) / (2 * bw)); a = im if k == i else s.frame(plan, t, i - 1); b = s.frame(plan, t, k + 1) if k == i else im; im = a * (1 - m) + b * m; break
         for k in range(1, len(st)):
-            art = st[k]["enter"]; d = t - st[k]["t0"]; w = {"rein": 0.75, "hoch": 0.25, "staub": 0.95}.get(art, 0.12) * (0.55 if plan.get("weich") else 1) * math.exp(-(d / (0.16 if d < 0 else 0.24)) ** 2)
+            art = st[k]["enter"]; d = t - st[k]["t0"]; w = {"rein": 0.75, "hoch": 0.25, "staub": 0.95}.get(art, 0.12) * (0.3 if plan.get("ruhig") else 0.55 if plan.get("weich") else 1) * math.exp(-(d / (0.16 if d < 0 else 0.24)) ** 2)
             if w > 0.01: im = im + (np.array([255, 253, 250], "f4") - im) * w
         return im
 
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("world"); ap.add_argument("plan"); ap.add_argument("out"); ap.add_argument("--frames"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--at"); a = ap.parse_args()
-    plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); S = Story(a.world); S.weich = plan.get("schatten") == "weich"; p = Path(a.world) / "phys.npz"
+    plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); S = Story(a.world); S.weich = plan.get("schatten") == "weich"; S.echt = plan.get("licht") == "echt"; CTX["ruhe"] = 0.72 if plan.get("ruhig") else 1.0; p = Path(a.world) / "phys.npz"
     if p.exists(): CTX["phys"] = np.load(p)["M"]
     sub = 0.5 / plan["fps"]
     if a.at: fr = [int(float(x) * plan["fps"]) for x in a.at.split(",")]

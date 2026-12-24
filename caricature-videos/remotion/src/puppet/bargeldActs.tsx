@@ -19,7 +19,7 @@ k(E.kurz - 0.12, { r: ["kopf", "greif"], l: ["kopf", "offen"], f: "staun", gy: -
 
 // ---- 2 Bank: kommt herein, wenn die Käfer weg sind, zeigt hoch zur Fahne
 const a0 = E.gehoert - 0.32;
-k(ST.bank.t0, { f: "neutral", x: 0 }); geh(a0, a0 + 0.62, -520, 320);
+k(ST.bank.t0, { f: "neutral", x: 0 }); geh(a0, a0 + 0.8, -520, 320);
 k(E.staat - 0.3, { r: ["ganzOben", "eins"], l: ["huefte", "faust"], f: "staun", turn: 3, gx: 0.8, gy: -1, nod: -2, x: 0 });
 
 // ---- 3 App tot: tippt ans Handy, schickt den Schein, Schein kommt zurück, Hände an den Kopf
@@ -38,13 +38,13 @@ k(E.jetzt - 0.14, { r: ["huefte", "faust"], l: ["ganzOben", "eins"], f: "schelm"
 
 // ---- 5 Megafon: Hand ans Ohr, dann Hände hoch zu den fallenden Scheinen
 const p0 = ST.podium.t0 + 0.26;
-k(ST.podium.t0, { f: "neutral", x: 0 }); geh(p0, p0 + 0.86, -640, 330);
+k(ST.podium.t0, { f: "neutral", x: 0 }); geh(p0, p0 + 1.05, -640, 330);
 k(E.leute - 0.34, { r: ["wange", "flach"], l: ["huefte", "faust"], f: "denk", lean: 7, turn: 3, gx: 0.9, gy: -0.1, x: 0 });
 k(E.bar2 - 0.12, { r: ["praesHoch", "offen"], l: ["ganzOben", "offen"], f: "begeistert", lean: -2, gy: -0.8, gx: 0.3, nod: -1, x: 0 }); hops.push({ t: E.bar2 + 0.04, h: 26, d: 0.32 });
 
 // ---- 7 Zählung: kommt zum Rat herein, hält den Schein hoch
 const z0 = E.vorjahr + 0.24;
-k(ST.zaehl.t0, { f: "neutral", x: 0 }); geh(z0, z0 + 0.62, -620, 330);
+k(ST.zaehl.t0, { f: "neutral", x: 0 }); geh(z0, z0 + 0.8, -620, 330);
 k(E.raet - 0.02, { r: ["praesHoch", "greif"], l: ["huefte", "faust"], f: "stolz", lean: 2, tilt: 3, gx: 0.3, gy: -0.2, x: 0 }); wob(E.raet + 0.1, ST.zaehl.t1, "ra2", 6, 2);
 
 // ---- 8 Küche: zuckt fragend, zeigt auf die Scheine, zählt mit den Fingern bis drei
@@ -56,7 +56,7 @@ k(E.drei - 0.12, { r: ["huefte", "faust"], l: ["ganzOben", "drei"], f: "begeiste
 
 // ---- 9 Museum: ungläubiger Blick, Stopp-Hand, dann die Frage an dich
 const m0 = ST.museum.t0 + 0.24;
-k(ST.museum.t0, { f: "neutral", x: 0 }); geh(m0, m0 + 0.72, -600, 330);
+k(ST.museum.t0, { f: "neutral", x: 0 }); geh(m0, m0 + 0.95, -600, 330);
 k(E.bar4 - 0.06, { r: ["praes", "offen"], l: ["kinn", "eins"], f: "skeptisch", lean: 5, turn: 3, gx: 0.9, gy: 0, x: 0 });
 k(E.abschaffen - 0.08, { r: ["breit", "offen"], l: ["wange", "offen"], f: "staun", lean: -5, turn: 3, gx: 0.8, x: -6 });
 k(E.frage - 0.12, { r: ["praesHoch", "greif"], l: ["zeig", "eins"], f: "schelm", lean: 5, tilt: -4, gx: 0, x: 0 }); wob(E.frage + 0.1, 99, "la2", 7, 2.2);

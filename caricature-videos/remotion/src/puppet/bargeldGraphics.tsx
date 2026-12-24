@@ -7,7 +7,7 @@ type G = { t: number; E: Record<string, number>; K: any };
 const RED = "#E2434F", BLUE = "#2F6FDB", INK = "#080808";
 const Big: React.FC<{ s: number; c?: string; children: React.ReactNode; y?: number }> = ({ s, c = C.ink, children, y = 0 }) => <Tx y={y} s={s} c={c} halo={s * 0.16} ls={1}>{children}</Tx>;
 const Stamp: React.FC<{ t: number; a: number; b: number; y: number; w: number; s: number; c?: string; children: string }> = ({ t, a, b, y, w, s, c = RED, children }) => {
-  if (t < a || t > b + 0.2) return null; const u = t - a, k = 1 + 1.1 * Math.exp(-u * 17) + 0.03 * Math.exp(-u * 6) * Math.sin(u * 45), h = s * 1.62;
+  if (t < a || t > b + 0.2) return null; const u = t - a, k = 1 + 0.35 * Math.exp(-u * 17) + 0.03 * Math.exp(-u * 6) * Math.sin(u * 45), h = s * 1.62;
   return <g transform={`translate(500,${y}) rotate(-3) scale(${k})`} opacity={cl(u / 0.06) * (1 - cl((t - b) / 0.2))}><rect x={-w / 2} y={-h / 2} width={w} height={h} rx={14} fill="#fff" stroke={c} strokeWidth={11} /><rect x={-w / 2 + 13} y={-h / 2 + 13} width={w - 26} height={h - 26} rx={7} fill="none" stroke={c} strokeWidth={4} /><Tx s={s} c={c} ls={2}>{children}</Tx></g>;
 };
 const Q: React.FC<{ t: number; a: number; b: number; y: number; children: string }> = ({ t, a, b, y, children }) => <g transform={`translate(-40,${y - 856})`}><Src t={t} a={a} b={b}>{children}</Src></g>;
@@ -60,17 +60,15 @@ const Museum: React.FC<G> = ({ t, E }) => { const b = E.frage - 0.24; return (<g
 
 // ---- Boten: ein Gegenstand fliegt über den Schnitt in die nächste Szene (Bahn über a = Schnitt −0,42 … +0,5 s)
 const Bote: React.FC<{ t: number; at: number; p: [number, number, number][]; dreh?: number; children: React.ReactNode }> = ({ t, at, p, dreh = 0, children }) => {
-  const u = (t - at + 0.42) / 0.92; if (u <= 0 || u >= 1) return null; const q = 1 - u, f = (i: number) => q * q * p[0][i] + 2 * q * u * p[1][i] + u * u * p[2][i];
+  const u = (t - at + 0.62) / 1.35; if (u <= 0 || u >= 1) return null; const q = 1 - u, f = (i: number) => q * q * p[0][i] + 2 * q * u * p[1][i] + u * u * p[2][i];
   return <g transform={`translate(${f(0)},${f(1)}) rotate(${dreh * u}) scale(${f(2)})`}>{children}</g>;
 };
 const Note: React.FC<{ c?: string; n?: string }> = ({ c = "#F08A3C", n = "50" }) => <g><rect x={-104} y={-54} width={208} height={108} rx={9} fill={c} stroke={INK} strokeWidth={8} /><rect x={-88} y={-38} width={176} height={76} rx={5} fill="none" stroke="#fff" strokeWidth={4} opacity={0.8} /><circle cx={46} r={25} fill="#FFFDF4" stroke={INK} strokeWidth={4} /><text x={46} y={13} textAnchor="middle" fontFamily="Inter, sans-serif" fontWeight={800} fontSize={36} fill={INK}>€</text><text x={-34} y={23} textAnchor="middle" fontFamily="Anton" fontSize={64} fill="#fff">{n}</text></g>;
 const Kaefer = () => <g stroke={INK} strokeWidth={8} strokeLinecap="round">{[-34, 0, 34].map((x) => <path key={x} d={`M${x},-40 l-14,-34 M${x},40 l-14,34`} fill="none" />)}<ellipse rx={74} ry={48} fill={RED} /><circle cx={78} r={28} fill="#3A2A3C" /><path d="M-70,0 H52" /><circle cx={-24} cy={-20} r={8} fill={INK} stroke="none" /><circle cx={20} cy={20} r={8} fill={INK} stroke="none" /></g>;
 const KarteG = () => <g><rect x={-100} y={-64} width={200} height={128} rx={16} fill={BLUE} stroke={INK} strokeWidth={9} /><rect x={-100} y={-36} width={200} height={24} fill="#1C2B52" /><rect x={-76} y={12} width={44} height={32} rx={6} fill="#F2B632" stroke={INK} strokeWidth={4} /><path d="M4,30 H72" stroke="#CFE0FF" strokeWidth={9} strokeLinecap="round" /></g>;
 const Boten: React.FC<{ t: number }> = ({ t }) => (<g>
-  {([[-190, 520, 0, 30], [-210, 980, 0.09, 22]] as const).map(([x, y, d, w]) => <Bote key={y} t={t - d} at={ST.bank.t0} p={[[x, y, 1.3], [520, y - 180, 2.1], [1260, y + 60, 1.4]]} dreh={w}><Kaefer /></Bote>)}
-  <Bote t={t} at={ST.app.t0} p={[[1240, 520, 1.2], [560, 640, 2.0], [-220, 700, 1.4]]} dreh={-24}><Note /></Bote>
+  {([[-210, 980, 0, 22]] as const).map(([x, y, d, w]) => <Bote key={y} t={t - d} at={ST.bank.t0} p={[[x, y, 1.3], [520, y - 180, 2.1], [1260, y + 60, 1.4]]} dreh={w}><Kaefer /></Bote>)}
   <Bote t={t} at={ST.tresor.t0} p={[[1250, 1250, 1.2], [600, 640, 2.0], [-220, 420, 1.3]]} dreh={-200}><KarteG /></Bote>
-  <Bote t={t} at={ST.kueche.t0} p={[[1240, 700, 1.3], [560, 560, 2.1], [-230, 900, 1.5]]} dreh={-340}><Note c="#3F8CF0" n="20" /></Bote>
   <Bote t={t} at={ST.museum.t0} p={[[330, 2060, 1.3], [820, 900, 2.1], [820, -170, 1.4]]} dreh={30}><Note /></Bote>
 </g>);
 
