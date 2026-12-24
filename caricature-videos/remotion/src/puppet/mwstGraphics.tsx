@@ -4,8 +4,8 @@ import { C, Pill, Pop, Tx } from "./graphics";
 import { Big, Bote, Note, Q, Stamp } from "./bargeldGraphics";
 import { ST } from "./mwstActs";
 
-// Safezone (TikTok): alles Wichtige in der TikTok-Vorlage, siehe tools/safezone.py. Szene über "safe" in der JSON, Grafiken über GK.
-const GK = 0.8, SZ = "translate(474,701) scale(0.68) translate(-540,-960)";
+// Safezone (TikTok): alles Wichtige im roten Rahmen des Nutzers, siehe tools/safezone.py. Szene über "safe" in der JSON, Grafiken über GK.
+const GK = 0.98, SZ = "translate(496,874) scale(0.82) translate(-540,-960)";
 type G = { t: number; E: Record<string, number>; K: any };
 const RED = "#E2434F", BLUE = "#2F6FDB", INK = "#080808";
 const Zitat: React.FC<{ t: number; z: string[]; s: number; h?: number }> = ({ t, z, s, h = 1 }) => <g transform={`rotate(${-1 + 0.5 * Math.sin(t * 5)})`}><path transform={`scale(1,${h})`} d="M-380,-104 H380 Q410,-104 410,-74 V74 Q410,104 380,104 H150 L190,160 L70,104 H-380 Q-410,104 -410,74 V-74 Q-410,-104 -380,-104 Z" fill="#fff" stroke={C.ink} strokeWidth={8} strokeLinejoin="round" />{z.map((q, i) => <Tx key={i} y={(i - (z.length - 1) / 2) * s * 1.22} s={s} c={i === z.length - 1 ? RED : C.ink} ls={1}>{q}</Tx>)}</g>;
@@ -51,4 +51,4 @@ const Boten: React.FC<{ t: number }> = ({ t }) => (<g>
   <Bote t={t} at={ST.jahr.t0} p={[[1260, 620, 1.2], [760, 900, 1.9], [360, 2100, 1.4]]} dreh={40}><Note /></Bote>
 </g>);
 
-export const MwstGraphics: React.FC<G> = (p) => (<><g transform={SZ}><Staub t={p.t} a={p.E.brechen - 0.12} /></g><g transform={`translate(540,30) scale(${GK}) translate(-500,0)`}><Start {...p} /><Kanzler {...p} /><Haushalt {...p} /><Kasse {...p} /><Jahr {...p} /><Tuer {...p} /></g><Boten t={p.t} /></>);
+export const MwstGraphics: React.FC<G> = (p) => (<><g transform={SZ}><Staub t={p.t} a={p.E.brechen - 0.12} /></g><g transform={`translate(540,-36) scale(${GK}) translate(-500,0)`}><Start {...p} /><Kanzler {...p} /><Haushalt {...p} /><Kasse {...p} /><Jahr {...p} /><Tuer {...p} /></g><Boten t={p.t} /></>);
