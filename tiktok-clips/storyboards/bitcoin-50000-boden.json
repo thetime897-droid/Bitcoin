@@ -158,11 +158,11 @@
   {
    "id": "03",
    "type": "cxTA",
-   "duration": 5.2,
-   "script": "0:12 · Und was sagt der Chart? Den hat die Redaktion von ARIVA zerlegt. Drei Marken sind jetzt entscheidend.",
+   "duration": 4.3,
+   "script": "0:12 · Und was sagt der Chart? Den haben Analysten zerlegt. Drei Marken sind jetzt entscheidend.",
    "params": {
     "tag": "CHARTANALYSE",
-    "right": "von ARIVA.DE",
+    "right": "Bitcoin in US-Dollar",
     "title": "Drei Marken *entscheiden*",
     "cam": [
      {
@@ -172,8 +172,8 @@
       "hi": 104000
      },
      {
-      "at": 2.6,
-      "dur": 1.2,
+      "at": 1.9,
+      "dur": 1.0,
       "x0": 900,
       "x1": 1960,
       "lo": 36500,
@@ -198,7 +198,7 @@
       "hi": 43800,
       "tone": "green",
       "text": "1",
-      "at": 3.6,
+      "at": 2.6,
       "lx": 0.12,
       "size": 44
      },
@@ -207,7 +207,7 @@
       "hi": 60000,
       "tone": "red",
       "text": "3",
-      "at": 4.4,
+      "at": 3.4,
       "lx": 0.12,
       "size": 44
      }
@@ -218,7 +218,7 @@
       "v": 64200,
       "text": "2",
       "tone": "gold",
-      "at": 4.0,
+      "at": 3.1,
       "dx": 0,
       "dy": 0,
       "size": 44
@@ -230,10 +230,10 @@
    "id": "04",
    "type": "cxTA",
    "duration": 6.3,
-   "script": "0:18 · Marke eins, der Boden: 40.000 bis 43.800 Dollar. Hier sind Anfang Dezember die Käufer zurückgekommen. Hält er nicht, drohen neue Tiefs.",
+   "script": "0:17 · Marke eins, der Boden: 40.000 bis 43.800 Dollar. Hier sind Anfang Dezember die Käufer zurückgekommen. Hält er nicht, drohen neue Tiefs.",
    "params": {
     "tag": "MARKE 1",
-    "right": "Analyse: ARIVA.DE",
+    "right": "Chartanalyse",
     "title": "Der *Boden*",
     "tone": "green",
     "cam": [
@@ -291,10 +291,10 @@
    "id": "05",
    "type": "cxTA",
    "duration": 4.9,
-   "script": "0:24 · Marke zwei: die 50-Tage-Linie bei rund 56.650 Dollar. Sie fällt dem Kurs gerade von oben entgegen.",
+   "script": "0:23 · Marke zwei: die 50-Tage-Linie bei rund 56.650 Dollar. Sie fällt dem Kurs gerade von oben entgegen.",
    "params": {
     "tag": "MARKE 2",
-    "right": "Analyse: ARIVA.DE",
+    "right": "Chartanalyse",
     "title": "Die *50-Tage-Linie*",
     "tone": "gold",
     "cam": [
@@ -345,10 +345,10 @@
    "id": "06",
    "type": "cxTA",
    "duration": 6.9,
-   "script": "0:29 · Und direkt darüber Marke drei, die Wand: 57.000 bis 60.000 Dollar. Im Juni war das noch der Boden. Jetzt ist es die Decke.",
+   "script": "0:28 · Und direkt darüber Marke drei, die Wand: 57.000 bis 60.000 Dollar. Im Juni war das noch der Boden. Jetzt ist es die Decke.",
    "params": {
     "tag": "MARKE 3",
-    "right": "Analyse: ARIVA.DE",
+    "right": "Chartanalyse",
     "title": "Vom Boden *zur Decke*",
     "tone": "red",
     "cam": [
@@ -425,10 +425,10 @@
    "id": "07",
    "type": "cxTA",
    "duration": 5.5,
-   "script": "0:36 · Die gute Nachricht: Der RSI, ein Stimmungsmesser für den Kurs, hat seinen Abwärtstrend gebrochen. Der Verkaufsdruck lässt nach.",
+   "script": "0:35 · Die gute Nachricht: Der RSI, ein Stimmungsmesser für den Kurs, hat seinen Abwärtstrend gebrochen. Der Verkaufsdruck lässt nach.",
    "params": {
     "tag": "GUTES ZEICHEN",
-    "right": "Analyse: ARIVA.DE",
+    "right": "Chartanalyse",
     "title": "Der *RSI* dreht hoch",
     "tone": "green",
     "rsi": true,
@@ -483,11 +483,11 @@
   {
    "id": "08",
    "type": "cxTA",
-   "duration": 8.0,
-   "script": "0:41 · Aber etwas Wichtiges fehlt: die bullische Divergenz. Der Kurs fiel auf ein neues Tief – und der Indikator fiel mit. Der Boden ist also noch nicht bestätigt.",
+   "duration": 6.0,
+   "script": "0:40 · Aber etwas Wichtiges fehlt: die bullische Divergenz. Der Kurs fiel auf ein neues Tief – und der Indikator fiel mit.",
    "params": {
     "tag": "DAS FEHLT",
-    "right": "Analyse: ARIVA.DE",
+    "right": "Chartanalyse",
     "title": "Boden *nicht bestätigt*",
     "tone": "purple",
     "rsi": true,
@@ -518,7 +518,7 @@
         40832
        ]
       ],
-      "at": 3.0,
+      "at": 2.6,
       "tone": "red"
      },
      {
@@ -533,7 +533,7 @@
        ]
       ],
       "on": "rsi",
-      "at": 4.8,
+      "at": 3.9,
       "tone": "red"
      }
     ],
@@ -543,7 +543,7 @@
       "v": 56500,
       "text": "Kurs: tieferes Tief",
       "tone": "red",
-      "at": 3.3,
+      "at": 2.9,
       "dx": 0,
       "dy": 0,
       "size": 34
@@ -553,7 +553,7 @@
       "v": 68000,
       "text": "Keine Divergenz ✕",
       "tone": "red",
-      "at": 6.2,
+      "at": 4.9,
       "dx": 0,
       "dy": 0,
       "size": 42
@@ -563,7 +563,7 @@
      {
       "text": "RSI: auch tieferes Tief",
       "tone": "red",
-      "at": 5.1,
+      "at": 4.2,
       "x": 400,
       "y": 702,
       "size": 32
@@ -575,10 +575,10 @@
    "id": "09",
    "type": "cxTA",
    "duration": 7.4,
-   "script": "0:49 · Also zwei Wege. Wochenschluss über 60.000: Dann gibt es die Chance auf eine echte Erholung. Prallt Bitcoin ab, könnte es zurück zu Marke eins gehen.",
+   "script": "0:46 · Also zwei Wege. Wochenschluss über 60.000: Dann gibt es die Chance auf eine echte Erholung. Prallt Bitcoin ab, könnte es zurück zu Marke eins gehen.",
    "params": {
     "tag": "ZWEI WEGE",
-    "right": "Szenarien nach ARIVA.DE",
+    "right": "mögliche Szenarien",
     "title": "Ausbruch oder *Rückfall?*",
     "tone": "red",
     "cam": [
@@ -710,11 +710,11 @@
   {
    "id": "10",
    "type": "cxLight",
-   "duration": 4.9,
-   "script": "0:57 · ARIVAs Fazit: Für einen Einstieg ist es noch zu früh. Die Wale sehen das offenbar anders.",
+   "duration": 5.5,
+   "script": "0:54 · Das Fazit der Analysten: Für einen Einstieg ist es noch zu früh. Die Wale sehen das offenbar anders.",
    "params": {
     "tag": "FAZIT",
-    "right": "laut ARIVA.DE",
+    "right": "laut Chartanalyse",
     "title": "Noch *kein Grün*",
     "yellowAt": 0.9,
     "items": [
@@ -743,8 +743,8 @@
   {
    "id": "11",
    "type": "cxPoll",
-   "duration": 4.3,
-   "script": "1:01 · Wem glaubst du: den Walen oder dem Chart? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "duration": 2.9,
+   "script": "0:59 · Wem glaubst du mehr: den Walen oder dem Chart?",
    "params": {
     "tag": "DEIN TIPP",
     "right": "Kommentare",
@@ -759,6 +759,29 @@
      "sub": "noch zu früh",
      "tone": "red"
     },
+    "cta": "Team Wale oder Team Chart?",
+    "note": "Keine Anlageberatung · Stand: 25.12.2026"
+   }
+  },
+  {
+   "id": "12",
+   "type": "cxXmas",
+   "duration": 7.4,
+   "script": "1:02 · Jetzt an Weihnachten lief es für Bitcoin ja richtig gut. Aber wo siehst du den Kurs in einem Jahr? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "params": {
+    "tag": "WEIHNACHTEN",
+    "right": "Deine Prognose",
+    "title": "Bitcoin *in einem Jahr?*",
+    "left": "+4 % an Heiligabend",
+    "right2": "Weihnachten 2027",
+    "giftAt": 3.0,
+    "ctaAt": 4.9,
+    "guesses": [
+     "100.000 $?",
+     "30.000 $?",
+     "200.000 $?",
+     "60.000 $?"
+    ],
     "note": "Keine Anlageberatung · Stand: 25.12.2026"
    }
   }

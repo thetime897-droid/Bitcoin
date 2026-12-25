@@ -20,5 +20,5 @@
   (`cxDrain`, `cxSwitch`, `cxTimeline`, `cxColumns`, `cxFlow`, `cxDial`, `cxGhost`, `cxCheck`, `cxVote`, `cxScale`,
   `cxOrbit`, `cxGate`, `cxCandles`, `cxBalloon`, `cxPoll`, `cxTA` = Chartanalyse, `cxWhale`, `cxBounce`, `cxLock`, `cxLight`), weiterhin auf hellem Hintergrund. **Keine echten Fotos.**
   Clip 01 braucht immer eine prägnante Aussage und die stärkste, sofort laufende Animation.
-- **Fremde Chartanalysen:** Chart mit allen Linien und Zonen nachbauen (`cxTA`), Quelle im Clip und im Sprechertext nennen, nie als eigene Meinung des Nutzers darstellen.
+- **Fremde Chartanalysen:** Chart mit allen Linien und Zonen nachbauen (`cxTA`), nie als eigene Meinung des Nutzers darstellen. Im Clip und Sprechertext kein Medium nennen, sondern neutral „laut Chartanalyse“ / „Analysten“; die echte Quelle steht im Skript (Faktencheck, Quellen).
 - **Bitcoin-Videos:** Nicht mit „Bitcoin ist gefallen“ oder Quanten-Angst einsteigen (zu oft gesehen). Hook = Sneak Peek der Chartanalyse in Clip 01, dazu frische News.
