@@ -18,5 +18,6 @@
   Karte – nichts darf über den Rand ragen oder vom Export abgeschnitten werden.
 - **Szenen-Standard (cx):** Neue Videos mit den gezeichneten Filmszenen aus `engine/cx.js` bauen
   (`cxDrain`, `cxSwitch`, `cxTimeline`, `cxColumns`, `cxFlow`, `cxDial`, `cxGhost`, `cxCheck`, `cxVote`, `cxScale`,
-  `cxOrbit`, `cxGate`, `cxCandles`, `cxBalloon`, `cxPoll`), weiterhin auf hellem Hintergrund. **Keine echten Fotos.**
+  `cxOrbit`, `cxGate`, `cxCandles`, `cxBalloon`, `cxPoll`, `cxTA` = Chartanalyse, `cxBounce`, `cxLock`, `cxLight`), weiterhin auf hellem Hintergrund. **Keine echten Fotos.**
   Clip 01 braucht immer eine prägnante Aussage und die stärkste, sofort laufende Animation.
+- **Fremde Chartanalysen:** Chart mit allen Linien und Zonen nachbauen (`cxTA`), Quelle im Clip und im Sprechertext nennen, nie als eigene Meinung des Nutzers darstellen.
