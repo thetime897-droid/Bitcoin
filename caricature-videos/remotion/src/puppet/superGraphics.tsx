@@ -12,10 +12,10 @@ const Zitat: React.FC<{ t: number; z: string[]; s: number }> = ({ t, z, s }) => 
 
 const Start: React.FC<G> = ({ t, E }) => { const b = ST.start.t1 - 0.18, v = t - E.super, r = v > 0 ? Math.exp(-7 * v) : 0; return (<g>
   <Pop t={t} a={-2} b={b} x={500} y={392}><g transform={`rotate(${-2 + 1.6 * r * Math.sin(40 * v)}) scale(${1 + 0.07 * r})`}><Karte kopf="EILMELDUNG" s={158}>SUPER-KI?</Karte></g></Pop></g>); };
-const Schach: React.FC<G> = ({ t, E }) => { const b = ST.schach.t1 - 0.18, m = E.zumind - 0.08; return (<g>
+const Schach: React.FC<G> = ({ t, E }) => { const b = ST.schach.t1 - 0.18, m = E.zumind - 0.24; return (<g>
   <Pop t={t} a={E.ki} b={m} x={500} y={352}><Big s={128}>KLÜGER <tspan fill={RED}>ALS WIR?</tspan></Big></Pop>
   <Pop t={t} a={E.zumind + 0.02} b={b} x={500} y={352}><Big s={116}>IN EINIGEN <tspan fill={BLUE}>PUNKTEN</tspan></Big></Pop><Q t={t} a={E.zumind + 0.2} b={b} y={450}>so schreibt es OpenAI-Chef Sam Altman auf X</Q></g>); };
-const Post: React.FC<G> = ({ t, E }) => { const b = ST.post.t1 - 0.18, m = E.dringend - 0.14; return (<g>
+const Post: React.FC<G> = ({ t, E }) => { const b = ST.post.t1 - 0.18, m = E.dringend - 0.26; return (<g>
   <Pop t={t} a={E.tag - 0.04} b={m} x={500} y={344}><Big s={104}>1 TAG VOR <tspan fill={RED}>HEILIGABEND</tspan></Big></Pop>
   <Pop t={t} a={E.dringend - 0.02} b={b} x={500} y={344}><Big s={112} c={RED}>DRINGENDER MOMENT</Big></Pop></g>); };
 const Bremse: React.FC<G> = ({ t, E }) => { const b = ST.bremse.t1 - 0.18; return (<g>
@@ -23,10 +23,10 @@ const Bremse: React.FC<G> = ({ t, E }) => { const b = ST.bremse.t1 - 0.18; retur
 const Behoerde: React.FC<G> = ({ t, E }) => { const b = ST.behoerde.t1 - 0.18, m = E.zitat - 0.05; return (<g>
   <Pop t={t} a={E.neue - 0.05} b={m} x={500} y={340}><Big s={122}>NEUE US-BEHÖRDE?</Big></Pop><Pop t={t} a={E.behoerde + 0.1} b={m} x={500} y={452}><Pill w={640} c={BLUE} s={42} h={78}>Vorschlag, kein Gesetz</Pill></Pop>
   <Pop t={t} a={E.menschen - 0.06} b={b} x={500} y={366}><Zitat t={t} s={74} z={["„Menschen die Kontrolle", "über die Zukunft“"]} /></Pop></g>); };
-const Treppe: React.FC<G> = ({ t, E }) => { const b = ST.treppe.t1 - 0.18, m = E.dann - 0.12; return (<g>
+const Treppe: React.FC<G> = ({ t, E }) => { const b = ST.treppe.t1 - 0.18, m = E.dann - 0.26; return (<g>
   <Pop t={t} a={E.jahr27 + 0.8} b={m} x={500} y={344}><Big s={106}>WAS PASSIERT <tspan fill={RED}>2027?</tspan></Big></Pop>
   <Pop t={t} a={E.dann - 0.02} b={b} x={500} y={344}><Big s={104}>KI SCHLÄGT <tspan fill={RED}>FORSCHER?</tspan></Big></Pop><Q t={t} a={E.wahrsch} b={b} y={448}>Prognose des AI Futures Project, Stand November 2026</Q></g>); };
-const Frage: React.FC<G> = ({ t, E }) => { const n = E.macht - 0.12; return (<g>
+const Frage: React.FC<G> = ({ t, E }) => { const n = E.macht - 0.26; return (<g>
   <Pop t={t} a={E.andere} b={n} x={500} y={350}><Big s={124}>ANDERE ZWEIFELN</Big></Pop>
   <Pop t={t} a={E.macht - 0.02} x={500} y={350}><Big s={101}>MACHT DIR DAS <tspan fill={RED}>SORGEN?</tspan></Big></Pop><Pop t={t} a={E.frage} x={500} y={474}><Pill w={700} c={RED} s={44} h={84}>Schreib’s in die Kommentare</Pill></Pop></g>); };
 
@@ -37,7 +37,7 @@ const Gesetz = () => <g><path d="M-92,-128 H56 L92,-92 V128 H-92 Z" fill="url(#b
 const Chip = () => <g>{[-54, -18, 18, 54].map((q) => <path key={q} d={`M${q},-112 V112 M-112,${q} H112`} stroke="#AEB8CB" strokeWidth={13} strokeLinecap="round" />)}<rect x={-86} y={-86} width={172} height={172} rx={22} fill="url(#chip)" stroke={C.ink} strokeWidth={7} /><rect x={-50} y={-50} width={100} height={100} rx={14} fill="#58D3FF" stroke={C.ink} strokeWidth={5} /><Tx s={66}>KI</Tx></g>;
 const Boten: React.FC<{ t: number }> = ({ t }) => <g><Verlauf />
   <Bote t={t} at={ST.post.t0} p={[[1260, 1200, 1.2], [600, 760, 2.0], [-220, 980, 1.3]]} dreh={-70}><Koenig /></Bote>
-  <Bote t={t} at={ST.behoerde.t0} p={[[320, -240, 1.2], [760, 820, 1.9], [900, 2140, 1.3]]} dreh={34}><Gesetz /></Bote>
+  <Bote t={t} at={ST.behoerde.t0} p={[[1290, 640, 1.2], [560, 780, 1.9], [420, 2140, 1.3]]} dreh={-40}><Gesetz /></Bote>
   <Bote t={t} at={ST.treppe.t0} p={[[-220, 1120, 1.2], [520, 640, 2.0], [1300, 900, 1.3]]} dreh={120}><Chip /></Bote></g>;
 
 export const SuperGraphics: React.FC<G> = (p) => <><g transform={`translate(540,-36) scale(${GK}) translate(-500,0)`}><Start {...p} /><Schach {...p} /><Post {...p} /><Bremse {...p} /><Behoerde {...p} /><Treppe {...p} /><Frage {...p} /></g><Boten t={p.t} /></>;
