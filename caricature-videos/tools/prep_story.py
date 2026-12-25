@@ -66,7 +66,7 @@ def main():
             a = sc.project(c, (x, y, 0)); b = sc.project(c, (x, y, sc.PANDA_M))
             if a and b: q = [round(a[0], 1), round(a[1], 1), round((a[1] - b[1]) / sc.UNITS, 4)]
             if q and s.get("vor"):                                                             # ganz nah: Kinn bleibt über dem Untertitel (Füße sind dann ohnehin außerhalb des Bildes)
-                g = 1560 + 430 * q[2]; h = -45 * math.log(math.exp(-(q[1] - g) / 45) + 1); u = sc.sm((s["t1"] - 0.15 - f / FPS) / 0.4) if s is not st[-1] and st[c[5] + 1]["enter"] in ("hoch", "tief") else 1
+                g = 1560 + 430 * q[2]; h = -45 * math.log(math.exp(-(q[1] - g) / 45) + 1); u = sc.sm((s["t1"] - 0.1 - f / FPS) / 0.25) if s is not st[-1] and st[c[5] + 1]["enter"] in ("hoch", "tief") else 1
                 q[1] = round(q[1] + (g + h - q[1]) * u, 1) if (q[1] - g) > -200 else q[1]
             if q and s.get("kante"): e = sc.project(c, (x, *s["kante"])); q.append(round(e[1], 1))
         panda.append(q)

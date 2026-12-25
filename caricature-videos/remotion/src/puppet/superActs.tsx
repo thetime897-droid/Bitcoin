@@ -46,7 +46,7 @@ neu(ST.frage.t0, { r: ["schulter", "offen", -14], l: ["schulter", "offen", -14],
 g(E.macht - 0.2, { r: ["stopp", "faust"], l: ["huefte", "faust"], f: "schelm", lean: 6, tilt: -4, gx: 0, x: 0 }); wob(KLOPF, KLOPF + 0.44, "ra2", 13, 4.5);      // klopft zweimal an die Scheibe
 g(E.schreib - 0.02, { r: ["like", "daumen"], l: ["huefte", "faust"], f: "begeistert", lean: 2, tilt: 4, gx: 0, x: 0 }); wob(E.komm, 99, "ra2", 5, 1.8);
 
-const VOR: [number, number][] = [[E.chef - 0.35, 0.75], [E.zumind - 0.2, 0.7], [E.niemand - 0.45, 0.7], [E.macht - 0.4, 0.75]];       // Schritte nach vorn (gleiche Zeiten wie "vor" in super.json)
+const VOR: [number, number][] = [[E.super - 0.36, 0.75], [E.chef - 0.35, 0.75], [E.zumind - 0.2, 0.7], [E.niemand - 0.45, 0.7], [E.macht - 0.4, 0.75]];       // Schritte nach vorn (gleiche Zeiten wie "vor" in super.json)
 VOR.forEach(([a, d]) => { wob(a, a + d, "wx", 13, 2.6); wob(a, a + d, "y", 9, 5.2); });
 export const PROGRAM: Program = {
   run: VOR.map(([a, d]) => ({ a, b: a + d })), zwinker: [E.wichtig + 0.12, E.komm + 0.12],

@@ -100,7 +100,7 @@ def op(o, t):
         if u < 0: return SC(0, 0, 0)
         g, v = 24.0, o[2]; te = (v[2] + math.sqrt(v[2] ** 2 + 2 * g * max(0.0, o[1][2] - o[5]))) / g; q = min(u, te); w = te + 0.25 * (1 - math.exp(-4 * max(0, u - te)))
         return wr.T((o[1][0] + v[0] * min(u, w), o[1][1] + v[1] * min(u, w), o[1][2] + v[2] * q - g * q * q / 2 + (0.12 * abs(math.sin((u - te) * 14)) * math.exp(-6 * (u - te)) if u > te else 0))) @ wr.Rot("x", o[4] * min(u, w)) @ wr.Rot("y", 0.7 * o[4] * min(u, w))
-    if k == "auge": u = t - when(o[2]); return wr.around(SC(1, 1, 0.07 if u <= 0 else 0.07 + 0.93 * spr(u, 7, 12)), o[1])                                  # Lidschlag auf: Mitte, Ereignis
+    if k == "auge": u = t - when(o[2]); return wr.around(SC(1, 1, 0.3 if u <= 0 else 0.3 + 0.7 * spr(u, 7, 12)), o[1])                                  # Lidschlag auf: Mitte, Ereignis
     if k == "blinkzu": u = (t + 0.37 * o[3]) % o[2]; return wr.around(SC(1, 1, 1 - 0.93 * math.sin(math.pi * u / 0.16) if u < 0.16 else 1), o[1])     # Augen blinzeln: Mitte, Abstand, Phase
     if k == "an": return SC(1, 1, 1) if t >= when(o[1]) and (len(o) < 3 or t < when(o[2])) else SC(0, 0, 0)                                              # ab Ereignis sichtbar
     if k == "dreh": return wr.around(wr.Rot(o[1], o[3] * sc.sm((t - when(o[4])) / o[5])), o[2])                        # weiche Drehung: Achse, Drehpunkt, Winkel, ab, Dauer

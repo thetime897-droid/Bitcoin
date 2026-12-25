@@ -42,7 +42,7 @@ def kopf(r, x, y, z, k, blick=(0, 0), an=None, art="offen", auf=None):
     for s in (-1, 1): r.cyl(y, z, *sorted((x + s * 0.54 * k, x + s * 0.70 * k)), 0.19 * k, GRAU, axis="x", n=32, edge=0); r.cyl(y, z, *sorted((x + s * 0.70 * k, x + s * 0.735 * k)), 0.12 * k, LICHT, axis="x", n=28, edge=0)
     sup(r, x, y, z, 0.62 * k, 0.50 * k, 0.48 * k, SCHALE, 0.55, 0.55, 56); sup(r, x, y - 0.12 * k, z - 0.01 * k, 0.50 * k, 0.44 * k, 0.345 * k, DUNKEL, 0.42, 0.42, 56)
     f = y - 0.568 * k; ops = [("an", an)] if an else [("auge", (x, y - 0.568 * k, z + 0.03 * k), auf)] if auf else []
-    with r.part(*ops, ("blinkzu", (x, f, z), 3.1, x)):
+    with r.part(*ops, ("blinkzu", (x, f, z), 3.1, 1.6 if auf else x)):
         for s in (-1, 1):
             X, Z = x + (s * 0.205 + blick[0]) * k, z + (0.03 + blick[1]) * k
             if art == "froh": r.path([(X + 0.10 * k * math.cos(math.pi * i / 10), f, Z - 0.03 * k + 0.09 * k * math.sin(math.pi * i / 10)) for i in range(11)], 3.0 * k, LICHT)

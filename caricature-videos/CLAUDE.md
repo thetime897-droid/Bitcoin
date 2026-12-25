@@ -73,6 +73,8 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Einstieg = ein großes Motiv ganz nah** (füllt in Bild 0 das Format), das in den ersten 0,2 s etwas tut (Augen gehen auf, etwas schaltet
   sich ein), dann ab etwa 0,45 s eine schnelle, weiche Rückfahrt, die zeigt, wo wir sind; bis etwa 1,2 s steht der Panda im Bild und reagiert.
   Ohne Ton verständlich, Titel höchstens zwei Wörter. Nie mit Totale oder leerem Himmel beginnen. Schon im Storyboard drei Bilder nur für die erste Sekunde zeigen.
+- **Rückfahrt nie durch den Panda:** Er steht während der Fahrt seitlich außerhalb (`panda=[-4.4, 1.6]`) und läuft danach per `vor` ins Bild.
+  Den Anfang immer Bild für Bild aus dem fertigen Video ansehen: Standbilder im Abstand von 0,2 s haben den Fehler (0,83 s) übersehen.
 - **Panda kommt nach vorn:** `"vor": [["ereignis-0.35", Dauer, x, y], …]` an der Station (echter Weg im 3D-Raum, y um −2,3 bis −2,9 = Brustbild).
   Zwei- bis viermal je Video, an Sätzen, die den Zuschauer meinen; mindestens am Anfang und bei der Schlussfrage. Gleiche Zeiten in `VOR` der
   `…Acts.tsx` (Schritte). Das Kinn bleibt automatisch über dem Untertitel.
