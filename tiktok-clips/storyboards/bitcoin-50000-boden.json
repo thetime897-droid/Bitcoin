@@ -464,7 +464,7 @@
      {
       "text": "Trend gebrochen ✓",
       "tone": "green",
-      "at": 3.7,
+      "at": 2.8,
       "x": 250,
       "y": 560,
       "size": 38
@@ -472,7 +472,7 @@
      {
       "text": "weniger Verkaufsdruck",
       "tone": "dark",
-      "at": 5.0,
+      "at": 3.9,
       "x": 250,
       "y": 420,
       "size": 36
