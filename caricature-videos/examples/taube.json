@@ -1,0 +1,611 @@
+{
+ "_doc": "Panda investiert Talks, 25.12.2026: Tauben als Biodrohnen (Storyboard). Aufnahme des Nutzers im Originalklang, Pausen gekürzt, 8 Orte (blender/worlds9.py).",
+ "quellen": "Neiry (Moskau): CNN 06.12.2026, DroneXL 07.12.2026, New Atlas, Galaxus/Digitec, Berliner Zeitung, Tom's Hardware, The Week. 400 km, Einsatz in Sperrgebieten und Steuerung sind Angaben der Firma, nicht unabhängig belegt → so beschriftet. Ratte Pythia: Neiry + Lomonossow-Universität 2024, Pressematerial.",
+ "name": "taube",
+ "words": "examples/taube_words.json",
+ "voice": "/tmp/claude-0/story/taube/stimme.wav",
+ "original": true,
+ "tail": 0,
+ "date": "25. Dezember 2026",
+ "score": "taube",
+ "weich": true,
+ "ruhig": true,
+ "schatten": "weich",
+ "licht": "glanz",
+ "events": {
+  "draehte": "0:Drähte",
+  "gehirn": "0:Gehirn",
+  "kamera": "0:Kamera",
+  "brust": "0:Brust",
+  "diese": "0:Diese",
+  "tauben": "0:Tauben",
+  "fern": "0:fernsteuern",
+  "drohnen": "0:Drohnen",
+  "dahinter": "1:Dahinter",
+  "russ": "1:russische",
+  "firma": "1:Firma",
+  "neiry": "1:Neiry",
+  "setzt": "1:setzt",
+  "voegel": "1:Vögeln",
+  "elektroden": "1:Elektroden",
+  "insG": "1:Gehirn",
+  "rucksack": "2:Rucksack",
+  "gps": "2:GPS",
+  "sendet": "2:sendet",
+  "reize": "2:Reize",
+  "links": "2:links",
+  "rechts": "2:rechts",
+  "lenken": "2:lenken",
+  "nennt": "3:nennt",
+  "bio": "3:Biodrohne",
+  "laut": "4:Laut",
+  "angaben": "4:Angaben",
+  "schafft": "4:schafft",
+  "vierh": "4:400",
+  "km": "4:Kilometer",
+  "ohne": "4:ohne",
+  "akku": "4:Akkuwechsel",
+  "dort": "5:dort",
+  "fliegen": "5:fliegen",
+  "drohnenV": "5:Drohnen",
+  "verboten": "5:verboten",
+  "seit": "6:Seit",
+  "november": "6:November",
+  "russland": "6:Russland",
+  "luft": "6:Luftaufnahmen",
+  "bestellen": "6:bestellen",
+  "was": "7:Was",
+  "kiF": "7:KI",
+  "tun": "7:tun",
+  "dieselbe": "8:Dieselbe",
+  "gehirnR": "8:Gehirn",
+  "ratteR": "8:Ratte",
+  "kiR": "8:KI",
+  "verbunden": "8:verbunden",
+  "gab": "9:gab",
+  "reiz": "9:Hirnreiz",
+  "jaR": "9:ja",
+  "neinR": "9:nein",
+  "druecken": "9:drücken",
+  "aber": "10:Aber",
+  "vorsicht": "10:Vorsicht",
+  "unabh": "10:Unabhängig",
+  "bewiesen": "10:bewiesen",
+  "steuerung": "10:Steuerung",
+  "nicht": "10:nicht",
+  "hirnf": "10:Hirnforscher",
+  "zweifeln": "10:zweifeln",
+  "tiers": "10:Tierschützer",
+  "probleme": "10:Probleme",
+  "chef": "11:Firmenchef",
+  "weiter": "11:weiter",
+  "spricht": "11:spricht",
+  "offen": "11:offen",
+  "verbess": "11:verbesserten",
+  "menschen": "11:Menschen",
+  "computern": "11:Computern",
+  "kopfW": "11:Kopf"
+ },
+ "derived": {
+  "ende": "kopfW+9",
+  "start0": "draehte"
+ },
+ "anker": {},
+ "baked": [],
+ "safe": [
+  0.82,
+  496,
+  874
+ ],
+ "zoom": [
+  500,
+  760,
+  [
+   [
+    "kamera-0.05",
+    1.08,
+    0.16
+   ],
+   [
+    "diese-0.1",
+    1.0,
+    0.5
+   ],
+   [
+    "tauben-0.04",
+    1.05,
+    0.16
+   ],
+   [
+    "drohnen-0.1",
+    1.0,
+    0.6
+   ]
+  ]
+ ],
+ "stoss": [
+  [
+   "kamera+0.02",
+   0.4
+  ]
+ ],
+ "schlieren": [
+  [
+   0.45,
+   1.2,
+   9
+  ]
+ ],
+ "stations": [
+  {
+   "room": "start",
+   "veil": 0.0,
+   "at": null,
+   "enter": "",
+   "panda": [
+    -4.4,
+    1.6
+   ],
+   "vor": [
+    [
+     "gehirn-0.05",
+     0.8,
+     -1.15,
+     1.0
+    ],
+    [
+     "fern-0.35",
+     1.0,
+     -0.75,
+     -0.6
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.35,
+     7.3,
+     12.1,
+     90,
+     0
+    ],
+    [
+     0.42,
+     -0.25,
+     6.6,
+     12.1,
+     90,
+     0
+    ],
+    [
+     "kamera-0.02",
+     0.0,
+     -6.9,
+     4.8,
+     100.5,
+     0
+    ],
+    [
+     "diese",
+     0.0,
+     -6.6,
+     4.6,
+     99.8,
+     0
+    ],
+    [
+     "drohnen",
+     0.0,
+     -7.4,
+     4.3,
+     99.5,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "labor",
+   "at": "1:Dahinter",
+   "enter": "schwenk-",
+   "panda": [
+    -1.45,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -0.6,
+     -8.2,
+     4.4,
+     95,
+     2
+    ],
+    [
+     "neiry",
+     -0.1,
+     -7.2,
+     4.6,
+     95,
+     1
+    ],
+    [
+     "setzt",
+     0.1,
+     -6.7,
+     4.9,
+     94.5,
+     0
+    ],
+    [
+     "insG+0.3",
+     0.2,
+     -6.0,
+     5.2,
+     94,
+     -1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "steuer",
+   "at": "2:Ein",
+   "enter": "hoch",
+   "panda": [
+    -1.45,
+    1.2
+   ],
+   "cam": [
+    [
+     0,
+     0.2,
+     -7.2,
+     4.8,
+     96,
+     0
+    ],
+    [
+     "gps",
+     0.1,
+     -6.2,
+     4.9,
+     96.5,
+     0
+    ],
+    [
+     "links",
+     0,
+     -6.4,
+     4.8,
+     97,
+     1
+    ],
+    [
+     "rechts",
+     0.1,
+     -6.4,
+     4.8,
+     97,
+     -1
+    ],
+    [
+     "lenken+0.3",
+     0,
+     -6.8,
+     4.7,
+     97,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "strecke",
+   "at": "3:Die",
+   "enter": "schwenk+",
+   "panda": [
+    -1.45,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     0.3,
+     -6.6,
+     4.6,
+     96,
+     -2
+    ],
+    [
+     "laut",
+     0.1,
+     -6.6,
+     4.4,
+     96,
+     0
+    ],
+    [
+     "vierh",
+     0.0,
+     -7.2,
+     4.4,
+     95.5,
+     1
+    ],
+    [
+     "akku",
+     0.2,
+     -6.6,
+     4.2,
+     95,
+     -1
+    ],
+    [
+     "akku+0.6",
+     0.2,
+     -6.4,
+     4.1,
+     95,
+     -1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "verbot",
+   "at": "5:Und",
+   "enter": "rein",
+   "mit": true,
+   "panda": [
+    -1.4,
+    1.0
+   ],
+   "vor": [
+    [
+     "seit-0.3",
+     1.0,
+     -0.95,
+     0.0
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     0,
+     -7.8,
+     3.9,
+     95.5,
+     0
+    ],
+    [
+     "verboten",
+     0.15,
+     -6.6,
+     4.1,
+     95.5,
+     0
+    ],
+    [
+     "seit",
+     0.1,
+     -7.0,
+     4.2,
+     96,
+     0
+    ],
+    [
+     "bestellen+0.4",
+     0.2,
+     -7.5,
+     4.3,
+     95.5,
+     -1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "ratte",
+   "at": "7:Was",
+   "enter": "schwenk-",
+   "panda": [
+    -0.95,
+    -1.1
+   ],
+   "vor": [
+    [
+     "tun+0.02",
+     1.15,
+     -1.65,
+     1.0
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     0,
+     -7.2,
+     3.8,
+     95,
+     0
+    ],
+    [
+     "tun",
+     0,
+     -7.0,
+     3.8,
+     95,
+     0
+    ],
+    [
+     "ratteR",
+     0.1,
+     -6.8,
+     4.6,
+     95,
+     0
+    ],
+    [
+     "reiz",
+     0.3,
+     -5.8,
+     5.2,
+     93.5,
+     0
+    ],
+    [
+     "druecken+0.4",
+     0.2,
+     -6.2,
+     5.0,
+     94,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "zweifel",
+   "at": "10:Aber",
+   "enter": "tief",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "vor": [
+    [
+     "unabh-0.35",
+     1.2,
+     -0.95,
+     -0.7
+    ],
+    [
+     "hirnf-0.3",
+     1.2,
+     -1.5,
+     1.0
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     0,
+     -7.6,
+     4.4,
+     95,
+     0
+    ],
+    [
+     "bewiesen",
+     0.1,
+     -7.0,
+     4.6,
+     95,
+     0
+    ],
+    [
+     "nicht",
+     0.15,
+     -6.9,
+     4.7,
+     94.6,
+     0
+    ],
+    [
+     "probleme+0.3",
+     0.0,
+     -7.6,
+     4.5,
+     95,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  },
+  {
+   "room": "kopf",
+   "at": "11:Und",
+   "enter": "schwenk+",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "vor": [
+    [
+     "verbess-0.1",
+     1.3,
+     -1.05,
+     -0.9
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.3,
+     -8.2,
+     4.4,
+     95.5,
+     1
+    ],
+    [
+     "offen",
+     0.1,
+     -7.0,
+     4.9,
+     95.5,
+     0
+    ],
+    [
+     "computern",
+     0.15,
+     -7.3,
+     4.8,
+     95.8,
+     0
+    ],
+    [
+     "kopfW+0.3",
+     0.1,
+     -7.0,
+     4.7,
+     95.8,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ]
+  }
+ ]
+}

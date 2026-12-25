@@ -312,3 +312,22 @@ def score_super(plan, E, baked):
     pop(E["behoerde"], 0.075, 470); a("holz", E["grenzen"], 0.04, (0.1, 0.1), f=1400, d=0.07, dull=1.6, seed=5); pop(E["kontrolle"], 0.08, 500); [a("holz", E["jahr27"] + 0.12 + 0.2 * i, 0.03, (-0.2 + 0.13 * i, -0.2 + 0.13 * i), f=1300 + 90 * i, d=0.06, dull=1.6, seed=7 + i) for i in range(4)]; [pop(x + 0.24, 0.045, 420 + 25 * i) for i, x in enumerate([E["forscher"] + 0.55, E["wahrsch"] + 0.05] + [E["dann"] - 0.1 + 0.6 * i for i in range(3)])]; pop(E["uebertr"] + 0.1, 0.085, 560)
     pop(E["zweifeln"], 0.06, 460); pop(E["sorgen"], 0.08, 490); pop(E["frage"], 0.07, 520)
     return S
+
+
+def score_taube(plan, E, baked):
+    """Partitur „Tauben-Drohne“: Whoosh am Ortswechsel, ein weicher Ton je Hauptaussage, leises helles Flattern."""
+    S = []
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    def pop(t, g=0.075, f=430): a("blase", t, g, (0, 0), f=f)
+    def flatter(t, n, p=0.0, g=0.02, hz=5.0): [wh(t + i / hz, 0.16, g, (p, p), 900, 5200, 0.4, 80 + i) for i in range(n)]
+    for i, s in enumerate(plan["stations"][1:], 1):
+        e = s["enter"]; d = {"+": 1, "-": -1}.get(e[-1], 0); wh(s["t0"] - 0.6, 1.25, 0.075, (0.7 * d, -0.7 * d), 420, 3800, 0.5, i * 3)
+    a("glanz", 0.06, 0.03); pop(0.07, 0.07, 620); wh(0.42, 0.95, 0.075, (0, 0), 420, 4200, 0.45, 51); pop(E["kamera"], 0.08, 460); flatter(E["fern"] - 0.2, 5, 0.2)
+    pop(E["russ"], 0.055, 470); pop(E["elektroden"], 0.085, 500); a("glanz", E["elektroden"] + 0.02, 0.02); pop(E["gps"], 0.06, 480); [pop(E[k] - 0.05, 0.075, f) for k, f in (("links", 440), ("rechts", 520))]; flatter(E["links"], 5, 0.1)
+    pop(E["bio"], 0.07, 460); [a("holz", E["schafft"] + 0.36 * i, 0.028, (0.2, 0.2), f=1300 + 90 * i, d=0.06, dull=1.6, seed=7 + i) for i in range(3)]; pop(E["vierh"], 0.09, 560); pop(E["akku"], 0.075, 400)
+    pop(E["verboten"], 0.085, 420); pop(E["november"], 0.06, 470); [a("holz", E["luft"] + 0.3 + 0.24 * i, 0.04, (0.1 * i, 0.1 * i), f=1500 + 80 * i, d=0.05, dull=1.4, seed=21 + i) for i in range(3)]
+    pop(E["kiF"], 0.08, 520); pop(E["gehirnR"], 0.055, 480); pop(E["kiR"], 0.07, 500); a("glanz", E["reiz"], 0.02); a("holz", E["jaR"], 0.06, (0.2, 0.2), f=1700, d=0.05, dull=1.3, seed=31); pop(E["jaR"] + 0.02, 0.07, 590); a("holz", E["neinR"], 0.06, (-0.2, -0.2), f=1500, d=0.05, dull=1.3, seed=32); pop(E["neinR"] + 0.02, 0.07, 400)
+    pop(E["aber"], 0.08, 430); a("holz", E["nicht"], 0.06, (0.1, 0.1), f=1350, d=0.07, dull=1.6, seed=41); pop(E["nicht"], 0.085, 410); pop(E["zweifeln"], 0.06, 470); pop(E["tiers"], 0.055, 500)
+    pop(E["weiter"], 0.06, 480); wh(E["menschen"] - 0.45, 0.6, 0.04, (0.1, 0.1), 700, 4200, 0.5, 61); a("holz", E["computern"] + 0.14, 0.06, (0.1, 0.1), f=1450, d=0.06, dull=1.4, seed=62); pop(E["computern"] + 0.16, 0.085, 540); a("glanz", E["computern"] + 0.2, 0.02)
+    return S
