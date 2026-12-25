@@ -305,7 +305,7 @@ def score_super(plan, E, baked):
     for i, s in enumerate(plan["stations"][1:], 1):
         e = s["enter"]; d = {"+": 1, "-": -1}.get(e[-1], 0); wh(s["t0"] - 0.6, 1.25, 0.075, (0.7 * d, -0.7 * d), 420, 3800, 0.5, i * 3)
     pop(E["super"], 0.08, 460); a("glanz", E["super"] + 0.02, 0.02); a("holz", E["klueger"] + 0.05, 0.05, (0.1, 0.1), f=1250, d=0.07, dull=1.6, seed=3); pop(E["zumind"], 0.07, 480)
-    pop(E["geschr"] - 0.4, 0.07, 500); pop(E["dringend"], 0.085, 430); wh(E["modelle"], 1.4, 0.05, (0.3, 0), 1400, 5200, 0.35, 41); pop(E["gebremst"], 0.08, 420)
-    pop(E["behoerde"], 0.075, 470); a("holz", E["grenzen"], 0.04, (0.1, 0.1), f=1400, d=0.07, dull=1.6, seed=5); pop(E["kontrolle"], 0.08, 500); pop(E["dann"], 0.07, 450); pop(E["uebertr"], 0.085, 520)
+    pop(E["sam"], 0.05, 470); pop(E["wichtiges"] - 0.1, 0.055, 500); pop(E["geschr"] - 0.4, 0.07, 500); pop(E["dringend"], 0.085, 430); wh(E["modelle"], 1.4, 0.05, (0.3, 0), 1400, 5200, 0.35, 41); pop(E["gebremst"], 0.08, 420)
+    pop(E["behoerde"], 0.075, 470); a("holz", E["grenzen"], 0.04, (0.1, 0.1), f=1400, d=0.07, dull=1.6, seed=5); pop(E["kontrolle"], 0.08, 500); [a("holz", E["jahr27"] + 0.12 + 0.2 * i, 0.03, (-0.2 + 0.13 * i, -0.2 + 0.13 * i), f=1300 + 90 * i, d=0.06, dull=1.6, seed=7 + i) for i in range(4)]; [pop(x + 0.24, 0.045, 420 + 25 * i) for i, x in enumerate([E["forscher"] + 0.55, E["wahrsch"] + 0.05] + [E["dann"] - 0.1 + 0.6 * i for i in range(3)])]; pop(E["uebertr"] + 0.1, 0.085, 560)
     pop(E["zweifeln"], 0.06, 460); pop(E["sorgen"], 0.08, 490); pop(E["frage"], 0.07, 520)
     return S

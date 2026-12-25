@@ -134,13 +134,14 @@ def d3(r):
     x, y, b, h = 1.15, 6.0, 3.9, 7.5
     with r.part(("swing", "y", (x, y, 0), 0.6, 0.35, 0)):
         X, Z, f = telefon(r, x, y, 0.15, b, h); T = lambda t, u, v, g, c, a="LEFT": r.text(t, X(u), f - 0.02, Z(v), g * b, c, 0.006, edge=0, align=a)
-        blatt(r, f - 0.012, rrect(X(0.5), Z(0.925), 0.0001, 0.0001, 0.00001), WHITE, 0); r.cyl(X(0.17), Z(0.855), f - 0.02, f, 0.085 * b, DUNKEL, axis="y", n=36, edge=0); r.text("SA", X(0.17), f - 0.04, Z(0.855), 0.075 * b, WHITE, 0.006, edge=0)
-        T("Sam Altman", 0.29, 0.872, 0.074, INK); T("23. Dezember 2026", 0.29, 0.834, 0.05, "#7A8296")
+        with r.part(("auf", (X(0.17), f, Z(0.855)), "sam-0.08", "s")): r.cyl(X(0.17), Z(0.855), f - 0.02, f, 0.085 * b, DUNKEL, axis="y", n=36, edge=0); r.text("SA", X(0.17), f - 0.04, Z(0.855), 0.075 * b, WHITE, 0.006, edge=0)
+        with r.part(("auf", (X(0.45), f, Z(0.855)), "sam+0.10", "s")): T("Sam Altman", 0.29, 0.872, 0.074, INK); T("23. Dezember 2026", 0.29, 0.834, 0.05, "#7A8296")
         with r.part(("auf", (x, f, Z(0.68)), "geschr-0.55", "s")): T("This is an", 0.08, 0.762, 0.118, INK)
         with r.part(("auf", (x, f, Z(0.68)), "geschr-0.40", "s")): T("urgent moment", 0.08, 0.696, 0.118, RED); r.ln((X(0.08), f - 0.03, Z(0.664)), (X(0.92), f - 0.03, Z(0.664)), 2.8, RED)
         with r.part(("auf", (x, f, Z(0.62)), "geschr-0.25", "s")): T("for AI.", 0.08, 0.626, 0.118, INK)
         blatt(r, f - 0.01, rrect(x, Z(0.445), 0.83 * b, 0.27 * h, 0.05 * b), "#DDEBFA")
-        kopf(r, x, f - 0.42, Z(0.44), 1.75, (0, 0), None, "eng"); [rd(r, X(0.09), X(u), f - 0.02, Z(v) - 0.04, Z(v) + 0.04, "#D3D9E6", 0) for u, v in ((0.88, 0.265), (0.70, 0.235))]
+        with r.part(("auf", (x, f, Z(0.36)), "wichtiges-0.15", "s"), ("bob", (0, 0, 0.05), 0.8, 0)): kopf(r, x, f - 0.42, Z(0.44), 1.75, (0, 0), None, "eng")
+        [rd(r, X(0.09), X(u), f - 0.02, Z(v) - 0.04, Z(v) + 0.04, "#D3D9E6", 0) for u, v in ((0.88, 0.265), (0.70, 0.235))]
         for i, u in enumerate((0.16, 0.39, 0.62, 0.85)): r.torus(X(u), f - 0.02, Z(0.16), 0.034 * b, 0.007 * b, "#8A93A8", n=24, m=8); rd(r, X(u) + 0.055 * b, X(u) + 0.10 * b, f - 0.02, Z(0.16) - 0.012 * b, Z(0.16) + 0.012 * b, "#C3CADA", 0) if u < 0.8 else None
     with r.part(("auf", (x, y, h + 0.2), "dringend-0.10", "s")):                         # Warnlicht auf dem Telefon
         r.cyl(x, y + 0.35, h + 0.12, h + 0.42, 0.62, "#4A5470", n=36, edge=0); loft(r, [(h + 0.42, 0.52, 0.52, x, y + 0.35), (h + 1.0, 0.50, 0.50, x, y + 0.35), (h + 1.28, 0.36, 0.36, x, y + 0.35), (h + 1.40, 0.01, 0.01, x, y + 0.35)], "#F0404E", 36); r.sph(x - 0.17, y - 0.12, h + 0.95, 0.10, "#FFC9CC", sz=1.7, n=14)
@@ -159,7 +160,7 @@ def d4(r):
     for i in range(46): r.box(X - 2.0, X + 2.0, -7 + 1.35 * i, -6.55 + 1.35 * i, 0.03, 0.16, "#8C6B4F", 0.5)
     for s in (-1, 1): r.box(X + s * 1.35 - 0.07, X + s * 1.35 + 0.07, -9, 75, 0.16, 0.34, "#7E8798", 0.6); r.box(X + s * 1.35 - 0.10, X + s * 1.35 + 0.10, -9, 75, 0.33, 0.37, "#D5DBE6", 0)
     y = 7.6
-    with r.part(("weg", (0, 26, 0), "firma-0.35", 0.01), ("weg", (0, -26, 0), "firma-0.3", 2.6)):
+    with r.part(("weg", (0, 30, 0), -9.0, 0.01), ("weg", (0, -30, 0), "firma-0.55", 2.95)):
         S = [(-0.1, 0.55, 0.45, 1.35), (0.35, 1.05, 0.95, 1.55), (1.1, 1.5, 1.42, 1.85), (2.2, 1.78, 1.75, 2.12), (3.8, 1.9, 1.95, 2.3), (22.0, 1.9, 1.95, 2.3)]; n = 48; V, N = [], []       # Nase läuft rund zu (y, halbe Breite, halbe Höhe, Mitte)
         P = lambda v, p: math.copysign(abs(v) ** p, v)
         for j, (d, a, h, m) in enumerate(S):
@@ -209,15 +210,16 @@ def d6(r):
     n, s0, st, y = 8, -3.5, 1.06, 7.0
     for i in range(n): x = s0 + st * i; r.box(x, x + st if i < n - 1 else x + 1.9, y - 1.5, y + 1.7, 0, 0.62 * (i + 1), ["#FBFCFF", "#EEF3FB"][i % 2], 0.8); r.box(x - 0.03, x + st, y - 1.56, y - 1.5, 0.62 * (i + 1) - 0.1, 0.62 * (i + 1) + 0.02, BLUE, 0) if i < n - 1 else None
     top = 0.62 * n
-    for i, c in enumerate("2027"): r.text(c, -3.0 + 2.05 * i, 11.2, 10.5, 3.9, [BLUE, BLUE, BLUE, RED][i], 0.30, edge=0.8)
+    for i, c in enumerate("2027"):
+        with r.part(("auf", (-3.0 + 2.05 * i, 11.2, 10.5), f"jahr27{-0.12 + 0.2 * i:+.2f}", "f", 0.4, 2.6)): r.text(c, -3.0 + 2.05 * i, 11.2, 10.5, 3.9, [BLUE, BLUE, BLUE, RED][i], 0.30, edge=0.8)
     r.box(-4.3, 4.5, 11.1, 11.8, 8.6, 8.8, "#5B6FA8"); [r.box(q - 0.12, q + 0.12, 11.3, 11.6, 0, 8.6, "#5B6FA8") for q in (-3.9, 4.1)]
     old = w6.JACKE[:]; w6.JACKE[:] = ["#FDFEFF"] * 8                                       # Laborkittel
     for i, (stufe, d) in enumerate(((3, 0.75), (2, -0.55))):
         a = s0 + st * (stufe + 0.5); hop = [("weg", (st, 0, 0.62), f"besten{-0.9 + 0.35 * i:+.2f}", 0.5)] if i == 0 else [("bob", (0, 0, 0.02), 1.3, i)]
         with r.part(*hop): mensch(r, a, y + d, 0.62 * (stufe + 1), i + 1, 1.25, -26, handy=False, schal=False); r.box(a - 0.10, a + 0.32, y + d - 0.30, y + d - 0.26, 0.62 * (stufe + 1) + 1.0, 0.62 * (stufe + 1) + 1.5, "#C98B52", 0.5); rd(r, a - 0.07, a + 0.29, y + d - 0.31, 0.62 * (stufe + 1) + 1.03, 0.62 * (stufe + 1) + 1.45, WHITE, 0.4)
     w6.JACKE[:] = old
-    a = s0 + st * 1.5; W = [("weg", (st, 0, 0.62), f"dann{-0.55 + 0.27 * i:+.2f}", 0.24) for i in range(5)] + [("hinher", (0, 0, 0.16), f"dann{-0.55 + 0.27 * i:+.2f}", 0.11, f"dann{-0.43 + 0.27 * i:+.2f}", 0.12) for i in range(5)]
-    with r.part(*W): robo(r, a, y - 0.35, 0.62 * 2, 1.35, l=(0.62, -0.38, 1.35), rr=(-0.58, 0.1, 1.0), blick=(0.03, 0.02), art="froh", schritt=0.12)
+    a = s0 + st * 0.5; T = ["forscher+0.55", "wahrsch+0.05"] + [f"dann{-0.10 + 0.6 * i:+.2f}" for i in range(4)]; W = [("weg", (st, 0, 0.62), e, 0.26) for e in T] + [("hinher", (0, 0, 0.20), e, 0.13, e + "+0.13", 0.13) for e in T]      # sechs Hüpfer, der letzte bei „übertrifft“
+    with r.part(*W): robo(r, a, y - 0.35, 0.62, 1.35, l=(0.62, -0.38, 1.35), rr=(-0.58, 0.1, 1.0), blick=(0.03, 0.02), art="froh", schritt=0.12)
     bx = 4.1; r.box(bx - 0.2, bx + 0.2, y - 1.75, y - 1.35, 0, 1.5, "#4A5470")                                # Schranke bleibt offen: niemand bremst
     with r.part(("dreh", "y", (bx, y - 1.62, 1.35), 8, "niemand-0.1", 0.5), ("tilt", "y", (bx, y - 1.62, 1.35), 68)): [r.box(bx - 0.62 * (i + 1), bx - 0.62 * i, y - 1.72, y - 1.56, 1.24, 1.46, [RED, WHITE][i % 2], 0.5) for i in range(5)]
     skyline(r, 34, PASTELL, [7, 10, 8, 11, 9, 7, 11, 8, 10, 7, 11, 9], -25, 4.3, grow=False); [r.tree(q, 13.5, 3.6, "#5CC08A", q) for q in (-6.4, 6.6)]; r.cloud(-9, 42, 25, 2.1, 0.7, 1); r.cloud(9, 42, 27, 2.1, 0.7, 2)
@@ -227,7 +229,7 @@ def d6(r):
 @room("frage", top="#8FD0F2", bot="#FFF6EE", gnd="#F3F7FC", tile=0, line="#E0E9F4")
 def d7(r):
     with r.part(("bob", (0, 0, 0.03), 0.5, 0), ("dreh", "z", (1.55, 3.4, 0), -10, "sorgen-0.3", 0.5)): robo(r, 1.55, 3.4, 0, 1.45, l=(0.78, -0.35, 1.62), rr=(-0.6, -0.3, 1.0), blick=(-0.05, -0.02), art="froh")
-    for i, (x, y, k, t, c) in enumerate(((-3.2, 9.4, 1.55, "JA", RED), (-1.5, 10.0, 1.5, "NEIN", GREEN), (0.3, 9.5, 1.55, "?", "#6B7288"), (2.1, 10.0, 1.5, "JA", RED), (3.8, 9.4, 1.55, "NEIN", GREEN))): mensch(r, x, y, 0, i + 1, k, 12 - 6 * i); w7.blase(r, x, y, 1.98 * k + (0.2 if i % 2 else 1.3), 1.15, t, c, f"zweifeln{-0.15 + 0.13 * i:+.2f}")
+    for i, (x, y, k, t, c) in enumerate(((-3.75, 9.4, 1.55, "JA", RED), (-1.75, 9.8, 1.5, "NEIN", GREEN), (0.25, 9.5, 1.55, "?", "#6B7288"), (4.15, 9.4, 1.55, "NEIN", GREEN))): mensch(r, x, y, 0, i + 1, k, 12 - 6 * i); w7.blase(r, x, y, 1.98 * k + (0.95 if i == 1 else 1.45), 1.05, t, c, f"zweifeln{-0.15 + 0.13 * i:+.2f}")
     w6.weihnachtsbaum(r, -5.0, 13.0, 6.6); w6.weihnachtsbaum(r, 5.8, 13.4, 6.0); fassade(r, -9.5, -4.4, 19, 0, 4, 3, "#F5C6BC", d=3, dach="#8C5A4A", laden="#35B98A"); fassade(r, -3.2, 3.4, 20, 0, 3, 4, "#FFF4DE", d=3, dach="#B4553F", laden="#E8773C"); fassade(r, 4.6, 9.8, 19, 0, 4, 3, "#CFE3F7", d=3, dach="#6B7DA3", laden="#E2574C")
     skyline(r, 42, PASTELL, [9, 12, 8, 11, 10, 9, 12, 9, 11, 8, 12, 10], -25, 4.3, grow=False); w5.schneefall(r, 22, 6.5, (2, 12), 13); r.cloud(-8, 46, 25, 2.1, 0.7, 1); r.cloud(10, 46, 22, 2.0, 0.7, 2)
 
