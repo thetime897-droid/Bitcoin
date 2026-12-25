@@ -175,7 +175,7 @@ def d4(r):
                 g = random.Random(i + 40 * s); v = (s * g.uniform(0.5, 1.6), -g.uniform(0.6, 2.0), g.uniform(0.5, 1.6))
                 with r.part(("strom", (X + s * 1.4, y + 1.0, 0.4), v, 0.12, 0.32 + 0.1 * g.random(), g.random(), "modelle-0.4", "gebremst+0.35")): r.sph(0, 0, 0, g.uniform(0.05, 0.12), ["#FFC93C", "#FF9F2E", "#FFF1B0"][i % 3], n=8)
     hx, hy = -0.32, 2.3; r.box(hx - 0.36, hx + 0.36, hy - 0.3, hy + 0.3, 0, 0.72, "#4A5470"); r.box(hx - 0.42, hx + 0.42, hy - 0.36, hy + 0.36, 0.72, 0.84, "#6B7898")                    # Bremshebel
-    with r.part(("dreh", "y", (hx, hy, 0.8), 46, "deutlich-0.35", 0.5), ("tilt", "y", (hx, hy, 0.8), 20)): r.pipe([(hx, hy, 0.8), (hx, hy, 2.35)], 0.065, "#C9CEDB", n=16); r.sph(hx, hy, 2.45, 0.19, RED, n=22)
+    with r.part(("dreh", "y", (hx, hy, 0.8), -6, "deutlich-0.62", 0.22), ("dreh", "y", (hx, hy, 0.8), 29, "deutlich-0.36", 0.5), ("tilt", "y", (hx, hy, 0.8), 20)): r.pipe([(hx, hy, 0.8), (hx, hy, 2.35)], 0.065, "#C9CEDB", n=16); r.sph(hx, hy, 2.45, 0.19, RED, n=22)
     sx, sy = 4.35, 7.8; r.pipe([(sx, sy, 0), (sx, sy, 5.0)], 0.10, "#4A5470", n=16); sup(r, sx, sy - 0.05, 5.7, 0.55, 0.28, 1.0, DUNKEL, 0.35, 0.35, 36)                              # Signal springt auf Rot
     for z, c, ev in ((6.15, "#F0404E", "deutlich-0.2"), (5.25, "#3EDC8C", None)):
         r.cyl(sx, z, sy - 0.40, sy - 0.30, 0.31, "#3B4560", axis="y", n=30, edge=0)

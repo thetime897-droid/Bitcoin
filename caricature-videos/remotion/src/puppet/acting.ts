@@ -54,7 +54,7 @@ export const pose = ({ r = ["haeng", "locker"], l = ["huefte", "faust"], f = "ne
 // ------------------------------------------------------------------------------------------------ Zusatz-Bewegungen
 export type Hop = { t: number; h: number; d?: number };
 export type Osc = { a: number; b: number; ch: keyof Num; amp: number; hz: number; ph?: number };        // rhythmisch: winken, reiben, wippen, schütteln
-export type Program = { keys: Key[]; hops: Hop[]; osc: Osc[]; lift?: (t: number) => { up: number; dangle: number; sway: number }; run?: { a: number; b: number }[]; beats: number[]; looks?: number[]; alive?: boolean; lead?: boolean; walks?: Walk[]; resets?: number[]; kontakt?: [number, number][]; zwinker?: number[] };
+export type Program = { keys: Key[]; hops: Hop[]; osc: Osc[]; lift?: (t: number) => { up: number; dangle: number; sway: number }; run?: { a: number; b: number }[]; beats: number[]; looks?: number[]; alive?: boolean; lead?: boolean; walks?: Walk[]; resets?: number[]; kontakt?: [number, number][]; zwinker?: number[]; nah?: { a: number; b: number; n: number; amp?: number }[] };
 // Gehen/Laufen: von a bis b in Panda-Einheiten; c = Weg je Doppelschritt, free = Arme gehören der Pose (trägt/zieht etwas), back = rückwärts
 export type Walk = { a: number; b: number; from: number; to: number; c?: number; free?: boolean; sneak?: boolean };
 const FQ: Partial<Record<keyof Num, [number, number]>> = {
@@ -125,6 +125,12 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
         }
       }
       if ((pr.kontakt ?? []).some(([a, b]) => t >= a && t < b)) { tg.gx = 0; tg.gy = 0.05; tg.turn *= 0.15; tg.tilt *= 0.7; tg.iris = Math.max(tg.iris, 1.05); }      // Blickkontakt: Augen bleiben in der Kamera
+      const nh = (pr.nah ?? []).find((z) => t >= z.a && t < z.b);                                                             // geht auf den Zuschauer zu: Gewicht aufs Standbein, Hüfte wiegt, Gegenarm schwingt
+      if (nh) {
+        const w = clamp((t - nh.a) / 0.14) * clamp((nh.b - t) / 0.2) * (nh.amp ?? 1), ph = (Math.PI * nh.n * (t - nh.a)) / (nh.b - nh.a), q = Math.sin(ph), c = Math.cos(ph);
+        tg.wx += 21 * q * w; tg.lean += 2.4 * q * w; tg.tilt -= 2.2 * q * w; tg.hx -= 5 * q * w; tg.y += (3 + 8 * Math.cos(2 * ph)) * w; tg.turn += 0.7 * c * w;
+        if (cur.la1 === 76) { tg.la1 -= (16 - 5 * c) * w; tg.la2 += (20 - 26 * c) * w; tg.lk -= 0.17 * w; } if (cur.ra1 === 76) { tg.ra1 -= (16 + 5 * c) * w; tg.ra2 += (20 + 26 * c) * w; tg.rk -= 0.17 * w; }
+      }
       const wk = (pr.walks ?? []).find((z) => t >= z.a && t < z.b);
       let W = 0, X = 0, C = 300;
       if (wk) {
@@ -160,14 +166,15 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
     const dt0 = T - ((disc as any).t ?? 0), dd: Disc = dt0 < 0.1 && (disc as any).prev ? (disc as any).prev : disc;
     let m = dd.mouth ?? mouth[f];
     if (!dd.mouth && dd.mood === "traurig") m = m === "zu" ? "traurig" : m === "gross" ? "mittel" : m; if (!dd.mouth && dd.mood === "ernst") m = m === "zu" ? "ernst" : m === "gross" ? "mittel" : m;
-    const hang = L2f.dangle;
+    const hang = L2f.dangle, nz = (pr.nah ?? []).find((q) => T >= q.a && T < q.b), nw = nz ? clamp((T - nz.a) / 0.14) * clamp((nz.b - T) / 0.2) * (nz.amp ?? 1) : 0, np = nz ? (Math.PI * nz.n * (T - nz.a)) / (nz.b - nz.a) : 0;
+    const vz = -Math.cos(np) * nw, sl = Math.max(0, Math.sin(np)) * nw, sr = Math.max(0, -Math.sin(np)) * nw;              // vz: linker Fuß vorn (+) / hinten (−); vorn = tiefer und etwas größer
     const st: any = { ...v, y: v.y + cr, rOver: dd.rOver && F < 0.4, lOver: dd.lOver && F < 0.4, rOk: dd.rOk, lOk: dd.lOk, mood: dd.mood };
     st.lidL = Math.max(v.lidL, bl); st.lidR = Math.max(v.lidR, bl); for (const z of pr.zwinker ?? []) st.lidR = Math.max(st.lidR, clamp(1.35 - Math.abs(T - z) / 0.13));
     for (const k of ["rT", "rI", "rM", "rR", "rP", "lT", "lI", "lM", "lR", "lP"]) st[k] = clamp(st[k], 0, 1.3);
     out.push({
       ...st, mouth: m, air: air + L2f.up, dangle: hang, sway: L2f.sway, mouthK: 1 + 0.05 * L,
       flx: foot.l.p + Math.sin(L2f.sway * 0.4 + T * 7) * 9 * hang, frx: foot.r.p + Math.sin(L2f.sway * 0.4 + T * 7 + 1.7) * 9 * hang,
-      fly: lf(foot.l) + Math.max(0, Math.sin(ph)) * 44 * RK, fry: lf(foot.r) + Math.max(0, -Math.sin(ph)) * 44 * RK,
+      fls: 1 + 0.09 * vz, frs: 1 - 0.09 * vz, fly: 50 * sl - 15 * vz + lf(foot.l) + Math.max(0, Math.sin(ph)) * 44 * RK, fry: 50 * sr + 15 * vz + lf(foot.r) + Math.max(0, -Math.sin(ph)) * 44 * RK,
       flr: -Math.max(0, Math.sin(ph)) * 10 * RK + hang * (12 + 8 * Math.sin(T * 7)) - air * 0.12 - ((foot.l as any).sw ?? 0) * 13 * Math.sign(d.x || 1), frr: Math.max(0, -Math.sin(ph)) * 10 * RK - hang * (12 + 8 * Math.sin(T * 7 + 1.2)) + air * 0.12 - ((foot.r as any).sw ?? 0) * 13 * Math.sign(d.x || 1),
       earL: eL, earR: eR, breath: Math.sin(T * 2.1),
     });

@@ -57,20 +57,28 @@ def main():
         st.append({**s, "t0": t0, "cam": [[round(T(c[0], t0), 3), *c[1:]] for c in s["cam"]]})
     st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0), schatten=cfg.get("schatten"), licht=cfg.get("licht"), ruhig=cfg.get("ruhig", False), safe=cfg.get("safe"), stoss=[[round(T(a), 3), b] for a, b in cfg.get("stoss", [])], schlieren=cfg.get("schlieren"), zoom=cfg.get("zoom") and [*cfg["zoom"][:2], [[round(T(a), 3), q, d] for a, q, d in cfg["zoom"][2]]]); sc.SAFE = cfg.get("safe") or sc.SAFE; (pub / "plan.json").write_text(json.dumps(plan))
     # Bild-Lage des Pandas (Fußpunkt, Maßstab, Tischkante) und der Zahlen-Anker je Bild
+    ruhe = {**plan, "stations": [{**s, "enter": ""} for s in st]}
+    def lage(c, s, t):
+        x, y = s["panda"]
+        for a_, d_, x_, y_ in s.get("vor", []): u = sc.sm((t - T(a_)) / d_); x += (x_ - x) * u; y += (y_ - y) * u        # kommt nach vorn / geht zurück: echter Weg im Raum
+        a = sc.project(c, (x, y, 0)); b = sc.project(c, (x, y, sc.PANDA_M)); q = None
+        if a and b: q = [round(a[0], 1), round(a[1], 1), round((a[1] - b[1]) / sc.UNITS, 4)]
+        if q and s.get("vor"):                                                             # ganze Figur: Schuhe bleiben im Bild; ganz nah: Kinn bleibt über dem Untertitel
+            g = 1850 + (1560 + 430 * q[2] - 1850) * sc.sm((q[2] - 0.88) / 0.25); h = -45 * math.log(math.exp(-(q[1] - g) / 45) + 1); u = sc.sm((s["t1"] - 0.1 - t) / 0.25) if s is not st[-1] and st[st.index(s) + 1]["enter"] in ("hoch", "tief") else 1
+            q[1] = round(q[1] + (g + h - q[1]) * u, 1) if (q[1] - g) > -200 else q[1]
+        if q and s.get("kante"): e = sc.project(c, (x, *s["kante"])); q.append(round(e[1], 1))
+        return q
+    def punkt(P, t):                                                                       # Anker: fester Punkt oder Griff eines Hebels {um, laenge, winkel, dreh: [[Grad, ab, Dauer]]}
+        if not isinstance(P, dict): return P
+        w = math.radians(P["winkel"] - sum(g * sc.sm((t - T(a)) / d) for g, a, d in P["dreh"])); x, y, z = P["um"]; return (x + P["laenge"] * math.sin(w), y, z + P["laenge"] * math.cos(w))
     panda, anker = [], {k: [] for k in cfg.get("anker", {})}
     for f in range(nfr):
-        sc.SAFE = sc.view(plan, f / FPS); c = sc.camera(plan, f / FPS); s = st[c[5]]; q = None
-        if s["panda"]:
-            x, y = s["panda"]
-            for a_, d_, x_, y_ in s.get("vor", []): u = sc.sm((f / FPS - T(a_)) / d_); x += (x_ - x) * u; y += (y_ - y) * u        # kommt nach vorn / geht zurück: echter Weg im Raum
-            a = sc.project(c, (x, y, 0)); b = sc.project(c, (x, y, sc.PANDA_M))
-            if a and b: q = [round(a[0], 1), round(a[1], 1), round((a[1] - b[1]) / sc.UNITS, 4)]
-            if q and s.get("vor"):                                                             # ganz nah: Kinn bleibt über dem Untertitel (Füße sind dann ohnehin außerhalb des Bildes)
-                g = 1560 + 430 * q[2]; h = -45 * math.log(math.exp(-(q[1] - g) / 45) + 1); u = sc.sm((s["t1"] - 0.1 - f / FPS) / 0.25) if s is not st[-1] and st[c[5] + 1]["enter"] in ("hoch", "tief") else 1
-                q[1] = round(q[1] + (g + h - q[1]) * u, 1) if (q[1] - g) > -200 else q[1]
-            if q and s.get("kante"): e = sc.project(c, (x, *s["kante"])); q.append(round(e[1], 1))
+        t = f / FPS; sc.SAFE = sc.view(plan, t); c = sc.camera(plan, t); s = st[c[5]]; q = lage(c, s, t) if s["panda"] else None
+        for i in range(1, len(st)):                                                             # "mit": Panda bleibt beim Ortswechsel vorn stehen, nur die Welt hinter ihm wechselt
+            if st[i].get("mit") and st[i]["t0"] - 0.7 < t < st[i]["t0"] + 1.2:
+                A, B = (lage(sc.camera(ruhe, t, k), st[k], t) for k in (i - 1, i)); u = sc.sm((t - st[i]["t0"] + 0.35) / 1.1); q = [round(a + (b - a) * u, 4) for a, b in zip(A, B)]
         panda.append(q)
-        for k, P in cfg.get("anker", {}).items(): a = sc.project(c, P); anker[k].append([round(z, 1) for z in a] if a else None)
+        for k, P in cfg.get("anker", {}).items(): a = sc.project(c, punkt(P, f / FPS)); anker[k].append([round(z, 1) for z in a] if a else None)
 
     hop = SR / FPS; db = np.array([10 * math.log10(np.mean(v[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-12) if int((i + 1) * hop) < len(v) else -90 for i in range(nfr)])
     lev = np.convolve(np.clip((db - (np.percentile(db, 97) - 30)) / 24, 0, 1), np.ones(3) / 3, mode="same")

@@ -38,6 +38,6 @@ const Chip = () => <g>{[-54, -18, 18, 54].map((q) => <path key={q} d={`M${q},-11
 const Boten: React.FC<{ t: number }> = ({ t }) => <g><Verlauf />
   <Bote t={t} at={ST.post.t0} p={[[1280, 1500, 1.2], [860, 760, 2.0], [-240, 860, 1.3]]} dreh={-70}><Koenig /></Bote>
   <Bote t={t} at={ST.behoerde.t0} p={[[1290, 640, 1.2], [560, 780, 1.9], [420, 2140, 1.3]]} dreh={-40}><Gesetz /></Bote>
-  <Bote t={t} at={ST.treppe.t0} p={[[-220, 1120, 1.2], [520, 640, 2.0], [1300, 900, 1.3]]} dreh={120}><Chip /></Bote></g>;
+  <Bote t={t} at={ST.treppe.t0} p={[[-220, 700, 1.2], [560, 640, 1.8], [1300, 860, 1.3]]} dreh={120}><Chip /></Bote></g>;
 
 export const SuperGraphics: React.FC<G> = (p) => <><g transform={`translate(540,-36) scale(${GK}) translate(-500,0)`}><Start {...p} /><Schach {...p} /><Post {...p} /><Bremse {...p} /><Behoerde {...p} /><Treppe {...p} /><Frage {...p} /></g><Boten t={p.t} /></>;

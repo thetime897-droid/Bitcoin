@@ -25,7 +25,7 @@ export type Num = {
 export type Disc = { rOver?: boolean; lOver?: boolean; rOk?: boolean; lOk?: boolean; mood?: "froh" | "ernst" | "traurig"; mouth?: string };
 export type ActorState = Num & Disc & {
   mouth: string; air: number; flx: number; fly: number; flr: number; frx: number; fry: number; frr: number;
-  earL: number; earR: number; breath: number; rProp?: React.ReactNode; lProp?: React.ReactNode; rTop?: React.ReactNode; lTop?: React.ReactNode; dangle: number; sway: number; mouthK: number;
+  earL: number; earR: number; breath: number; rProp?: React.ReactNode; lProp?: React.ReactNode; rTop?: React.ReactNode; lTop?: React.ReactNode; fls?: number; frs?: number; dangle: number; sway: number; mouthK: number;
 };
 
 const Pic: React.FC<{ p: any; x: number; y: number }> = ({ p, x, y }) => <image href={staticFile(p.src)} x={x} y={y} width={p.w} height={p.h} />;
@@ -97,7 +97,7 @@ const Arm: React.FC<{ side: 1 | -1; a1: number; a2: number; hr: number; k: numbe
 };
 
 // Bein: Hüfte → Knie (außen) → Knöchel; Schuh steht fest auf dem Boden
-const Leg: React.FC<{ side: 1 | -1; hip: number[]; fx: number; fy: number; rot: number }> = ({ side, hip, fx, fy, rot }) => {
+const Leg: React.FC<{ side: 1 | -1; hip: number[]; fx: number; fy: number; rot: number; k?: number }> = ({ side, hip, fx, fy, rot, k = 1 }) => {
   const Sh = side < 0 ? R.shoe_L : R.shoe_R, ank = [fx, fy - 72], dx = ank[0] - hip[0], dy = ank[1] - hip[1];
   const T = 78, d = Math.min(Math.hypot(dx, dy), 2 * T - 0.5), l = Math.hypot(dx, dy) || 1, h = Math.sqrt(Math.max(0, T * T - (d * d) / 4));
   const K = [hip[0] + dx / 2 + side * (Math.abs(dy) / l) * h, hip[1] + dy / 2 + (dx / l) * h * -side * 0.5];
@@ -106,7 +106,7 @@ const Leg: React.FC<{ side: 1 | -1; hip: number[]; fx: number; fy: number; rot: 
     <g>
       <path d={c.shape} fill="#1b1b1e" stroke={INK} strokeWidth={9} strokeLinejoin="round" />
       <path d={c.hi} fill="none" stroke="#4d4d54" strokeWidth={2.4} strokeLinecap="round" opacity={0.5} />
-      <g transform={`translate(${ank[0]},${ank[1]}) rotate(${rot})`}><Pic p={Sh} x={-Sh.ax} y={-Sh.ay} /></g>
+      <g transform={`translate(${ank[0]},${ank[1]}) rotate(${rot}) scale(${k})`}><Pic p={Sh} x={-Sh.ax} y={-Sh.ay} /></g>
     </g>
   );
 };
@@ -143,8 +143,8 @@ export const PandaActor: React.FC<{ s: ActorState; id?: string; head?: React.Rea
   return (
     <g>
       <defs><radialGradient id={`${id}ir`} cx="0.5" cy="0.35" r="0.7"><stop offset="0.45" stopColor="#5b1f0a" /><stop offset="0.78" stopColor="#b8501c" /><stop offset="1" stopColor="#d97a3a" /></radialGradient></defs>
-      <Leg side={-1} hip={[hipX - 54, hipY - 8]} fx={s.flx} fy={-s.fly - lift + s.dangle * 10} rot={s.flr + s.toe * 9} />
-      <Leg side={1} hip={[hipX + 54, hipY - 8]} fx={s.frx} fy={-s.fry - lift + s.dangle * 10} rot={s.frr - s.toe * 9} />
+      <Leg side={-1} hip={[hipX - 54, hipY - 8]} fx={s.flx} fy={-s.fly - lift + s.dangle * 10} rot={s.flr + s.toe * 9} k={s.fls} />
+      <Leg side={1} hip={[hipX + 54, hipY - 8]} fx={s.frx} fy={-s.fry - lift + s.dangle * 10} rot={s.frr - s.toe * 9} k={s.frs} />
       {body(<>
         <Pic p={T} x={tx} y={ty} />
         <Arm side={-1} a1={s.la1} a2={s.la2} hr={s.lh} k={s.lk} h={lh} prop={s.lProp} top={s.lTop} handless={s.lOver} />

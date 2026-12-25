@@ -305,6 +305,7 @@ def score_super(plan, E, baked):
     for i, s in enumerate(plan["stations"][1:], 1):
         e = s["enter"]; d = {"+": 1, "-": -1}.get(e[-1], 0); wh(s["t0"] - 0.6, 1.25, 0.075, (0.7 * d, -0.7 * d), 420, 3800, 0.5, i * 3)
     a("glanz", 0.06, 0.03); pop(0.07, 0.07, 620); wh(0.42, 0.95, 0.075, (0, 0), 420, 4200, 0.45, 51); a("holz", E["super"] - 0.02, 0.045, (-0.35, -0.35), f=1300, d=0.07, dull=1.6, seed=21); a("holz", E["super"] + 0.32, 0.045, (0.35, 0.35), f=1420, d=0.07, dull=1.6, seed=22)      # Augen auf, Rückfahrt, Hände greifen
+    [a("holz", E["zitat"] - 0.35 + 1.75 * (i + 0.9) / 5, 0.022 + 0.003 * i, (-0.25, -0.25), f=1150 + 60 * (i % 2), d=0.05, dull=1.5, seed=61 + i) for i in range(5)]; a("holz", E["deutlich"] + 0.1, 0.06, (-0.15, -0.15), f=1600, d=0.06, dull=1.3, seed=71)      # leise Schritte, Hebel rastet ein
     [a("holz", E["macht"] + 0.18 + 0.22 * i, 0.075, (0, 0), f=1750 - 90 * i, d=0.06, dull=1.3, seed=31 + i) for i in range(2)]; [a("glanz", E[k] + 0.12, 0.018) for k in ("wichtig", "komm")]      # klopft an die Scheibe, zwinkert
     pop(E["super"], 0.08, 460); a("glanz", E["super"] + 0.02, 0.02); a("holz", E["klueger"] + 0.05, 0.05, (0.1, 0.1), f=1250, d=0.07, dull=1.6, seed=3); pop(E["zumind"], 0.07, 480)
     pop(E["sam"], 0.05, 470); pop(E["wichtiges"] - 0.1, 0.055, 500); pop(E["geschr"] - 0.4, 0.07, 500); pop(E["dringend"], 0.085, 430); wh(E["modelle"], 1.4, 0.05, (0.3, 0), 1400, 5200, 0.35, 41); pop(E["gebremst"], 0.08, 420)

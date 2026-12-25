@@ -78,6 +78,12 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
 - **Panda kommt nach vorn:** `"vor": [["ereignis-0.35", Dauer, x, y], …]` an der Station (echter Weg im 3D-Raum, y um −2,3 bis −2,9 = Brustbild).
   Zwei- bis viermal je Video, an Sätzen, die den Zuschauer meinen; mindestens am Anfang und bei der Schlussfrage. Gleiche Zeiten in `VOR` der
   `…Acts.tsx` (Schritte). Das Kinn bleibt automatisch über dem Untertitel.
+- **Echte Schritte zum Zuschauer (Nutzerwunsch, 25.12.2026):** ab und zu, nicht in jeder Szene; vor allem, wenn der Panda oder ein Hintergrund lange zu sehen ist.
+  `nah: [{a, b, n}]` im Programm (Schritte, Hüfte, Gegenarm; gleiche Zeiten wie `vor`), etwa 0,35 s je Schritt, ein langer Gang von etwa 1,7 s je Video.
+  Beim Gehen **ganze Figur im Bild** (Maßstab bis etwa 0,88, Schuhe bleiben automatisch über y = 1850), dabei Blick in die Kamera und eine redende Hand. Brustbild nur zum Flüstern und bei der Schlussfrage.
+- **Überleiten mit dem Panda:** `"mit": True` an der neuen Station: Der Panda bleibt vorn stehen, nur die Welt hinter ihm wechselt (die Station nicht in `resets` aufnehmen).
+- **Hand an beweglichen Dingen (Hebel, Kurbel …):** Griff als `anker` mit `um, laenge, winkel, dreh` (gleiche Werte wie in `worldsX.py`), Arm in `props` per `ik` jedes Bild dorthin rechnen (Vorlage `superActs.tsx`).
+  Hand und Gegenstand nie getrennt animieren. Gezogenes darf nicht hinter dem Kopf verschwinden.
 - **Blickkontakt:** `kontakt: [[a, b], …]` hält die Augen in der Kamera, `zwinker: [t]` zwinkert; Gesten zum Zuschauer: flüstern, an die Scheibe klopfen, Daumen.
 - **Cleaner:** `@room(…, dunst=0.1–0.4)` macht den Hintergrund blasser, damit Panda und Hauptmotiv vorn stehen; Schrift/Ziffern in der Welt dürfen dabei nicht verblassen.
 - **Referenz „finanzlehre“** (drei vom Nutzer hochgeladene Videos): Figur wechselt zwischen klein (ganz) und groß (Brustbild), ein Hauptmotiv pro Bild,
