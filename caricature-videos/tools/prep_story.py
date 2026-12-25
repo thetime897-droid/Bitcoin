@@ -61,8 +61,13 @@ def main():
     for f in range(nfr):
         sc.SAFE = sc.view(plan, f / FPS); c = sc.camera(plan, f / FPS); s = st[c[5]]; q = None
         if s["panda"]:
-            x, y = s["panda"]; a = sc.project(c, (x, y, 0)); b = sc.project(c, (x, y, sc.PANDA_M))
+            x, y = s["panda"]
+            for a_, d_, x_, y_ in s.get("vor", []): u = sc.sm((f / FPS - T(a_)) / d_); x += (x_ - x) * u; y += (y_ - y) * u        # kommt nach vorn / geht zurück: echter Weg im Raum
+            a = sc.project(c, (x, y, 0)); b = sc.project(c, (x, y, sc.PANDA_M))
             if a and b: q = [round(a[0], 1), round(a[1], 1), round((a[1] - b[1]) / sc.UNITS, 4)]
+            if q and s.get("vor"):                                                             # ganz nah: Kinn bleibt über dem Untertitel (Füße sind dann ohnehin außerhalb des Bildes)
+                g = 1560 + 430 * q[2]; h = -45 * math.log(math.exp(-(q[1] - g) / 45) + 1); u = sc.sm((s["t1"] - 0.15 - f / FPS) / 0.4) if s is not st[-1] and st[c[5] + 1]["enter"] in ("hoch", "tief") else 1
+                q[1] = round(q[1] + (g + h - q[1]) * u, 1) if (q[1] - g) > -200 else q[1]
             if q and s.get("kante"): e = sc.project(c, (x, *s["kante"])); q.append(round(e[1], 1))
         panda.append(q)
         for k, P in cfg.get("anker", {}).items(): a = sc.project(c, P); anker[k].append([round(z, 1) for z in a] if a else None)

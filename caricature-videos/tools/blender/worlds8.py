@@ -36,19 +36,19 @@ def sup(r, x, y, z, a, b, c, col, e=0.45, f=0.45, n=40):
     glatt(r, V, N, [t for i in range(m) for j in range(n) for t in ((i * n + j, i * n + (j + 1) % n, (i + 1) * n + (j + 1) % n), (i * n + j, (i + 1) * n + (j + 1) % n, (i + 1) * n + j))], col)
 
 
-def kopf(r, x, y, z, k, blick=(0, 0), an=None, art="offen"):
+def kopf(r, x, y, z, k, blick=(0, 0), an=None, art="offen", auf=None):
     """Roboterkopf (Mitte x, y, z; Breite 1,24 k): Schale, Visier, leuchtende Augen, Ohrscheiben, Antenne"""
     r.cyl(x, y + 0.04 * k, z + 0.44 * k, z + 0.68 * k, 0.028 * k, GRAU, n=14, edge=0); r.sph(x, y + 0.04 * k, z + 0.73 * k, 0.07 * k, LICHT, n=20)
     for s in (-1, 1): r.cyl(y, z, *sorted((x + s * 0.54 * k, x + s * 0.70 * k)), 0.19 * k, GRAU, axis="x", n=32, edge=0); r.cyl(y, z, *sorted((x + s * 0.70 * k, x + s * 0.735 * k)), 0.12 * k, LICHT, axis="x", n=28, edge=0)
     sup(r, x, y, z, 0.62 * k, 0.50 * k, 0.48 * k, SCHALE, 0.55, 0.55, 56); sup(r, x, y - 0.12 * k, z - 0.01 * k, 0.50 * k, 0.44 * k, 0.345 * k, DUNKEL, 0.42, 0.42, 56)
-    f = y - 0.568 * k; ops = [("an", an)] if an else []
+    f = y - 0.568 * k; ops = [("an", an)] if an else [("auge", (x, y - 0.568 * k, z + 0.03 * k), auf)] if auf else []
     with r.part(*ops, ("blinkzu", (x, f, z), 3.1, x)):
         for s in (-1, 1):
             X, Z = x + (s * 0.205 + blick[0]) * k, z + (0.03 + blick[1]) * k
             if art == "froh": r.path([(X + 0.10 * k * math.cos(math.pi * i / 10), f, Z - 0.03 * k + 0.09 * k * math.sin(math.pi * i / 10)) for i in range(11)], 3.0 * k, LICHT)
             else: blatt(r, f, rrect(X, Z, 0.155 * k, (0.24 if art == "offen" else 0.15) * k, 0.07 * k), "#2C7FB3"); blatt(r, f - 0.004 * k, rrect(X, Z, 0.125 * k, (0.21 if art == "offen" else 0.12) * k, 0.06 * k), LICHT); blatt(r, f - 0.008 * k, rrect(X - 0.022 * k, Z + 0.045 * k, 0.04 * k, 0.05 * k, 0.018 * k), WHITE)
         r.path([(x + (blick[0] + 0.075 * q) * k, f, z - (0.165 + 0.02 * (1 - q * q)) * k) for q in (-1, -0.5, 0, 0.5, 1)], 1.5 * k, LICHT)
-    r.path([(x - 0.30 * k, y - 0.452 * k, z + 0.31 * k), (x - 0.08 * k, y - 0.452 * k, z + 0.335 * k)], 1.4 * k, "#5D6B8A")          # Spiegelung im Visier
+    if k < 3: r.path([(x - 0.30 * k, y - 0.452 * k, z + 0.31 * k), (x - 0.08 * k, y - 0.452 * k, z + 0.335 * k)], 1.4 * k, "#5D6B8A")          # Spiegelung im Visier
 
 
 def hand(r, x, y, z, k, s=1): sup(r, x, y, z, 0.115 * k, 0.095 * k, 0.115 * k, DUNKEL, 0.7, 0.7, 24); [r.sph(x + (q - 1) * 0.075 * k, y - 0.07 * k, z - 0.10 * k, 0.045 * k, SCHALE, sz=1.5, n=12) for q in range(3)]
@@ -87,16 +87,16 @@ def telefon(r, x, y, z, b, h):
 @room("start", top="#78C6F2", bot="#FFF1E2", gnd="#E9EDF6", tile=2.2, line="#D3DAE8")
 def d1(r):
     k = 7.0; y = 21.0
-    with r.part(("weg", (0, 0, 8.4), "super-1.15", 1.75), ("bob", (0, 0, 0.10), 0.35, 0)):
-        kopf(r, 0, y, 2.9, k, (0, -0.05), "super-0.02")
-        with r.part(("an", "super-0.32")): r.cyl(0, y, -1.6, 0.2, 0.9, GRAU, n=30, edge=0); sup(r, 0, y + 0.6, -2.0, 4.6, 2.2, 1.75, SCHALE, 0.7, 0.7, 56)
+    with r.part(("dreh", "x", (0, y, 7.5), 7, "super-0.10", 0.45), ("dreh", "y", (0, y, 7.5), -5, "super-0.05", 0.6), ("dreh", "y", (0, y, 7.5), 9, "erreicht+0.1", 0.9), ("bob", (0, 0, 0.12), 0.45, 0)):
+        kopf(r, 0, y, 11.3, k, (0, -0.02), None, "offen", 0.07)
+    r.cyl(0, y, 6.4, 8.6, 0.9, GRAU, n=30, edge=0); sup(r, 0, y + 0.6, 5.6, 4.6, 2.2, 2.4, SCHALE, 0.7, 0.7, 56)
     for s in (-1, 1):                                                                     # Hände greifen über die Dachkante
-        with r.part(("weg", (0, -1.2, 3.1), f"super{-0.35 + 0.16 * (s > 0):+.2f}", 0.5)):
+        with r.part(("weg", (0, 0, 5.0), -9.0, 0.01), ("weg", (0, -1.2, -1.9), f"super{-0.10 + 0.34 * (s > 0):+.2f}", 0.20)):
             X = s * 5.0; r.pipe([(X + s * 0.8, y - 0.5, 1.2), (X, y - 2.4, 3.6)], 0.70, SCHALE, n=26); sup(r, X, y - 3.2, 4.0, 1.25, 0.8, 0.62, SCHALE, 0.7, 0.7, 36); [(sup(r, X + (q - 1.5) * 0.66, y - 4.15, 3.75, 0.25, 0.34, 0.50, GRAU, 0.85, 0.85, 24), sup(r, X + (q - 1.5) * 0.66, y - 4.45, 3.15, 0.23, 0.26, 0.42, SCHALE, 0.85, 0.85, 24)) for q in range(4)]
     for x0, x1, fl, c, d, l in ((-9.4, -5.9, 5, "#FBE3B8", "#C9663F", "#3F8CF0"), (-5.7, -2.3, 3, "#F5C6BC", "#8C5A4A", "#35B98A"), (-2.1, 2.1, 2, "#FFF4DE", "#B4553F", "#E8773C"), (2.3, 5.7, 3, "#CFE3F7", "#6B7DA3", "#E2574C"), (5.9, 9.4, 5, "#DDEBC9", "#7C9A62", "#F2B632")): fassade(r, x0, x1, 15.2, 0, fl, 3, c, d=2.6, dach=d, laden=l)
     for i, (x, yy) in enumerate(((-2.9, 9.4), (-1.4, 10.4), (0.2, 9.2), (1.7, 10.2), (3.1, 9.0), (4.2, 10.6))): mensch(r, x, yy, 0, i + 1, 1.15, 180 if i % 2 else 160, handy=False)
     for s in (-1, 1): r.tree(s * 6.0, 11.6, 3.2, "#5CC08A", s); r.cyl(s * 4.6, 12.4, 0, 3.6, 0.07, "#4A5470", n=12, edge=0); r.sph(s * 4.6, 12.4, 3.8, 0.27, "#FFE9A8", n=18)
-    skyline(r, 42, PASTELL, [9, 13, 8, 12, 11, 9, 13, 10, 12, 8, 13, 10], -25, 4.3, grow=False); w5.schneefall(r, 16, 6.5, (2, 12), 13); r.cloud(-10, 48, 27, 2.2, 0.7, 1); r.cloud(11, 50, 24, 2.3, 0.7, 2)
+    skyline(r, 42, PASTELL, [9, 13, 8, 12, 11, 9, 13, 10, 12, 8, 13, 10], -25, 4.3, grow=False); r.cloud(-10, 48, 27, 2.2, 0.7, 1); r.cloud(11, 50, 24, 2.3, 0.7, 2)
 
 
 # ------------------------------------------------------------------------------------------------ 2 Schach: Roboter zieht, der König fällt
@@ -110,7 +110,7 @@ def figur(r, x, y, z, k, art, c):
     if art == "dame": [r.sph(x + 0.2 * k * math.cos(TAU * i / 7), y + 0.2 * k * math.sin(TAU * i / 7), z + 1.24 * k, 0.05 * k, c, n=12) for i in range(7)]; r.sph(x, y, z + 1.3 * k, 0.09 * k, c, n=14)
 
 
-@room("schach", top="#BFD9F2", bot="#FFFBF4", gnd="#E9DDCB", tile=1.8, line="#D9C9B2")
+@room("schach", top="#BFD9F2", bot="#FFFBF4", gnd="#E9DDCB", tile=1.8, line="#D9C9B2", dunst=0)
 def d2(r):
     X, Y, Z, q = 1.1, 6.6, 1.95, 0.62; H, D = "#F7EEDC", "#5A6E9C"
     robo(r, X, Y + 3.3, 0.55, 2.35, l=(0.62, -0.75, 0.98), rr=(-0.36, -1.02, 1.02), blick=(-0.02, -0.07)); r.box(X - 2.9, X + 2.9, Y - 2.0, Y + 2.0, Z - 0.34, Z - 0.12, "#A8703F"); [r.box(X + a - 0.16, X + a + 0.16, Y + b - 0.16, Y + b + 0.16, 0, Z - 0.34, "#8C5A34") for a in (-2.6, 2.6) for b in (-1.7, 1.7)]
@@ -129,10 +129,10 @@ def d2(r):
 
 
 # ------------------------------------------------------------------------------------------------ 3 Beitrag: Kalender 23., das Telefon mit dem Beitrag, Warnlicht
-@room("post", top="#8CCBF2", bot="#FFF7EC", gnd="#EFF4FB", tile=0, line="#DCE7F4")
+@room("post", top="#8CCBF2", bot="#FFF7EC", gnd="#EFF4FB", tile=0, line="#DCE7F4", dunst=0.32)
 def d3(r):
     x, y, b, h = 1.15, 6.0, 3.9, 7.5
-    with r.part(("swing", "y", (x, y, 0), 0.6, 0.35, 0)):
+    with r.part(("swing", "y", (x, y, 0), 0.6, 0.35, 0), ("weg", (-0.25, -0.9, 0), "wichtiges-0.35", 0.8)):
         X, Z, f = telefon(r, x, y, 0.15, b, h); T = lambda t, u, v, g, c, a="LEFT": r.text(t, X(u), f - 0.02, Z(v), g * b, c, 0.006, edge=0, align=a)
         with r.part(("auf", (X(0.17), f, Z(0.855)), "sam-0.08", "s")): r.cyl(X(0.17), Z(0.855), f - 0.02, f, 0.085 * b, DUNKEL, axis="y", n=36, edge=0); r.text("SA", X(0.17), f - 0.04, Z(0.855), 0.075 * b, WHITE, 0.006, edge=0)
         with r.part(("auf", (X(0.45), f, Z(0.855)), "sam+0.10", "s")): T("Sam Altman", 0.29, 0.872, 0.074, INK); T("23. Dezember 2026", 0.29, 0.834, 0.05, "#7A8296")
@@ -143,18 +143,18 @@ def d3(r):
         with r.part(("auf", (x, f, Z(0.36)), "wichtiges-0.15", "s"), ("bob", (0, 0, 0.05), 0.8, 0)): kopf(r, x, f - 0.42, Z(0.44), 1.75, (0, 0), None, "eng")
         [rd(r, X(0.09), X(u), f - 0.02, Z(v) - 0.04, Z(v) + 0.04, "#D3D9E6", 0) for u, v in ((0.88, 0.265), (0.70, 0.235))]
         for i, u in enumerate((0.16, 0.39, 0.62, 0.85)): r.torus(X(u), f - 0.02, Z(0.16), 0.034 * b, 0.007 * b, "#8A93A8", n=24, m=8); rd(r, X(u) + 0.055 * b, X(u) + 0.10 * b, f - 0.02, Z(0.16) - 0.012 * b, Z(0.16) + 0.012 * b, "#C3CADA", 0) if u < 0.8 else None
-    with r.part(("auf", (x, y, h + 0.2), "dringend-0.10", "s")):                         # Warnlicht auf dem Telefon
+    with r.part(("weg", (-0.25, -0.9, 0), "wichtiges-0.35", 0.8), ("auf", (x, y, h + 0.2), "dringend-0.10", "s")):                         # Warnlicht auf dem Telefon
         r.cyl(x, y + 0.35, h + 0.12, h + 0.42, 0.62, "#4A5470", n=36, edge=0); loft(r, [(h + 0.42, 0.52, 0.52, x, y + 0.35), (h + 1.0, 0.50, 0.50, x, y + 0.35), (h + 1.28, 0.36, 0.36, x, y + 0.35), (h + 1.40, 0.01, 0.01, x, y + 0.35)], "#F0404E", 36); r.sph(x - 0.17, y - 0.12, h + 0.95, 0.10, "#FFC9CC", sz=1.7, n=14)
         for i in range(5): a = math.radians(24 + 33 * i); r.pipe([(x + 1.0 * math.cos(a), y + 0.3, h + 0.75 + 1.0 * math.sin(a)), (x + 1.55 * math.cos(a), y + 0.3, h + 0.75 + 1.55 * math.sin(a))], 0.07, "#F0404E", n=12)
     cx, cy, cz = -2.35, 8.6, 4.6                                                          # Kalender: noch ein Tag bis Heiligabend
     with r.part(("swing", "y", (cx, cy, cz + 2.7), 1.8, 0.5, 1)):
         sup(r, cx, cy + 0.12, cz + 1.25, 1.35, 0.12, 1.45, WHITE, 0.12, 0.3, 40); r.box(cx - 1.35, cx + 1.35, cy - 0.04, cy + 0.26, cz + 1.95, cz + 2.7, RED, 0.6); r.text("DEZEMBER", cx, cy - 0.07, cz + 2.3, 0.42, WHITE, 0.02, edge=0); r.text("23", cx, cy - 0.04, cz + 0.95, 1.55, INK, 0.02, edge=0)
     r.pipe([(cx, cy + 0.2, 0), (cx, cy + 0.2, cz)], 0.09, "#6B7288"); w6.weihnachtsbaum(r, 5.2, 10.6, 5.4); w6.weihnachtsbaum(r, -5.6, 13.5, 6.2)
-    fassade(r, -9.5, -4.2, 18, 0, 4, 3, "#FBE3B8", d=3, dach="#C9663F", laden="#3F8CF0"); fassade(r, 4.4, 9.8, 18, 0, 4, 3, "#CFE3F7", d=3, dach="#6B7DA3", laden="#E2574C"); skyline(r, 42, PASTELL, [9, 12, 8, 11, 10, 9, 12, 9, 11, 8, 12, 10], -25, 4.3, grow=False); w5.schneefall(r, 22, 6.5, (8, 14), 13); r.cloud(-8, 46, 25, 2.1, 0.7, 1); r.cloud(10, 46, 22, 2.0, 0.7, 2)
+    fassade(r, -9.5, -4.2, 18, 0, 4, 3, "#FBE3B8", d=3, dach="#C9663F", laden="#3F8CF0"); fassade(r, 4.4, 9.8, 18, 0, 4, 3, "#CFE3F7", d=3, dach="#6B7DA3", laden="#E2574C"); skyline(r, 42, PASTELL, [9, 12, 8, 11, 10, 9, 12, 9, 11, 8, 12, 10], -25, 4.3, grow=False); w5.schneefall(r, 9, 6.5, (9, 14), 13); r.cloud(-8, 46, 25, 2.1, 0.7, 1); r.cloud(10, 46, 22, 2.0, 0.7, 2)
 
 
 # ------------------------------------------------------------------------------------------------ 4 Bremse: der KI-Zug kommt auf uns zu und bremst, Panda zieht den Hebel
-@room("bremse", top="#86C9F2", bot="#FFF9EE", gnd="#DCE8CE", tile=0, line="#C9DAB8")
+@room("bremse", top="#86C9F2", bot="#FFF9EE", gnd="#DCE8CE", tile=0, line="#C9DAB8", dunst=0.32)
 def d4(r):
     X = 1.2; r.poly([(X - 2.5, -9, 0.02), (X + 2.5, -9, 0.02), (X + 2.5, 80, 0.02), (X - 2.5, 80, 0.02)], "#CFC8BC", 0)
     for i in range(46): r.box(X - 2.0, X + 2.0, -7 + 1.35 * i, -6.55 + 1.35 * i, 0.03, 0.16, "#8C6B4F", 0.5)
@@ -185,7 +185,7 @@ def d4(r):
 
 
 # ------------------------------------------------------------------------------------------------ 5 Behörde: Kapitol, Roboter wächst bis an die Grenze, ein Mensch hält den Hebel
-@room("behoerde", top="#8CC7F0", bot="#FAFDFF", gnd="#D3EAC6", tile=0, line="#BEDCAE")
+@room("behoerde", top="#8CC7F0", bot="#FAFDFF", gnd="#D3EAC6", tile=0, line="#BEDCAE", dunst=0.28)
 def d5(r):
     w5.kapitol(r, 0, 26, 0, 1.12); r.poly([(-3.4, -9, 0.02), (4.6, -9, 0.02), (3.2, 23, 0.02), (-2.0, 23, 0.02)], "#F1EBDD", 0); usflagge(r, -4.7, 13.5, 5.6, 2.6, 1.55); usflagge(r, 4.2, 14.5, 6.0, 2.6, 1.55)
     x, y, z = 1.35, 7.4, 6.55
@@ -205,7 +205,7 @@ def d5(r):
 
 
 # ------------------------------------------------------------------------------------------------ 6 2027: Treppe, der Roboter überholt den Forscher
-@room("treppe", top="#8FC8F2", bot="#FFF9F0", gnd="#E8EEF8", tile=2.0, line="#D0DAEA")
+@room("treppe", top="#8FC8F2", bot="#FFF9F0", gnd="#E8EEF8", tile=2.0, line="#D0DAEA", dunst=0.12)
 def d6(r):
     n, s0, st, y = 8, -3.5, 1.06, 7.0
     for i in range(n): x = s0 + st * i; r.box(x, x + st if i < n - 1 else x + 1.9, y - 1.5, y + 1.7, 0, 0.62 * (i + 1), ["#FBFCFF", "#EEF3FB"][i % 2], 0.8); r.box(x - 0.03, x + st, y - 1.56, y - 1.5, 0.62 * (i + 1) - 0.1, 0.62 * (i + 1) + 0.02, BLUE, 0) if i < n - 1 else None
@@ -226,12 +226,12 @@ def d6(r):
 
 
 # ------------------------------------------------------------------------------------------------ 7 Schluss: der Roboter steht neben dem Panda, die Leute sind geteilter Meinung
-@room("frage", top="#8FD0F2", bot="#FFF6EE", gnd="#F3F7FC", tile=0, line="#E0E9F4")
+@room("frage", top="#8FD0F2", bot="#FFF6EE", gnd="#F3F7FC", tile=0, line="#E0E9F4", dunst=0.38)
 def d7(r):
     with r.part(("bob", (0, 0, 0.03), 0.5, 0), ("dreh", "z", (1.55, 3.4, 0), -10, "sorgen-0.3", 0.5)): robo(r, 1.55, 3.4, 0, 1.45, l=(0.78, -0.35, 1.62), rr=(-0.6, -0.3, 1.0), blick=(-0.05, -0.02), art="froh")
     for i, (x, y, k, t, c) in enumerate(((-3.75, 9.4, 1.55, "JA", RED), (-1.75, 9.8, 1.5, "NEIN", GREEN), (0.25, 9.5, 1.55, "?", "#6B7288"), (4.15, 9.4, 1.55, "NEIN", GREEN))): mensch(r, x, y, 0, i + 1, k, 12 - 6 * i); w7.blase(r, x, y, 1.98 * k + (0.95 if i == 1 else 1.45), 1.05, t, c, f"zweifeln{-0.15 + 0.13 * i:+.2f}")
     w6.weihnachtsbaum(r, -5.0, 13.0, 6.6); w6.weihnachtsbaum(r, 5.8, 13.4, 6.0); fassade(r, -9.5, -4.4, 19, 0, 4, 3, "#F5C6BC", d=3, dach="#8C5A4A", laden="#35B98A"); fassade(r, -3.2, 3.4, 20, 0, 3, 4, "#FFF4DE", d=3, dach="#B4553F", laden="#E8773C"); fassade(r, 4.6, 9.8, 19, 0, 4, 3, "#CFE3F7", d=3, dach="#6B7DA3", laden="#E2574C")
-    skyline(r, 42, PASTELL, [9, 12, 8, 11, 10, 9, 12, 9, 11, 8, 12, 10], -25, 4.3, grow=False); w5.schneefall(r, 22, 6.5, (2, 12), 13); r.cloud(-8, 46, 25, 2.1, 0.7, 1); r.cloud(10, 46, 22, 2.0, 0.7, 2)
+    skyline(r, 42, PASTELL, [9, 12, 8, 11, 10, 9, 12, 9, 11, 8, 12, 10], -25, 4.3, grow=False); w5.schneefall(r, 9, 6.5, (9, 14), 13); r.cloud(-8, 46, 25, 2.1, 0.7, 1); r.cloud(10, 46, 22, 2.0, 0.7, 2)
 
 
 if __name__ == "__main__": w.main()

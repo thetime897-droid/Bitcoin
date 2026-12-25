@@ -23,6 +23,8 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
 **Motto (Nutzer, 24.12.2026): „immer weiter improven“** – jedes Video ein Stück besser als das davor: Animation, Weichheit, Panda.
 
 ## Was besser werden soll (Nutzerwunsch, 23.12.2026)
+- **Super-KI v2 (25.12.2026, `demo/super_ki_v2_panda.mp4`):** neuer Einstieg (Roboterauge direkt vor der Linse → Rückfahrt), Panda kommt viermal nach vorn, Blickkontakt, Zwinkern,
+  Klopfen an die Scheibe, blasserer Hintergrund. Beide Fassungen vergleichen: Welche hält die Zuschauer in den ersten 3 Sekunden besser?
 - **Aus der Selbstprüfung Talks 3:** alte Überschrift 0,26 s vor der neuen ausblenden (sonst liegen beide übereinander); ruhige Stellen bei 9–10,5 s und 19,5 s noch mehr beleben; Boten nie über den Titel fliegen lassen.
 - **Panda echter bewegen** (erster Schritt 23.12.: Blick und Kopf vor der Geste, Standbein vor dem Gehen, weiches Auslaufen): Gewicht verlagern vor dem Schritt, Blick geht vor der Geste zum Ziel, Hände greifen Dinge genau (Automat: Hand liegt noch
   unter dem Münzschlitz), Nachschwingen von Ohren und Sakko, weicheres Abbremsen.

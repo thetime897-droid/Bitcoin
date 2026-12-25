@@ -29,8 +29,8 @@ void main(){ int k=int(part+.5); mat4 M=mat4(texelFetch(tex,ivec2(0,k),0),texelF
  if(mode>=3){ float z=max(w.z,0.); w.xyz=vec3(w.x+z*.62,w.y+z*.30,.008+.0004*d*.1); }
  q=w.xyz; nn=N; cc=c*(1.+.20*clamp(wave*5.,0.,1.)*cos(time*6.-p.x*3.2+p.z*.6)-.06*clamp(wave*5.,0.,1.)); gl_Position=mvp*w; }"""
 FS = """#version 330
-in vec3 q; in vec3 nn; in vec3 cc; uniform vec3 cam; uniform int mode; uniform vec3 top; uniform vec3 bot; uniform vec3 gnd; uniform float hz; uniform float smo; uniform float echt; out vec4 o;
-void main(){ float d=distance(q,cam); float h=clamp((q.z+2.)/34.,0.,1.); vec3 air=mix(bot,top,h*.55); float f=clamp((d-14.)/62.,0.,1.); f=f*.78;
+in vec3 q; in vec3 nn; in vec3 cc; uniform vec3 cam; uniform int mode; uniform vec3 top; uniform vec3 bot; uniform vec3 gnd; uniform float hz; uniform float smo; uniform float echt; uniform float dunst; out vec4 o;
+void main(){ float d=distance(q,cam); float h=clamp((q.z+2.)/34.,0.,1.); vec3 air=mix(bot,top,h*.55); float f=clamp((d-14.)/62.,0.,1.); f=f*.78; f=max(f,dunst*smoothstep(12.5,21.,d));
  vec3 c=cc; if(mode==4){ if(d>46.) discard; o=vec4(.62*(1.-clamp((d-9.)/40.,0.,1.))); return; } if(mode==3){ if(d>46.) discard; c=gnd*vec3(.86,.87,.93); f=clamp((d-9.)/40.,0.,1.);air=gnd; }
  else if(mode==1){ f=clamp((d-8.)/46.,0.,1.)*.86; }
  else if(mode==2){ c=vec3(.165,.18,.27); f=clamp((d-8.)/46.,0.,1.)*.86; }
@@ -121,7 +121,7 @@ class Scene:
                 if k in q: q[k].value = v
         k_, ox, oy = VIEW; t_ = lc.SENS / 2 / lc.LENS / k_; P = np.array([[k_, 0, 0, ox], [0, k_, 0, oy], [0, 0, 1, 0], [0, 0, 0, 1]]) @ P; s.sky["ofs"].value = (ox, oy); s.sky["rot"].write(R.T.astype("f4").tobytes()); s.sky["fov"].value = (t_ * W / H, t_); s.sky["lin"].value = hexv(st["line"]); s.sky["tile"].value = float(st["tile"]); s.sky["isvoid"].value = float(st.get("void", 0))
         c.disable(moderngl.DEPTH_TEST); s.vq.render(moderngl.TRIANGLE_STRIP); c.enable(moderngl.DEPTH_TEST)
-        r["tex"].use(0); pr["tex"].value = 0; pr["mvp"].write((P @ V).T.astype("f4").tobytes()); pr["time"].value = tg; pr["dick"].value = 0.6 if s.echt else 1.0; pr["echt"].value = float(s.echt)
+        r["tex"].use(0); pr["tex"].value = 0; pr["mvp"].write((P @ V).T.astype("f4").tobytes()); pr["time"].value = tg; pr["dick"].value = 0.6 if s.echt else 1.0; pr["echt"].value = float(s.echt); pr["dunst"].value = float(st.get("dunst", 0))
         if s.weich and not st.get("void"):
             s.shf.use(); s.shf.clear(0, 0, 0, 1); c.disable(moderngl.DEPTH_TEST); pr["mode"].value = 4; [r["va"][k].render() for k in ("flat", "smooth") if k in r["va"]]
             s.wef.use(); s.sht.use(1); s.shp["m"].value = 1; s.shq.render(moderngl.TRIANGLE_STRIP); s.ms.use(); s.wet.use(1); s.app["m"].value = 1; s.app["sc"].value = tuple(a * b for a, b in zip(hexv(st["gnd"]), (0.62, 0.64, 0.78))); c.enable(moderngl.BLEND); c.blend_func = moderngl.SRC_ALPHA, moderngl.ONE_MINUS_SRC_ALPHA; s.apq.render(moderngl.TRIANGLE_STRIP); c.disable(moderngl.BLEND); c.enable(moderngl.DEPTH_TEST); r["tex"].use(0)

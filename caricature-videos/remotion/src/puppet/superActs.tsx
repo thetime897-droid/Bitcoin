@@ -13,17 +13,17 @@ let alt: Spec = { f: "neutral", x: 0 };
 // g = Geste mit Vorlauf: 0,16 s vorher gehen Blick und Gewicht voraus, die Hände folgen
 const g = (t: number, s: Spec) => { if (t > 0.3) roh(t - 0.16, { ...alt, gx: s.gx ?? 0, gy: s.gy ?? 0, lean: -(s.lean ?? 0) * 0.45, tilt: (s.tilt ?? 0) * 0.5, x: ((s.x as number) ?? 0) - 5 }); roh(t, s); alt = s; };
 const neu = (t: number, s: Spec) => { roh(t, s); alt = s; };
+export const KLOPF = E.macht + 0.12;
 const wob = (a: number, b: number, ch: any, amp: number, hz: number, ph = 0) => osc.push({ a, b, ch, amp, hz, ph });
 
 // ---- 1 Einstieg: entdeckt den Riesen hinter der Stadt, weicht zurück, dreht sich zu dir
-neu(0, { r: ["stopp", "offen"], l: ["huefte", "faust"], f: "ernst", lean: 3, turn: 1, x: 0 }); wob(0, 0.9, "ra2", 6, 2.4);
-g(E.super - 0.42, { r: ["zeig", "eins", -26], l: ["huefte", "faust"], f: "staun", lean: -4, turn: 4, gx: 0.8, gy: -0.9, nod: -3, x: 0 });
-g(E.super - 0.02, { r: ["breit", "offen", -20], l: ["mund", "flach"], f: "panik", lean: -8, turn: 4, gx: 0.8, gy: -1, nod: -4, x: -14 });
-g(E.chef - 0.05, { r: ["ganzOben", "eins"], l: ["huefte", "faust"], f: "skeptisch", lean: 4, tilt: 4, gx: 0, x: 0 });
+neu(0, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -4, turn: 2, gx: 0.5, gy: -1, x: 0 });
+g(E.super + 0.1, { r: ["breit", "offen", -20], l: ["mund", "flach"], f: "panik", lean: -8, turn: 4, gx: 0.8, gy: -1, nod: -4, x: -14 });
+g(E.chef - 0.22, { r: ["huefte", "faust"], l: ["mund", "flach"], f: "schelm", lean: 6, tilt: 5, gx: 0, x: 0 });                     // kommt ganz nah und flüstert dir zu
 // ---- 2 Schach: zeigt aufs Brett, Hände an den Kopf, relativiert mit „ein bisschen“
 neu(ST.schach.t0, { r: ["zeig", "flach"], l: ["huefte", "faust"], f: "denk", lean: 5, turn: 4, gx: 0.9, gy: 0, x: 0 });
 g(E.klueger + 0.16, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -5, turn: 3, gx: 0.9, gy: 0.1, x: -8 });
-g(E.zumind + 0.02, { r: ["praesHoch", "pinz"], l: ["huefte", "faust"], f: "schelm", tilt: 6, turn: 1, gx: 0.1, x: 0 });
+g(E.zumind + 0.02, { r: ["praesHoch", "pinz"], l: ["huefte", "faust"], f: "schelm", tilt: 6, lean: 4, gx: 0, x: 0 });
 // ---- 3 Beitrag: liest mit, dann Alarm
 neu(ST.post.t0, { r: ["huefte", "faust"], l: ["kinn", "eins"], f: "denk", tilt: -4, turn: 3, gx: 0.9, gy: -0.6, x: 0 });
 g(E.wichtiges - 0.05, { r: ["zeig", "eins", -14], l: ["huefte", "faust"], f: "staun", lean: 6, turn: 4, gx: 0.9, gy: -0.6, x: 0 });
@@ -40,13 +40,18 @@ g(E.menschen - 0.1, { r: ["zeig", "flach"], l: ["brust", "flach"], f: "stolz", l
 neu(ST.treppe.t0, { r: ["ganzOben", "eins"], l: ["huefte", "faust"], f: "staun", turn: 3, gx: 0.8, gy: -1, nod: -3, x: 0 });
 g(E.wahrsch - 0.05, { r: ["huefte", "faust"], l: ["kinn", "eins"], f: "denk", tilt: -5, turn: 3, gx: 0.9, gy: -0.5, x: 0 });
 g(E.uebertr - 0.1, { r: ["breit", "offen", -16], l: ["wange", "offen"], f: "staun", lean: -6, turn: 4, gx: 0.9, gy: -0.8, x: -10 });
-g(E.niemand - 0.02, { r: ["stopp", "offen"], l: ["huefte", "faust"], f: "sorge", lean: 5, turn: 2, gx: 0.3, x: 0 });
+g(E.niemand - 0.16, { r: ["stopp", "offen"], l: ["huefte", "faust"], f: "ernst", lean: 6, gx: 0, x: 0 });
 // ---- 7 Frage an dich
 neu(ST.frage.t0, { r: ["schulter", "offen", -14], l: ["schulter", "offen", -14], f: "skeptisch", tilt: 6, turn: 2, gx: 0.6, x: 0 });
-g(E.macht - 0.02, { r: ["huefte", "faust"], l: ["praes", "offen"], f: "sorge", lean: 5, tilt: -5, gx: 0, x: 0 }); wob(E.macht, E.schreib, "la2", 4, 1.6);
+g(E.macht - 0.2, { r: ["stopp", "faust"], l: ["huefte", "faust"], f: "schelm", lean: 6, tilt: -4, gx: 0, x: 0 }); wob(KLOPF, KLOPF + 0.44, "ra2", 13, 4.5);      // klopft zweimal an die Scheibe
 g(E.schreib - 0.02, { r: ["like", "daumen"], l: ["huefte", "faust"], f: "begeistert", lean: 2, tilt: 4, gx: 0, x: 0 }); wob(E.komm, 99, "ra2", 5, 1.8);
 
-export const PROGRAM: Program = { keys, hops, osc, walks, alive: true, lead: true, beats: [E.super, E.klueger, E.dringend, E.gebremst, E.grenzen, E.uebertr, E.sorgen], resets: Object.values(ST).slice(1).map((s) => s.t0) };
+const VOR: [number, number][] = [[E.chef - 0.35, 0.75], [E.zumind - 0.2, 0.7], [E.niemand - 0.45, 0.7], [E.macht - 0.4, 0.75]];       // Schritte nach vorn (gleiche Zeiten wie "vor" in super.json)
+VOR.forEach(([a, d]) => { wob(a, a + d, "wx", 13, 2.6); wob(a, a + d, "y", 9, 5.2); });
+export const PROGRAM: Program = {
+  run: VOR.map(([a, d]) => ({ a, b: a + d })), zwinker: [E.wichtig + 0.12, E.komm + 0.12],
+  kontakt: [[E.chef - 0.3, ST.start.t1], [E.zumind - 0.1, ST.schach.t1], [E.dringend - 0.1, E.moment + 0.3], [E.niemand - 0.35, ST.treppe.t1], [E.macht - 0.3, 99]],
+  keys, hops, osc, walks, alive: true, lead: true, beats: [E.super, E.niemand, E.klueger, E.dringend, E.gebremst, E.grenzen, E.uebertr, E.sorgen], resets: Object.values(ST).slice(1).map((s) => s.t0) };
 export const SHOW: [number, number][] = Object.values(ST).map((s) => [s.t0, s.t1 + (s === ST.frage ? 9 : 0)]);
 export const base = () => ({ dx: 0, z: 0 });
 export const props = (_t: number, _s: ActorState): Partial<ActorState> => ({});

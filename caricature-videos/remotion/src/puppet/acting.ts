@@ -54,7 +54,7 @@ export const pose = ({ r = ["haeng", "locker"], l = ["huefte", "faust"], f = "ne
 // ------------------------------------------------------------------------------------------------ Zusatz-Bewegungen
 export type Hop = { t: number; h: number; d?: number };
 export type Osc = { a: number; b: number; ch: keyof Num; amp: number; hz: number; ph?: number };        // rhythmisch: winken, reiben, wippen, schütteln
-export type Program = { keys: Key[]; hops: Hop[]; osc: Osc[]; lift?: (t: number) => { up: number; dangle: number; sway: number }; run?: { a: number; b: number }[]; beats: number[]; looks?: number[]; alive?: boolean; lead?: boolean; walks?: Walk[]; resets?: number[] };
+export type Program = { keys: Key[]; hops: Hop[]; osc: Osc[]; lift?: (t: number) => { up: number; dangle: number; sway: number }; run?: { a: number; b: number }[]; beats: number[]; looks?: number[]; alive?: boolean; lead?: boolean; walks?: Walk[]; resets?: number[]; kontakt?: [number, number][]; zwinker?: number[] };
 // Gehen/Laufen: von a bis b in Panda-Einheiten; c = Weg je Doppelschritt, free = Arme gehören der Pose (trägt/zieht etwas), back = rückwärts
 export type Walk = { a: number; b: number; from: number; to: number; c?: number; free?: boolean; sneak?: boolean };
 const FQ: Partial<Record<keyof Num, [number, number]>> = {
@@ -90,7 +90,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
       tg.wx += 13 * Math.sin(t * 0.83) + 5 * Math.sin(t * 1.9 + 1); tg.lean += 0.7 * Math.sin(t * 0.83 + 0.5);
       tg.tilt += 1.5 * Math.sin(t * 1.27 + 0.4) + 2.4 * L * Math.sin(t * 3.3); tg.nod += 0.9 * L + 0.25 * Math.sin(t * 1.6); tg.turn += 0.6 * Math.sin(t * 0.77 + 2);
       tg.y += 5 * L; tg.bl -= 5 * L; tg.br -= 5 * L;
-      const sac = Math.floor(t / 1.9), r1 = ((sac * 7919) % 13) / 13, on = (t / 1.9) % 1 < 0.28 && Math.abs(tg.gx) + Math.abs(tg.gy) < 0.35;
+      const sac = Math.floor(t / 1.9), r1 = ((sac * 7919) % 13) / 13, on = (t / 1.9) % 1 < 0.28 && Math.abs(tg.gx) + Math.abs(tg.gy) < 0.35 && !(pr.kontakt ?? []).some(([a, b]) => t >= a && t < b);
       if (on) { tg.gx += (r1 - 0.5) * 0.9; tg.gy += (((sac * 104729) % 11) / 11 - 0.6) * 0.5; }
       for (const q of pr.looks ?? []) if (t > q && t < q + 0.42 && tg.gy > -0.5) { tg.gx = 0.25; tg.gy = -0.95; tg.nod -= 1.2; }        // kurzer Blick zur neuen Grafik
       const ar = 6 * L * Math.sin(t * 4.1), ar2 = 5 * L * Math.sin(t * 3.7 + 1.4);
@@ -124,6 +124,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
           if (e >= 0 && e < 0.7) { const u = Math.exp(-e * 5) * Math.cos(e * 9); tg.lean += dr * 5 * u; tg.wx += dr * 16 * u; tg.hx += dr * 9 * u; tg.y += 8 * Math.exp(-e * 7); }
         }
       }
+      if ((pr.kontakt ?? []).some(([a, b]) => t >= a && t < b)) { tg.gx = 0; tg.gy = 0.05; tg.turn *= 0.15; tg.tilt *= 0.7; tg.iris = Math.max(tg.iris, 1.05); }      // Blickkontakt: Augen bleiben in der Kamera
       const wk = (pr.walks ?? []).find((z) => t >= z.a && t < z.b);
       let W = 0, X = 0, C = 300;
       if (wk) {
@@ -161,7 +162,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
     if (!dd.mouth && dd.mood === "traurig") m = m === "zu" ? "traurig" : m === "gross" ? "mittel" : m; if (!dd.mouth && dd.mood === "ernst") m = m === "zu" ? "ernst" : m === "gross" ? "mittel" : m;
     const hang = L2f.dangle;
     const st: any = { ...v, y: v.y + cr, rOver: dd.rOver && F < 0.4, lOver: dd.lOver && F < 0.4, rOk: dd.rOk, lOk: dd.lOk, mood: dd.mood };
-    st.lidL = Math.max(v.lidL, bl); st.lidR = Math.max(v.lidR, bl);
+    st.lidL = Math.max(v.lidL, bl); st.lidR = Math.max(v.lidR, bl); for (const z of pr.zwinker ?? []) st.lidR = Math.max(st.lidR, clamp(1.35 - Math.abs(T - z) / 0.13));
     for (const k of ["rT", "rI", "rM", "rR", "rP", "lT", "lI", "lM", "lR", "lP"]) st[k] = clamp(st[k], 0, 1.3);
     out.push({
       ...st, mouth: m, air: air + L2f.up, dangle: hang, sway: L2f.sway, mouthK: 1 + 0.05 * L,

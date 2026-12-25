@@ -69,6 +69,18 @@ Render: `python -m toonfin render <plan.json> --out out/<name>.mp4` (60 fps, 108
   dann fliegt der Chart rein und zeichnet sich live; Laufband oben, Riser zur Enthüllung.
 - Gestapelte Illustrationen (z. B. `stack`) so niedrig halten, dass sie nie in die Headline wachsen.
 
+## Starker Einstieg + Panda redet mit dem Zuschauer (Nutzerwunsch, 25.12.2026)
+- **Einstieg = ein großes Motiv ganz nah** (füllt in Bild 0 das Format), das in den ersten 0,2 s etwas tut (Augen gehen auf, etwas schaltet
+  sich ein), dann ab etwa 0,45 s eine schnelle, weiche Rückfahrt, die zeigt, wo wir sind; bis etwa 1,2 s steht der Panda im Bild und reagiert.
+  Ohne Ton verständlich, Titel höchstens zwei Wörter. Nie mit Totale oder leerem Himmel beginnen. Schon im Storyboard drei Bilder nur für die erste Sekunde zeigen.
+- **Panda kommt nach vorn:** `"vor": [["ereignis-0.35", Dauer, x, y], …]` an der Station (echter Weg im 3D-Raum, y um −2,3 bis −2,9 = Brustbild).
+  Zwei- bis viermal je Video, an Sätzen, die den Zuschauer meinen; mindestens am Anfang und bei der Schlussfrage. Gleiche Zeiten in `VOR` der
+  `…Acts.tsx` (Schritte). Das Kinn bleibt automatisch über dem Untertitel.
+- **Blickkontakt:** `kontakt: [[a, b], …]` hält die Augen in der Kamera, `zwinker: [t]` zwinkert; Gesten zum Zuschauer: flüstern, an die Scheibe klopfen, Daumen.
+- **Cleaner:** `@room(…, dunst=0.1–0.4)` macht den Hintergrund blasser, damit Panda und Hauptmotiv vorn stehen; Schrift/Ziffern in der Welt dürfen dabei nicht verblassen.
+- **Referenz „finanzlehre“** (drei vom Nutzer hochgeladene Videos): Figur wechselt zwischen klein (ganz) und groß (Brustbild), ein Hauptmotiv pro Bild,
+  ruhiger blasser Hintergrund, Objekt zerlegt oder verwandelt sich in den ersten zwei Sekunden. Als Prinzip nutzen, nichts kopieren.
+
 ## Storyboard zuerst (Nutzerwunsch 24.12.2026)
 - Wenn der Nutzer ein Storyboard möchte: Ton 1:1 ausschneiden und lückenlos machen (`tools/pausen.py`), mitschreiben, Fakten im Netz prüfen, Orte bauen, Standbilder mit `story.sh … check`,
   dann `python3 tools/storyboard_pdf.py storyboards/JJJJ-MM-TT_thema.json BILDERORDNER` → PDF senden. **Das Endvideo erst rendern, wenn der Nutzer zusagt.**

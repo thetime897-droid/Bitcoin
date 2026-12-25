@@ -36,7 +36,7 @@ const Koenig = () => <g strokeLinejoin="round" stroke={C.ink} strokeWidth={6} fi
 const Gesetz = () => <g><path d="M-92,-128 H56 L92,-92 V128 H-92 Z" fill="url(#blatt)" stroke={C.ink} strokeWidth={7} strokeLinejoin="round" /><path d="M56,-128 V-92 H92" fill="#C8D2E4" stroke={C.ink} strokeWidth={6} strokeLinejoin="round" />{[24, 52, 80].map((y, i) => <path key={y} d={`M-60,${y} H${[60, 40, 4][i]}`} stroke="#9AA5BC" strokeWidth={8} strokeLinecap="round" />)}<Tx x={-6} y={-52} s={104} c={BLUE}>§</Tx><circle cx={52} cy={84} r={24} fill={RED} stroke={C.ink} strokeWidth={5} /></g>;
 const Chip = () => <g>{[-54, -18, 18, 54].map((q) => <path key={q} d={`M${q},-112 V112 M-112,${q} H112`} stroke="#AEB8CB" strokeWidth={13} strokeLinecap="round" />)}<rect x={-86} y={-86} width={172} height={172} rx={22} fill="url(#chip)" stroke={C.ink} strokeWidth={7} /><rect x={-50} y={-50} width={100} height={100} rx={14} fill="#58D3FF" stroke={C.ink} strokeWidth={5} /><Tx s={66}>KI</Tx></g>;
 const Boten: React.FC<{ t: number }> = ({ t }) => <g><Verlauf />
-  <Bote t={t} at={ST.post.t0} p={[[1260, 1200, 1.2], [600, 760, 2.0], [-220, 980, 1.3]]} dreh={-70}><Koenig /></Bote>
+  <Bote t={t} at={ST.post.t0} p={[[1280, 1500, 1.2], [860, 760, 2.0], [-240, 1150, 1.3]]} dreh={-70}><Koenig /></Bote>
   <Bote t={t} at={ST.behoerde.t0} p={[[1290, 640, 1.2], [560, 780, 1.9], [420, 2140, 1.3]]} dreh={-40}><Gesetz /></Bote>
   <Bote t={t} at={ST.treppe.t0} p={[[-220, 1120, 1.2], [520, 640, 2.0], [1300, 900, 1.3]]} dreh={120}><Chip /></Bote></g>;
 
