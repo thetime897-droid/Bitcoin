@@ -9,61 +9,147 @@
  "scenes": [
   {
    "id": "01",
-   "type": "cxBounce",
-   "duration": 5.5,
-   "script": "0:00 · Bitcoin kämpft sich zurück auf 50.000 Dollar. Ist der Crash vorbei? Vorsicht: Diesem Boden fehlt noch das Wichtigste.",
+   "type": "cxTA",
+   "duration": 6.3,
+   "script": "0:00 · Siehst du diese rote Zone? Genau hier entscheidet sich laut Chartanalyse, wie es mit Bitcoin weitergeht. Und die Wale kaufen schon.",
    "params": {
     "tag": "BITCOIN",
-    "right": "25.12.2026",
-    "title": "Crash vorbei – *oder Falle?*",
+    "right": "Chartanalyse",
+    "title": "Hier fällt die *Entscheidung*",
+    "tone": "red",
+    "cam": [
+     {
+      "x0": 1800,
+      "x1": 1930,
+      "lo": 39000,
+      "hi": 53000
+     },
+     {
+      "at": 0.35,
+      "dur": 0.8,
+      "x0": 1700,
+      "x1": 2090,
+      "lo": 37500,
+      "hi": 69000
+     }
+    ],
+    "reveal": {
+     "at": 0.0,
+     "dur": 0.6,
+     "from": 1835
+    },
+    "now": {
+     "at": 0.4
+    },
+    "zones": [
+     {
+      "lo": 57000,
+      "hi": 60000,
+      "tone": "red",
+      "text": "57.000 – 60.000 $",
+      "at": 0.8,
+      "lx": 0.3,
+      "size": 46
+     }
+    ],
+    "paths": [
+     {
+      "pts": [
+       [
+        1908,
+        49773
+       ],
+       [
+        1935,
+        54000
+       ],
+       [
+        1950,
+        52600
+       ],
+       [
+        1978,
+        57800
+       ],
+       [
+        1998,
+        54600
+       ],
+       [
+        2022,
+        58600
+       ],
+       [
+        2040,
+        56000
+       ],
+       [
+        2060,
+        59000
+       ]
+      ],
+      "tone": "gold",
+      "at": 1.5,
+      "dur": 2.0
+     }
+    ],
+    "hits": [
+     {
+      "x": 1960,
+      "v": 58500,
+      "at": 1.15,
+      "n": 40,
+      "amp": 18
+     },
+     {
+      "x": 2060,
+      "v": 59000,
+      "at": 3.5,
+      "n": 30
+     }
+    ],
+    "marks": [
+     {
+      "x": 2050,
+      "v": 64600,
+      "text": "?",
+      "tone": "gold",
+      "at": 3.5,
+      "dx": 0,
+      "dy": 0,
+      "size": 72
+     }
+    ],
     "seal": {
-     "text": "WAS FEHLT?",
-     "at": 3.6,
-     "size": 80,
-     "x": 290,
-     "y": 570
+     "text": "DURCHBRUCH?",
+     "at": 4.1,
+     "size": 66,
+     "x": 560,
+     "y": 690
     }
    }
   },
   {
    "id": "02",
-   "type": "cxTA",
-   "duration": 8.3,
-   "script": "0:05 · Erst mal der Schaden: gut 43 Prozent Minus in diesem Jahr. Anfang Dezember fiel er bis auf 40.800 Dollar – so tief wie seit fast drei Jahren nicht.",
+   "type": "cxWhale",
+   "duration": 6.6,
+   "script": "0:06 · Laut Santiment haben große Wallets seit dem 17. Dezember über 80.000 Bitcoin eingesammelt. Fast vier Milliarden Dollar – in gut einer Woche.",
    "params": {
-    "tag": "DER ABSTURZ",
-    "right": "Bitcoin in US-Dollar",
-    "title": "*−43 %* im Jahr 2026",
-    "tone": "red",
-    "cam": [
+    "tag": "DIE WALE",
+    "right": "Daten: Santiment",
+    "title": "Wale *greifen zu*",
+    "tone": "blue",
+    "value": 80000,
+    "pre": "+",
+    "unit": "Bitcoin seit 17. Dezember",
+    "at": 0.8,
+    "dur": 3.2,
+    "pills": [
      {
-      "x0": 10,
-      "x1": 1960,
-      "lo": 36000,
-      "hi": 104000
-     },
-     {
-      "at": 4.4,
-      "dur": 1.2,
-      "x0": 1500,
-      "x1": 1960,
-      "lo": 37500,
-      "hi": 92000
-     }
-    ],
-    "reveal": {
-     "at": 0.3,
-     "dur": 3.4
-    },
-    "marks": [
-     {
-      "x": 1814,
-      "v": 40832,
-      "text": "40.800 $",
-      "tone": "red",
-      "at": 5.3,
-      "dx": -150,
-      "dy": -20,
+      "text": "fast 4 Mrd. $",
+      "tone": "dark",
+      "at": 5.0,
+      "y": 800,
       "size": 50
      }
     ]
@@ -71,26 +157,13 @@
   },
   {
    "id": "03",
-   "type": "cxLock",
-   "duration": 4.6,
-   "script": "0:13 · Ein Grund: die Angst, dass Künstliche Intelligenz irgendwann die Verschlüsselung knackt, auf der Bitcoin aufbaut.",
-   "params": {
-    "tag": "DIE ANGST",
-    "right": "Sicherheit",
-    "title": "Knackt KI *den Code?*",
-    "crackAt": 2.5,
-    "left": "Künstliche Intelligenz"
-   }
-  },
-  {
-   "id": "04",
    "type": "cxTA",
-   "duration": 5.8,
-   "script": "0:18 · Jetzt wird’s spannend. Die Redaktion von ARIVA hat den Chart analysiert. Und laut dieser Analyse entscheiden jetzt zwei Zonen.",
+   "duration": 5.2,
+   "script": "0:12 · Und was sagt der Chart? Den hat die Redaktion von ARIVA zerlegt. Drei Marken sind jetzt entscheidend.",
    "params": {
     "tag": "CHARTANALYSE",
     "right": "von ARIVA.DE",
-    "title": "Zwei Zonen *entscheiden*",
+    "title": "Drei Marken *entscheiden*",
     "cam": [
      {
       "x0": 10,
@@ -99,8 +172,8 @@
       "hi": 104000
      },
      {
-      "at": 3.0,
-      "dur": 1.4,
+      "at": 2.6,
+      "dur": 1.2,
       "x0": 900,
       "x1": 1960,
       "lo": 36500,
@@ -108,47 +181,60 @@
      }
     ],
     "ma200": {
-     "at": 0.4
+     "at": 0.3
     },
     "ma50": {
-     "at": 0.9
+     "at": 0.7
     },
     "trend": {
-     "at": 1.8
+     "at": 1.4
     },
     "now": {
-     "at": 2.4
+     "at": 2.0
     },
     "zones": [
-     {
-      "lo": 57000,
-      "hi": 60000,
-      "tone": "red",
-      "text": "Zone 2: Widerstand",
-      "at": 4.9,
-      "lx": 0.3,
-      "dy": 0
-     },
      {
       "lo": 40000,
       "hi": 43800,
       "tone": "green",
-      "text": "Zone 1: Unterstützung",
-      "at": 4.3,
-      "lx": 0.34
+      "text": "1",
+      "at": 3.6,
+      "lx": 0.12,
+      "size": 44
+     },
+     {
+      "lo": 57000,
+      "hi": 60000,
+      "tone": "red",
+      "text": "3",
+      "at": 4.4,
+      "lx": 0.12,
+      "size": 44
+     }
+    ],
+    "marks": [
+     {
+      "x": 1850,
+      "v": 64200,
+      "text": "2",
+      "tone": "gold",
+      "at": 4.0,
+      "dx": 0,
+      "dy": 0,
+      "size": 44
      }
     ]
    }
   },
   {
-   "id": "05",
+   "id": "04",
    "type": "cxTA",
-   "duration": 6.9,
-   "script": "0:24 · Zone eins, die Unterstützung: 40.000 bis 43.800 Dollar. Genau hier haben die Käufer den Absturz gestoppt. Seitdem kämpft sich der Kurs nach oben.",
+   "duration": 6.3,
+   "script": "0:18 · Marke eins, der Boden: 40.000 bis 43.800 Dollar. Hier sind Anfang Dezember die Käufer zurückgekommen. Hält er nicht, drohen neue Tiefs.",
    "params": {
-    "tag": "ZONE 1",
+    "tag": "MARKE 1",
     "right": "Analyse: ARIVA.DE",
-    "title": "Hier wurde *gekauft*",
+    "title": "Der *Boden*",
     "tone": "green",
     "cam": [
      {
@@ -158,7 +244,7 @@
       "hi": 80000
      },
      {
-      "at": 1.2,
+      "at": 0.6,
       "x0": 1750,
       "x1": 1945,
       "lo": 38200,
@@ -166,7 +252,7 @@
      }
     ],
     "now": {
-     "at": 5.6
+     "at": 0.3
     },
     "zones": [
      {
@@ -174,9 +260,17 @@
       "hi": 43800,
       "tone": "green",
       "text": "40.000 – 43.800 $",
-      "at": 1.5,
+      "at": 1.1,
       "lx": 0.68,
       "size": 48
+     }
+    ],
+    "hits": [
+     {
+      "x": 1814,
+      "v": 41500,
+      "at": 3.8,
+      "tone": "green"
      }
     ],
     "marks": [
@@ -185,7 +279,7 @@
       "v": 40832,
       "text": "Käufer",
       "tone": "green",
-      "at": 4.0,
+      "at": 3.8,
       "dx": -140,
       "dy": -70,
       "size": 44
@@ -194,35 +288,90 @@
    }
   },
   {
-   "id": "06",
+   "id": "05",
    "type": "cxTA",
-   "duration": 5.8,
-   "script": "0:31 · Zone zwei ist der Deckel: 57.000 bis 60.000 Dollar. Und direkt darunter verläuft auch noch die 50-Tage-Linie. Doppelter Widerstand.",
+   "duration": 4.9,
+   "script": "0:24 · Marke zwei: die 50-Tage-Linie bei rund 56.650 Dollar. Sie fällt dem Kurs gerade von oben entgegen.",
    "params": {
-    "tag": "ZONE 2",
+    "tag": "MARKE 2",
     "right": "Analyse: ARIVA.DE",
-    "title": "Der *doppelte* Deckel",
-    "tone": "red",
+    "title": "Die *50-Tage-Linie*",
+    "tone": "gold",
     "cam": [
      {
-      "x0": 1750,
-      "x1": 1945,
-      "lo": 38200,
-      "hi": 56000
+      "x0": 1300,
+      "x1": 1960,
+      "lo": 38500,
+      "hi": 90000
      },
      {
-      "at": 0.5,
-      "x0": 1640,
+      "at": 0.9,
+      "dur": 1.2,
+      "x0": 1690,
       "x1": 1950,
-      "lo": 38500,
-      "hi": 74000
+      "lo": 40000,
+      "hi": 80000
      }
     ],
     "now": {
-     "at": 0.3
+     "at": 0.2
     },
     "ma50": {
-     "at": 3.9
+     "at": 0.3
+    },
+    "hits": [
+     {
+      "x": 1905,
+      "v": 56653,
+      "at": 2.4,
+      "tone": "gold"
+     }
+    ],
+    "marks": [
+     {
+      "x": 1905,
+      "v": 56653,
+      "text": "56.650 $",
+      "tone": "gold",
+      "at": 2.4,
+      "dx": -20,
+      "dy": 62,
+      "size": 50
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxTA",
+   "duration": 6.9,
+   "script": "0:29 · Und direkt darüber Marke drei, die Wand: 57.000 bis 60.000 Dollar. Im Juni war das noch der Boden. Jetzt ist es die Decke.",
+   "params": {
+    "tag": "MARKE 3",
+    "right": "Analyse: ARIVA.DE",
+    "title": "Vom Boden *zur Decke*",
+    "tone": "red",
+    "cam": [
+     {
+      "x0": 1690,
+      "x1": 1950,
+      "lo": 40000,
+      "hi": 80000
+     },
+     {
+      "at": 0.3,
+      "dur": 1.1,
+      "x0": 920,
+      "x1": 1970,
+      "lo": 38500,
+      "hi": 90000
+     }
+    ],
+    "now": {
+     "at": 0.2
+    },
+    "ma50": {
+     "at": 0.0
     },
     "zones": [
      {
@@ -230,31 +379,44 @@
       "hi": 60000,
       "tone": "red",
       "text": "57.000 – 60.000 $",
-      "at": 1.3,
-      "lx": 0.24,
-      "size": 38,
-      "dy": 64
+      "at": 1.4,
+      "lx": 0.52,
+      "size": 42
+     }
+    ],
+    "hits": [
+     {
+      "x": 1090,
+      "v": 58000,
+      "at": 4.1,
+      "tone": "green"
      },
      {
-      "lo": 40000,
-      "hi": 43800,
-      "tone": "green",
-      "text": "Zone 1",
-      "at": 0.2,
-      "lx": 0.2,
-      "size": 32
+      "x": 1905,
+      "v": 58500,
+      "at": 5.5
      }
     ],
     "marks": [
      {
-      "x": 1868,
-      "v": 66000,
-      "text": "50-Tage-Linie: 56.650 $",
-      "tone": "gold",
-      "at": 4.8,
-      "dx": -20,
-      "dy": -40,
-      "size": 38
+      "x": 1030,
+      "v": 58000,
+      "text": "Juni: Boden",
+      "tone": "green",
+      "at": 4.1,
+      "dx": 60,
+      "dy": 78,
+      "size": 40
+     },
+     {
+      "x": 1880,
+      "v": 60000,
+      "text": "Jetzt: Decke",
+      "tone": "red",
+      "at": 5.5,
+      "dx": -10,
+      "dy": -64,
+      "size": 40
      }
     ]
    }
@@ -262,65 +424,58 @@
   {
    "id": "07",
    "type": "cxTA",
-   "duration": 5.2,
-   "script": "0:36 · Dazu kommt das Death Cross: Die 50-Tage-Linie ist unter die 200-Tage-Linie gerutscht. Das gilt klassisch als Verkaufssignal.",
+   "duration": 5.5,
+   "script": "0:36 · Die gute Nachricht: Der RSI, ein Stimmungsmesser für den Kurs, hat seinen Abwärtstrend gebrochen. Der Verkaufsdruck lässt nach.",
    "params": {
-    "tag": "WARNSIGNAL",
+    "tag": "GUTES ZEICHEN",
     "right": "Analyse: ARIVA.DE",
-    "title": "Das *Death Cross*",
-    "tone": "red",
+    "title": "Der *RSI* dreht hoch",
+    "tone": "green",
+    "rsi": true,
     "cam": [
      {
-      "x0": 1300,
+      "x0": 1290,
       "x1": 1960,
-      "lo": 38500,
-      "hi": 92000
-     },
-     {
-      "at": 0.9,
-      "x0": 1660,
-      "x1": 1930,
-      "lo": 56000,
-      "hi": 84000
+      "lo": 38000,
+      "hi": 90000
      }
     ],
-    "ma200": {
-     "at": 0.1
-    },
-    "ma50": {
+    "now": {
      "at": 0.4
     },
-    "cross": {
-     "at": 1.5
-    },
-    "marks": [
+    "links": [
      {
-      "x": 1700,
-      "v": 81500,
-      "text": "50 Tage",
-      "tone": "gold",
-      "at": 2.4,
-      "dy": -44,
-      "dx": 20
+      "pts": [
+       [
+        1325,
+        88
+       ],
+       [
+        1925,
+        27
+       ]
+      ],
+      "on": "rsi",
+      "at": 1.2,
+      "tone": "red"
+     }
+    ],
+    "pills": [
+     {
+      "text": "Trend gebrochen ✓",
+      "tone": "green",
+      "at": 3.7,
+      "x": 250,
+      "y": 560,
+      "size": 38
      },
      {
-      "x": 1885,
-      "v": 69200,
-      "text": "200 Tage",
-      "tone": "blue",
-      "at": 3.4,
-      "dy": -44,
-      "dx": -10
-     },
-     {
-      "x": 1850,
-      "v": 80000,
-      "text": "Verkaufssignal",
-      "tone": "red",
-      "at": 4.5,
-      "dy": 0,
-      "dx": -20,
-      "size": 42
+      "text": "weniger Verkaufsdruck",
+      "tone": "dark",
+      "at": 5.0,
+      "x": 250,
+      "y": 420,
+      "size": 36
      }
     ]
    }
@@ -328,24 +483,23 @@
   {
    "id": "08",
    "type": "cxTA",
-   "duration": 7.7,
-   "script": "0:42 · Und das fehlt dem Boden: eine bullische Divergenz. Heißt: Der Kurs fällt tiefer, aber der Indikator dreht schon hoch. Laut Analyse ist genau das nicht passiert.",
+   "duration": 8.0,
+   "script": "0:41 · Aber etwas Wichtiges fehlt: die bullische Divergenz. Der Kurs fiel auf ein neues Tief – und der Indikator fiel mit. Der Boden ist also noch nicht bestätigt.",
    "params": {
     "tag": "DAS FEHLT",
     "right": "Analyse: ARIVA.DE",
-    "title": "Der Boden ist *nicht bestätigt*",
-    "size": 68,
+    "title": "Boden *nicht bestätigt*",
     "tone": "purple",
     "rsi": true,
     "cam": [
      {
-      "x0": 1300,
+      "x0": 1290,
       "x1": 1960,
       "lo": 38000,
       "hi": 90000
      },
      {
-      "at": 1.4,
+      "at": 0.8,
       "x0": 1660,
       "x1": 1950,
       "lo": 38000,
@@ -364,7 +518,7 @@
         40832
        ]
       ],
-      "at": 2.9,
+      "at": 3.0,
       "tone": "red"
      },
      {
@@ -379,7 +533,7 @@
        ]
       ],
       "on": "rsi",
-      "at": 5.6,
+      "at": 4.8,
       "tone": "red"
      }
     ],
@@ -389,17 +543,17 @@
       "v": 56500,
       "text": "Kurs: tieferes Tief",
       "tone": "red",
-      "at": 3.2,
+      "at": 3.3,
       "dx": 0,
       "dy": 0,
       "size": 34
      },
      {
       "x": 1868,
-      "v": 70000,
+      "v": 68000,
       "text": "Keine Divergenz ✕",
       "tone": "red",
-      "at": 6.7,
+      "at": 6.2,
       "dx": 0,
       "dy": 0,
       "size": 42
@@ -409,7 +563,7 @@
      {
       "text": "RSI: auch tieferes Tief",
       "tone": "red",
-      "at": 5.9,
+      "at": 5.1,
       "x": 400,
       "y": 702,
       "size": 32
@@ -420,8 +574,8 @@
   {
    "id": "09",
    "type": "cxTA",
-   "duration": 7.7,
-   "script": "0:49 · Heißt: zwei Wege. Schafft Bitcoin die 60.000 auf Wochenschluss, gibt es Chancen auf eine echte Erholung. Scheitert er, könnte die untere Zone noch mal getestet werden.",
+   "duration": 7.4,
+   "script": "0:49 · Also zwei Wege. Wochenschluss über 60.000: Dann gibt es die Chance auf eine echte Erholung. Prallt Bitcoin ab, könnte es zurück zu Marke eins gehen.",
    "params": {
     "tag": "ZWEI WEGE",
     "right": "Szenarien nach ARIVA.DE",
@@ -435,7 +589,7 @@
       "hi": 74000
      },
      {
-      "at": 0.4,
+      "at": 0.2,
       "x0": 1770,
       "x1": 2110,
       "lo": 37500,
@@ -451,7 +605,7 @@
       "hi": 60000,
       "tone": "red",
       "text": "60.000 $",
-      "at": 0.8,
+      "at": 0.6,
       "lx": 0.17,
       "size": 38
      },
@@ -460,7 +614,7 @@
       "hi": 43800,
       "tone": "green",
       "text": "40.000 – 43.800 $",
-      "at": 1.1,
+      "at": 0.9,
       "lx": 0.42,
       "size": 36
      }
@@ -494,8 +648,8 @@
        ]
       ],
       "tone": "green",
-      "at": 2.0,
-      "dur": 1.4
+      "at": 1.6,
+      "dur": 1.6
      },
      {
       "pts": [
@@ -505,19 +659,19 @@
        ],
        [
         1940,
-        53500
+        55500
        ],
        [
-        1965,
-        51000
+        1962,
+        57800
        ],
        [
         1990,
-        49500
+        51500
        ],
        [
         2030,
-        44500
+        45500
        ],
        [
         2075,
@@ -525,7 +679,7 @@
        ]
       ],
       "tone": "red",
-      "at": 6.2,
+      "at": 5.2,
       "dur": 1.4
      }
     ],
@@ -535,17 +689,17 @@
       "v": 71000,
       "text": "Erholung",
       "tone": "green",
-      "at": 3.4,
+      "at": 3.2,
       "dx": -120,
       "dy": 0,
       "size": 44
      },
      {
-      "x": 2055,
-      "v": 49500,
+      "x": 2060,
+      "v": 50500,
       "text": "Rückfall",
       "tone": "red",
-      "at": 7.4,
+      "at": 6.4,
       "dx": 0,
       "dy": 0,
       "size": 44
@@ -556,57 +710,54 @@
   {
    "id": "10",
    "type": "cxLight",
-   "duration": 5.8,
-   "script": "0:57 · Das Fazit der Analyse: Für einen Einstieg ist es noch zu früh. Aber: Kein Chart kann die Zukunft vorhersagen.",
+   "duration": 4.9,
+   "script": "0:57 · ARIVAs Fazit: Für einen Einstieg ist es noch zu früh. Die Wale sehen das offenbar anders.",
    "params": {
     "tag": "FAZIT",
     "right": "laut ARIVA.DE",
-    "title": "Ampel steht *auf Gelb*",
-    "yellowAt": 1.0,
+    "title": "Noch *kein Grün*",
+    "yellowAt": 0.9,
     "items": [
      {
       "ok": true,
-      "text": "Erste Erholung",
-      "sub": "zurück an die 50.000 $",
-      "at": 0.7
+      "text": "Wale kaufen",
+      "sub": "laut Santiment",
+      "at": 0.5
      },
      {
-      "text": "50-Tage-Linie",
-      "sub": "noch nicht überwunden",
-      "at": 1.5
+      "ok": true,
+      "text": "RSI dreht hoch",
+      "sub": "Abwärtstrend gebrochen",
+      "at": 1.1
      },
      {
-      "text": "Bullische Divergenz",
-      "sub": "fehlt",
-      "at": 2.2
+      "text": "Marke 60.000 $",
+      "sub": "noch nicht geknackt",
+      "at": 1.7
      }
     ],
     "note": "Noch zu früh",
-    "noteAt": 3.0
+    "noteAt": 2.4
    }
   },
   {
    "id": "11",
    "type": "cxPoll",
-   "duration": 3.8,
-   "script": "1:03 · Was kommt zuerst: 60.000 oder 40.000? Schreib’s in die Kommentare. Keine Anlageberatung.",
+   "duration": 4.3,
+   "script": "1:01 · Wem glaubst du: den Walen oder dem Chart? Schreib’s in die Kommentare. Keine Anlageberatung.",
    "params": {
     "tag": "DEIN TIPP",
     "right": "Kommentare",
-    "title": "Was kommt *zuerst?*",
+    "title": "Wem *glaubst du?*",
     "a": {
-     "text": "60.000",
-     "short": "60k",
-     "sub": "Ausbruch",
-     "tone": "green",
-     "size": 74
+     "text": "WALE",
+     "sub": "kaufen schon",
+     "tone": "blue"
     },
     "b": {
-     "text": "40.000",
-     "short": "40k",
-     "sub": "Rückfall",
-     "tone": "red",
-     "size": 74
+     "text": "CHART",
+     "sub": "noch zu früh",
+     "tone": "red"
     },
     "note": "Keine Anlageberatung · Stand: 25.12.2026"
    }

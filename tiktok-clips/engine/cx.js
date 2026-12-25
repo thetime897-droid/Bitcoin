@@ -415,10 +415,11 @@
     if (p.source !== false) { const s = C.h('div', { style: { padding: '14px 8px 0', fontSize: '25px', fontWeight: 800, color: X.grey, textAlign: 'center', whiteSpace: 'nowrap' } }, F.card, p.source || 'Analyse: ARIVA.DE · Kursdaten: Investing.com · nachgezeichnet'); s.dataset.own = 1; }
     if (p.reveal) ctx.cue('riser', p.reveal.at, 0.4); if (p.seal) F.seal(p.seal.x || PR / 2, p.seal.y || SH / 2, p.seal.text, p.seal.at, p.seal);
     (p.pills || []).forEach((q) => F.pill(q.x ?? W / 2, q.y ?? 60, q.text, q.at, q)); (p.cam || []).slice(1).forEach((c) => ctx.cue('whoosh', c.at, 0.5));
+    const Z = p.cam[p.cam.length - 1]; (p.hits || []).forEach((h) => { F.burst((h.x - Z.x0) / (Z.x1 - Z.x0) * PR, top + (Z.hi - h.v) / (Z.hi - Z.lo) * (bot - top), h.at, X[h.tone || 'red'], h.n || 34); ctx.cue('impact', h.at, h.gain || 0.8); F.list.push((t) => { F.shake += hit(t, h.at, 0.4, h.amp || 14); }); });
     return (t) => {
       V = { ...p.cam[0] }; p.cam.slice(1).forEach((c) => { const u = k(t, c.at, c.dur || 0.9, 'inOut'); ['x0', 'x1', 'lo', 'hi'].forEach((n) => { V[n] += (c[n] - V[n]) * u; }); });
       const br = Math.sin(t * 0.9) * 0.006 * (V.x1 - V.x0); V.x0 += br; V.x1 += br;
-      const upTo = p.reveal ? 14 + 1900 * k(t, p.reveal.at, p.reveal.dur, 'inOut') : 1e9, cw = Math.max(2.4, 6 / (V.x1 - V.x0) * PR * 0.66);
+      const upTo = p.reveal ? (p.reveal.from || 14) + (1914 - (p.reveal.from || 14)) * k(t, p.reveal.at, p.reveal.dur, 'inOut') : 1e9, cw = Math.max(2.4, 6 / (V.x1 - V.x0) * PR * 0.66);
       grid.forEach((q) => { const y = Y1(q.v); op(q.a, y > top + 8 && y < bot + 4 ? 1 : 0); q.l.setAttribute('d', `M0 ${y}H${PR}`); q.t.setAttribute('y', y + 10); });
       mon.forEach((m) => { const x = X1(m.x); m.e.setAttribute('x', x); op(m.e, x > 45 && x < PR - 25 && !(V.x1 - V.x0 > 1300 && TA.months.findIndex((z) => z[0] === m.x) % 2 === 0) ? 1 : 0); });
       cs.forEach(({ q, a, l, b }) => { const x = X1(q[0]); if (q[0] > upTo || x < -20 || x > PR + 20) return a.setAttribute('display', 'none'); a.removeAttribute('display'); l.setAttribute('d', `M${x} ${Y1(q[2])}V${Y1(q[3])}`); l.setAttribute('stroke-width', Math.max(2, cw * 0.2)); const y1 = Y1(Math.max(q[1], q[4])), y2 = Y1(Math.min(q[1], q[4])); b.setAttribute('x', x - cw / 2); b.setAttribute('width', cw); b.setAttribute('y', y1); b.setAttribute('height', Math.max(3, y2 - y1)); });
@@ -460,6 +461,32 @@
       const v = t < hitA ? 60000 - 19200 * Math.pow(t / hitA, 2) : 40800 + 9200 * k(t, hitA, topA - hitA + 0.15, 'out'); num.textContent = Math.round(v / 10).toLocaleString('de-DE').replace(/\./g, '') + '0'; num.textContent = (Math.round(v / 100) * 100).toLocaleString('de-DE') + ' $'; num.style.color = t < hitA + 0.05 ? X.red : t < topA + 0.4 ? X.green : X.dark; num.style.transform = `scale(${1 + 0.16 * Math.exp(-Math.abs(t - hitA) * 9)})`; num.style.transformOrigin = 'right center';
       op(ceil, k(t, hitA, 0.3) * (0.65 + 0.35 * Math.sin(t * 7))); op(cg, k(t, topA - 0.2, 0.15)); op(fl, k(t, hitA, 0.1));
       F.extra = hit(t, hitA, 0.6, 24) + hit(t, topA, 0.35, 9) + hit(t, 2.3, 0.3, 6) + hit(t, 2.9, 0.3, 6); F.punch = 0.1 * Math.exp(-Math.abs(t - hitA) * 7); F.fin(t);
+    };
+  };
+
+  // ------------------------------------------------------------- cxWhale ---
+  // A whale glides through the water and swallows a stream of bitcoins.
+  S.cxWhale = (st, p, ctx) => {
+    const F = frame(st, p, ctx, { SH: 860, tone: 'blue', zoom: 0.05 }), { w, W, SH } = F, sea = grad(F, '#dff1ff', '#7fbdf5'), surf = 250;
+    const w1 = path(w, '', '#bfe2ff', { opacity: 0.75 }), w2 = path(w, '', sea);
+    const bub = [...Array(18)].map((_, i) => circ(w, 0, 0, 5 + R(i) * 12, '#fff', { opacity: 0.55 }));
+    const N = 26, cs = [...Array(N)].map((_, i) => coin(F, w, 30 + R(i) * 12, '₿'));
+    const wh = g(w, { filter: 'url(#cxsh)' }), body = grad(F, '#3b7bea', '#1b3f9c');
+    const tail = g(wh); path(tail, 'M0 -34Q90 -30 128 -8L206 -92Q226 -96 222 -70Q214 -26 178 6Q220 22 236 62Q236 84 212 78L124 34Q70 46 0 40Z', body);
+    path(wh, 'M-330 -14Q-322 -128 -170 -150Q-10 -168 110 -92Q176 -52 214 -40V38Q150 88 40 116Q-120 146 -236 104Q-318 74 -330 -14Z', body);
+    const belly = path(wh, '', '#e9f3ff'); [0, 1, 2, 3].forEach((i) => line(wh, `M${-262 + i * 8} ${62 + i * 13}Q-150 ${96 + i * 13} ${-20 - i * 16} ${84 + i * 9}`, '#b7cff5', 4)); const jaw = path(wh, '', '#12275f');
+    circ(wh, -214, -34, 17, '#fff'); circ(wh, -219, -33, 10, X.dark); const fin = path(wh, 'M-70 66Q-20 150 60 186Q76 190 72 168Q56 96 14 52Z', '#16327f');
+    const jet = [...Array(12)].map((_, i) => circ(w, 0, 0, 8 + R(i) * 10, '#5fb1ff')); const num = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: '26px', textAlign: 'center', fontSize: '128px', fontWeight: 900, letterSpacing: '-6px', color: X.dark, zIndex: 4, fontVariantNumeric: 'tabular-nums' } }, F.stage);
+    const sub = C.h('div', { style: { position: 'absolute', left: 0, right: 0, top: '166px', textAlign: 'center', fontSize: '38px', fontWeight: 900, color: X.blue, zIndex: 4 } }, F.stage, p.unit);
+    (p.pills || []).forEach((q) => F.pill(q.x ?? W / 2, q.y ?? 790, q.text, q.at, q)); [0, 1, 2, 3, 4, 5, 6, 7].forEach((i) => ctx.cue('coins', 0.6 + i * 0.45, 0.4)); ctx.cue('impact', p.at + p.dur, 0.8); F.burst(W / 2, 100, p.at + p.dur, X.blue, 34);
+    return (t) => {
+      const wave = (y, a, s, ph) => { let d = `M0 ${SH}V${y}`; for (let x = 0; x <= W; x += 33) d += `L${x} ${y + Math.sin(x / 90 + t * s + ph) * a}`; return d + `V${SH}Z`; }; w1.setAttribute('d', wave(surf - 14, 13, 2, 1)); w2.setAttribute('d', wave(surf + 8, 11, -2.4, 0));
+      bub.forEach((e, i) => { const u = (t * (0.16 + R(i) * 0.2) + R(i + 7)) % 1; e.setAttribute('cx', R(i + 30) * W + Math.sin(t * 2 + i) * 14); e.setAttribute('cy', SH - u * (SH - surf - 40)); });
+      const q = k(t, 0, 0.9, 'out'), wx = 1250 - 735 * q + Math.sin(t * 0.8) * 16, wy = 540 + Math.sin(t * 1.7) * 18, rot = Math.sin(t * 1.7 + 0.8) * 3.5; at(wh, wx, wy, 0.85, rot); at(tail, 176, 0, 1, Math.sin(t * 4.2) * 11); fin.setAttribute('transform', `rotate(${Math.sin(t * 3) * 9} -30 70)`);
+      const m = 16 + 26 * Math.abs(Math.sin(t * 5)); jaw.setAttribute('d', `M-331 ${20 - m * 0.3}Q-270 ${26 - m * 0.4} -196 34Q-262 ${40 + m} -318 ${36 + m * 0.6}Z`); belly.setAttribute('d', `M-312 ${46 + m * 0.4}Q-250 60 -190 58Q-30 74 120 74Q-20 128 -140 122Q-280 112 -312 ${46 + m * 0.4}Z`);
+      cs.forEach((e, i) => { const u = ((t * 0.62 + i / N) % 1), sx = -60 + R(i) * 120, sy = 330 + R(i + 11) * 430, mx = wx - 252, my = wy + 26, z = u * u; op(e, t < 0.35 ? 0 : u > 0.94 ? 0 : Math.min(1, u * 8)); at(e, sx + (mx - sx) * z + 40 * Math.sin(u * 7 + i) * (1 - u), sy + (my - sy) * z, 1 - 0.55 * z, u * 300); });
+      jet.forEach((e, i) => { const u = (t * 1.1 + i / 12) % 1; op(e, t > 0.8 ? 0.85 * (1 - u) : 0); e.setAttribute('cx', wx - 76 + (R(i) - 0.5) * 150 * u); e.setAttribute('cy', wy - 126 - 330 * u + 330 * u * u); });
+      const v = p.value * k(t, p.at, p.dur, 'out'); num.textContent = (p.pre || '') + (Math.round(v / 100) * 100).toLocaleString('de-DE'); num.style.transform = `scale(${1 + 0.12 * Math.exp(-Math.abs(t - p.at - p.dur) * 8)})`; op(sub, 1); F.extra = hit(t, p.at + p.dur, 0.4, 12); F.fin(t);
     };
   };
 
