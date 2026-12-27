@@ -29,7 +29,7 @@ def main():
     cfg = json.loads(Path(sys.argv[1]).read_text()); name = cfg["name"]; pub = ROOT / "remotion/public" / name; gen = ROOT / "remotion/src/generated"
     pub.mkdir(parents=True, exist_ok=True); gen.mkdir(parents=True, exist_ok=True)
     for a, b in (("fox", "fox"), ("actor", "actor"), ("quant", "quant")): shutil.copytree(ROOT / "assets" / a, ROOT / "remotion/public" / b, dirs_exist_ok=True)
-    shutil.copy(ROOT / "toonfin/fonts/InterDisplay-ExtraBold.otf", ROOT / "remotion/public/fox/inter.otf"); shutil.copy(ROOT / "assets/actor/rig.json", gen / "actor.json")
+    shutil.copy(ROOT / "toonfin/fonts/InterDisplay-ExtraBold.otf", ROOT / "remotion/public/fox/inter.otf"); shutil.copy(ROOT / "assets/puppet/rig.json", gen / "puppet.json"); shutil.copy(ROOT / "assets/actor/rig.json", gen / "actor.json")
     words = json.loads((ROOT / cfg["words"]).read_text()); n = 0
     for w in words:
         w["n"] = n; n += bool(re.search(r"[.!?]$", w["w"]))
@@ -54,7 +54,7 @@ def main():
     for s in cfg["stations"]:
         t0 = 0.0 if s["at"] is None else round(at(s["at"]) - s.get("lead", 0.1), 3)
         if st: st[-1]["t1"] = t0
-        st.append({**s, "t0": t0, "cam": [[round(T(c[0], t0), 3), *c[1:]] for c in s["cam"]]})
+        st.append({**s, "t0": t0, "cam": [[round(T(c[0], t0), 3), *c[1:]] for c in s["cam"]], **({"fokus": [[round(T(c[0], t0), 3), *c[1:]] for c in s["fokus"]]} if "fokus" in s else {})})
     st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0), schatten=cfg.get("schatten"), licht=cfg.get("licht"), ruhig=cfg.get("ruhig", False), safe=cfg.get("safe"), stoss=[[round(T(a), 3), b] for a, b in cfg.get("stoss", [])], schlieren=cfg.get("schlieren"), zoom=cfg.get("zoom") and [*cfg["zoom"][:2], [[round(T(a), 3), q, d] for a, q, d in cfg["zoom"][2]]]); sc.SAFE = cfg.get("safe") or sc.SAFE; (pub / "plan.json").write_text(json.dumps(plan))
     # Bild-Lage des Pandas (Fußpunkt, Maßstab, Tischkante) und der Zahlen-Anker je Bild
     ruhe = {**plan, "stations": [{**s, "enter": ""} for s in st]}
@@ -94,7 +94,7 @@ def main():
     for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45), 3)
     blinks, t = [], 1.7
     while t < total - 0.4: blinks.append(round(t, 2)); t += 2.3 + 1.5 * ((len(blinks) * 7919) % 10) / 10
-    out = dict(fps=FPS, frames=nfr, date=cfg["date"], safe=cfg.get("safe"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), panda=bool(s["panda"])) for s in st],
+    out = dict(fps=FPS, frames=nfr, date=cfg["date"], safe=cfg.get("safe"), licht=cfg.get("licht"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), panda=bool(s["panda"])) for s in st],
                panda=panda, anker=anker, mouth=mouth, lev=[round(float(x), 3) for x in sm], blinks=blinks, caps=caps)
     (gen / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"{total:.2f} s, {nfr} Bilder", [(s["room"], s["t0"]) for s in st])

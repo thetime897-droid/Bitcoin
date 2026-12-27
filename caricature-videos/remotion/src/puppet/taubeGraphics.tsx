@@ -1,10 +1,11 @@
 // Info-Grafiken „Tauben-Drohne“: eine Aussage je Moment. Firmenangaben und Zweifel sind als solche beschriftet.
 import React from "react";
-import { C, Pill, Pop, Tx, cl, eo } from "./graphics";
-import { Big, Q } from "./bargeldGraphics";
+import { C, Pill, Pop, Src, Tx, cl, eo } from "./graphics";
 import { ST } from "./taubeActs";
 
 const RED = "#E2434F", BLUE = "#2F6FDB", GRUEN = "#12A66E", GK = 0.98;
+const Big: React.FC<{ s: number; c?: string; children: React.ReactNode; y?: number }> = ({ s, c = C.ink, children, y = 0 }) => <Tx y={y} s={s} c={c} halo={s * 0.16} ls={1}>{children}</Tx>;
+const Q: React.FC<{ t: number; a: number; b: number; y: number; children: string }> = ({ t, a, b, y, children }) => <g transform={`translate(-40,${y - 856})`}><Src t={t} a={a} b={b}>{children}</Src></g>;
 type G = { t: number; E: Record<string, number>; K: any };
 const Start: React.FC<G> = ({ t, E }) => { const b = ST.start.t1 - 0.18, r = t > E.kamera ? Math.exp(-7 * (t - E.kamera)) : 0; return <Pop t={t} a={E.gehirn + 0.05} b={b} x={500} y={378}><g transform={`rotate(${-2 + 1.4 * r * Math.sin(40 * (t - E.kamera))})`}><rect x={-411} y={-97} width={840} height={212} rx={26} fill="rgba(17,19,24,0.2)" /><rect x={-420} y={-106} width={840} height={212} rx={26} fill="#fff" stroke={C.ink} strokeWidth={8} /><Tx y={2} s={132} ls={2}>BIO<tspan fill={RED}>DROHNE?</tspan></Tx></g></Pop>; };
 const Labor: React.FC<G> = ({ t, E }) => { const b = ST.labor.t1 - 0.18, m = E.elektroden - 0.28; return (<g>
@@ -32,4 +33,8 @@ const Zweifel: React.FC<G> = ({ t, E }) => { const b = ST.zweifel.t1 - 0.18, m =
 const Kopf: React.FC<G> = ({ t, E }) => { const m = E.computern - 0.28; return (<g>
   <Pop t={t} a={E.weiter - 0.05} b={m} x={500} y={346}><Big s={94}>„VERBESSERTE <tspan fill={BLUE}>MENSCHEN“</tspan></Big></Pop>
   <Pop t={t} a={E.computern - 0.04} x={500} y={346}><Big s={112}>COMPUTER IM <tspan fill={RED}>KOPF?</tspan></Big></Pop></g>); };
-export const TaubeGraphics: React.FC<G> = (p) => <g transform={`translate(540,-36) scale(${GK}) translate(-500,0)`}><Start {...p} /><Labor {...p} /><Steuer {...p} /><Strecke {...p} /><Verbot {...p} /><Ratte {...p} /><Zweifel {...p} /><Kopf {...p} /></g>;
+// Schwebende Federn, leicht unscharf: Tiefe vor der Kamera. [von, bis, Start x/y, Weg x/y, Größe, Drehtempo, Phase]
+const FEDERN: [number, number, number, number, number, number, number, number, number][] = [[0.55, 4.4, 990, 560, -300, 620, 1.15, 26, 0]];
+const Federn: React.FC<{ t: number }> = ({ t }) => <g><defs><linearGradient id="fed" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stopColor="#F7F9FD" /><stop offset="0.5" stopColor="#C3CCDB" /><stop offset="1" stopColor="#7F8BA3" /></linearGradient><filter id="fw" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="2.6" /></filter></defs>
+  {FEDERN.map(([a, b, x, y, dx, dy, k, w, p], i) => { if (t < a || t > b) return null; const u = (t - a) / Math.min(5, b - a), s = Math.sin(t * 1.5 + p); return <g key={i} filter="url(#fw)" opacity={0.85 * cl((t - a) / 0.4) * cl((b - t) / 0.4)} transform={`translate(${x + dx * u + 70 * s},${y + dy * u + 18 * Math.cos(t * 3 + p)}) rotate(${p * 60 + w * s + 20 * u}) scale(${k},${k * (0.85 + 0.15 * Math.cos(t * 1.5 + p))})`}><path d="M-96,6 C-88,-26 -52,-40 -8,-38 C40,-36 82,-20 104,2 C78,20 36,30 -10,30 C-52,30 -86,24 -96,6 Z" fill="url(#fed)" />{[-60, -38, -16, 6, 28, 50, 70].map((u) => <path key={u} d={`M${u},0 q16,-18 34,-25 M${u},1 q16,14 34,19`} fill="none" stroke="#7F8BA3" strokeOpacity={0.35} strokeWidth={2.4} />)}{[-92, -84, -100].map((u, j) => <path key={u} d={`M${u + 8},4 q-16,${-18 + 18 * j} -30,${-16 + 17 * j}`} fill="none" stroke="#F7F9FD" strokeWidth={6} strokeLinecap="round" />)}<path d="M-138,14 C-90,4 10,-4 98,2" fill="none" stroke="#FFFFFF" strokeWidth={4} strokeLinecap="round" /></g>; })}</g>;
+export const TaubeGraphics: React.FC<G> = (p) => <><Federn t={p.t} /><g transform={`translate(540,-36) scale(${GK}) translate(-500,0)`}><Start {...p} /><Labor {...p} /><Steuer {...p} /><Strecke {...p} /><Verbot {...p} /><Ratte {...p} /><Zweifel {...p} /><Kopf {...p} /></g></>;

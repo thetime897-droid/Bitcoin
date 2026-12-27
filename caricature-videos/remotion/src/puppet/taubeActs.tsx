@@ -27,8 +27,8 @@ g(E.elektroden - 0.05, { r: ["zeig", "eins", -24], l: ["wange", "offen"], f: "so
 // ---- 3 Steuern: hat die Fernbedienung in der Hand und legt sich mit in die Kurve
 neu(ST.steuer.t0, { r: ["praes", "greif"], l: ["huefte", "faust"], f: "staun", turn: 3, gx: 0.7, gy: -0.9, nod: -3, x: 0 });
 g(E.sendet, { r: ["praes", "greif"], l: ["zeig", "eins"], f: "denk", lean: 2, turn: 2, gx: 0.3, gy: 0.5, nod: 3, x: 0 });
-g(E.links - 0.06, { r: ["praes", "greif"], l: ["breit", "offen"], f: "begeistert", lean: -11, tilt: -8, turn: -2, gx: -0.5, gy: -0.8, x: -18 });
-g(E.rechts - 0.06, { r: ["praes", "greif"], l: ["breit", "offen"], f: "begeistert", lean: 11, tilt: 8, turn: 4, gx: 0.9, gy: -0.8, x: 18 });
+g(E.links - 0.06, { r: ["praes", "greif"], l: ["huefte", "faust"], f: "begeistert", lean: -11, tilt: -8, turn: -2, gx: -0.5, gy: -0.8, x: -18 });
+g(E.rechts - 0.06, { r: ["praes", "greif"], l: ["huefte", "faust"], f: "begeistert", lean: 11, tilt: 8, turn: 4, gx: 0.9, gy: -0.8, x: 18 });
 // ---- 4 Strecke: verfolgt das Rennen, staunt über 400, die Drohne hat keinen Saft mehr
 neu(ST.strecke.t0, { r: ["zeig", "offen", -10], l: ["huefte", "faust"], f: "froh", turn: 3, gx: 0.9, gy: -0.6, x: 0 });
 g(E.laut, { r: ["stopp", "eins"], l: ["huefte", "faust"], f: "skeptisch", tilt: 4, gx: 0, x: 0 });                                 // „laut Firma“: hebt den Finger zu dir

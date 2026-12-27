@@ -5,16 +5,16 @@
 #   bg                         alle Weltbilder rendern    video ZIEL.mp4   Endvideo + Messwerte
 # Beispiel: tools/story.sh kreislauf KreislaufShort worlds4.py check 0,2.6,9
 set -e
-N=$1 C=$2 O=$3 X=$4 A=$5; P=$(cd "$(dirname "$0")/.." && pwd); R=$P/remotion; W=${STORY_WORK:-/tmp/claude-0/story}/$N; Q=$R/public/$N; mkdir -p "$W/pub"; cd "$P"
+N=$1 C=$2 O=$3 X=$4 A=$5; P=$(cd "$(dirname "$0")/.." && pwd); R=$P/remotion; W=${STORY_WORK:-/tmp/claude-0/story}/$N; Q=$R/public/$N; mkdir -p "$W/pub"; cd "$P"; I=src/puppet/entry_$N.tsx; [ -f "$R/$I" ] || I=src/puppet/index.tsx
 CH=$(ls -d /opt/pw-browsers/chromium_headless_shell-*/chrome-headless-shell-linux64/chrome-headless-shell | head -1); BPY=${BPY:-/tmp/claude-0/bpyenv/bin/python}
 frames() { python3 -c "import json;print(json.load(open('$Q/plan.json'))['frames'])"; }
-bundle() { rm -rf "$W/b" "$W/pub"; mkdir -p "$W/pub/$N"; cp -r "$R"/public/{fox,actor,quant} "$W/pub/"; cp "$Q/audio.wav" "$W/pub/$N/"; (cd "$R"; npx remotion bundle src/puppet/index.tsx --out-dir="$W/b" --public-dir="$W/pub" --log=error >/dev/null); ln -s "$1" "$W/b/public/$N/bg"; }
+bundle() { rm -rf "$W/b" "$W/pub"; mkdir -p "$W/pub/$N"; cp -r "$R"/public/{fox,actor,quant} "$W/pub/"; cp "$Q/audio.wav" "$W/pub/$N/"; (cd "$R"; npx remotion bundle $I --out-dir="$W/b" --public-dir="$W/pub" --log=error >/dev/null); ln -s "$1" "$W/b/public/$N/bg"; }
 case $X in
 welt) "$BPY" tools/blender/"$O" "$W/welt";;
 ton) python3 tools/prep_story.py "examples/$N.json";;
 check) rm -rf "$W/w" "$W/st"; mkdir -p "$W/w" "$W/st"; IFS=, read -ra T <<< "$A"
   for i in 0 1 2 3; do L=""; for ((j=i;j<${#T[@]};j+=4)); do L="$L,${T[j]}"; done; if [ -n "$L" ]; then LP_NUM_THREADS=1 python3 tools/storyrender.py "$W/welt" "$Q/plan.json" "$W/w" --at "${L:1}" >/dev/null & fi; done
-  (cd "$R"; npx tsc --noEmit --jsx react-jsx --esModuleInterop --skipLibCheck --resolveJsonModule --module esnext --moduleResolution bundler --target es2020 src/puppet/index.tsx || true) & wait
+  (cd "$R"; npx tsc --noEmit --jsx react-jsx --esModuleInterop --skipLibCheck --resolveJsonModule --module esnext --moduleResolution bundler --target es2020 $I || true) & wait
   bundle "$W/w"; F=$(python3 -c "print(','.join(str(int(float(x)*30)) for x in '$A'.split(',')))")
   (cd "$R"; node sheet.cjs "$W/b" "$C" "$W/st" "$F" "$(python3 -c "print(${6:-300}/1080)")" 2>&1 | grep -v -i memory || true); python3 tools/story_sheet.py "$W/st" 8; ls "$W"/st/sheet*.png;;
 bg) mkdir -p "$Q/bg"; F=$(frames); for a in 0 1 2 3; do LP_NUM_THREADS=1 python3 tools/storyrender.py "$W/welt" "$Q/plan.json" "$Q/bg" --frames $a:$F --step 4 >/dev/null & done; wait; echo "$(ls "$Q/bg" | wc -l) von $F Bildern";;

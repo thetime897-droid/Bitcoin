@@ -15,6 +15,7 @@ import numpy as np
 
 import worldrender as wr
 import storycam as sc
+import kino
 
 CTX = dict(ev={}, t0=0.0, phys=None, ruhe=1.0)
 _ops, _lens = wr.op, wr.lens
@@ -101,7 +102,13 @@ def op(o, t):
         g, v = 24.0, o[2]; te = (v[2] + math.sqrt(v[2] ** 2 + 2 * g * max(0.0, o[1][2] - o[5]))) / g; q = min(u, te); w = te + 0.25 * (1 - math.exp(-4 * max(0, u - te)))
         return wr.T((o[1][0] + v[0] * min(u, w), o[1][1] + v[1] * min(u, w), o[1][2] + v[2] * q - g * q * q / 2 + (0.12 * abs(math.sin((u - te) * 14)) * math.exp(-6 * (u - te)) if u > te else 0))) @ wr.Rot("x", o[4] * min(u, w)) @ wr.Rot("y", 0.7 * o[4] * min(u, w))
     if k == "auge": u = t - when(o[2]); return wr.around(SC(1, 1, 0.3 if u <= 0 else 0.3 + 0.7 * spr(u, 7, 12)), o[1])                                  # Lidschlag auf: Mitte, Ereignis
+    if k == "lid":           # Augenlid: Mitte, Drehachse, Öffnen ab (oder None), Abstand, Phase; Bauzustand = offen
+        u = (t + 0.37 * o[5]) % o[4]; z = math.sin(math.pi * u / 0.17) * 112 if u < 0.17 else 0
+        if o[3] is not None and t - when(o[3]) < 0.5: v = t - when(o[3]); z = 66 * (1 if v <= 0 else 1 - spr(v, 6, 12))
+        a = np.array(o[2], float); a /= np.linalg.norm(a); a, b = a, math.radians(z); K = np.array([[0, -a[2], a[1]], [a[2], 0, -a[0]], [-a[1], a[0], 0]]); M = np.eye(4); M[:3, :3] = np.eye(3) + math.sin(b) * K + (1 - math.cos(b)) * K @ K; return wr.around(M, o[1])
     if k == "blinkzu": u = (t + 0.37 * o[3]) % o[2]; return wr.around(SC(1, 1, 1 - 0.93 * math.sin(math.pi * u / 0.16) if u < 0.16 else 1), o[1])     # Augen blinzeln: Mitte, Abstand, Phase
+    if k == "ruck":          # Vogelkopf: hält still und springt in kleinen, schnellen Rucken weiter: Mitte, Ausschlag, Saat
+        T_ = 0.62; n = math.floor(t / T_ + 0.37 * o[3]); u = sc.sm((t / T_ + 0.37 * o[3] - n) / 0.16); z = lambda q, h: math.sin(q * 12.9898 * h + o[3] * 4.1) * (0 if q % 3 == 0 else 1); w = [o[2] * h * (z(n - 1, f) + (z(n, f) - z(n - 1, f)) * u) for h, f in ((1.0, 1.0), (0.45, 1.7), (0.35, 2.3))]; return wr.around(wr.Rot("z", w[0]) @ wr.Rot("y", w[1]) @ wr.Rot("x", w[2]), o[1])
     if k == "an": return SC(1, 1, 1) if t >= when(o[1]) and (len(o) < 3 or t < when(o[2])) else SC(0, 0, 0)                                              # ab Ereignis sichtbar
     if k == "dreh": return wr.around(wr.Rot(o[1], o[3] * sc.sm((t - when(o[4])) / o[5])), o[2])                        # weiche Drehung: Achse, Drehpunkt, Winkel, ab, Dauer
     if k == "druck": q = sc.sm((t - when(o[3])) / o[4]); f = 1 + (o[2] - 1) * q; b = 1 + (1 - f) * 0.35; return wr.around(SC(b, b, f), o[1])      # wird zusammengepresst: Fuß, Resthöhe, ab, Dauer
@@ -140,7 +147,7 @@ class Story(wr.Scene):
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("world"); ap.add_argument("plan"); ap.add_argument("out"); ap.add_argument("--frames"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--at"); a = ap.parse_args()
-    plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); S = Story(a.world); 
+    plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); S = kino.mixin(Story)(a.world) if plan.get("licht") == "kino" else Story(a.world)
     S.weich = plan.get("schatten") == "weich"; S.echt = {"echt": 1, "glanz": 2}.get(plan.get("licht"), 0); CTX["ruhe"] = 0.72 if plan.get("ruhig") else 1.0; p = Path(a.world) / "phys.npz"
     if p.exists(): CTX["phys"] = np.load(p)["M"]
     sub = 0.5 / plan["fps"]

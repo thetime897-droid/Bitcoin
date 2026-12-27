@@ -39,6 +39,7 @@ export const story = ({ name, data: D, program, show, base, props, Signs, Graphi
           {D.safe ? <text x={74} y={184} fontFamily="Inter" fontWeight={600} fontSize={19} fill="#3E4250" opacity={0.55}>Panda investiert Talks · {D.date} · Keine Anlageberatung</text> : <><text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
           <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text></>}
           {on && <g clipPath={P[3] !== undefined ? "url(#kante)" : undefined}><g transform={`translate(${P[0] + b.dx * P[2]},${P[1] - b.z * P[2]}) scale(${P[2]})`}>
+            {D.licht === "kino" && <g transform={`translate(${s.x + s.wx * 0.5},-6) skewX(-58) scale(1,${0.34 * (1 - Math.min(0.5, ar / 260))})`} opacity={Math.max(0, 1 - ar / 300)}><ellipse cx={0} cy={-250} rx={205} ry={300} fill="url(#sh)" /><ellipse cx={0} cy={-560} rx={215} ry={215} fill="url(#sh)" /></g>}
             {P[3] === undefined && <ellipse cx={s.x + s.wx * 0.5} cy={-4} rx={250 * (1 - Math.min(0.45, ar / 260))} ry={34 * (1 - Math.min(0.45, ar / 260))} fill="url(#sh)" opacity={Math.max(0, 1 - ar / 300)} />}
             <PandaActor s={{ ...s, ...(props?.(t, s) ?? {}) }} />
             {Signs && <g transform={`translate(${s.x},${-Math.min(0, s.air)})`}><Signs t={t} /></g>}
