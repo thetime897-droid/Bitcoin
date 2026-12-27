@@ -167,7 +167,7 @@ def e5(r):
         sup(r, cx, cy + 0.12, cz + 0.35, 1.75, 0.12, 1.45, WHITE, 0.12, 0.3, 40); r.box(cx - 1.75, cx + 1.75, cy - 0.05, cy + 0.26, cz + 1.0, cz + 1.85, RED, 0.6); r.text("NOVEMBER", cx, cy - 0.08, cz + 1.42, 0.56, WHITE, 0.02, edge=0); r.text("2026", cx, cy - 0.03, cz + 0.05, 1.05, INK, 0.02, edge=0)
     for i, (a, h, g) in enumerate(((0.55, 4.7, -7), (2.45, 5.9, 5), (3.1, 3.35, -4))):   # Luftbilder: Fluss, Felder, Häuser von oben
         yy = 7.6 - 0.3 * i
-        with r.part(("auf", (a, yy, h), f"luft{-0.10 + 0.24 * i:+.2f}", "f", 0.4, 7), ("tilt", "y", (a, yy, h), g)):
+        with r.part(("auf", (a, yy, h), f"luft{-0.10 + 0.24 * i:+.2f}", "s"), ("tilt", "y", (a, yy, h), g)):
             blatt(r, yy, rrect(a, h, 2.5, 2.1, 0.08), WHITE, 1); q = lambda u, v: (a - 1.1 + 2.2 * u, h - 0.9 + 1.8 * v); F = lambda P, c, d=0.01: blatt(r, yy - d, [q(*p) for p in P], c); F([(0, 0), (1, 0), (1, 1), (0, 1)], ["#9CCB86", "#CFE3F7", "#E9D8A8"][i])
             if i == 0: F([(0.1, 0), (0.35, 0), (0.55, 0.45), (0.85, 1), (0.62, 1), (0.35, 0.5)], "#5BB4EC", 0.02); [F([(0.65 + 0.12 * j, 0.15), (0.73 + 0.12 * j, 0.15), (0.73 + 0.12 * j, 0.35), (0.65 + 0.12 * j, 0.35)], "#C9663F", 0.02) for j in range(3)]
             elif i == 1: [F([(0.05 + 0.32 * c, 0.06 + 0.5 * d), (0.32 + 0.32 * c, 0.06 + 0.5 * d), (0.32 + 0.32 * c, 0.46 + 0.5 * d), (0.05 + 0.32 * c, 0.46 + 0.5 * d)], ["#F2B632", "#7CBF6B", "#C9986A", "#5CC08A", "#E8CB6A", "#8BC97A"][c + 3 * d], 0.02) for c in range(3) for d in range(2)]

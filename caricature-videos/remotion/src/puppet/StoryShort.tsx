@@ -35,7 +35,7 @@ export const story = ({ name, data: D, program, show, base, props, Signs, Graphi
           <defs><radialGradient id="sh"><stop offset="0" stopColor="#3a3a58" stopOpacity={0.34} /><stop offset="0.6" stopColor="#3a3a58" stopOpacity={0.16} /><stop offset="1" stopColor="#3a3a58" stopOpacity={0} /></radialGradient>
             <linearGradient id="veil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.55" stopColor="#fff" stopOpacity={0.34} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
             {on && P[3] !== undefined && <clipPath id="kante"><rect x={-200} y={-200} width={1500} height={P[3] + 200} /></clipPath>}</defs>
-          <rect width={1080} height={820} fill="url(#veil)" opacity={st.veil} />
+          <rect width={1080} height={820} fill="url(#veil)" fillOpacity={D.licht === "kino" ? 0.25 : 1} opacity={st.veil} />
           {D.safe ? <text x={74} y={184} fontFamily="Inter" fontWeight={600} fontSize={19} fill="#3E4250" opacity={0.55}>Panda investiert Talks · {D.date} · Keine Anlageberatung</text> : <><text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
           <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text></>}
           {on && <g clipPath={P[3] !== undefined ? "url(#kante)" : undefined}><g transform={`translate(${P[0] + b.dx * P[2]},${P[1] - b.z * P[2]}) scale(${P[2]})`}>
