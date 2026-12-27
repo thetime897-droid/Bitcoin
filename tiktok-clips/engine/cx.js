@@ -388,6 +388,9 @@
     return (t) => { const s = 0.25 + 0.75 * k(t, 0.1, 1.6, 'out') + Math.sin(t * 3) * 0.018, x = cx + Math.sin(t * 1.3) * 26, y = 290 + Math.cos(t * 1.7) * 12; at(b, x, y, s, Math.sin(t * 1.3) * 4); rope.setAttribute('d', `M${x} ${y + 232 * s}Q${cx - 30 + Math.sin(t * 2) * 20} ${by - 180} ${cx} ${by - 116}`); const f = k(t, a, 0.25, 'in'); op(box, t > a ? 1 : 0); at(box, cx, by, 1 + 0.6 * (1 - f)); op(rope, t > a ? 1 : 0.6); const near = k(t, 1.2, 5, 'inOut'); at(nd, 960 - near * 325 + Math.sin(t * 7) * 9, 300 + Math.sin(t * 2.2) * 10, 1, -4); F.extra = hit(t, a + 0.25, 0.35, 8); F.fin(t); };
   };
 
+  // shared with cx2.js
+  window.CX = { X, TAU, mix, spr, hit, g, rect, circ, path, line, text, at, op, grad, frame, coin, dev };
+
   // -------------------------------------------------------------- cxTA -----
   // Chart analysis rebuild. Traced from a published daily BTC/USD chart
   // (Investing.com data): candles, SMA 50/200, RSI, zones. A

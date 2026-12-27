@@ -1,0 +1,368 @@
+{
+ "name": "goldman-sachs-aktien-2027",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxVault",
+   "duration": 6.0,
+   "script": "0:00 · Diese Aktien werden 2027 extrem spannend. Und das sage nicht ich, das sagt Goldman Sachs. Drei Gruppen, und eine überrascht.",
+   "params": {
+    "tag": "AUSBLICK 2027",
+    "right": "laut Goldman Sachs",
+    "title": "Diese Aktien werden 2027 *extrem spannend*",
+    "size": 70,
+    "at": 0.95,
+    "items": [
+     {
+      "dev": "cloud",
+      "name": "Tech",
+      "tone": "blue"
+     },
+     {
+      "dev": "mem",
+      "name": "Speicher",
+      "tone": "green"
+     },
+     {
+      "dev": "shield",
+      "name": "Verteidigung",
+      "size": 29,
+      "tone": "dark"
+     },
+     {
+      "dev": "health",
+      "name": "Gesundheit",
+      "tone": "red"
+     },
+     {
+      "dev": "bolt",
+      "name": "Strom",
+      "tone": "gold"
+     },
+     {
+      "dev": "tower",
+      "name": "Telekom",
+      "tone": "purple"
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxQuote",
+   "duration": 5.5,
+   "script": "0:06 · Goldmans Chefstratege Peter Oppenheimer erwartet für 2027 steigende Kurse. Aber auch mehr Schwankungen als in den letzten Jahren.",
+   "params": {
+    "tag": "WER SAGT DAS?",
+    "right": "Nicht ich",
+    "title": "Das sagt *Goldman Sachs*",
+    "tone": "blue",
+    "icon": "bank",
+    "who": "Peter Oppenheimer",
+    "sub": "Chefstratege Aktien",
+    "text": "„… dass Aktien *positive Renditen* erzielen werden, wenn auch bei *höherer Volatilität* als in den letzten Jahren.“",
+    "at": 0.9,
+    "dur": 2.8,
+    "qsize": 60
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxColumns",
+   "duration": 6.3,
+   "script": "0:11 · Die Prognose für zwölf Monate: Europa plus 13 Prozent, der S&P 500 plus 16, Schwellenländer 21 und Japan sogar 24 Prozent.",
+   "params": {
+    "tag": "DIE PROGNOSE",
+    "right": "Goldman Sachs · 12 Monate",
+    "title": "Japan schlägt *alle*",
+    "tone": "green",
+    "items": [
+     {
+      "name": "Europa",
+      "value": 13,
+      "text": "+13 %",
+      "tone": "blue",
+      "at": 1.7
+     },
+     {
+      "name": "S&P 500",
+      "value": 16,
+      "text": "+16 %",
+      "tone": "purple",
+      "at": 2.9
+     },
+     {
+      "name": "Schwellenl.",
+      "value": 21,
+      "text": "+21 %",
+      "tone": "gold",
+      "at": 4.0
+     },
+     {
+      "name": "Japan",
+      "value": 24,
+      "text": "+24 %",
+      "tone": "green",
+      "at": 4.9
+     }
+    ],
+    "pills": [
+     {
+      "text": "Prognose, keine Garantie",
+      "tone": "dark",
+      "at": 5.6,
+      "size": 32
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxPress",
+   "duration": 7.4,
+   "script": "0:17 · Der Haken: Das Gewinnwachstum schrumpft. In den USA von 36 auf 11 Prozent, in Europa von 18 auf sieben, in Japan von 24 auf neun.",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "Gewinnwachstum laut Goldman",
+    "title": "Gewinne wachsen *langsamer*",
+    "size": 70,
+    "items": [
+     {
+      "name": "USA",
+      "from": 36,
+      "to": 11,
+      "at": 3.1
+     },
+     {
+      "name": "Europa",
+      "from": 18,
+      "to": 7,
+      "at": 4.7
+     },
+     {
+      "name": "Japan",
+      "from": 24,
+      "to": 9,
+      "at": 6.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxTap",
+   "duration": 5.2,
+   "script": "0:25 · Ein Grund: Die Tech-Riesen erhöhen ihre Ausgaben für KI-Rechenzentren nicht mehr so schnell. Das bremst die KI-Ausrüster.",
+   "params": {
+    "tag": "DER GRUND",
+    "right": "KI-Investitionen",
+    "title": "KI-Ausgaben *verlieren Tempo*",
+    "size": 70,
+    "at": 2.4
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxRocket",
+   "duration": 5.8,
+   "script": "0:30 · Also welche Aktien? Gruppe eins: Wachstum. Große US-Techkonzerne und Stromversorger, Speicherchips aus Südkorea, in Europa Verteidigung und erneuerbare Energien.",
+   "params": {
+    "tag": "GRUPPE 1",
+    "right": "laut Goldman Sachs",
+    "title": "*Wachstum*",
+    "size": 96,
+    "items": [
+     {
+      "dev": "cloud",
+      "name": "USA",
+      "tone": "blue",
+      "at": 1.9,
+      "lines": [
+       "Big Tech",
+       "Versorger",
+       "KI-Firmen"
+      ]
+     },
+     {
+      "dev": "mem",
+      "name": "ASIEN",
+      "tone": "green",
+      "at": 3.2,
+      "lines": [
+       "Speicherchips",
+       "Optische",
+       "Netzwerke"
+      ]
+     },
+     {
+      "dev": "shield",
+      "name": "EUROPA",
+      "tone": "purple",
+      "at": 4.1,
+      "lines": [
+       "Technologie",
+       "Verteidigung",
+       "Erneuerbare"
+      ]
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxTag",
+   "duration": 6.3,
+   "script": "0:36 · Und hier die Überraschung: Ausgerechnet Tech ist nach den Kursverlusten laut Goldman deutlich günstiger geworden. Die Bank sieht darin mögliche Einstiegschancen.",
+   "params": {
+    "tag": "DIE ÜBERRASCHUNG",
+    "right": "Bewertung",
+    "title": "Tech ist plötzlich *günstiger*",
+    "size": 72,
+    "at": 3.1,
+    "pills": [
+     {
+      "text": "nach Kursverlusten",
+      "tone": "dark",
+      "at": 2.2,
+      "size": 36,
+      "until": 5.0
+     },
+     {
+      "text": "mögliche Einstiegschance",
+      "tone": "green",
+      "at": 5.1,
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxShield",
+   "duration": 4.3,
+   "script": "0:42 · Gruppe zwei: die Stabilen. Europäische Versorger und Telekom, dazu US-Gesundheit. Verlässliche Gewinne, solide Bilanzen.",
+   "params": {
+    "tag": "GRUPPE 2",
+    "right": "laut Goldman Sachs",
+    "title": "Die *Stabilen*",
+    "size": 96,
+    "strikes": [
+     0.7,
+     1.9,
+     3.0,
+     4.1,
+     5.0
+    ],
+    "items": [
+     {
+      "dev": "bolt",
+      "name": "Versorger",
+      "sub": "Europa",
+      "tone": "gold",
+      "at": 1.5
+     },
+     {
+      "dev": "tower",
+      "name": "Telekom",
+      "sub": "Europa",
+      "tone": "purple",
+      "at": 2.3
+     },
+     {
+      "dev": "health",
+      "name": "Gesundheit",
+      "sub": "USA",
+      "tone": "red",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxSeesaw",
+   "duration": 7.7,
+   "script": "0:46 · Gruppe drei: Gewinner von billigerer Energie und fallenden Zinsen. Goldman rechnet mit günstigerem Öl und Gas. Das hilft vor allem Europa, weil es viel Energie importiert.",
+   "params": {
+    "tag": "GRUPPE 3",
+    "right": "laut Goldman Sachs",
+    "title": "Billige Energie, *Europa profitiert*",
+    "size": 70,
+    "at": 2.2,
+    "pills": [
+     {
+      "text": "Europa importiert viel Energie",
+      "tone": "dark",
+      "at": 6.4,
+      "size": 34,
+      "y": 46,
+      "x": 290
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxFilter",
+   "duration": 5.2,
+   "script": "0:54 · Goldmans Fazit: Die nächste Rally wird wählerischer. Nur auf die großen KI-Gewinner zu setzen, reicht nicht mehr.",
+   "params": {
+    "tag": "DAS FAZIT",
+    "right": "laut Goldman Sachs",
+    "title": "Die Rally wird *wählerisch*",
+    "size": 74,
+    "at": 1.0,
+    "dur": 2.4,
+    "pills": [
+     {
+      "text": "Nicht nur KI-Stars",
+      "tone": "dark",
+      "at": 4.0,
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxThree",
+   "duration": 6.3,
+   "script": "0:59 · Aber Achtung: Das ist eine Prognose, keine Garantie. Welche Gruppe ist dein Favorit? Schreib eins, zwei oder drei in die Kommentare.",
+   "params": {
+    "tag": "DEIN FAVORIT",
+    "right": "Kommentare",
+    "title": "*1, 2 oder 3?*",
+    "size": 96,
+    "items": [
+     {
+      "dev": "cloud",
+      "name": "Wachstum",
+      "tone": "blue",
+      "at": 0.4
+     },
+     {
+      "dev": "shield",
+      "name": "Stabile",
+      "tone": "purple",
+      "at": 0.7
+     },
+     {
+      "dev": "barrel",
+      "name": "Energie & Zins",
+      "tone": "gold",
+      "at": 1.0,
+      "size": 33
+     }
+    ],
+    "ctaAt": 3.4,
+    "note": "Keine Anlageberatung · Quelle: Goldman Sachs · Stand: 27.12.2026"
+   }
+  }
+ ]
+}

@@ -1,0 +1,303 @@
+{
+ "name": "nvidia-china-gesetz-trump",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxSign",
+   "duration": 6.0,
+   "script": "0:00 · Trump warnt vor diesem Gesetz – und will es trotzdem unterschreiben. Es trifft Nvidia, China und vielleicht auch dein Depot.",
+   "params": {
+    "tag": "CHIP-KRIEG",
+    "right": "USA gegen China",
+    "title": "Trump *warnt* davor – und will *unterschreiben*",
+    "size": 70,
+    "stopAt": 0.95,
+    "penAt": 2.2,
+    "lines": [
+     "Neueste KI-Chips: tabu für China",
+     "Chips müssen Standort melden",
+     "Höhere Strafen"
+    ],
+    "pills": [
+     {
+      "text": "Trifft das auch dein Depot?",
+      "tone": "red",
+      "at": 4.0,
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxQuote",
+   "duration": 5.8,
+   "script": "0:06 · Am Telefon sagt er wörtlich: „Ich glaube, dass dieser Gesetzentwurf viele Probleme verursachen kann, aber ich werde ihn unterzeichnen.“",
+   "params": {
+    "tag": "DAS ZITAT",
+    "right": "24. Dezember",
+    "title": "„Viele *Probleme*“",
+    "tone": "red",
+    "icon": "phone",
+    "who": "Donald Trump",
+    "sub": "am Telefon mit NBC News",
+    "text": "„Ich glaube, dass dieser Gesetzentwurf *viele Probleme* verursachen kann, aber ich werde ihn *unterzeichnen*.“",
+    "at": 1.1,
+    "dur": 3.4
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxLight",
+   "duration": 6.6,
+   "script": "0:11 · Was steht drin? Nvidias neueste KI-Chips sollen für China tabu sein. Bei älteren Modellen schaut der Kongress mit. Und die Strafen steigen.",
+   "params": {
+    "tag": "DAS GESETZ",
+    "right": "Was drinsteht",
+    "title": "KI-Chips: *tabu* für China",
+    "tone": "red",
+    "yellowAt": 3.4,
+    "items": [
+     {
+      "ok": false,
+      "text": "Neueste KI-Chips",
+      "sub": "kein Verkauf nach China",
+      "at": 1.2
+     },
+     {
+      "ok": false,
+      "text": "Ältere, z. B. H200",
+      "sub": "Kongress schaut mit",
+      "at": 3.2
+     },
+     {
+      "ok": false,
+      "text": "Verstöße",
+      "sub": "höhere Strafen",
+      "at": 5.0
+     }
+    ],
+    "note": "Gilt erst mit Unterschrift",
+    "noteAt": 5.7
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxVote",
+   "duration": 5.2,
+   "script": "0:18 · Und der Kongress war sich selten so einig: 331 Ja-Stimmen, null Nein-Stimmen. Auch im Senat kein Widerspruch.",
+   "params": {
+    "tag": "DIE ABSTIMMUNG",
+    "right": "Repräsentantenhaus",
+    "title": "*331 zu 0*",
+    "size": 100,
+    "at": 0.9,
+    "dur": 1.7,
+    "pills": [
+     {
+      "text": "Senat: ohne Gegenstimme",
+      "tone": "green",
+      "at": 4.0,
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxRoute",
+   "duration": 6.3,
+   "script": "0:23 · Warum so hart? Weil Nvidia-Chips trotz Verbot in China gelandet sind. Selbst Nvidia-Chef Jensen Huang räumte im Senat undichte Stellen ein.",
+   "params": {
+    "tag": "DER SKANDAL",
+    "right": "Chip-Schmuggel",
+    "title": "Auf *Umwegen* nach China",
+    "mode": "leak",
+    "at": 1.5,
+    "pills": [
+     {
+      "text": "Huang im Senat: Es gibt Lecks",
+      "tone": "red",
+      "at": 4.6,
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxRoute",
+   "duration": 5.2,
+   "script": "0:29 · Deshalb kommt jetzt eine Art Peilsender: Hersteller sollen prüfen, wo ihre Chips stehen, und Verdachtsfälle sofort melden.",
+   "params": {
+    "tag": "DIE LÖSUNG?",
+    "right": "Standort-Kontrolle",
+    "title": "Chips mit *Peilsender*",
+    "mode": "track",
+    "at": 3.3,
+    "pills": [
+     {
+      "text": "⚠ Verdacht: melden!",
+      "tone": "red",
+      "at": 3.8,
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxDomino",
+   "duration": 6.3,
+   "script": "0:35 · Und es bleibt nicht bei Nvidia. Auch der Maschinenbauer ASML aus den Niederlanden könnte Geschäft in China verlieren. Europa protestiert schon.",
+   "params": {
+    "tag": "DOMINO-EFFEKT",
+    "right": "Wen es trifft",
+    "title": "Nicht nur *Nvidia*",
+    "items": [
+     {
+      "dev": "chip",
+      "name": "Nvidia",
+      "tone": "green",
+      "at": 1.0
+     },
+     {
+      "dev": "asml",
+      "name": "ASML",
+      "tone": "blue",
+      "at": 2.6
+     },
+     {
+      "dev": "shield",
+      "name": "Europa",
+      "tone": "purple",
+      "at": 4.9
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxSwitch",
+   "duration": 7.4,
+   "script": "0:41 · China droht mit entschlossenen Gegenmaßnahmen. Laut Reuters steht sogar ein Exportstopp für Seltene Erden im Raum. Den spürt dann jeder: vom Handy bis zum E-Auto.",
+   "params": {
+    "tag": "CHINA DROHT",
+    "right": "Seltene Erden",
+    "title": "Peking hat die Hand am *Hebel*",
+    "size": 68,
+    "offAt": 3.2,
+    "pills": [
+     {
+      "text": "Drohung, noch kein Beschluss",
+      "tone": "dark",
+      "at": 4.4,
+      "size": 32
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxCandles",
+   "duration": 6.6,
+   "script": "0:48 · Und die Aktie? Einen Tag nach der Abstimmung minus 4,6 Prozent. Dann plus 4,4 Prozent, wegen Berichten über einen Riesenauftrag von SpaceX.",
+   "params": {
+    "tag": "DIE AKTIE",
+    "right": "Nvidia · Schlusskurse",
+    "title": "Erst *Absturz*, dann Comeback",
+    "size": 70,
+    "tone": "red",
+    "lo": 133,
+    "hi": 143,
+    "points": [
+     {
+      "v": 141.44,
+      "label": "21.12.",
+      "price": "141,44 $",
+      "at": 0.3
+     },
+     {
+      "v": 134.93,
+      "label": "22.12.",
+      "price": "134,93 $",
+      "text": "−4,6 %",
+      "at": 2.4,
+      "dy": -70
+     },
+     {
+      "v": 140.81,
+      "label": "23.12.",
+      "price": "140,81 $",
+      "text": "+4,4 %",
+      "at": 4.0
+     },
+     {
+      "v": 141.83,
+      "label": "24.12.",
+      "price": "141,83 $",
+      "at": 4.9
+     }
+    ],
+    "pills": [
+     {
+      "text": "SpaceX-Auftrag: nicht bestätigt",
+      "tone": "dark",
+      "at": 5.6,
+      "size": 32
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxKnob",
+   "duration": 6.3,
+   "script": "0:55 · Der Clou: Trump sagt, viele Details liegen am Ende bei ihm. Wie hart das Gesetz wirklich wird, ist also noch offen.",
+   "params": {
+    "tag": "DER CLOU",
+    "right": "Trumps Spielraum",
+    "title": "Wie *hart* wird es wirklich?",
+    "size": 70,
+    "pills": [
+     {
+      "text": "„Details“ entscheidet der Präsident",
+      "tone": "gold",
+      "at": 1.8,
+      "size": 36
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxPoll",
+   "duration": 4.3,
+   "script": "1:01 · Was meinst du: Schützt sich Amerika damit, oder schießt es sich ins eigene Knie?",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare",
+    "title": "*Schutz* oder Eigentor?",
+    "a": {
+     "text": "SCHUTZ",
+     "sub": "China ausbremsen",
+     "tone": "blue",
+     "size": 80
+    },
+    "b": {
+     "text": "EIGENTOR",
+     "sub": "schadet Nvidia & Co.",
+     "tone": "red",
+     "size": 66
+    },
+    "note": "Keine Anlageberatung · Stand: 27.12.2026"
+   }
+  }
+ ]
+}
