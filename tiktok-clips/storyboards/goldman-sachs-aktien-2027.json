@@ -81,6 +81,7 @@
     "tag": "DIE PROGNOSE",
     "right": "Goldman Sachs · 12 Monate",
     "title": "Japan schlägt *alle*",
+    "max": 31,
     "tone": "green",
     "items": [
      {
