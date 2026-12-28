@@ -1,0 +1,838 @@
+{
+ "_doc": "Kuba-Angriff, reine News ohne Börsenteil (28.12.2026). Aufnahme des Nutzers, Originalklang; geschnitten: 0–4,03 / 6,425–41,085 / 53,845–Ende, Pausen gekürzt. 11 Orte (blender/worlds11.py).",
+ "quellen": "28.12.2026, nur Suchzusammenfassungen: Angriff/Werft NBC, WaPo; Drohnenprogramm nur US-Angabe; „Patria o muerte“ Vize-Außenminister Fernández de Cossío auf X (Soap Central, TASS); Kreml: „unprovozierter Akt der Aggression“ (Moscow Times, Reuters); Kriegsschiff Al Jazeera; keine weiteren Schläge geplant France 24. „Zum ersten Mal seit 1961“ in keiner Quelle gefunden.",
+ "name": "kubanews",
+ "words": "examples/kubanews_words.json",
+ "voice": "/tmp/claude-0/story/kubanews/stimme.wav",
+ "original": true,
+ "tail": 0,
+ "date": "28. Dezember 2026",
+ "score": "kubanews",
+ "weich": true,
+ "ruhig": true,
+ "schatten": "weich",
+ "licht": "kino",
+ "events": {
+  "breaking": "0:Breaking",
+  "usa": "0:USA",
+  "kuba0": "0:Kuba",
+  "angriff": "0:angegriffen",
+  "ersten": "0:ersten",
+  "jahr61": "0:1961",
+  "trump1": "1:Trump",
+  "verk": "1:verkündet",
+  "selber1": "1:selber",
+  "truth": "1:Truth",
+  "praez": "1:Präzisionsschlag",
+  "gegen": "1:gegen",
+  "drohnen": "1:Drohnen",
+  "raketen": "1:Raketen",
+  "getroffen0": "2:Getroffen",
+  "getroffen": "2:Hafen",
+  "havanna": "2:Havanna",
+  "dort": "2:dort",
+  "laut": "2:laut",
+  "adrohnen": "2:Angriffsdrohnen",
+  "gebaut": "2:gebaut",
+  "unabh": "3:Unabhängig",
+  "bestaetigt": "3:bestätigt",
+  "bisher": "3:bisher",
+  "nicht": "3:nicht",
+  "warum": "4:Warum",
+  "washington": "4:Washington",
+  "nervoes": "4:nervös",
+  "florida": "5:Florida",
+  "kuba5": "5:Kuba",
+  "rund": "5:rund",
+  "hundert": "5:140",
+  "km": "5:Kilometer",
+  "druck": "6:Druck",
+  "monaten": "6:Monaten",
+  "erst": "6:erst",
+  "blockade": "6:Ölblockade",
+  "schiff": "6:Kriegsschiff",
+  "kueste": "6:Küste",
+  "jetzt": "6:jetzt",
+  "angriff6": "6:Angriff",
+  "kuba7": "7:Kuba",
+  "bruch": "7:Bruch",
+  "recht": "7:Völkerrechts",
+  "kontert": "7:kontert",
+  "vaterland": "7:Vaterland",
+  "oder1": "7:oder",
+  "tod": "7:Tod",
+  "auch": "8:Auch",
+  "kreml": "8:Kreml",
+  "verurteilt": "8:verurteilt",
+  "scharf": "8:scharf",
+  "trump9": "9:Trump",
+  "droht": "9:droht",
+  "schlaegt": "9:schlägt",
+  "zurueck": "9:zurück",
+  "folgt": "9:folgt",
+  "viel": "9:viel",
+  "staerker": "9:stärkerer",
+  "angriff9": "9:Angriff",
+  "weitere": "10:Weitere",
+  "erwartet": "10:erwartet",
+  "aktuell": "10:aktuell",
+  "nicht3": "10:nicht",
+  "entsch": "11:Entscheidend",
+  "zwei": "11:zwei",
+  "fragen": "11:Fragen",
+  "schlaegt2": "11:schlägt",
+  "zurueck2": "11:zurück",
+  "verhandelt": "11:verhandelt",
+  "laut12": "12:Laut",
+  "reden": "12:reden",
+  "es": "13:Es",
+  "verrueckt": "13:verrückt",
+  "was2": "13:was",
+  "passiert": "13:passiert",
+  "dass": "13:dass",
+  "sogar": "13:sogar",
+  "postet": "13:postet"
+ },
+ "derived": {
+  "jets": "getroffen0-0.1",
+  "ende": "postet+9",
+  "zuende": "postet+9",
+  "start0": "breaking"
+ },
+ "anker": {},
+ "baked": [],
+ "safe": [
+  0.82,
+  496,
+  874
+ ],
+ "zoom": [
+  500,
+  760,
+  [
+   [
+    "jahr61-0.05",
+    1.04,
+    0.16
+   ],
+   [
+    "jahr61+0.5",
+    1.0,
+    0.4
+   ],
+   [
+    "scharf-0.05",
+    1.04,
+    0.16
+   ],
+   [
+    "scharf+0.3",
+    1.0,
+    0.4
+   ]
+  ]
+ ],
+ "stoss": [
+  [
+   "getroffen-0.1",
+   0.45
+  ]
+ ],
+ "schlieren": [
+  [
+   0.45,
+   1.15,
+   8
+  ]
+ ],
+ "stations": [
+  {
+   "room": "karte",
+   "at": null,
+   "enter": "",
+   "panda": [
+    -3.9,
+    1.4
+   ],
+   "vor": [
+    [
+     "usa",
+     0.85,
+     -1.15,
+     1.0
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     0.6,
+     3.5,
+     10.0,
+     90,
+     -3
+    ],
+    [
+     0.42,
+     0.5,
+     3.0,
+     9.8,
+     90,
+     -2
+    ],
+    [
+     "kuba0-0.1",
+     0.2,
+     -7.8,
+     5.2,
+     94,
+     0
+    ],
+    [
+     "angriff+0.4",
+     0.3,
+     -7.2,
+     5.4,
+     93.5,
+     1
+    ],
+    [
+     "jahr61+0.4",
+     0.1,
+     -5.6,
+     5.3,
+     93.5,
+     -1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     6.2,
+     0.4
+    ],
+    [
+     0.42,
+     6.2,
+     0.4
+    ],
+    [
+     "kuba0",
+     9,
+     0.45
+    ]
+   ]
+  },
+  {
+   "room": "post",
+   "at": "1:Trump",
+   "enter": "schwenk-",
+   "panda": [
+    -1.45,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -1.0,
+     -8.4,
+     3.4,
+     97,
+     -4
+    ],
+    [
+     "selber1",
+     0,
+     -7.0,
+     4.6,
+     95,
+     0
+    ],
+    [
+     "praez+0.2",
+     0.3,
+     -6.0,
+     4.7,
+     93.5,
+     1
+    ],
+    [
+     "raketen+0.4",
+     0.2,
+     -6.6,
+     4.7,
+     94,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     7.6,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "hafen",
+   "at": "2:Getroffen",
+   "enter": "hoch",
+   "panda": [
+    -1.15,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -1.0,
+     -8.0,
+     4.7,
+     97,
+     -3
+    ],
+    [
+     "havanna",
+     0.2,
+     -6.6,
+     5.0,
+     95.5,
+     0
+    ],
+    [
+     "havanna+0.6",
+     0.35,
+     -6.2,
+     5.2,
+     95,
+     1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     14.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "beweis",
+   "at": "2:dort",
+   "enter": "rein",
+   "panda": [
+    -1.4,
+    1.0
+   ],
+   "vor": [
+    [
+     "unabh-0.3",
+     0.9,
+     -1.0,
+     0.2
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.8,
+     -8.4,
+     3.4,
+     97,
+     -3
+    ],
+    [
+     "adrohnen",
+     0.4,
+     -6.8,
+     4.8,
+     95,
+     2
+    ],
+    [
+     "unabh",
+     0.2,
+     -7.2,
+     4.3,
+     95,
+     0
+    ],
+    [
+     "nicht",
+     0.4,
+     -6.5,
+     4.2,
+     94,
+     1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     9.6,
+     0.5
+    ],
+    [
+     "unabh-0.2",
+     9.6,
+     0.5
+    ],
+    [
+     "bestaetigt",
+     5.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "room": "naehe",
+   "at": "4:Warum",
+   "enter": "schwenk+",
+   "panda": [
+    -1.2,
+    -0.6
+   ],
+   "vor": [
+    [
+     "florida-0.2",
+     0.9,
+     -1.25,
+     1.0
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.5,
+     -8.0,
+     4.2,
+     93.5,
+     -2
+    ],
+    [
+     "nervoes",
+     -0.1,
+     -7.6,
+     4.6,
+     93,
+     0
+    ],
+    [
+     "florida",
+     0.1,
+     -8.0,
+     5.2,
+     92,
+     0
+    ],
+    [
+     "hundert",
+     0.7,
+     -6.8,
+     5.3,
+     91.5,
+     1
+    ],
+    [
+     "km+0.4",
+     0.6,
+     -7.2,
+     5.2,
+     92,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     -0.6,
+     0.8
+    ],
+    [
+     "nervoes",
+     -0.6,
+     0.8
+    ],
+    [
+     "florida",
+     13,
+     0.45
+    ]
+   ]
+  },
+  {
+   "room": "schiffe",
+   "at": "6:Der",
+   "enter": "tief",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -0.6,
+     -8.8,
+     3.4,
+     97.5,
+     -3
+    ],
+    [
+     "blockade",
+     0.3,
+     -7.2,
+     4.5,
+     95.5,
+     1
+    ],
+    [
+     "schiff",
+     0.4,
+     -6.8,
+     4.5,
+     95.5,
+     0
+    ],
+    [
+     "angriff6",
+     0.3,
+     -7.4,
+     4.6,
+     97,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     14,
+     0.45
+    ],
+    [
+     "schiff",
+     9,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "kontert",
+   "at": "7:Kuba",
+   "enter": "schwenk-",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -1.4,
+     -8.4,
+     3.6,
+     98,
+     -5
+    ],
+    [
+     "bruch",
+     0,
+     -7.0,
+     4.6,
+     95.5,
+     0
+    ],
+    [
+     "vaterland",
+     0.3,
+     -6.6,
+     4.4,
+     95,
+     1
+    ],
+    [
+     "tod+0.3",
+     0.5,
+     -6.2,
+     4.4,
+     95,
+     2
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "kreml",
+   "at": "8:Auch",
+   "enter": "hoch",
+   "panda": [
+    -1.45,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -1.0,
+     -8.0,
+     4.0,
+     99,
+     -4
+    ],
+    [
+     "verurteilt",
+     0.1,
+     -7.6,
+     4.6,
+     98,
+     0
+    ],
+    [
+     "scharf+0.3",
+     0.4,
+     -7.0,
+     4.6,
+     98,
+     2
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     13,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "drohung",
+   "at": "9:Trump",
+   "enter": "rein",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "vor": [
+    [
+     "weitere-0.15",
+     1.0,
+     -1.15,
+     -0.3
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.8,
+     -7.6,
+     3.4,
+     97,
+     -3
+    ],
+    [
+     "folgt",
+     -0.1,
+     -7.4,
+     4.4,
+     96,
+     0
+    ],
+    [
+     "staerker",
+     0.2,
+     -8.4,
+     4.8,
+     97.5,
+     1
+    ],
+    [
+     "erwartet",
+     0.2,
+     -8.0,
+     4.7,
+     97,
+     0
+    ],
+    [
+     "nicht3+0.4",
+     0.0,
+     -7.4,
+     4.5,
+     97,
+     -1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     11,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "waage",
+   "at": "11:Entscheidend",
+   "enter": "schwenk+",
+   "panda": [
+    -1.6,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -0.8,
+     -8.4,
+     3.4,
+     98,
+     -4
+    ],
+    [
+     "fragen",
+     0.1,
+     -7.4,
+     4.6,
+     95.5,
+     0
+    ],
+    [
+     "verhandelt",
+     0.3,
+     -6.9,
+     4.7,
+     95.5,
+     1
+    ],
+    [
+     "reden+0.3",
+     0.1,
+     -7.3,
+     4.6,
+     95.5,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     8,
+     0.55
+    ]
+   ]
+  },
+  {
+   "room": "ende",
+   "at": "13:Es",
+   "enter": "schwenk-",
+   "panda": [
+    -1.5,
+    0.8
+   ],
+   "vor": [
+    [
+     "verrueckt-0.2",
+     1.2,
+     -1.0,
+     -0.7
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.8,
+     -7.8,
+     3.5,
+     97,
+     -3
+    ],
+    [
+     "was2",
+     0,
+     -7.2,
+     4.3,
+     95.5,
+     0
+    ],
+    [
+     "sogar",
+     0.2,
+     -7.0,
+     4.5,
+     95,
+     1
+    ],
+    [
+     "postet+0.6",
+     0.1,
+     -6.6,
+     4.5,
+     95,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     8.4,
+     0.5
+    ]
+   ]
+  }
+ ]
+}

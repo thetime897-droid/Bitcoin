@@ -27,6 +27,7 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
 - **Super-KI v2 (25.12.2026, `demo/super_ki_v2_panda.mp4`):** neuer Einstieg (Roboterauge direkt vor der Linse → Rückfahrt), Panda kommt viermal nach vorn, Blickkontakt, Zwinkern,
   Klopfen an die Scheibe, blasserer Hintergrund. Beide Fassungen vergleichen: Welche hält die Zuschauer in den ersten 3 Sekunden besser?
 - **Super-KI v3 (25.12.2026, `demo/super_ki_v3_panda.mp4`):** Hand fest am Bremshebel, langer Gang auf den Zuschauer beim Zitat, danach wechselt die Welt hinter dem stehenden Panda zu „2027“.
+- **Kuba-Angriff, reine News (28.12.2026, `demo/kuba_angriff_panda.mp4`):** Einstieg mit Jet direkt vor der Linse, dann Rückfahrt auf die Karte; 11 Orte in 46,8 s. Gelernt: Dinge, die von unten ins Bild kommen, liegen sofort über Panda und Untertitel, also immer von der Seite einfliegen lassen; Sprechblasen erst zeigen, wenn ihr erstes Wort fällt (sonst leer); Schilder am Ufer verdeckt der Panda, über den Flaggen sind sie frei.
 - **Aus der Selbstprüfung Talks 3:** alte Überschrift 0,26 s vor der neuen ausblenden (sonst liegen beide übereinander); ruhige Stellen bei 9–10,5 s und 19,5 s noch mehr beleben; Boten nie über den Titel fliegen lassen.
 - **Panda echter bewegen** (erster Schritt 23.12.: Blick und Kopf vor der Geste, Standbein vor dem Gehen, weiches Auslaufen): Gewicht verlagern vor dem Schritt, Blick geht vor der Geste zum Ziel, Hände greifen Dinge genau (Automat: Hand liegt noch
   unter dem Münzschlitz), Nachschwingen von Ohren und Sakko, weicheres Abbremsen.

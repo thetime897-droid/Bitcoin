@@ -331,3 +331,23 @@ def score_taube(plan, E, baked):
     pop(E["aber"], 0.08, 430); a("holz", E["nicht"], 0.06, (0.1, 0.1), f=1350, d=0.07, dull=1.6, seed=41); pop(E["nicht"], 0.085, 410); pop(E["zweifeln"], 0.06, 470); pop(E["tiers"], 0.055, 500)
     pop(E["weiter"], 0.06, 480); wh(E["menschen"] - 0.45, 0.6, 0.04, (0.1, 0.1), 700, 4200, 0.5, 61); a("holz", E["computern"] + 0.14, 0.06, (0.1, 0.1), f=1450, d=0.06, dull=1.4, seed=62); pop(E["computern"] + 0.16, 0.085, 540); a("glanz", E["computern"] + 0.2, 0.02)
     return S
+
+
+def score_kubanews(plan, E, baked):
+    """Partitur „Kuba-Angriff, reine News“: Whoosh am Ortswechsel, je Hauptaussage ein weicher Ton, helle Klicks. Kein Knall, nichts Dumpfes."""
+    S = []
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    def pop(t, g=0.07, f=430): a("blase", t, g, (0, 0), f=f)
+    def klick(t, g=0.04, f=1500, p=0.0, seed=7): a("holz", t, g, (p, p), f=f, d=0.05, dull=1.4, seed=seed)
+    for i, s in enumerate(plan["stations"][1:], 1):
+        e = s["enter"]; d = {"+": 1, "-": -1}.get(e[-1], 0); wh(s["t0"] - 0.6, 1.25, 0.07, (0.7 * d, -0.7 * d), 420, 3800, 0.5, i * 3)
+    a("glanz", 0.05, 0.02); wh(0.4, 0.95, 0.075, (0.2, -0.2), 420, 4200, 0.45, 51); pop(E["angriff"], 0.08, 460); pop(E["jahr61"], 0.06, 520)
+    pop(E["truth"], 0.055, 500); pop(E["praez"], 0.08, 460); klick(E["drohnen"], 0.045, 1500, 0.1, 11); klick(E["raketen"], 0.045, 1650, 0.2, 12)
+    wh(E["getroffen0"] - 0.1, 1.2, 0.05, (0.7, -0.6), 600, 4200, 0.45, 21); pop(E["getroffen"], 0.08, 420); pop(E["adrohnen"], 0.06, 480); klick(E["unabh"] + 0.12, 0.055, 1300, 0.1, 13); klick(E["bestaetigt"] + 0.15, 0.045, 1450, 0.1, 14); pop(E["nicht"], 0.075, 410)
+    [klick(E["florida"] + 0.1 + 0.155 * i, 0.022, 1500 + 40 * i, -0.4 + 0.08 * i, 30 + i) for i in range(10)]; pop(E["hundert"], 0.08, 540)
+    [klick(E["blockade"] - 0.5 + 0.05 * i, 0.02, 1400 + 60 * i, 0.3, 45 + i) for i in range(7)]; pop(E["blockade"], 0.07, 440); wh(E["schiff"] - 0.5, 1.1, 0.045, (0.7, 0.1), 420, 3000, 0.5, 61); pop(E["schiff"] + 0.1, 0.07, 470); wh(E["jetzt"] - 0.1, 0.9, 0.05, (0.7, 0.0), 700, 4600, 0.45, 62); pop(E["angriff6"], 0.075, 510)
+    klick(E["bruch"] + 0.05, 0.05, 1700, 0.1, 71); pop(E["bruch"] + 0.05, 0.06, 430); pop(E["kontert"], 0.065, 480); pop(E["tod"], 0.075, 420); pop(E["kreml"], 0.06, 470); [klick(E["scharf"] - 0.72 + 0.13 * i, 0.035, 1450 + 90 * i, 0.2, 81 + i) for i in range(3)]
+    pop(E["droht"], 0.06, 440); wh(E["viel"] - 0.35, 1.0, 0.06, (0, 0), 500, 4200, 0.5, 91); pop(E["staerker"], 0.08, 500); wh(E["nicht3"] - 0.45, 0.9, 0.04, (0, 0), 700, 4600, 0.4, 92)
+    pop(E["zwei"], 0.06, 480); pop(E["zurueck2"], 0.07, 420); pop(E["verhandelt"], 0.07, 540); pop(E["reden"], 0.055, 560); [klick(E[k_] - 0.1, 0.035, f, 0.2, 95 + i) for i, (k_, f) in enumerate((("es", 1400), ("was2", 1500), ("sogar", 1620)))]; pop(E["sogar"], 0.075, 540)
+    return S

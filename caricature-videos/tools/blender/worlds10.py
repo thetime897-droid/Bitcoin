@@ -252,10 +252,13 @@ def k8(r):
 
 
 # ------------------------------------------------------------------------------------------------ 9 Waage: reden oder nochmal angreifen
+WAAGE = ((-13, "nichtG-0.2", 0.6), (28, "zurueck-0.15", 0.55), (-15, "was-0.1", 0.9), (-9, "geredet-0.15", 0.4), (18, "knallt-0.15", 0.4))
+
+
 @room("waage", top="#8CCBF0", bot="#FFF4E8", gnd="#E8EBF3", tile=2.0, line="#D4DAE6", boden=0.35, strahl=0.7)
 def k9(r):
     x, y, z = 0.9, 8.2, 6.6; L = 2.55; r.cyl(x, y + 0.4, 0, 0.35, 1.5, "#E9C46A", n=60, edge=0); r.cyl(x, y + 0.4, 0.35, 0.6, 1.0, GOLD, 0.45, n=50, edge=0); r.cyl(x, y + 0.4, 0.6, z + 0.2, 0.16, GOLD, n=26, edge=0); r.sph(x, y + 0.4, z + 0.45, 0.32, "#E9C46A", n=26)
-    W = ((-13, "nichtG-0.2", 0.6), (28, "zurueck-0.15", 0.55), (-15, "was-0.1", 0.9), (-9, "geredet-0.15", 0.4), (18, "knallt-0.15", 0.4))      # negativ = links (Reden) sinkt
+    W = WAAGE      # negativ = links (Reden) sinkt
     with r.part(*[("dreh", "y", (x, y, z), -a, e, d) for a, e, d in W]): r.pipe([(x - L, y + 0.25, z), (x, y + 0.25, z + 0.18), (x + L, y + 0.25, z)], 0.11, GOLD, n=16); r.sph(x, y + 0.2, z + 0.14, 0.24, "#E9C46A", n=22)
     for s in (-1, 1):
         X = x + s * L; H = [("weg", (0, 0, -s * L * math.sin(math.radians(a))), e, d) for a, e, d in W]

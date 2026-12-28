@@ -9,9 +9,13 @@ import argparse
 import numpy as np
 import soundfile as sf
 
-ap = argparse.ArgumentParser(); ap.add_argument("ein"); ap.add_argument("aus"); ap.add_argument("--max", type=float, default=70); ap.add_argument("--leise", type=float, default=-34); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("ein"); ap.add_argument("aus"); ap.add_argument("--max", type=float, default=70); ap.add_argument("--leise", type=float, default=-34); ap.add_argument("--zisch", type=float, default=None, help="S/Sch/F schützen: Stelle gilt nur als leise, wenn auch über 3 kHz unter diesem Pegel (z. B. -52, bei lautem Grundrauschen)"); a = ap.parse_args()
 x, sr = sf.read(a.ein, always_2d=True); h = int(0.005 * sr); m = x.mean(1); n = len(m) // h
-leise = 20 * np.log10(np.sqrt((m[:n * h].reshape(-1, h) ** 2).mean(1)) + 1e-9) < a.leise; laut = np.flatnonzero(~leise)
+leise = 20 * np.log10(np.sqrt((m[:n * h].reshape(-1, h) ** 2).mean(1)) + 1e-9) < a.leise
+if a.zisch is not None:
+    from scipy.signal import butter, sosfiltfilt
+    y = sosfiltfilt(butter(4, 3000, "hp", fs=sr, output="sos"), m); q = 20 * np.log10(np.sqrt((y[:n * h].reshape(-1, h) ** 2).mean(1)) + 1e-9); leise &= np.convolve(q, np.ones(3) / 3, "same") < a.zisch
+laut = np.flatnonzero(~leise)
 s0, s1 = max(0, (laut[0] - 1) * h), min(len(x), (laut[-1] + 8) * h); keep = int(a.max / 1000 * sr); f = int(0.008 * sr); up = np.sqrt(np.linspace(0, 1, f))[:, None]
 luecken, s = [], None
 for i in range(laut[0], laut[-1] + 1):
