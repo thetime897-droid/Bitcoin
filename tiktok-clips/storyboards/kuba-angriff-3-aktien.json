@@ -1,0 +1,363 @@
+{
+ "name": "kuba-angriff-3-aktien",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxPodium",
+   "duration": 5.8,
+   "script": "0:00 · Diese drei Aktien profitieren von Trumps Kuba-Angriff. Eine davon springt um rund 65 Prozent. Aber genau die ist brandgefährlich!",
+   "params": {
+    "tag": "KUBA-ANGRIFF",
+    "right": "28. Dezember 2026",
+    "title": "*3 Aktien* profitieren",
+    "size": 84,
+    "items": [
+     {
+      "dev": "jet",
+      "name": "Platz 3",
+      "text": "+2 %",
+      "h": 190,
+      "tone": "blue",
+      "at": 0.15
+     },
+     {
+      "dev": "tank",
+      "name": "Platz 2",
+      "text": "+3 %",
+      "h": 250,
+      "tone": "purple",
+      "at": 0.45
+     },
+     {
+      "name": "Platz 1",
+      "text": "+65 %",
+      "h": 520,
+      "tone": "green",
+      "at": 0.95,
+      "big": true,
+      "size": 70
+     }
+    ],
+    "pills": [
+     {
+      "text": "⚠️ Brandgefährlich!",
+      "tone": "red",
+      "at": 4.0,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxStrike",
+   "duration": 6.0,
+   "script": "0:05 · Kurz zum Hintergrund: Die USA haben heute früh den Hafen von Havanna angegriffen. Und die Börse sortiert sofort: Wer gewinnt?",
+   "params": {
+    "tag": "WAS IST PASSIERT?",
+    "right": "heute früh",
+    "title": "Angriff auf *Havanna*",
+    "size": 84,
+    "at": 2.2,
+    "pills": [
+     {
+      "text": "Wer gewinnt an der Börse?",
+      "tone": "dark",
+      "at": 4.4,
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxUnit",
+   "duration": 6.9,
+   "script": "0:11 · Platz drei: Lockheed Martin. Der Konzern baut die F-35, also den Kampfjet, der laut US-Regierung im Einsatz war. Die Aktie: plus zwei Prozent.",
+   "params": {
+    "tag": "PLATZ 3",
+    "right": "USA · Rüstung",
+    "title": "Der *F-35*-Bauer",
+    "size": 88,
+    "dev": "jet",
+    "tone": "blue",
+    "rank": "3",
+    "name": "Lockheed Martin",
+    "text": "+2,0 %",
+    "at": 5.6,
+    "last": 6
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxColumns",
+   "duration": 4.6,
+   "script": "0:18 · Und die Auftragsbücher sind voll wie nie: 292 Milliarden Dollar. Das ist ein neuer Rekord.",
+   "params": {
+    "tag": "PLATZ 3",
+    "right": "Auftragsbestand",
+    "title": "*Rekord*: 292 Mrd. $",
+    "size": 80,
+    "tone": "blue",
+    "max": 330,
+    "items": [
+     {
+      "name": "Ende Juni",
+      "value": 230,
+      "text": "≈ 230",
+      "tone": "grey",
+      "at": 0.3,
+      "nameSize": 40
+     },
+     {
+      "name": "Ende Sept.",
+      "value": 292,
+      "text": "292",
+      "tone": "blue",
+      "at": 1.3,
+      "nameSize": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxUnit",
+   "duration": 5.8,
+   "script": "0:23 · Platz zwei: Rheinmetall, gut drei Prozent im Plus. Hier hilft aber noch etwas anderes: Deutschlands Rüstungsexporte sind auf Rekordhoch.",
+   "params": {
+    "tag": "PLATZ 2",
+    "right": "Deutschland · Rüstung",
+    "title": "*Rheinmetall* zieht an",
+    "size": 84,
+    "dev": "tank",
+    "tone": "purple",
+    "rank": "2",
+    "name": "Rheinmetall",
+    "text": "+3,2 %",
+    "at": 1.5,
+    "last": 5,
+    "pills": [
+     {
+      "text": "+ Rekord bei Rüstungsexporten",
+      "tone": "dark",
+      "at": 3.8,
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxColumns",
+   "duration": 6.0,
+   "script": "0:29 · Und jetzt kommt Platz eins, und den kennt kaum jemand: Sherritt International aus Kanada. Plus 65 Prozent an einem Vormittag!",
+   "params": {
+    "tag": "PLATZ 1",
+    "right": "Stand: ca. 11 Uhr",
+    "title": "*Sherritt* explodiert",
+    "size": 88,
+    "tone": "green",
+    "max": 76,
+    "items": [
+     {
+      "name": "Lockheed",
+      "value": 2,
+      "text": "+2 %",
+      "tone": "blue",
+      "at": 0.3,
+      "nameSize": 38
+     },
+     {
+      "name": "Rheinmetall",
+      "value": 3.2,
+      "text": "+3 %",
+      "tone": "purple",
+      "at": 0.7,
+      "nameSize": 38
+     },
+     {
+      "name": "Sherritt",
+      "value": 64.75,
+      "text": "+65 %",
+      "tone": "green",
+      "at": 3.6,
+      "nameSize": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxMine",
+   "duration": 6.0,
+   "script": "0:35 · Warum? Sherritt gehört die Hälfte einer Nickelmine auf Kuba. Anleger wetten offenbar darauf, dass das Geschäft dort bald wieder läuft.",
+   "params": {
+    "tag": "DER GRUND",
+    "right": "Moa · Kuba",
+    "title": "Eine *Nickelmine* auf Kuba",
+    "size": 78,
+    "mode": "run",
+    "pills": [
+     {
+      "text": "50 % gehören Sherritt",
+      "tone": "gold",
+      "at": 1.6,
+      "size": 42,
+      "until": 3.7
+     },
+     {
+      "text": "Wette auf einen Neustart",
+      "tone": "dark",
+      "at": 3.8,
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxMine",
+   "duration": 5.8,
+   "script": "0:41 · Aber Vorsicht: Die Produktion steht still. Im Oktober fiel eine Zinszahlung aus. Und die Firma braucht dringend frisches Geld.",
+   "params": {
+    "tag": "VORSICHT",
+    "right": "Sherritt International",
+    "title": "Die Mine *steht still*",
+    "size": 84,
+    "tone": "red",
+    "mode": "still",
+    "stopAt": 0.9,
+    "items": [
+     {
+      "text": "Produktion gestoppt",
+      "sub": "seit Februar 2026",
+      "at": 1.2
+     },
+     {
+      "text": "Zinszahlung ausgefallen",
+      "sub": "11,5 Mio. kanadische Dollar",
+      "at": 2.7
+     },
+     {
+      "text": "Frisches Geld nötig",
+      "sub": "Aktionärstreffen am 29.12.",
+      "at": 4.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxBalloon",
+   "duration": 5.8,
+   "script": "0:46 · Die Aktie kostet nur rund 23 Cent. So ein Pennystock kann genauso schnell wieder abstürzen, wie er gestiegen ist.",
+   "params": {
+    "tag": "PENNYSTOCK",
+    "right": "Sherritt International",
+    "title": "Hohes *Risiko*",
+    "size": 92,
+    "tone": "red",
+    "value": "≈ 0,23 €",
+    "label": "Kurs je Aktie",
+    "boxAt": 2.4
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxZero",
+   "duration": 3.8,
+   "script": "0:52 · Und wer verliert? Zum Beispiel Kreuzfahrt-Aktien: Carnival rutscht rund zwei Prozent ab.",
+   "params": {
+    "tag": "DER VERLIERER",
+    "right": "Stand: ca. 11 Uhr",
+    "title": "Kreuzfahrt *rutscht ab*",
+    "size": 80,
+    "max": 2.6,
+    "zeroY": 430,
+    "lift": true,
+    "items": [
+     {
+      "icon": "jet",
+      "name": "Lockheed",
+      "value": 2.03,
+      "text": "+2,0 %",
+      "at": 0.4
+     },
+     {
+      "icon": "ship",
+      "name": "Carnival",
+      "value": -2.07,
+      "text": "−2,1 %",
+      "at": 2.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxCheck",
+   "duration": 5.2,
+   "script": "0:56 · Und merk dir: Ein einzelner Angriff ändert an vollen Auftragsbüchern wenig. Solche Kurssprünge können schnell wieder verpuffen.",
+   "params": {
+    "tag": "MERK DIR",
+    "right": "Vor dem Hype",
+    "title": "Nicht *blind* hinterherlaufen",
+    "size": 72,
+    "items": [
+     {
+      "text": "Aufträge zählen",
+      "sub": "nicht die Schlagzeile",
+      "at": 1.8
+     },
+     {
+      "text": "Sprünge verpuffen oft",
+      "sub": "vor allem bei Pennystocks",
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "type": "cxThree",
+   "duration": 4.3,
+   "script": "1:01 · Welche hast du auf dem Schirm: eins, zwei oder drei? Schreib’s in die Kommentare!",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare",
+    "title": "*1, 2 oder 3?*",
+    "size": 96,
+    "items": [
+     {
+      "dev": "mine",
+      "name": "Sherritt",
+      "tone": "green",
+      "at": 0.15
+     },
+     {
+      "dev": "tank",
+      "name": "Rheinmetall",
+      "tone": "purple",
+      "at": 0.4,
+      "size": 36
+     },
+     {
+      "dev": "jet",
+      "name": "Lockheed",
+      "tone": "blue",
+      "at": 0.65
+     }
+    ],
+    "ctaAt": 1.3,
+    "note": "Keine Anlageberatung · Stand: 28.12.2026, ca. 11 Uhr"
+   }
+  }
+ ]
+}
