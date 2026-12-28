@@ -1,0 +1,699 @@
+{
+ "_doc": "Panda investiert Talks, 28.12.2026: US-Angriff auf Kuba (Storyboard). Noch keine Aufnahme: Wortzeiten sind geschätzt. 9 Orte (blender/worlds10.py).",
+ "quellen": "Nur Suchzusammenfassungen gelesen, 28.12.2026. Angriff, F-35, Werft: NBC, CBS, ABC, WaPo. Drohnenprogramm: nur US-Angabe. Völkerrecht: kubanische Regierung (APA, Business Upturn). DAX +0,3 %, US-Futures −0,6 %: AP. 40.000 / 100.000 Fässer: BeInCrypto. Mai: kubanisches Energieministerium. 20 Stunden: Auswärtiges Amt. Keine weiteren Angriffe geplant: France 24.",
+ "name": "kuba",
+ "words": "examples/kuba_words.json",
+ "voice": "/tmp/claude-0/story/kuba/stimme.wav",
+ "original": true,
+ "tail": 0,
+ "date": "28. Dezember 2026",
+ "score": "kuba",
+ "weich": true,
+ "ruhig": true,
+ "schatten": "weich",
+ "licht": "kino",
+ "events": {
+  "usa": "0:USA",
+  "kuba0": "0:Kuba",
+  "angriff": "0:angegriffen",
+  "boerse": "1:Börse",
+  "zuckt": "2:Zuckt",
+  "kaum": "2:kaum",
+  "dax": "3:DAX",
+  "leicht": "3:leicht",
+  "plus": "3:Plus",
+  "jets": "4:Kampfjets",
+  "werft": "4:Marinewerft",
+  "hafen": "4:Hafen",
+  "havanna": "4:Havanna",
+  "getroffen": "4:getroffen",
+  "trump": "5:Trump",
+  "dort": "5:Dort",
+  "adrohnen": "5:Angriffsdrohnen",
+  "gebaut": "5:gebaut",
+  "unabh": "6:Unabhängig",
+  "bestaetigt": "6:bestätigt",
+  "bisher": "6:bisher",
+  "nicht": "6:nicht",
+  "kubaS": "7:Kuba",
+  "bruch": "7:Bruch",
+  "recht": "7:Völkerrechts",
+  "opfer": "8:Opfer",
+  "noch": "8:noch",
+  "unklar": "8:unklar",
+  "druck": "9:Druck",
+  "jahr": "9:Jahr",
+  "blockieren": "10:blockieren",
+  "oel": "10:Öl",
+  "im": "11:Im",
+  "mai": "11:Mai",
+  "waren": "11:waren",
+  "leer": "11:aufgebraucht",
+  "strom": "11:Strom",
+  "bis": "11:bis",
+  "stunden": "11:Stunden",
+  "aus": "11:aus",
+  "warum": "12:warum",
+  "ruhig": "12:ruhig",
+  "nurK": "13:nur",
+  "vierz": "13:40",
+  "faesser": "13:Fässer",
+  "welt": "14:Welt",
+  "hundert": "14:100",
+  "mio": "14:Millionen",
+  "fass": "15:Fass",
+  "von": "15:von",
+  "trump2": "16:Trump",
+  "weitere": "16:weitere",
+  "nichtG": "16:nicht",
+  "geplant": "16:geplant",
+  "ausser": "16:außer",
+  "schlaegt": "16:schlägt",
+  "zurueck": "16:zurück",
+  "was": "17:Was",
+  "wird": "17:Wird",
+  "geredet": "17:geredet",
+  "knallt": "17:knallt",
+  "nochmal": "17:nochmal"
+ },
+ "derived": {
+  "ende": "nochmal+9",
+  "start0": "usa"
+ },
+ "anker": {},
+ "baked": [],
+ "safe": [
+  0.82,
+  496,
+  874
+ ],
+ "zoom": [
+  500,
+  760,
+  [
+   [
+    "kuba0-0.05",
+    1.06,
+    0.16
+   ],
+   [
+    "angriff+0.5",
+    1.0,
+    0.5
+   ],
+   [
+    "bisher",
+    1.04,
+    0.2
+   ],
+   [
+    "nicht+0.4",
+    1.0,
+    0.4
+   ]
+  ]
+ ],
+ "stoss": [
+  [
+   "getroffen",
+   0.5
+  ]
+ ],
+ "schlieren": [
+  [
+   0.32,
+   0.95,
+   8
+  ]
+ ],
+ "stations": [
+  {
+   "room": "karte",
+   "at": null,
+   "enter": "",
+   "panda": [
+    -3.9,
+    1.4
+   ],
+   "vor": [
+    [
+     "usa+0.1",
+     0.75,
+     -1.55,
+     1.0
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     0.6,
+     3.5,
+     10.0,
+     90,
+     -3
+    ],
+    [
+     0.3,
+     0.5,
+     3.1,
+     9.8,
+     90,
+     -2
+    ],
+    [
+     "angriff-0.05",
+     0.2,
+     -7.6,
+     5.2,
+     94,
+     0
+    ],
+    [
+     "angriff+0.6",
+     0.3,
+     -7.2,
+     5.4,
+     93.5,
+     1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     6.2,
+     0.4
+    ],
+    [
+     0.3,
+     6.2,
+     0.4
+    ],
+    [
+     "angriff",
+     9,
+     0.45
+    ]
+   ]
+  },
+  {
+   "room": "boerse",
+   "at": "1:Und",
+   "enter": "schwenk-",
+   "panda": [
+    -1.2,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -1.0,
+     -8.4,
+     3.2,
+     97,
+     -4
+    ],
+    [
+     "zuckt",
+     0.1,
+     -6.6,
+     4.7,
+     94.5,
+     0
+    ],
+    [
+     "dax",
+     0.0,
+     -7.0,
+     4.4,
+     94.8,
+     0
+    ],
+    [
+     "plus+0.3",
+     0.4,
+     -7.4,
+     4.4,
+     95,
+     2
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     7.8,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "hafen",
+   "at": "4:Kampfjets",
+   "enter": "hoch",
+   "panda": [
+    -1.15,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -1.2,
+     -9.0,
+     4.6,
+     98,
+     -4
+    ],
+    [
+     "havanna",
+     0.2,
+     -6.6,
+     5.0,
+     95.5,
+     0
+    ],
+    [
+     "getroffen+0.6",
+     0.35,
+     -6.0,
+     5.3,
+     95,
+     2
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     14.5,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "beweis",
+   "at": "5:Dort",
+   "enter": "rein",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "vor": [
+    [
+     "unabh-0.3",
+     0.9,
+     -1.0,
+     0.2
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.8,
+     -8.4,
+     3.4,
+     97,
+     -3
+    ],
+    [
+     "adrohnen",
+     0.4,
+     -6.8,
+     4.8,
+     95,
+     2
+    ],
+    [
+     "unabh",
+     0.2,
+     -7.2,
+     4.3,
+     95,
+     0
+    ],
+    [
+     "nicht",
+     0.4,
+     -6.4,
+     4.2,
+     94,
+     1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     9.6,
+     0.5
+    ],
+    [
+     "unabh-0.2",
+     9.6,
+     0.5
+    ],
+    [
+     "bestaetigt",
+     5.6,
+     0.6
+    ]
+   ]
+  },
+  {
+   "room": "antwort",
+   "at": "7:Kuba",
+   "enter": "schwenk+",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -1.4,
+     -8.4,
+     3.6,
+     98,
+     -5
+    ],
+    [
+     "bruch",
+     0,
+     -7.0,
+     4.6,
+     95.5,
+     0
+    ],
+    [
+     "opfer",
+     0.3,
+     -6.8,
+     4.4,
+     95,
+     1
+    ],
+    [
+     "unklar+0.3",
+     0.6,
+     -7.3,
+     4.5,
+     95,
+     3
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     7,
+     0.5
+    ]
+   ]
+  },
+  {
+   "room": "blockade",
+   "at": "9:Der",
+   "enter": "tief",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -0.6,
+     -8.8,
+     3.4,
+     97.5,
+     -3
+    ],
+    [
+     "blockieren",
+     0.4,
+     -7.2,
+     4.6,
+     95.5,
+     1
+    ],
+    [
+     "im",
+     0.2,
+     -7.0,
+     4.6,
+     95,
+     0
+    ],
+    [
+     "leer+0.3",
+     0.4,
+     -6.4,
+     4.8,
+     94,
+     2
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     13,
+     0.5
+    ],
+    [
+     "im-0.2",
+     13,
+     0.5
+    ],
+    [
+     "waren",
+     7.2,
+     0.6
+    ]
+   ]
+  },
+  {
+   "room": "strom",
+   "at": "11:der",
+   "enter": "schwenk-",
+   "panda": [
+    -1.5,
+    1.0
+   ],
+   "cam": [
+    [
+     0,
+     -0.9,
+     -8.2,
+     3.4,
+     98,
+     -4
+    ],
+    [
+     "stunden",
+     0,
+     -7.0,
+     4.9,
+     95,
+     0
+    ],
+    [
+     "aus+0.3",
+     0.3,
+     -7.6,
+     4.7,
+     95.3,
+     2
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     8.2,
+     0.5
+    ]
+   ],
+   "lead": 0.22
+  },
+  {
+   "room": "fass",
+   "at": "12:Und",
+   "enter": "rein",
+   "panda": [
+    -1.0,
+    -0.9
+   ],
+   "vor": [
+    [
+     "faesser",
+     0.8,
+     -0.95,
+     1.0
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.2,
+     -7.6,
+     3.6,
+     96,
+     -1
+    ],
+    [
+     "ruhig+0.1",
+     0.1,
+     -7.0,
+     3.9,
+     95,
+     0
+    ],
+    [
+     "vierz-0.05",
+     1.85,
+     11.3,
+     3.86,
+     90,
+     0
+    ],
+    [
+     "faesser",
+     1.83,
+     11.5,
+     3.86,
+     90,
+     0
+    ],
+    [
+     "welt+0.55",
+     0.35,
+     -6.9,
+     5.6,
+     93.5,
+     0
+    ],
+    [
+     "von",
+     0.5,
+     -7.3,
+     5.4,
+     94,
+     1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     -1.0,
+     0.9
+    ],
+    [
+     "ruhig",
+     -1.0,
+     0.9
+    ],
+    [
+     "nurK+0.2",
+     14,
+     0.35
+    ]
+   ]
+  },
+  {
+   "room": "waage",
+   "at": "16:Trump",
+   "enter": "schwenk+",
+   "panda": [
+    -1.6,
+    1.0
+   ],
+   "vor": [
+    [
+     "was-0.2",
+     1.2,
+     -0.6,
+     -0.8
+    ]
+   ],
+   "cam": [
+    [
+     0,
+     -0.8,
+     -8.4,
+     3.4,
+     98,
+     -4
+    ],
+    [
+     "geplant",
+     0.2,
+     -7.2,
+     4.7,
+     95.5,
+     0
+    ],
+    [
+     "was",
+     0.3,
+     -7.5,
+     4.6,
+     95.5,
+     1
+    ],
+    [
+     "nochmal+0.3",
+     0.1,
+     -6.9,
+     4.6,
+     95,
+     0
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "fokus": [
+    [
+     0,
+     8,
+     0.55
+    ]
+   ]
+  }
+ ]
+}

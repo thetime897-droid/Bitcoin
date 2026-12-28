@@ -1,0 +1,162 @@
+{
+ "titel": "Angriff auf Kuba",
+ "unter": "Storyboard, 28. Dezember 2026, Panda investiert Talks",
+ "fuss": "Rund 41 Sekunden, 9 Orte. Zeiten sind geschätzt, bis deine Aufnahme da ist.",
+ "szenen": [
+  {
+   "name": "Die erste Sekunde",
+   "zeit": "0,0 bis 1,5 s",
+   "bilder": [
+    0,
+    18,
+    36
+   ],
+   "text": "Die USA haben Kuba angegriffen.",
+   "bewegung": "Im ersten Bild ist ein Kampfjet riesig nah. Die Kamera saust zurück und zeigt die Karte: Er fliegt von Florida auf Havanna zu.",
+   "panda": "Rennt von links herein, fasst sich an den Kopf und zeigt auf die Karte.",
+   "ton": "Ein Whoosh bei der Rückfahrt, ein weicher Ton bei Havanna"
+  },
+  {
+   "name": "Die Börse zuckt kaum",
+   "zeit": "1,5 bis 5,0 s",
+   "bilder": [
+    78,
+    135
+   ],
+   "text": "Und die Börse? Zuckt kaum. Der DAX war am Morgen sogar leicht im Plus.",
+   "bewegung": "Eine Kurslinie läuft fast gerade durch. Genau auf „zuckt“ schlägt sie einmal kurz aus. Dann kommen DAX und US-Futures.",
+   "panda": "Zuckt mit den Schultern und schaut dich an.",
+   "ton": "Ein kurzer Klick beim Ausschlag"
+  },
+  {
+   "name": "Hafen von Havanna",
+   "zeit": "5,0 bis 8,9 s",
+   "bilder": [
+    165,
+    207,
+    249
+   ],
+   "text": "Kampfjets haben eine Marinewerft im Hafen von Havanna getroffen. Trump sagt:",
+   "bewegung": "Zwei Jets ziehen über den Hafen. Auf „getroffen“ steigt Rauch aus den Hallen. Keine Explosion, keine Opferbilder.",
+   "panda": "Schaut den Jets nach, legt dann betroffen die Hand auf die Brust.",
+   "ton": "Leiser Whoosh für die Jets, kein dumpfer Knall"
+  },
+  {
+   "name": "Wo sind die Beweise?",
+   "zeit": "8,9 bis 13,0 s",
+   "bilder": [
+    297,
+    360,
+    375
+   ],
+   "text": "Dort wurden Angriffsdrohnen gebaut. Unabhängig bestätigt ist das bisher nicht.",
+   "bewegung": "Erst eine Seedrohne und eine Flugdrohne. Dann fällt eine Kiste mit „Beweise“ ins Bild, der Deckel klappt auf: Sie ist leer.",
+   "panda": "Beugt sich über die Kiste, schaut zu dir und winkt mit dem Finger ab.",
+   "ton": "Holz-Klick beim Deckel"
+  },
+  {
+   "name": "Kuba antwortet",
+   "zeit": "13,0 bis 17,1 s",
+   "bilder": [
+    435,
+    453,
+    495
+   ],
+   "text": "Kuba spricht von einem Bruch des Völkerrechts. Ob es Opfer gibt, ist noch unklar.",
+   "bewegung": "Das Völkerrechtsbuch bekommt auf „Bruch“ einen Riss. Danach ein Klemmbrett: Opfer, Fragezeichen.",
+   "panda": "Zeigt auf das Buch und spricht dann ernst zu dir.",
+   "ton": "Feiner Riss, dann ein weicher Ton"
+  },
+  {
+   "name": "Die Ölblockade",
+   "zeit": "17,1 bis 22,8 s",
+   "bilder": [
+    552,
+    600,
+    666
+   ],
+   "text": "Der Druck läuft schon das ganze Jahr. Die USA blockieren Öl für Kuba. Im Mai waren Öl und Diesel dort aufgebraucht,",
+   "bewegung": "Ein Tanker fährt los, auf „blockieren“ taucht eine Sperrkette aus Bojen auf. Die Tanknadel fällt auf null.",
+   "panda": "Macht das Stoppzeichen und zeigt auf die Tankanzeige.",
+   "ton": "Klicks, während die Bojen auftauchen"
+  },
+  {
+   "name": "20 Stunden ohne Strom",
+   "zeit": "22,8 bis 25,4 s",
+   "bilder": [
+    717,
+    747
+   ],
+   "text": "und der Strom fällt bis zu 20 Stunden am Tag aus.",
+   "bewegung": "Eine Uhr mit 24 Feldern: 20 davon gehen aus. In den Häusern dahinter erlöschen gleichzeitig die Fenster.",
+   "panda": "Fasst sich mit beiden Händen an den Kopf.",
+   "ton": "Leises Ticken, Feld für Feld"
+  },
+  {
+   "name": "Ein Fass von 2.500",
+   "zeit": "25,4 bis 34,1 s",
+   "bilder": [
+    789,
+    858,
+    990
+   ],
+   "text": "Und warum bleibt die Börse so ruhig? Kuba fördert nur rund 40.000 Fässer Öl am Tag. Die Welt braucht etwa 100 Millionen. Das ist ein Fass von 2.500.",
+   "bewegung": "Die Kamera fährt ganz nah an ein rotes Fass. Dann der Rückzug: Es steckt in einer Wand aus genau 2.500 Fässern.",
+   "panda": "Fragt dich direkt, staunt über die Wand und zwinkert.",
+   "ton": "Whoosh beim Rückzug, Ton auf „ein Fass“"
+  },
+  {
+   "name": "Reden oder Angriff?",
+   "zeit": "34,1 bis 41,0 s",
+   "bilder": [
+    1074,
+    1138,
+    1221
+   ],
+   "text": "Trump sagt, weitere Angriffe sind nicht geplant, außer Kuba schlägt zurück. Was glaubst du: Wird jetzt geredet, oder knallt es nochmal?",
+   "bewegung": "Eine Waage mit Telefon und Kampfjet. Sie kippt genau auf „zurück“, „geredet“ und „knallt“. Schluss mit deinem letzten Wort.",
+   "panda": "Kommt auf dich zu, schaut dir in die Augen und stellt die Frage.",
+   "ton": "Ein Ton je Kippen, kein Ausklang"
+  }
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Der Angriff in der Nacht zum 28. Dezember ist breit bestätigt, unter anderem von NBC, CBS, ABC und Washington Post. Ziel war laut Pentagon eine Marinewerft in Havanna."
+  ],
+  [
+   "Muss ins Bild",
+   "„Dort wurden Angriffsdrohnen gebaut“ ist nur eine Angabe der US-Regierung. Eine unabhängige Bestätigung habe ich nicht gefunden. Im Bild steht „Angabe der USA“."
+  ],
+  [
+   "Stimmt, Stand heute",
+   "Zu Toten oder Verletzten gibt es keine bestätigten Angaben. Das kann sich schnell ändern."
+  ],
+  [
+   "Stimmt, mit Zusatz",
+   "DAX plus 0,3 Prozent, US-Futures minus 0,6 Prozent, laut AP am 28. Dezember. Öl der Sorte Brent stieg um weniger als 0,1 Prozent. Andere Quellen nennen leicht andere Kurse."
+  ],
+  [
+   "Stimmt, mit Zusatz",
+   "Im Mai meldete Kubas Energieministerium, dass Öl und Diesel aufgebraucht sind. Die 20 Stunden ohne Strom nennt das Auswärtige Amt."
+  ],
+  [
+   "Muss gerundet ins Bild, Quellen uneinig",
+   "40.000 Fässer: Mehrere Quellen nennen das als Förderung, eine als Import. Beides wäre winzig für den Weltmarkt. Darum steht „gerundet“ im Bild. Die 100 Millionen sind ein gerundeter Weltwert."
+  ],
+  [
+   "Muss ins Bild",
+   "„Keine weiteren Angriffe geplant“ ist Trumps Aussage, keine Zusage. Im Bild steht „sagt Trump“."
+  ],
+  [
+   "Meine Einordnung",
+   "Dass die kleine Ölmenge die ruhige Börse erklärt, ist eine Einschätzung von Marktkommentaren, kein Beweis."
+  ]
+ ],
+ "besser": [
+  "Einstieg mit Kampfjet direkt vor der Kamera, ganz ohne Text verständlich.",
+  "Große Zahlen werden sichtbar: 2.500 echte Fässer, 24 echte Stundenfelder.",
+  "Behauptung und Beleg sind klar getrennt: Die Beweiskiste ist leer.",
+  "Beide Seiten kommen vor, ohne Explosionen und ohne Opferbilder."
+ ]
+}
