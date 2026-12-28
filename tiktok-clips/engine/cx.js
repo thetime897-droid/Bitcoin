@@ -90,6 +90,8 @@
   };
   const star = (cx, cy, r, rot = 0) => `<polygon fill="#ffde00" points="${[...Array(10)].map((_, i) => { const a = (i * 36 - 90 + rot) * Math.PI / 180, q = i % 2 ? r * 0.38 : r; return (cx + Math.cos(a) * q).toFixed(2) + ',' + (cy + Math.sin(a) * q).toFixed(2); }).join(' ')}"/>`;
   const FLAG = {
+    CU: `<rect width="60" height="40" fill="#fff"/>${[0, 2, 4].map((i) => `<rect y="${i * 8}" width="60" height="8" fill="#002a8f"/>`).join('')}<path d="M0 0L34.6 20L0 40Z" fill="#cf142b"/>${star(11.5, 20, 7).replace('#ffde00', '#fff')}`,
+    RU: '<rect width="60" height="14" fill="#fff"/><rect y="13.3" width="60" height="13.4" fill="#0039a6"/><rect y="26.7" width="60" height="13.3" fill="#d52b1e"/>',
     CN: `<rect width="60" height="40" fill="#ee1c25"/>${star(10, 10, 6)}${star(20, 4, 2, 20)}${star(24, 8, 2, 40)}${star(24, 14, 2)}${star(20, 18, 2, 20)}`,
     US: `<rect width="60" height="40" fill="#b22234"/>${[1, 3, 5, 7, 9, 11].map((i) => `<rect y="${i * 40 / 13}" width="60" height="${40 / 13}" fill="#fff"/>`).join('')}<rect width="26" height="21.5" fill="#3c3b6e"/>${[...Array(23)].map((_, i) => `<circle cx="${2.6 + (i % 6) * 4.1 + (Math.floor(i / 6) % 2) * 0}" cy="${3 + Math.floor(i / 6) * 5.1}" r=".95" fill="#fff"/>`).join('')}`,
   };
@@ -544,7 +546,7 @@
   S.cxLight = (st, p, ctx) => {
     const F = frame(st, p, ctx, { SH: 760, tone: 'gold' }), { w, W } = F, ls = [X.red, X.gold, X.green], body = g(w, { filter: 'url(#cxsh)' }); rect(body, 135, 640, 30, 130, 0, '#7b8596'); rect(body, 40, 40, 220, 610, 50, '#262d39');
     const L = ls.map((c, i) => { const y = 145 + i * 200; circ(body, 150, y, 84, '#151a22'); const gl = circ(w, 150, y, 96, c, { filter: 'url(#cxgl)', opacity: 0 }), on = circ(w, 150, y, 78, c), hi = path(w, `M104 ${y - 26}Q124 ${y - 62} 164 ${y - 62}`, 'none', { stroke: '#fff', 'stroke-width': 9, 'stroke-linecap': 'round', opacity: 0.5 }); return { gl, on, hi }; });
-    const rows = p.items.map((q, i) => { const a = g(w), y = 60 + i * 188, c = q.ok ? X.green : X.red; rect(a, 0, y, W - 330, 160, 28, '#fff', { filter: 'url(#cxsh)' }); circ(a, 74, y + 80, 44, c); line(a, q.ok ? `M52 ${y + 82}L68 ${y + 99}L97 ${y + 63}` : `M57 ${y + 63}L91 ${y + 97}M91 ${y + 63}L57 ${y + 97}`, '#fff', 13); text(a, 140, y + 72, q.text, 38, X.dark, { 'text-anchor': 'start' }); text(a, 140, y + 118, q.sub, 29, c, { 'text-anchor': 'start' }); ctx.cue(q.ok ? 'success' : 'downer', q.at, 0.5); return a; });
+    const rows = p.items.map((q, i) => { const a = g(w), y = 60 + i * 188, c = q.ask ? X.gold : q.ok ? X.green : X.red; rect(a, 0, y, W - 330, 160, 28, '#fff', { filter: 'url(#cxsh)' }); circ(a, 74, y + 80, 44, c); if (q.ask) text(a, 74, y + 101, '?', 62, '#fff'); else line(a, q.ok ? `M52 ${y + 82}L68 ${y + 99}L97 ${y + 63}` : `M57 ${y + 63}L91 ${y + 97}M91 ${y + 63}L57 ${y + 97}`, '#fff', 13); text(a, 140, y + 72, q.text, 38, X.dark, { 'text-anchor': 'start' }); text(a, 140, y + 118, q.sub, 29, c, { 'text-anchor': 'start' }); ctx.cue(q.ok ? 'success' : 'downer', q.at, 0.5); return a; });
     ctx.cue('click', p.yellowAt, 0.8); F.pill(300 + (W - 330) / 2, 672, p.note, p.noteAt, { tone: 'gold', size: 44 });
     return (t) => { const y = t > p.yellowAt; [!y, y, false].forEach((v, i) => { const f = v ? 0.88 + 0.12 * Math.sin(t * 8) : 0.13; op(L[i].on, f); op(L[i].gl, v ? 0.5 : 0); op(L[i].hi, v ? 0.6 : 0.1); }); rows.forEach((e, i) => { const q = spr(t, p.items[i].at, 0.7); op(e, k(t, p.items[i].at, 0.12)); e.setAttribute('transform', `translate(${300 + 420 * (1 - q)} 0)`); }); F.fin(t); };
   };
