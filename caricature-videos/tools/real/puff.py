@@ -1,0 +1,10 @@
+"""Rauchballen: echte Volumen-Wolken in Cycles, sechs Varianten"""
+import sys; sys.path.insert(0,'/home/user/Bitcoin/caricature-videos/tools/blender'); import real as r,bpy,math,time
+from pathlib import Path
+Z=Path('/tmp/claude-0/real/puff'); Z.mkdir(exist_ok=True)
+for i in map(int,sys.argv[1].split(',')):
+    r.neu(); m=bpy.data.materials.new('v'); t=m.node_tree; o=next(n for n in t.nodes if n.type=='OUTPUT_MATERIAL'); [t.nodes.remove(n) for n in list(t.nodes) if n.type=='BSDF_PRINCIPLED']; k=type('K',(),{})(); N=lambda a,**q:(lambda x:[x.inputs[e].__setattr__('default_value',v) if e in x.inputs else setattr(x,e,v) for e,v in q.items()] and x or x)(t.nodes.new('ShaderNode'+a)); L=t.links.new
+    c=N('TexCoord'); v=N('VectorMath',operation='LENGTH'); L(c.outputs['Object'],v.inputs[0]); mp=N('Mapping'); mp.inputs['Location'].default_value=(i*3.7,i*1.9,i*5.1); L(c.outputs['Object'],mp.inputs[0]); n=N('TexNoise',Scale=1.7,Detail=9.0,Roughness=.62); L(mp.outputs[0],n.inputs[0])
+    a=N('Math',operation='MULTIPLY_ADD'); L(n.outputs[0],a.inputs[0]); a.inputs[1].default_value=2.3; a.inputs[2].default_value=-1.15; s=N('Math',operation='SUBTRACT'); L(a.outputs[0],s.inputs[0]); sc=N('Math',operation='MULTIPLY_ADD'); L(v.outputs['Value'],sc.inputs[0]); sc.inputs[1].default_value=1.55; sc.inputs[2].default_value=-1.0; L(sc.outputs[0],s.inputs[1]); d=N('MapRange'); d.inputs[1].default_value=.0; d.inputs[2].default_value=.35; d.inputs[4].default_value=9.0; L(s.outputs[0],d.inputs[0])
+    vp=N('VolumePrincipled'); vp.inputs['Color'].default_value=(.80,.78,.76,1); vp.inputs['Anisotropy'].default_value=.2; L(d.outputs[0],vp.inputs['Density']); L(vp.outputs[0],o.inputs['Volume'])
+    bpy.ops.mesh.primitive_cube_add(size=2.9); bpy.context.object.data.materials.append(m); r.himmel(36,-150,.12,.0); r.sonne(40,-46,5,2); r.kamera((0,-9,.6,86,0),1,skala=1); s_=bpy.context.scene; s_.render.resolution_x=s_.render.resolution_y=420; s_.camera.data.sensor_fit='HORIZONTAL'; s_.camera.data.lens=36*9/3.0; r.werte(48,0,faden=2); cy=s_.cycles; cy.volume_bounces=3; z=time.time(); r.rendern(Z/f'p{i}.png',True); print('puff',i,round(time.time()-z,1))

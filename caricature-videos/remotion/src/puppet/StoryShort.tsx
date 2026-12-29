@@ -10,6 +10,7 @@ export type Story = {
   base?: (t: number) => { dx: number; z: number };                       // steht auf einem Podest / rutscht: Versatz in Panda-Einheiten
   props?: (t: number, s: ActorState) => Partial<ActorState>;
   Signs?: React.FC<{ t: number }>; Graphics: React.FC<{ t: number; E: Record<string, number>; K: any }>;
+  Caption?: React.FC<{ D: any; t: number; x: number; y: number; w: number }>;          // eigener Untertitel-Stil statt Bangers
 };
 const MOUTHS: Mouth[] = ["zu", "klein", "mittel", "gross", "oh"];
 
@@ -19,7 +20,7 @@ const Cap: React.FC<{ D: any; t: number; x: number; y: number; w: number }> = ({
   return <text transform={`translate(${x},${y}) skewX(-7) scale(${(0.8 + 0.2 * k) * s})`} textAnchor="middle" fontFamily="Bangers" fontSize={84} letterSpacing={2} fill="#FFE81A" stroke="#0B0B0D" strokeWidth={16} strokeLinejoin="round" paintOrder="stroke">{c.w}</text>;
 };
 
-export const story = ({ name, data: D, program, show, base, props, Signs, Graphics }: Story): React.FC => {
+export const story = ({ name, data: D, program, show, base, props, Signs, Graphics, Caption = Cap }: Story): React.FC => {
   let cache: ActorState[] | null = null;
   const actor = () => (cache ??= simulate(program, D.frames, D.fps, D.lev, D.mouth.map((m: number) => MOUTHS[m]), D.blinks, () => 0));
   return () => {
@@ -36,7 +37,7 @@ export const story = ({ name, data: D, program, show, base, props, Signs, Graphi
             <linearGradient id="veil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.55" stopColor="#fff" stopOpacity={0.34} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
             {on && P[3] !== undefined && <clipPath id="kante"><rect x={-200} y={-200} width={1500} height={P[3] + 200} /></clipPath>}</defs>
           <rect width={1080} height={820} fill="url(#veil)" fillOpacity={D.licht === "kino" ? 0.25 : 1} opacity={st.veil} />
-          {D.safe ? <text x={74} y={184} fontFamily="Inter" fontWeight={600} fontSize={19} fill="#3E4250" opacity={0.55}>Panda investiert Talks · {D.date} · Keine Anlageberatung</text> : <><text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
+          {D.safe ? <text x={74} y={184} fontFamily="Inter" fontWeight={600} fontSize={19} fill={Caption === Cap ? "#3E4250" : "#fff"} opacity={Caption === Cap ? 0.55 : 0.85} style={Caption === Cap ? undefined : { textShadow: "0 1px 5px rgba(8,14,26,.7)" }}>Panda investiert Talks · {D.date} · Keine Anlageberatung</text> : <><text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
           <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text></>}
           {on && <g clipPath={P[3] !== undefined ? "url(#kante)" : undefined}><g transform={`translate(${P[0] + b.dx * P[2]},${P[1] - b.z * P[2]}) scale(${P[2]})`}>
             {D.licht === "kino" && <g transform={`translate(${s.x + s.wx * 0.5},-6) skewX(-58) scale(1,${0.34 * (1 - Math.min(0.5, ar / 260))})`} opacity={Math.max(0, 1 - ar / 300)}><ellipse cx={0} cy={-250} rx={205} ry={300} fill="url(#sh)" /><ellipse cx={0} cy={-560} rx={215} ry={215} fill="url(#sh)" /></g>}
@@ -45,7 +46,7 @@ export const story = ({ name, data: D, program, show, base, props, Signs, Graphi
             {Signs && <g transform={`translate(${s.x},${-Math.min(0, s.air)})`}><Signs t={t} /></g>}
           </g></g>}
           <Graphics t={t} E={D.E} K={K} />
-          <Cap D={D} t={t} x={cap[0]} y={cap[1]} w={cap[2]} />
+          <Caption D={D} t={t} x={cap[0]} y={cap[1]} w={cap[2]} />
         </svg>
         <Audio src={staticFile(`${name}/audio.wav`)} />
       </AbsoluteFill>

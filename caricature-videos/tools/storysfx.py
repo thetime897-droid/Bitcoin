@@ -351,3 +351,11 @@ def score_kubanews(plan, E, baked):
     pop(E["droht"], 0.06, 440); wh(E["viel"] - 0.35, 1.0, 0.06, (0, 0), 500, 4200, 0.5, 91); pop(E["staerker"], 0.08, 500); wh(E["nicht3"] - 0.45, 0.9, 0.04, (0, 0), 700, 4600, 0.4, 92)
     pop(E["zwei"], 0.06, 480); pop(E["zurueck2"], 0.07, 420); pop(E["verhandelt"], 0.07, 540); pop(E["reden"], 0.055, 560); [klick(E[k_] - 0.1, 0.035, f, 0.2, 95 + i) for i, (k_, f) in enumerate((("es", 1400), ("was2", 1500), ("sogar", 1620)))]; pop(E["sogar"], 0.075, 540)
     return S
+
+
+def score_kubareal(plan, E, baked):
+    """wie kubanews, dazu zwei leise, helle Wellenzüge am Meer und kurzes Brösel-Rieseln beim Steinbruch (nichts unter 700 Hz)"""
+    S = score_kubanews(plan, E, baked); m = next(s for s in plan["stations"] if s["room"] == "schiffe")
+    for i, (t, d) in enumerate(((m["t0"] - 0.2, 2.6), (m["t0"] + 2.1, 3.0))): S.append(("whoosh", t, 0.022, (-0.4 + 0.8 * i, 0.4 - 0.8 * i), dict(d=d, lo=900, hi=5200, peak=0.55, seed=301 + i)))
+    for i in range(9): S.append(("holz", E["bruch"] + 0.22 + 0.075 * i + 0.02 * (i % 3), 0.020 * (1 - i / 11), (0.15, 0.15), dict(f=2100 + 170 * (i * 5 % 7), d=0.03, dull=1.2, seed=320 + i)))
+    return S

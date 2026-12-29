@@ -43,15 +43,15 @@ def camera(plan, t, i=None):
         if 0 <= d < 0.9: f = amp * math.exp(-7 * d) * min(1, d / 0.02); c[3] += f * math.sin(62 * d); c[4] += 0.7 * f * math.sin(47 * d + 1.2)
     nx = st[i + 1]["enter"] if i + 1 < len(st) else ""; u = max(0.0, 1 - (s["t1"] - t) / o_); v = 1 - out3((t - s["t0"]) / i_)
     ya = math.radians(c[4]); fw = np.array([-math.sin(ya), math.cos(ya), 0])
-    q = 0.5 * (0.84 if R else 1) if plan.get("weich") else 1                                                                      # weich: kürzerer Schwenk, kein leerer Himmel
-    if nx == "hoch": c[3] += (22 if q < 1 else 62) * u ** 2.3; c[2] += 1.5 * u ** 2
-    if nx == "tief": c[3] -= 22 * u ** 2.3; c[2] -= 1.2 * u ** 2
+    q = plan.get("schwung") or (0.5 * (0.84 if R else 1) if plan.get("weich") else 1); hub = (plan.get("schwung") or 0.42) / 0.42                                                                      # weich: kürzerer Schwenk, kein leerer Himmel
+    if nx == "hoch": c[3] += (22 * min(1, hub) if q < 1 else 62) * u ** 2.3; c[2] += 1.5 * u ** 2
+    if nx == "tief": c[3] -= 22 * min(1, hub) * u ** 2.3; c[2] -= 1.2 * min(1, hub) * u ** 2
     if nx[:7] == "schwenk": c[4] += (-1 if nx[-1] == "+" else 1) * 78 * q * u ** 2.4
-    if nx == "rein": c[:3] += fw * 6.5 * g * u ** 2.4
-    if s["enter"] == "hoch": c[3] += (24 if q < 1 else 60) * v ** 1.25
-    if s["enter"] == "tief": c[3] += 9 * v ** 1.25; c[2] += 3.4 * v
+    if nx == "rein": c[:3] += fw * 6.5 * g * min(1, hub) * u ** 2.4
+    if s["enter"] == "hoch": c[3] += (24 * min(1, hub) if q < 1 else 60) * v ** 1.25
+    if s["enter"] == "tief": c[3] += 9 * min(1, hub) * v ** 1.25; c[2] += 3.4 * min(1, hub) * v
     if s["enter"][:7] == "schwenk": c[4] += (1 if s["enter"][-1] == "+" else -1) * 78 * q * v ** 1.2
-    if s["enter"] == "rein": c[:3] -= fw * 7 * g * v
+    if s["enter"] == "rein": c[:3] -= fw * 7 * g * min(1, hub) * v
     return (*c, i)
 
 
