@@ -1,0 +1,405 @@
+{
+ "_doc": "Tanken, 3 Dinge: erste 25 Sekunden (Szenen 1 bis 5), nur Effekte. Platten: blender/real_tankfilm.py, Regie: regie_tank.py. Mit der echten Aufnahme: words/voice tauschen, stumm und Platzhalter weg, original true.",
+ "name": "tanken",
+ "words": "examples/tanken_words.json",
+ "voice": "/tmp/claude-0/story/tanken/stimme.wav",
+ "original": true,
+ "stumm": true,
+ "tail": 0,
+ "date": "29. Dezember 2026",
+ "hinweis": "Nachgestellte Animation",
+ "score": "tanken",
+ "weich": true,
+ "ruhig": true,
+ "licht": "echt",
+ "kopf": true,
+ "boden": {
+  "nacht": 0.2,
+  "mast": 0.16,
+  "kalender": 0
+ },
+ "events": {
+  "diese": "0:Diese",
+  "drei": "0:3",
+  "tanken": "0:Tanken",
+  "jetzt": "0:jetzt",
+  "wissen": "0:wissen",
+  "bevor": "0:bevor",
+  "donnerstag": "0:Donnerstagabend",
+  "spaet": "0:spät",
+  "erstens": "1:Erstens",
+  "rabatt": "1:Tankrabatt",
+  "siebzehn": "1:17",
+  "cent": "1:Cent",
+  "endet": "1:endet",
+  "dez": "1:31",
+  "litern": "2:Litern",
+  "rund": "2:rund",
+  "acht": "2:8",
+  "euro": "2:Euro",
+  "adac": "3:ADAC",
+  "raet": "3:rät",
+  "tanke": "3:Tanke",
+  "spaetestens": "3:spätestens",
+  "mittwoch": "3:Mittwoch",
+  "ist4": "4:Ist",
+  "halb": "4:halb",
+  "lohnt": "4:lohnt",
+  "keine": "4:keine",
+  "extra": "4:Extrafahrt",
+  "laut5": "5:Laut",
+  "preise5": "5:Preise",
+  "sogar": "5:sogar",
+  "silvester": "5:Silvester",
+  "anziehen": "5:anziehen",
+  "zweitens": "6:Zweitens",
+  "januar": "6:Januar",
+  "faellt": "6:fällt",
+  "regel": "6:12-Uhr",
+  "weg": "6:weg",
+  "tankst": "7:Tankstellen",
+  "duerfen": "7:dürfen",
+  "jederzeit": "7:jederzeit",
+  "erhoehen": "7:erhöhen",
+  "nicht7": "7:nicht",
+  "einmal": "7:einmal",
+  "tag": "7:Tag"
+ },
+ "derived": {
+  "griffzeit": "tanke+0.05"
+ },
+ "anker": {
+  "griff": {
+   "modul": "tank_blatt",
+   "weg": "griff",
+   "ab": "griffzeit"
+  }
+ },
+ "baked": [],
+ "safe": [
+  1.0,
+  540,
+  960
+ ],
+ "zoom": [
+  620,
+  1000,
+  [
+   [
+    "endet-0.05",
+    1.03,
+    0.18
+   ],
+   [
+    "endet+0.5",
+    1.0,
+    0.4
+   ],
+   [
+    "acht-0.05",
+    1.06,
+    0.18
+   ],
+   [
+    "euro+0.35",
+    1.0,
+    0.45
+   ],
+   [
+    "mittwoch-0.05",
+    1.05,
+    0.18
+   ],
+   [
+    "ist4-0.1",
+    1.0,
+    0.3
+   ],
+   [
+    "weg-0.05",
+    1.04,
+    0.16
+   ],
+   [
+    "weg+0.45",
+    1.0,
+    0.4
+   ]
+  ]
+ ],
+ "schlieren": [
+  [
+   0.42,
+   1.25,
+   8
+  ]
+ ],
+ "stations": [
+  {
+   "room": "nacht",
+   "at": null,
+   "enter": "",
+   "panda": [
+    -0.985,
+    -3.62
+   ],
+   "panda_m": 1.8,
+   "mass": 0.62,
+   "cam": [
+    [
+     0,
+     0.032,
+     -0.352,
+     1.402,
+     90,
+     0
+    ],
+    [
+     0.42,
+     0.03,
+     -0.36,
+     1.4,
+     90,
+     0
+    ],
+    [
+     1.55,
+     -0.52,
+     -6.7,
+     1.545,
+     94.8,
+     0
+    ],
+    [
+     "bevor",
+     -0.6,
+     -7.05,
+     1.55,
+     95,
+     0
+    ],
+    [
+     "spaet",
+     -0.58,
+     -6.75,
+     1.55,
+     95,
+     0.3
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "veil": 0
+  },
+  {
+   "room": "anzeige",
+   "at": "1:Erstens",
+   "enter": "schwenk+",
+   "mass": 0.075,
+   "panda": null,
+   "cam": [
+    [
+     0,
+     1.4,
+     3.3,
+     1.505,
+     90,
+     2.2
+    ],
+    [
+     "endet",
+     1.415,
+     3.33,
+     1.5,
+     90,
+     1.2
+    ],
+    [
+     "litern",
+     1.42,
+     3.36,
+     1.495,
+     90,
+     0.8
+    ],
+    [
+     "euro",
+     1.425,
+     3.4,
+     1.485,
+     89.6,
+     0.4
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "veil": 0
+  },
+  {
+   "room": "kalender",
+   "at": "3:Der",
+   "lead": 0.14,
+   "enter": "hoch",
+   "mass": 0.2,
+   "panda": [
+    -0.18,
+    0.42,
+    0.14
+   ],
+   "panda_m": 1.16,
+   "cam": [
+    [
+     0,
+     -0.04,
+     -2.02,
+     1.44,
+     90,
+     -0.6
+    ],
+    [
+     "tanke",
+     0,
+     -1.95,
+     1.45,
+     90,
+     0
+    ],
+    [
+     "mittwoch",
+     0.05,
+     -1.86,
+     1.46,
+     90,
+     0.3
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "veil": 0
+  },
+  {
+   "room": "tacho",
+   "at": "4:Ist",
+   "enter": "tief",
+   "mass": 0.01,
+   "panda": null,
+   "cam": [
+    [
+     0,
+     -0.004,
+     -0.35,
+     1.1,
+     82,
+     0.4
+    ],
+    [
+     "halb",
+     0,
+     -0.338,
+     1.1,
+     82,
+     0
+    ],
+    [
+     "laut5-0.1",
+     0.003,
+     -0.33,
+     1.1,
+     82.2,
+     -0.2
+    ],
+    [
+     "laut5+1.0",
+     0.002,
+     -0.342,
+     1.102,
+     103.6,
+     -1.2
+    ],
+    [
+     "anziehen",
+     0.002,
+     -0.33,
+     1.105,
+     104,
+     -1.8
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "veil": 0
+  },
+  {
+   "room": "mast",
+   "at": "6:Zweitens",
+   "enter": "rein",
+   "mass": 0.14,
+   "panda": [
+    -0.7,
+    0.91
+   ],
+   "panda_m": 1.66,
+   "cam": [
+    [
+     0,
+     -0.1,
+     -2.75,
+     1.22,
+     98.6,
+     -0.6
+    ],
+    [
+     "regel",
+     0,
+     -2.6,
+     1.25,
+     99,
+     0
+    ],
+    [
+     "weg",
+     0.03,
+     -2.52,
+     1.25,
+     99,
+     0.2
+    ],
+    [
+     "jederzeit",
+     0,
+     -2.62,
+     1.25,
+     99,
+     0
+    ],
+    [
+     "tag",
+     -0.01,
+     -2.52,
+     1.25,
+     99,
+     0.1
+    ]
+   ],
+   "cap": [
+    476,
+    1640,
+    800
+   ],
+   "veil": 0
+  }
+ ],
+ "fx_gain": 3.2
+}

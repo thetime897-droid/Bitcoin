@@ -20,6 +20,12 @@ const Cap: React.FC<{ D: any; t: number; x: number; y: number; w: number }> = ({
   return <text transform={`translate(${x},${y}) skewX(-7) scale(${(0.8 + 0.2 * k) * s})`} textAnchor="middle" fontFamily="Bangers" fontSize={84} letterSpacing={2} fill="#FFE81A" stroke="#0B0B0D" strokeWidth={16} strokeLinejoin="round" paintOrder="stroke">{c.w}</text>;
 };
 
+/** Echt-Look: enger Kontaktschatten unter jedem Schuh, weicher Schatten der Figur; auf nassem Boden dazu eine schwache Spiegelung */
+const Boden: React.FC<{ s: ActorState; nass: number }> = ({ s, nass }) => { const ar = Math.max(0, s.air), o = 1 - Math.min(0.75, ar / 200);
+  return <g><defs><radialGradient id="bsh"><stop offset="0" stopColor="#04060A" stopOpacity={0.62} /><stop offset="0.55" stopColor="#04060A" stopOpacity={0.3} /><stop offset="1" stopColor="#04060A" stopOpacity={0} /></radialGradient><linearGradient id="spg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={1} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient><mask id="spm"><rect x={-900} y={0} width={1800} height={420} fill="url(#spg)" /></mask><filter id="spb" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="3 9" /></filter></defs>
+    {nass > 0 && <g mask="url(#spm)" opacity={nass * o}><g filter="url(#spb)"><g transform="translate(0,14) scale(1,-1)"><PandaActor s={s} id="spiegel" /></g></g></g>}
+    <ellipse cx={s.x + s.wx * 0.5 + 40} cy={8} rx={330} ry={50} fill="url(#bsh)" opacity={o * 0.9} />{[s.flx, s.frx].map((x, i) => <ellipse key={i} cx={x} cy={0} rx={96} ry={17} fill="url(#bsh)" opacity={o * Math.max(0, 1 - (i ? s.fry : s.fly) / 60)} />)}</g>; };
+
 export const story = ({ name, data: D, program, show, base, props, Signs, Graphics, Caption = Cap }: Story): React.FC => {
   let cache: ActorState[] | null = null;
   const actor = () => (cache ??= simulate(program, D.frames, D.fps, D.lev, D.mouth.map((m: number) => MOUTHS[m]), D.blinks, () => 0));
@@ -37,11 +43,13 @@ export const story = ({ name, data: D, program, show, base, props, Signs, Graphi
             <linearGradient id="veil" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stopColor="#fff" stopOpacity={0.5} /><stop offset="0.55" stopColor="#fff" stopOpacity={0.34} /><stop offset="1" stopColor="#fff" stopOpacity={0} /></linearGradient>
             {on && P[3] !== undefined && <clipPath id="kante"><rect x={-200} y={-200} width={1500} height={P[3] + 200} /></clipPath>}</defs>
           <rect width={1080} height={820} fill="url(#veil)" fillOpacity={D.licht === "kino" ? 0.25 : 1} opacity={st.veil} />
+          {D.kopf && <><defs><linearGradient id="kopfband" x1="0" x2="0" y1="0" y2="1"><stop offset="0.45" stopColor="#06090F" stopOpacity={0.46} /><stop offset="1" stopColor="#06090F" stopOpacity={0} /></linearGradient></defs><rect width={1080} height={340} fill="url(#kopfband)" /></>}
           {D.safe ? <text x={74} y={184} fontFamily="Inter" fontWeight={600} fontSize={19} fill={Caption === Cap ? "#3E4250" : "#fff"} opacity={Caption === Cap ? 0.55 : 0.85} style={Caption === Cap ? undefined : { textShadow: "0 1px 2px rgba(8,14,26,.85), 0 0 9px rgba(8,14,26,.75)" }}>Panda investiert Talks · {D.date} · Keine Anlageberatung{D.hinweis ? ` · ${D.hinweis}` : ""}</text> : <><text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
           <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text></>}
           {on && <g clipPath={P[3] !== undefined ? "url(#kante)" : undefined}><g transform={`translate(${P[0] + b.dx * P[2]},${P[1] - b.z * P[2]}) scale(${P[2]})`}>
             {D.licht === "kino" && <g transform={`translate(${s.x + s.wx * 0.5},-6) skewX(-58) scale(1,${0.34 * (1 - Math.min(0.5, ar / 260))})`} opacity={Math.max(0, 1 - ar / 300)}><ellipse cx={0} cy={-250} rx={205} ry={300} fill="url(#sh)" /><ellipse cx={0} cy={-560} rx={215} ry={215} fill="url(#sh)" /></g>}
             {P[3] === undefined && <ellipse cx={s.x + s.wx * 0.5} cy={-4} rx={250 * (1 - Math.min(0.45, ar / 260))} ry={34 * (1 - Math.min(0.45, ar / 260))} fill="url(#sh)" opacity={Math.max(0, 1 - ar / 300)} />}
+            {D.boden && <Boden s={s} nass={D.boden[st.room] ?? 0} />}
             <PandaActor s={{ ...s, ...(props?.(t, s) ?? {}) }} />
             {Signs && <g transform={`translate(${s.x},${-Math.min(0, s.air)})`}><Signs t={t} /></g>}
           </g></g>}

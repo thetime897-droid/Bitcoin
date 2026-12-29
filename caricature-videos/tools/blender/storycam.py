@@ -2,6 +2,7 @@
 Der Panda steht fest in der Welt – fährt die Kamera weg, bleibt er zurück (er fliegt nie mit). Übergänge am Schnitt:
   hoch     Kamera schwenkt in den Himmel, im neuen Ort wieder herunter        schwenk+/-  Reißschwenk nach rechts/links
   tief     Kamera senkt sich nach unten durch                        plan["weich"] = kurze Schwenks, längere Mischung
+  (Station "mass": Maßstab des Ortes für alle Wege, 1 = großer Platz, 0.07 = Nahaufnahme)
   rein     Kamera stößt nach vorn durch (Staub/Blitz), neuer Ort zieht auf    staub       nur helle Überblendung (Wolke füllt das Bild)
 """
 import math
@@ -36,7 +37,7 @@ def camera(plan, t, i=None):
     """→ x, y, z, Neigung°, Gier° (90 = waagerecht, Gier + = nach links), Station"""
     st = plan["stations"]; i = index(plan, t) if i is None else i; s = st[i]; a, p = _path(s)
     c = a[0, 1:].copy() if p is None or t <= a[0, 0] else a[-1, 1:].copy() if t >= a[-1, 0] else p(t)
-    b = t + plan.get("versatz", 0); c = np.array(c, float); c[0] += 0.05 * math.sin(b * 0.7); c[2] += 0.035 * math.sin(b * 0.9 + 1)          # lebt minimal
+    b = t + plan.get("versatz", 0); c = np.array(c, float); m = s.get("mass", 1.0); c[0] += 0.05 * m * math.sin(b * 0.7); c[2] += 0.035 * m * math.sin(b * 0.9 + 1)          # lebt minimal
     R = plan.get("ruhig"); o_, i_, g = (0.60, 1.10, 0.66) if R else (OUT, IN, 1.0)                              # ruhig: längere Fahrten, kleinere Wege
     for t_, amp in plan.get("stoss") or []:                                                                     # Einschlag: kurzer, abklingender Ruck
         d = t - t_
@@ -44,14 +45,14 @@ def camera(plan, t, i=None):
     nx = st[i + 1]["enter"] if i + 1 < len(st) else ""; u = max(0.0, 1 - (s["t1"] - t) / o_); v = 1 - out3((t - s["t0"]) / i_)
     ya = math.radians(c[4]); fw = np.array([-math.sin(ya), math.cos(ya), 0])
     q = plan.get("schwung") or (0.5 * (0.84 if R else 1) if plan.get("weich") else 1); hub = (plan.get("schwung") or 0.42) / 0.42                                                                      # weich: kürzerer Schwenk, kein leerer Himmel
-    if nx == "hoch": c[3] += (22 * min(1, hub) if q < 1 else 62) * u ** 2.3; c[2] += 1.5 * u ** 2
-    if nx == "tief": c[3] -= 22 * min(1, hub) * u ** 2.3; c[2] -= 1.2 * min(1, hub) * u ** 2
+    if nx == "hoch": c[3] += (22 * min(1, hub) if q < 1 else 62) * u ** 2.3; c[2] += 1.5 * m * u ** 2
+    if nx == "tief": c[3] -= 22 * min(1, hub) * u ** 2.3; c[2] -= 1.2 * m * min(1, hub) * u ** 2
     if nx[:7] == "schwenk": c[4] += (-1 if nx[-1] == "+" else 1) * 78 * q * u ** 2.4
-    if nx == "rein": c[:3] += fw * 6.5 * g * min(1, hub) * u ** 2.4
+    if nx == "rein": c[:3] += fw * 6.5 * m * g * min(1, hub) * u ** 2.4
     if s["enter"] == "hoch": c[3] += (24 * min(1, hub) if q < 1 else 60) * v ** 1.25
-    if s["enter"] == "tief": c[3] += 9 * min(1, hub) * v ** 1.25; c[2] += 3.4 * min(1, hub) * v
+    if s["enter"] == "tief": c[3] += 9 * min(1, hub) * v ** 1.25; c[2] += 3.4 * m * min(1, hub) * v
     if s["enter"][:7] == "schwenk": c[4] += (1 if s["enter"][-1] == "+" else -1) * 78 * q * v ** 1.2
-    if s["enter"] == "rein": c[:3] -= fw * 7 * g * min(1, hub) * v
+    if s["enter"] == "rein": c[:3] -= fw * 7 * m * g * min(1, hub) * v
     return (*c, i)
 
 
@@ -78,4 +79,4 @@ def view(plan, t):
 
 def speed(plan, t, dt=0.5 / 30):
     """Bildverschiebung in Pixeln während der Belichtung (steuert die Bewegungsunschärfe)"""
-    a = camera(plan, t); b = camera(plan, t + dt, a[5]); return F * math.radians(abs(b[3] - a[3]) + abs(b[4] - a[4])) + F * math.dist(a[:3], b[:3]) / 11
+    a = camera(plan, t); b = camera(plan, t + dt, a[5]); m = plan["stations"][a[5]].get("mass", 1.0); return F * math.radians(abs(b[3] - a[3]) + abs(b[4] - a[4])) + F * math.dist(a[:3], b[:3]) / 11 / m

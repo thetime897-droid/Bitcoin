@@ -21,7 +21,8 @@ import storycam as sc  # noqa: E402
 BILD = Path("/tmp/claude-0/real/bild")
 W, H, F = 1080, 1920, sc.F
 sm = sc.sm
-lin = lambda p: np.clip(p, 0, None)
+STREU = False                           # genauere Umrechnung für große Kamerawege (Regie: STREU = (Szenen,))
+NAH = 0.35                              # näher als das wird nichts gezeichnet (Regie darf kleiner stellen)
 
 
 def lade(p):
@@ -63,15 +64,27 @@ class Szene:
     def karte(s, i, c, k, cx, cy, R):
         """Rückrechnung: Bildpunkt der neuen Kamera → Punkt auf Platte i (feste Punktsuche über die Tiefe)"""
         g = 3; h, w = H // g, W // g; u, v = np.meshgrid((np.arange(w) + 0.5) * g, (np.arange(h) + 0.5) * g); u = (u - cx) / k; v = (v - cy) / k; D = np.stack([u / F, -v / F, -np.ones_like(u)], -1) @ R.T; Z = s.z[i]; zh, zw = Z.shape; C = s.v[i]; Ri = s.res[i]; o = np.array(c[:3]) - C[:3]; fw = -R[:, 2]; f = F * s.q; d = None
-        for it in range(7):
+        if STREU: d = s.streu(i, c, k, cx, cy, R, g, o, Ri)
+        for it in range(0 if STREU else 7):
             if d is None: d = np.full((h, w), float(np.median(Z[Z < 700])) if (Z < 700).any() else 50.0, np.float32)
             P = (o + D * d[..., None]) @ Ri; t = np.maximum(-P[..., 2], 0.05); mx = zw / 2 + f * P[..., 0] / t; my = zh / 2 - f * P[..., 1] / t
             zq = cv2.remap(Z, (mx - 0.5).astype(np.float32), (my - 0.5).astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE)
             # Punkt auf der Platte in Tiefe zq → Tiefe in der neuen Kamera
             Q = np.stack([(mx - zw / 2) / f * zq, -(my - zh / 2) / f * zq, -zq], -1) @ Ri.T - o; dn = np.maximum(Q @ fw, 0.05).astype(np.float32); d = dn if it < 3 else 0.5 * d + 0.5 * dn
-        d = cv2.GaussianBlur(cv2.medianBlur(d.astype(np.float32), 5), (0, 0), 0.8); P = (o + D * d[..., None]) @ Ri; t = np.maximum(-P[..., 2], 0.05); mx = zw / 2 + f * P[..., 0] / t - 0.5; my = zh / 2 - f * P[..., 1] / t - 0.5
-        zq = cv2.remap(Z, (mx).astype(np.float32), (my).astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); s.gut = cv2.resize(cv2.GaussianBlur((np.abs(zq - t) / np.maximum(np.minimum(zq, t), .1) < 0.25).astype(np.float32), (0, 0), 1.5), (W, H), interpolation=cv2.INTER_LINEAR)
+        d = cv2.GaussianBlur(cv2.medianBlur(d.astype(np.float32), 5), (0, 0), 0.8) if not STREU else d; P = (o + D * d[..., None]) @ Ri; t = np.maximum(-P[..., 2], 0.05); mx = zw / 2 + f * P[..., 0] / t - 0.5; my = zh / 2 - f * P[..., 1] / t - 0.5
+        zq = cv2.remap(Z, (mx).astype(np.float32), (my).astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); s.gut = cv2.resize(cv2.GaussianBlur((np.abs(zq - t) / np.maximum(np.minimum(zq, t), .1) < (0.07 if STREU else 0.25)).astype(np.float32), (0, 0), 1.5), (W, H), interpolation=cv2.INTER_LINEAR)
         return cv2.resize(mx.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), cv2.resize(my.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), d
+
+    def streu(s, i, c, k, cx, cy, R, g, o, Ri):
+        """Tiefe der Platte Punkt für Punkt in die neue Kamera werfen (nächster Punkt gewinnt): Kanten bleiben gerade, Lücken bekommen die Tiefe des Hintergrunds"""
+        Z = s.z[i]; zh, zw = Z.shape; f = F * s.q; h, w = H // g, W // g; u, v = np.meshgrid(np.arange(zw) + .5 - zw / 2, np.arange(zh) + .5 - zh / 2); Q = np.stack([u / f * Z, -v / f * Z, -Z], -1).reshape(-1, 3).astype(np.float32) @ (Ri.T @ R).astype(np.float32) - (o @ R).astype(np.float32); t = -Q[:, 2]; q = t > 0.05; Q, t = Q[q], t[q]
+        x = np.floor((cx + k * F * Q[:, 0] / t) / g).astype(int); y = np.floor((cy - k * F * Q[:, 1] / t) / g).astype(int); q = (x >= 0) & (x < w) & (y >= 0) & (y < h); x, y, t = x[q], y[q], t[q]; r = np.argsort(-t, kind="stable"); d = np.zeros(h * w, np.float32); d[(y * w + x)[r]] = t[r]; d = d.reshape(h, w)
+        # feine Risse (Vergrößerung) schließen: hat ein Punkt ringsum viel nähere Nachbarn, gehört er dazu
+        for _ in range(2): b = np.where(d > 0, d, 1e4).astype(np.float32); m = cv2.medianBlur(b, 5); d = np.where((m < 1e4) & (b > m * 1.12), m, d)
+        n = 0
+        while (d <= 0).any() and n < 400:                                                        # Lücken von außen füllen, der fernere Nachbar gewinnt
+            m = cv2.dilate(d, np.ones((3, 3), np.uint8)); d = np.where(d > 0, d, m); n += 1
+        return np.where(d > 0, d, 50).astype(np.float32)
 
     def fest(s, c, sicht, mische):
         """Hintergrund aus den nächsten Platten; mische = Gewichte der Schatten-Fassungen"""
@@ -98,7 +111,7 @@ Szene.fest_a = _alpha
 
 
 def punkt(c, sicht, P):
-    R = sc.basis(c[3], c[4]); v = R.T @ (np.asarray(P, float) - np.array(c[:3])); d = -v[2]; k, cx, cy = sicht; d_ = max(d, 0.3); return cx + k * F * v[0] / d_, cy - k * F * v[1] / d_, d
+    R = sc.basis(c[3], c[4]); v = R.T @ (np.asarray(P, float) - np.array(c[:3])); d = -v[2]; k, cx, cy = sicht; d_ = max(d, min(0.3, NAH)); return cx + k * F * v[0] / d_, cy - k * F * v[1] / d_, d
 
 
 def lege(im, st, A, a=1.0, hell=1.0, farbe=None, unschaerfe=0.0, maske=None, versatz=None, spiegel=None):
@@ -119,7 +132,7 @@ def frei(im, S, c, sicht, n, d=(0, 0, 0), s=1.0, dreh=0.0, a=1.0, j=0, hell=1.0,
     if a <= 0.004 or s <= 0.004: return im
     m = S.m["frei"][n]; C0 = np.array(m["blick"], float); q = m["voll"][0] / (W * S.m["rand"]); um = np.array(um if um is not None else m["mitte"], float); R0 = sc.basis(C0[3], C0[4]); v = R0.T @ (um - C0[:3]); z0 = -v[2]; p0 = np.array([m["voll"][0] / 2 + F * q * v[0] / z0, m["voll"][1] / 2 - F * q * v[1] / z0]) - m["rahmen"]
     x, y, z1 = punkt(c, sicht, um + np.array(d, float))
-    if z1 < 0.35: return im
+    if z1 < NAH: return im
     g = s * sicht[0] * z0 / z1 / q; w = math.radians(dreh - (c[4] - C0[4]) * 0); M = np.array([[math.cos(w) * breit, math.sin(w)], [-math.sin(w) * breit, math.cos(w)]]) * g; A = np.concatenate([M, (np.array([x, y]) - M @ p0)[:, None]], 1); f = m.get("folge"); j0 = int(math.floor(j)); u = j - j0; n_ = f or m.get("bilder") or 1; idx = lambda i: i % n_ if f else min(max(i, 0), n_ - 1)
     if schatten: dx, dy, gr, bl, kr = schatten; B = A.copy(); B[:, :2] *= gr; B[:, 2] = np.array([x + dx * sicht[0], y + dy * sicht[0]]) - B[:, :2] @ p0; im = lege(im, S.frei(n, idx(j0))[1:] if False else S.frei(n, idx(j0)), B, a * kr, farbe=(0.02, 0.02, 0.03), unschaerfe=bl)
     if u < 0.02 or idx(j0) == idx(j0 + 1): return lege(im, S.frei(n, idx(j0)), A, a, hell, unschaerfe=blur, maske=maske)
@@ -196,14 +209,14 @@ def look(im, saat, gamma=1.0, kontrast=0.10, warm=0.02, vig=0.16, glanz=0.16, ko
 
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("platten"); ap.add_argument("plan"); ap.add_argument("regie"); ap.add_argument("out"); ap.add_argument("--frames"); ap.add_argument("--step", type=int, default=1); ap.add_argument("--at"); a = ap.parse_args(); cv2.setNumThreads(1)
-    plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); sp = importlib.util.spec_from_file_location("regie", a.regie); sys.modules["realcomp"] = sys.modules["__main__"]; re_ = importlib.util.module_from_spec(sp); sp.loader.exec_module(re_); cache = {}
+    plan = json.loads(Path(a.plan).read_text()); out = Path(a.out); out.mkdir(parents=True, exist_ok=True); sp = importlib.util.spec_from_file_location("regie", a.regie); sys.modules["realcomp"] = sys.modules["__main__"]; re_ = importlib.util.module_from_spec(sp); sp.loader.exec_module(re_); cache = {}; globals()["NAH"] = getattr(re_, "NAH", NAH); streu_ = getattr(re_, "STREU", ()); sys.modules["realcomp"].NAH = NAH
     def S(n):
         if n not in cache:
             while len(cache) > 1: cache.pop(next(iter(cache)))
             cache[n] = Szene(Path(a.platten) / n)
         return cache[n]
     st = plan["stations"]; fps = plan["fps"]
-    def bild(t, i): c = sc.camera(plan, t, i); return re_.SZENE[st[i]["room"]](t, plan["E"], S(st[i]["room"]), c[:5], sc.view(plan, t), st[i])
+    def bild(t, i): globals()["STREU"] = st[i]["room"] in streu_; c = sc.camera(plan, t, i); return re_.SZENE[st[i]["room"]](t, plan["E"], S(st[i]["room"]), c[:5], sc.view(plan, t), st[i])
     def shot(t):
         i = sc.index(plan, t); im = bild(t, i); bw = plan.get("mischung", 0.16)
         for k, e in ((i, st[i]["t1"]), (i - 1, st[i]["t0"])):
@@ -211,7 +224,7 @@ def main():
         return im
     fr = [int(float(x) * fps) for x in a.at.split(",")] if a.at else range(*[(int(p[0]), min(int(p[1]), plan["frames"])) for p in [(a.frames or f"0:{plan['frames']}").split(":")]][0], a.step)
     for f in fr:
-        t = f / fps; v = sc.speed(plan, t); n = int(min(9, max(1, v / 9))); im = shot(t)
+        t = f / fps; v = sc.speed(plan, t); n = int(min(9, max(1, v / 9, *[q for a_, b_, q in plan.get("schlieren") or [] if a_ <= t < b_ and getattr(re_, "SCHLIEREN", False)]))); im = shot(t)
         for k in range(1, n): im = im + shot(t + k / n * 0.5 / fps)
         cv2.imwrite(str(out / f"f_{f:04d}.jpg"), np.clip(look(im / n, f, **getattr(re_, "LOOK", {})) * 255 + 0.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
     print("fertig", len(fr))

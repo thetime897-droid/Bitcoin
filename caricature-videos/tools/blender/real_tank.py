@@ -75,16 +75,47 @@ def dach(x0, x1, y0, y1, z=4.6, licht=26):
         for y in np.arange(y0 + 1.2, y1 - .5, 2.8): kasten(x - .50, x + .50, y - .30, y + .30, z - .05, z + .01, stoff("rahmen", "#EDEDED", .3, .4), .01); kasten(x - .45, x + .45, y - .25, y + .25, z - .056, z - .05, leucht("dachlicht", "#FFF7E8", licht), 0)
 
 
+def waren():
+    """Verpackungen fürs Regal: Flaschen, Dosen, Tüten, Schachteln (ohne Marken), als Vorlagen zum Vervielfältigen"""
+    P = []
+    def vorlage(b, h, bau):
+        a = set(bpy.data.objects); bau(); n = [o for o in bpy.data.objects if o not in a]
+        for o in n: o.location.z -= 0; o["ebene"] = "vorlage"
+        P.append((b, h, n))
+    M = lambda n, c, r_=.35, l=.4: stoff("ware" + n, c, r_, 0, relief=.02, fleck=.05, lack=l)
+    for i, (f, e, d) in enumerate((("#6B2A16", "#B5342A", "#D9D9D6"), ("#C9DCE4", "#2F6DA6", "#F2F2F0"), ("#B7791C", "#E8E1CC", "#2C6B3C"), ("#38562F", "#D7C46A", "#1E1E20"), ("#D8D2BE", "#7A4A86", "#E9E9E6"))):
+        def flasche(f=f, e=e, d=d, i=i): dreh([(.001, 0), (.034, 0), (.036, .01), (.036, .17), (.030, .205), (.013, .245), (.012, .262)], 0, 0, 0, M(f"f{i}", f, .12, .8), 14); dreh([(.0366, .06), (.0366, .15)], 0, 0, 0, M(f"e{i}", e), 14); dreh([(.0145, .255), (.0145, .278), (.001, .279)], 0, 0, 0, M(f"d{i}", d), 10)
+        vorlage(.078, .28, flasche)
+    for i, (f, e) in enumerate((("#9A2620", "#E4E0D6"), ("#1F4F86", "#C9CDD2"), ("#2B2C2F", "#8FB34A"), ("#C9A227", "#3A2A1C"))):
+        def dose(f=f, e=e, i=i): dreh([(.001, 0), (.028, 0), (.033, .008), (.033, .150), (.027, .160), (.001, .160)], 0, 0, 0, M(f"o{i}", f, .22, .6), 14); dreh([(.0334, .05), (.0334, .105)], 0, 0, 0, M(f"p{i}", e, .25), 14)
+        vorlage(.070, .16, dose)
+    for i, (f, e) in enumerate((("#B8322A", "#EFC94C"), ("#2D5E3E", "#E9E2CE"), ("#D08A24", "#7A1F1A"), ("#34507A", "#DADFE5"))):
+        def tuete(f=f, e=e, i=i): r.loft([[(math.copysign(min(abs(math.cos(t)) ** .5, 1) * .085 * k, math.cos(t)), math.copysign(abs(math.sin(t)) ** .8, math.sin(t)) * .034 * m, z) for t in np.linspace(0, math.tau, 20, endpoint=False)] for z, k, m in ((0, 1, .1), (.02, .98, .5), (.12, .94, 1), (.21, .97, .5), (.235, 1, .08))], M(f"t{i}", f, .28, .5)); kasten(-.055, .055, -.0365, -.030, .075, .155, M(f"u{i}", e), .003)
+        vorlage(.178, .24, tuete)
+    for i, (f, e, b, h) in enumerate((("#E3DDCF", "#A33A2C", .11, .19), ("#31405A", "#D9B64A", .09, .14), ("#CFC6B4", "#3F7A63", .14, .22), ("#7C2B2B", "#E6DFD0", .10, .10))):
+        def schachtel(f=f, e=e, b=b, h=h, i=i): kasten(-b / 2, b / 2, -.05, .05, 0, h, M(f"s{i}", f, .5, .1), .003); kasten(-b * .42, b * .42, -.0515, -.05, h * .35, h * .72, M(f"v{i}", e, .5, .1), 0)
+        vorlage(b, h, schachtel)
+    for _, _, n in P:
+        for o in n: o.hide_render = True; o.location = (0, -500, 0)
+    return P
+
+
 def laden(y, x0=-7, x1=7):
     """Shop mit Glasfront, warmes Licht, Regale"""
     R = stoff("alurahmen", "#3A3E42", .35, .7, relief=.03); W = stoff("putzwand", "#C9C5BC", .85, tex="painted_plaster_wall", hell=1.2, satt=.5, skala=.4); kasten(x0 - 5, x0, y, y + 6, 0, 3.6, W, .02); kasten(x1, x1 + 5, y, y + 6, 0, 3.6, W, .02); kasten(x0 - 5, x1 + 5, y - .25, y + 6, 3.0, 3.75, stoff("blende2", "#1A2C40", .35, .15, lack=.5), .03); kasten(x0, x1, y + 5.5, y + 5.6, 0, 3, stoff("innen", "#D8CDB9", .8), 0); kasten(x0, x1, y, y + 6, -.02, .01, stoff("fliesen", "#B9B4A8", .2), 0)
-    q = np.random.default_rng(4)
     for x in np.arange(x0, x1 + .1, 1.75): kasten(x - .04, x + .04, y - .05, y + .05, 0, 3, R, .005)
     for z in (0.05, 2.35): kasten(x0, x1, y - .05, y + .05, z - .04, z + .04, R, .005)
+    P = waren(); q = np.random.default_rng(4)
     for z in (.3, .75, 1.2, 1.65, 2.1):
         for yy in (y + 2.2, y + 5.1):
             kasten(x0 + .4, x1 - 2.2, yy, yy + .35, z - .03, z, R, 0); x = x0 + .5
-            while x < x1 - 2.4: b = q.uniform(.07, .16); c = q.choice(["#C4372B", "#E0B52C", "#2E6CB0", "#E9E6DE", "#3C8E4E", "#B65A1E", "#20242A"]); kasten(x, x + b, yy + .05, yy + .3, z, z + q.uniform(.16, .30), stoff("w" + c, c, .4, lack=.4), .004); x += b + .02
+            while x < x1 - 2.6:                                                                # gleiche Ware steht in Reihen nebeneinander, mit kleinen Lücken
+                b, h, teile = P[q.integers(len(P))]; n = int(q.integers(4, 9)); 
+                for i in range(n):
+                    if x < x1 - 2.4 and q.random() > .07 and h < .42:
+                        for o in teile: c = o.copy(); bpy.context.scene.collection.objects.link(c); c.location = (x + b / 2, yy + .12 + q.uniform(-.01, .01), z); c["ebene"] = "fest"
+                    x += b + .012
+                x += .03
     for x in np.arange(x0 + 1, x1, 2.4): kasten(x - .5, x + .5, y + 1.2, y + 1.5, 2.93, 2.96, leucht("ladenlicht", "#FFE2B4", 30), 0)
     g = bpy.data.materials.new("scheibe"); k = K(g); t = k.n("BsdfTransparent"); s = k.n("BsdfGlossy", _Roughness=.02); x = k.n("MixShader", _Fac=.10); k.v(t.outputs[0], x.inputs[1]); k.v(s.outputs[0], x.inputs[2]); k.v(x.outputs[0], k.o.inputs[0]); flaeche([(x0, y, 0), (x1, y, 0), (x1, y, 3), (x0, y, 3)], g)
 
@@ -243,4 +274,4 @@ def bon():
 if __name__ == "__main__":
     a = sys.argv; opt = lambda n, d: type(d)(a[a.index(n) + 1]) if n in a else d; Z = Path(a[1]); Z.mkdir(parents=True, exist_ok=True)
     for n in a[2].split(","):
-        f, k = S[n]; r.neu(); f(); c = k["c"]; r.werte(opt("--proben", 64), k["licht"], faden=opt("--faden", 4)); fo = k["fokus"]; r.kamera(c, 1.0, max(.05, (fo[1] - c[1])), k["blende"], opt("--skala", .6)); r.sichtbar(lambda e: (True, True)); r.rendern(Z / f"{n}.png"); print("fertig", n, flush=True)
+        f, k = S[n]; r.neu(); f(); c = k["c"]; r.werte(opt("--proben", 64), k["licht"], faden=opt("--faden", 4)); fo = k["fokus"]; r.kamera(c, 1.0, max(.05, (fo[1] - c[1])), k["blende"], opt("--skala", .6)); r.sichtbar(lambda e: (e != "vorlage",) * 2); r.rendern(Z / f"{n}.png"); print("fertig", n, flush=True)

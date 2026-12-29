@@ -1,0 +1,49 @@
+// Regiebuch „Tanken“ (Szenen 1 bis 5): redet mit dem Zuschauer, reißt das Kalenderblatt selbst ab, erschrickt bei jedem Preissprung
+import data from "../generated/tanken.json";
+import { Key, Program, SIGN, Spec, ik, pose } from "./acting";
+import { ActorState, HIP_Y, clamp } from "./PandaActor";
+
+const D: any = data;
+export const E: Record<string, number> = D.E;
+export const ST: Record<string, { t0: number; t1: number }> = Object.fromEntries(D.st.map((s: any) => [s.room, s]));
+const keys: Key[] = [], osc: Program["osc"] = [], hops: Program["hops"] = [];
+const roh = (t: number, s: Spec) => keys.push({ t: Math.max(0, t), p: pose(s) });
+let alt: Spec = { f: "neutral", x: 0 };
+const g = (t: number, s: Spec) => { roh(t - 0.16, { ...alt, gx: s.gx ?? 0, gy: s.gy ?? 0, lean: -(s.lean ?? 0) * 0.45, tilt: (s.tilt ?? 0) * 0.5, x: ((s.x as number) ?? 0) - 5 }); roh(t, s); alt = s; };
+const neu = (t: number, s: Spec) => { roh(t, s); alt = s; };
+const wob = (a: number, b: number, ch: any, amp: number, hz: number, ph = 0) => osc.push({ a, b, ch, amp, hz, ph });
+const H: ["huefte", "faust"] = ["huefte", "faust"], G = E.griffzeit;
+
+// 1 Nacht: läuft von links ins Licht, zeigt drei Finger, tippt aufs Handgelenk
+neu(0, { r: ["haeng", "locker"], l: ["haeng", "locker"], f: "neutral", gx: 0.4, x: -760 });
+neu(2.02, { r: ["zaehl", "drei"], l: H, f: "froh", lean: 3, tilt: 3, gx: 0, x: 0 }); wob(2.2, 2.75, "ra2", 6, 3);
+g(E.donnerstag - 0.05, { r: ["uhr", "eins"], l: ["brust", "faust"], f: "ernst", lean: 2, turn: 0, gx: 0.1, gy: 0.5, x: 0 });
+g(E.spaet - 0.08, { r: ["kopf", "offen"], l: H, f: "sorge", lean: -4, tilt: 4, gx: 0, x: 0 });
+// 3 Kalender: schaut hoch, springt, reißt ab, zeigt auf den 30.
+neu(ST.kalender.t0, { r: ["zeig", "eins", -26], l: H, f: "denk", lean: 2, turn: 3, gx: 0.8, gy: -1, nod: -2, x: 0 });
+g(G - 0.42, { r: ["oben", "offen"], l: ["runter", "offen"], f: "begeistert", lean: 3, turn: 3, gx: 0.8, gy: -1, nod: -3, y: 26, x: 0 }); hops.push({ t: G - 0.2, h: 150, d: 0.44 });
+g(G + 0.42, { r: ["zeig", "eins", -30], l: H, f: "froh", lean: 3, turn: 4, gx: 0.9, gy: -0.9, x: 0 });
+g(E.mittwoch - 0.05, { r: ["stopp", "eins"], l: H, f: "ernst", lean: 4, tilt: 3, gx: 0, x: 0 }); wob(E.mittwoch, E.mittwoch + 0.4, "ra2", 9, 3);
+// 5 Preismast
+neu(ST.mast.t0, { r: ["zaehl", "zwei"], l: H, f: "neutral", lean: 2, tilt: 3, gx: 0, x: 0 });
+g(E.regel, { r: ["zeig", "eins", -30], l: H, f: "neutral", lean: 2, turn: 4, gx: 0.9, gy: -1, nod: -2, x: 0 });
+g(E.weg - 0.02, { r: ["praes", "offen"], l: H, f: "skeptisch", tilt: 5, gx: 0, x: 0 });
+g(E.jederzeit - 0.05, { r: ["zeig", "offen", -30], l: ["wange", "offen"], f: "staun", lean: -4, turn: 4, gx: 0.9, gy: -1, nod: -3, x: -10 });
+g(E.nicht7, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -6, turn: 3, gx: 0.8, gy: -1, nod: -4, x: -18 });
+g(E.tag - 0.12, { r: ["schulter", "offen", -14], l: ["schulter", "offen", -14], f: "sorge", tilt: 5, gx: 0, x: -14 });
+
+export const PROGRAM: Program = {
+  run: [{ a: 1.02, b: 1.95 }], walks: [{ a: 0.98, b: 2.0, from: -760, to: 0, c: 330 }], zwinker: [],
+  kontakt: [[2.0, E.donnerstag - 0.1], [E.spaet - 0.1, ST.nacht.t1], [E.mittwoch - 0.1, ST.kalender.t1], [ST.mast.t0, E.regel - 0.15], [E.weg, E.jederzeit - 0.2], [E.tag - 0.1, 99]],
+  keys, hops, osc, alive: true, lead: true, beats: [E.spaet, E.mittwoch, E.regel, E.weg, E.jederzeit, E.erhoehen, E.nicht7, E.einmal], resets: [ST.kalender.t0, ST.mast.t0] };
+export const SHOW: [number, number][] = [[1.0, ST.nacht.t1], [ST.kalender.t0, ST.kalender.t1], [ST.mast.t0, 99]];
+export const base = () => ({ dx: 0, z: 0 });
+// Hand am Kalenderblatt: der Griffpunkt kommt je Bild aus derselben Formel wie das Papier (tank_blatt.py)
+const weich = (u: number) => { const q = clamp(u); return q * q * (3 - 2 * q); };
+export const props = (t: number, s: ActorState): Partial<ActorState> => {
+  const w = weich((t - G + 0.2) / 0.17) * (1 - weich((t - G - 0.27) / 0.2)); if (w <= 0) return {};
+  const f = Math.min(D.frames - 1, Math.round(t * D.fps)), P = D.panda[f], Z = D.anker.griff[f]; if (!P || !Z) return {};
+  const a = (-(s.lean + s.sway) * Math.PI) / 180, x = (Z[0] - P[0]) / P[2] - s.x - s.wx, y = (Z[1] - P[1]) / P[2] - (s.y - s.air - s.toe * 16) - HIP_Y, h = [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a) + HIP_Y];
+  const r = Math.atan2(h[1] + 410, h[0] - 115), q = ik(h[0] - 62 * Math.cos(r), h[1] - 62 * Math.sin(r)), m = (p: number, z: number) => p + (z - p) * w, zu = w > 0.8 && t < G + 0.29, S = SIGN[zu ? "greif" : "offen"];
+  return { ra1: m(s.ra1, q.a1), ra2: m(s.ra2, q.a2), rk: m(s.rk, q.k), rh: m(s.rh, (r * 180) / Math.PI - q.a2), rOver: true, rT: S[0], rI: S[1], rM: S[2], rR: S[3], rP: S[4], rA: S[5], rS: S[6] };
+};

@@ -59,9 +59,9 @@ def main():
     # Bild-Lage des Pandas (Fußpunkt, Maßstab, Tischkante) und der Zahlen-Anker je Bild
     ruhe = {**plan, "stations": [{**s, "enter": ""} for s in st]}
     def lage(c, s, t):
-        x, y = s["panda"]
+        x, y = s["panda"][:2]
         for a_, d_, x_, y_ in s.get("vor", []): u = sc.sm((t - T(a_)) / d_); x += (x_ - x) * u; y += (y_ - y) * u        # kommt nach vorn / geht zurück: echter Weg im Raum
-        a = sc.project(c, (x, y, 0)); b = sc.project(c, (x, y, sc.PANDA_M)); q = None
+        z = s["panda"][2] if len(s["panda"]) > 2 else 0; a = sc.project(c, (x, y, z)); b = sc.project(c, (x, y, z + s.get("panda_m", sc.PANDA_M))); q = None
         if a and b: q = [round(a[0], 1), round(a[1], 1), round((a[1] - b[1]) / sc.UNITS, 4)]
         if q and s.get("vor"):                                                             # ganze Figur: Schuhe bleiben im Bild; ganz nah: Kinn bleibt über dem Untertitel
             g = 1850 + (1560 + 430 * q[2] - 1850) * sc.sm((q[2] - 0.88) / 0.25); h = -45 * math.log(math.exp(-(q[1] - g) / 45) + 1); u = sc.sm((s["t1"] - 0.1 - t) / 0.25) if s is not st[-1] and st[st.index(s) + 1]["enter"] in ("hoch", "tief") else 1
@@ -70,6 +70,7 @@ def main():
         return q
     def punkt(P, t):                                                                       # Anker: fester Punkt oder Griff eines Hebels {um, laenge, winkel, dreh: [[Grad, ab, Dauer]]}
         if not isinstance(P, dict): return P
+        if "modul" in P: return getattr(__import__(P["modul"]), P["weg"])(t - T(P["ab"]))                                       # bewegter Gegenstand mit eigener Bahn (z. B. tank_blatt.griff)
         w = math.radians(P["winkel"] - sum(g * sc.sm((t - T(a)) / d) for g, a, d in P["dreh"])); x, y, z = P["um"]; return (x + P["laenge"] * math.sin(w), y, z + P["laenge"] * math.cos(w))
     panda, anker = [], {k: [] for k in cfg.get("anker", {})}
     for f in range(nfr):
@@ -94,7 +95,7 @@ def main():
     for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45), 3)
     blinks, t = [], 1.7
     while t < total - 0.4: blinks.append(round(t, 2)); t += 2.3 + 1.5 * ((len(blinks) * 7919) % 10) / 10
-    out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), licht=cfg.get("licht"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), panda=bool(s["panda"])) for s in st],
+    out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), licht=cfg.get("licht"), boden=cfg.get("boden"), kopf=cfg.get("kopf"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), panda=bool(s["panda"])) for s in st],
                panda=panda, anker=anker, mouth=mouth, lev=[round(float(x), 3) for x in sm], blinks=blinks, caps=caps)
     (gen / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"{total:.2f} s, {nfr} Bilder", [(s["room"], s["t0"]) for s in st])
@@ -102,7 +103,7 @@ def main():
 
     # Ton: Originalspur (nur Pegel) + eigene Effekte; Pops weichen den schon enthaltenen aus
     # "original": Stimme 1:1, kein Pegel, kein Limiter
-    N = int(total * SR); mix = np.zeros((N, 2)); fx = np.zeros((N, 2)); orig = cfg.get("original"); lv = lufs(cfg["voice"]); gv = 1.0 if orig else 10 ** ((cfg["voice_lufs"] - lv) / 20); mix[:len(v2)] += v2[:N] * gv
+    N = int(total * SR); mix = np.zeros((N, 2)); fx = np.zeros((N, 2)); orig = cfg.get("original"); stumm = cfg.get("stumm"); lv = -15 if stumm else lufs(cfg["voice"]); gv = 1.0 if orig else 10 ** ((cfg["voice_lufs"] - lv) / 20); mix[:len(v2)] += v2[:N] * (0 if stumm else gv)        # stumm: Aufnahme fehlt noch, nur Effekte
 
     def put(x, tt, g, p0=0.0, p1=None):
         s_ = place(x, p0, p1); i = int(max(0, tt) * SR); s_ = s_[:max(0, N - i)] * g; fx[i:i + len(s_)] += s_ * cfg.get("fx_gain", 2.0) * (10 ** ((lv + 15) / 20) if orig else 1)
