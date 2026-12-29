@@ -176,3 +176,9 @@ macht): als eigenes Theme (`"theme": "neon"`) bauen – transparenter Hintergrun
   Grün und Rot kommen in jedem Börsenvideo beide vor. Pro Clip führt eine Farbe. Ein Minus steht nie in Grün.
 - **Neue Börsenszenen:** `cxMonitor` (Handelsmonitor, Kerzen laufen live, Kursschild wechselt die Farbe) und `cxFlap` (mechanische Kurstafel mit Klappziffern). Erfundene Kursverläufe immer als „Schema, keine echten Kurse“ kennzeichnen.
 - **Vor dem Export:** `node check.cjs storyboards/<name>.json --boerse`
+
+## Neue Szenen (cx3/cx4)
+
+- `cx3.js` (Steuer/Recht): `cxStamp`, `cxJar`, `cxBalance`, `cxBarrier`, `cxCalc`, `cxCrack`, `cxLanes`, `cxHourglass`, `cxParliament`, `cxCage`, `cxCarry`
+- `cx4.js` (Inflation/Kaufkraft): `cxBurger`, `cxDiner`, `cxBurgerGrid`, `cxRegister`, `cxSafe`, `cxPillow`, `cxInflate`, `cxGlobe`, `cxStacks`, `cxAvalanche`, `cxTwoTowers`, `cxCoaster`, `cxThree` (3 Zahlenblöcke für „diese drei Dinge“), `cxEuroAsk`
+- Export: höchstens 3 Render-Prozesse gleichzeitig, je Prozess nur eine Szene, sonst reicht der Arbeitsspeicher nicht.
