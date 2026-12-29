@@ -1,5 +1,5 @@
 {
- "_doc": "Schnee in NRW, 3 Dinge: Aufnahme des Nutzers (ungeschnitten, nur Stille vorn und hinten weg). Platten: blender/real_schneefilm.py, Regie: regie_schnee.py. Effekte leise, unter Sprache noch leiser (Wunsch 29.12.2026).",
+ "_doc": "Schnee in NRW, 3 Dinge: Aufnahme des Nutzers (ungekürzte Wörter, Sätze mit naht.py direkt aneinandergesetzt). Platten: blender/real_schneefilm.py, Regie: regie_schnee.py. Effekte leise, unter Sprache noch leiser (Wunsch 29.12.2026).",
  "name": "schnee",
  "words": "examples/schnee_words.json",
  "voice": "/tmp/claude-0/story/schnee/stimme.wav",
@@ -693,5 +693,6 @@
    "veil": 0
   }
  ],
- "abstand": 27
+ "abstand": 27,
+ "abstand_leise": 10
 }
