@@ -4,7 +4,7 @@ import math
 import numpy as np
 
 B, H = 0.62, 0.78                       # Blattgröße in Metern
-BILDER, FPS = 54, 30                    # Bildfolge ab dem Zugreifen
+BILDER, FPS = 42, 30                    # Bildfolge ab dem Zugreifen
 LOS = 0.27                              # Hand lässt los
 # Zeit, Ecke unten links (x, y, z), Neigung (unten zum Betrachter), Rolle im Bild, Drehung um die Hochachse, Wölbung
 _K = np.array([
@@ -13,12 +13,11 @@ _K = np.array([
     (0.11, .098, .360, 1.170, 19, -5, 6, .30),
     (0.19, .115, .290, 1.070, 27, -10, 10, .34),
     (0.27, .140, .235, .965, 30, -14, 12, .26),
-    (0.45, .250, .150, .800, 12, -4, 4, -.10),
-    (0.70, .420, .060, .640, -26, 16, -8, -.24),
-    (0.95, .430, -.020, .420, 14, 6, 10, .20),
-    (1.25, .330, -.100, .200, 38, -14, 16, .26),
-    (1.55, .400, -.200, -.060, 10, 4, 0, -.12),
-    (1.80, .500, -.300, -.340, -14, 12, -10, -.1)])
+    (0.45, .255, .110, .840, 12, -4, 4, -.10),            # losgelassen: segelt nach vorn an der Kamera vorbei (nicht in die Tonne dahinter)
+    (0.70, .390, -.260, .660, -22, 14, -8, -.22),
+    (0.95, .440, -.600, .340, 14, 6, 10, .20),
+    (1.25, .420, -.860, -.100, 32, -12, 14, .22),
+    (1.55, .460, -.960, -.620, 10, 4, 0, -.1)])
 _T, _W = _K[:, 0], _K[:, 1:]; _M = np.gradient(_W, _T, axis=0)
 
 

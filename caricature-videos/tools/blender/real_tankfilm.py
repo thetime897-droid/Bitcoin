@@ -86,6 +86,7 @@ def main():
                 if fl: bpy.context.scene.cycles.samples = max(16, pr // 2)
                 for j, x in list(enumerate(namen))[slice(*[int(q) if q else None for q in opt("--bilder", ":").split(":")])]: r.sichtbar(lambda y: (y == x, y in (x, "fest"))); r.rendern(Z / f"{e}_{j}.png", True, ra)
                 bpy.context.scene.cycles.samples = pr
+        if mp.exists(): meta["frei"] = {**json.loads(mp.read_text()).get("frei", {}), **{e: q for e, q in meta["frei"].items() if not nur or e in nur}}      # parallele Läufe ergänzen sich
         mp.write_text(json.dumps(meta)); print("fertig", n, flush=True)
 
 

@@ -89,12 +89,24 @@ def rinnsal(im, t, c, si, L):
     return im
 
 
+def tropfen(im, scharf, c, si, P, r, lang=1.0, farbe=(.36, .74, 1.0)):
+    """fallender Benzintropfen als echte Linse: dreht das Bild dahinter um, dunkler Rand, Glanzpunkt, Bernsteinton"""
+    x, y, z = punkt(c, si, P)
+    if z < NAH: return im
+    R = r * si[0] * F / z; n = int(R * 2.2 * max(1, lang)) + 3; X, Y = int(x), int(y)
+    if R < 1.5 or X - n < 0 or Y - n < 0 or X + n >= W or Y + n >= H: return im
+    yy, xx = np.mgrid[-n:n + 1, -n:n + 1].astype("f4"); yy = yy - (y - Y); xx = xx - (x - X); u = yy / (R * lang); b = np.where(u < 0, 1 - .42 * np.clip(-u, 0, 1) ** 1.3 * min(1, max(0, lang - .92) * 5), 1); d = np.hypot(xx / (R * b), u); m = np.clip((1 - d) * R * .8 + .5, 0, 1)[..., None]
+    q = np.clip(d, 0, 1) ** 2; s = cv2.remap(scharf, (X - xx * (4.5 + 5 * q)).astype("f4"), (Y - yy * (4.5 + 5 * q)).astype("f4"), cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101); s = np.clip(s * 1.25 + .05, 0, 1.1) * np.array(farbe, "f4"); s = s * (1 - .72 * np.clip((d - .70) / .30, 0, 1) ** 1.6)[..., None]
+    l = np.exp(-((xx + R * .34) ** 2 + (yy + R * .38) ** 2) / (R * .17) ** 2) + .55 * np.exp(-((xx - R * .36) ** 2 / (R * .30) ** 2 + (yy - R * .52) ** 2 / (R * .10) ** 2)); g = im[Y - n:Y + n + 1, X - n:X + n + 1]; im[Y - n:Y + n + 1, X - n:X + n + 1] = g * (1 - m) + (s + l[..., None] * np.array([.75, .92, 1.0], "f4")) * m; return im
+
+
 # ------------------------------------------------------------------------------------------------ Szenen
 def nacht(t, E, S, c, si, st):
     im, d = S.fest(c, si, [1.0]); f = 1 - an(t, .42, .85); im = ringe(im, t, c, si, 90, (-4.5, 3.5), (-6.4, 1.2), k=.8 * (1 - f), extra=[(.17 - .02, .02, (t - .74) / .9, .42), (.15, .02, (t - .86) / .9, .30)])
     im = scheibe(im, 44 * f ** 1.3); im = regen(im, t, c, si, 620, (-5, 4), (-6.6, 1.4), k=1 - f); ab = max(0.0, -.36 - c[1]) if c[1] < -.36 else 0.0; dx = -.40 * ab - .10 * ab ** 1.5
     q = t - .16; fall = 4.9 * max(0, q) ** 2; zit = .0012 * math.sin(40 * t) * math.exp(-5 * max(0, q)) * (q > 0); los = min(1, max(0, t / .16))
-    im = frei(im, S, c, si, "tropfen", (dx, 0, -fall - .0025 * los), s=1 + .12 * los * (q < 0)); im = frei(im, S, c, si, "hahn", (dx, 0, zit + .10 * ab)); return im
+    im = frei(im, S, c, si, "hahn", (dx, 0, zit + .10 * ab)); lang = 1.10 + .22 * los if q < 0 else 1.32 - .30 * min(1, q / .05) + .05 * math.sin(60 * q) * math.exp(-9 * q)
+    return tropfen(im, cv2.GaussianBlur(im, (0, 0), 6), c, si, (.1415 + dx * (q < 0), .02, 1.3085 - .004 * los - fall), .0052 + .0012 * los, lang) if fall < 1.3 else im
 
 
 def liter(t, E): u = min(1, max(0, (t - E["erstens"] + .25) / (E["litern"] + .12 - E["erstens"] + .25))); return 50 * (u if u < .82 else .82 + .18 * math.sin((u - .82) / .18 * math.pi / 2))

@@ -27,10 +27,10 @@ g(E.mittwoch - 0.05, { r: ["stopp", "eins"], l: H, f: "ernst", lean: 4, tilt: 3,
 // 5 Preismast
 neu(ST.mast.t0, { r: ["zaehl", "zwei"], l: H, f: "neutral", lean: 2, tilt: 3, gx: 0, x: 0 });
 g(E.regel, { r: ["zeig", "eins", -30], l: H, f: "neutral", lean: 2, turn: 4, gx: 0.9, gy: -1, nod: -2, x: 0 });
-g(E.weg - 0.02, { r: ["praes", "offen"], l: H, f: "skeptisch", tilt: 5, gx: 0, x: 0 });
-g(E.jederzeit - 0.05, { r: ["zeig", "offen", -30], l: ["wange", "offen"], f: "staun", lean: -4, turn: 4, gx: 0.9, gy: -1, nod: -3, x: -10 });
-g(E.nicht7, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -6, turn: 3, gx: 0.8, gy: -1, nod: -4, x: -18 });
-g(E.tag - 0.12, { r: ["schulter", "offen", -14], l: ["schulter", "offen", -14], f: "sorge", tilt: 5, gx: 0, x: -14 });
+g(E.weg - 0.02, { r: ["stopp", "eins"], l: H, f: "skeptisch", tilt: 5, gx: 0, x: 0 }); wob(E.weg, E.weg + 0.7, "ra2", 10, 2.8);
+g(E.jederzeit - 0.05, { r: ["zeig", "offen", -44], l: ["wange", "offen"], f: "staun", lean: -4, turn: 4, gx: 0.9, gy: -1, nod: -3, x: -10 });
+g(E.nicht7, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -4, turn: 3, gx: 0.8, gy: -1, nod: -4, x: 26 });
+g(E.tag - 0.12, { r: ["schulter", "offen", -14], l: H, f: "sorge", tilt: 5, gx: 0, x: 14 });
 
 export const PROGRAM: Program = {
   run: [{ a: 1.02, b: 1.95 }], walks: [{ a: 0.98, b: 2.0, from: -760, to: 0, c: 330 }], zwinker: [],
