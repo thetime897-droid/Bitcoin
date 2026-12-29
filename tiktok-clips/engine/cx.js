@@ -90,6 +90,10 @@
   };
   const star = (cx, cy, r, rot = 0) => `<polygon fill="#ffde00" points="${[...Array(10)].map((_, i) => { const a = (i * 36 - 90 + rot) * Math.PI / 180, q = i % 2 ? r * 0.38 : r; return (cx + Math.cos(a) * q).toFixed(2) + ',' + (cy + Math.sin(a) * q).toFixed(2); }).join(' ')}"/>`;
   const FLAG = {
+    EU: `<rect width="60" height="40" fill="#003399"/>${[...Array(12)].map((_, i) => star(30 + 12.5 * Math.sin(i * Math.PI / 6), 20 - 12.5 * Math.cos(i * Math.PI / 6), 2.7)).join('')}`,
+    FR: '<rect width="60" height="40" fill="#fff"/><rect width="20" height="40" fill="#0055a4"/><rect x="40" width="20" height="40" fill="#ef4135"/>',
+    UN: '<rect width="60" height="40" fill="#4b92db"/><g fill="none" stroke="#fff" stroke-width="1.1"><circle cx="30" cy="19" r="9"/><circle cx="30" cy="19" r="5.6"/><circle cx="30" cy="19" r="2.4"/><path d="M21 19H39M30 10V28M23.6 12.6L36.4 25.4M36.4 12.6L23.6 25.4"/><path d="M19 13Q14 25 28 32M41 13Q46 25 32 32" stroke-width="2.6"/></g>',
+    SK: '<rect width="60" height="40" fill="#fff"/><rect y="13.3" width="60" height="13.4" fill="#0b4ea2"/><rect y="26.7" width="60" height="13.3" fill="#ee1c25"/><path d="M11 9H29V21Q29 29 20 32Q11 29 11 21Z" fill="#ee1c25" stroke="#fff" stroke-width="1.4"/><path d="M20 12V26M16 16H24M14.5 20.5H25.5" stroke="#fff" stroke-width="2"/><path d="M13.5 26Q16 23 18 25.500Q20 22 22 25.500Q24 23 26.500 26Q24 29.500 20 31Q16 29.500 13.500 26Z" fill="#0b4ea2"/>',
     CU: `<rect width="60" height="40" fill="#fff"/>${[0, 2, 4].map((i) => `<rect y="${i * 8}" width="60" height="8" fill="#002a8f"/>`).join('')}<path d="M0 0L34.6 20L0 40Z" fill="#cf142b"/>${star(11.5, 20, 7).replace('#ffde00', '#fff')}`,
     RU: '<rect width="60" height="14" fill="#fff"/><rect y="13.3" width="60" height="13.4" fill="#0039a6"/><rect y="26.7" width="60" height="13.3" fill="#d52b1e"/>',
     CN: `<rect width="60" height="40" fill="#ee1c25"/>${star(10, 10, 6)}${star(20, 4, 2, 20)}${star(24, 8, 2, 40)}${star(24, 14, 2)}${star(20, 18, 2, 20)}`,
@@ -336,8 +340,8 @@
   S.cxScale = (st, p, ctx) => {
     const F = frame(st, p, ctx, { SH: 760, tone: 'purple' }), { w, W, SH } = F, cx = W / 2, py = 250, L = 290, a1 = p.leftAt ?? 0.9, a2 = p.tipAt ?? 2.4;
     path(w, `M${cx - 14} ${py}H${cx + 14}L${cx + 26} ${SH - 90}H${cx - 26}Z`, '#6b7585'); rect(w, cx - 150, SH - 96, 300, 40, 18, X.dark); const beam = g(w); rect(beam, -L - 16, -12, L * 2 + 32, 24, 12, X.dark); circ(beam, 0, 0, 30, X.gold, { stroke: '#fff', 'stroke-width': 8 });
-    const pan = [-1, 1].map((s) => { const a = g(w); line(a, 'M0 0L-118 210M0 0L118 210', '#8b95a5', 6); path(a, 'M-150 208H150Q132 262 0 262Q-132 262 -150 208Z', s < 0 ? X.blue : X.red, { filter: 'url(#cxsh)' }); const o = g(a); (s < 0 ? dev.chip(o, 1) : dev.ore(o, 1.2)); text(a, 0, 312, s < 0 ? (p.left || 'KI-CHIPS') : (p.rightText || 'SELTENE ERDEN'), 34, s < 0 ? X.blue : X.red); return { a, o }; });
-    F.flag('US', 66, 34, 150, 100, 0.1); F.flag('CN', W - 206, 34, 150, 100, 0.2);
+    const pan = [-1, 1].map((s) => { const a = g(w); line(a, 'M0 0L-118 210M0 0L118 210', '#8b95a5', 6); path(a, 'M-150 208H150Q132 262 0 262Q-132 262 -150 208Z', s < 0 ? X.blue : X.red, { filter: 'url(#cxsh)' }); const o = g(a); (s < 0 ? dev[p.leftDev || 'chip'](o, 1) : dev[p.rightDev || 'ore'](o, 1.2)); text(a, 0, 312, s < 0 ? (p.left || 'KI-CHIPS') : (p.rightText || 'SELTENE ERDEN'), 34, s < 0 ? X.blue : X.red); return { a, o }; });
+    F.flag(p.leftFlag || 'US', 66, 34, 150, 100, 0.1); F.flag(p.rightFlag || 'CN', W - 206, 34, 150, 100, 0.2);
     ctx.cue('impact', a1, 0.6); ctx.cue('whoosh', a2 - 0.3, 0.5); ctx.cue('impact', a2, 1); ctx.cue('stamp', a2, 0.6); F.burst(cx + L, 560, a2, X.purple, 26);
     (p.pills || []).forEach((q) => F.pill(q.x ?? cx, q.y ?? SH - 34, q.text, q.at, q));
     return (t) => { const l = -11 * spr(t, a1, 0.9), r = 22 * spr(t, a2, 1), an = l + r + Math.sin(t * 2.2) * 0.8, rad = an * Math.PI / 180; at(beam, cx, py, k(t, 0.05, 0.3, 'out'), an); pan.forEach((q, i) => { const s = i ? 1 : -1; at(q.a, cx + Math.cos(rad) * L * s, py + Math.sin(rad) * L * s, k(t, 0.05, 0.3), Math.sin(t * 2.4 + i) * 1.6); const a = i ? a2 : a1; op(q.o, k(t, a - 0.3, 0.06)); at(q.o, 0, (i ? 130 : 138) - (1 - k(t, a - 0.3, 0.3, 'in')) * 420, 0.86); }); F.extra = hit(t, a1, 0.3, 6) + hit(t, a2, 0.5, 12); F.fin(t); };

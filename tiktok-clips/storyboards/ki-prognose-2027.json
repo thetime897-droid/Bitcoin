@@ -1,0 +1,351 @@
+{
+ "name": "ki-prognose-2027",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxOracle",
+   "duration": 6.3,
+   "script": "0:00 · Eine KI rechnete mit einem Kuba-Krieg. Nur Stunden später griffen die USA an! Und jetzt nennt sie die Börsentage für 2027.",
+   "params": {
+    "tag": "KI-PROGNOSE",
+    "right": "geht gerade viral",
+    "title": "Die KI *wusste es?*",
+    "size": 88,
+    "items": [
+     {
+      "day": "14.",
+      "month": "JANUAR",
+      "text": "Kuba-Krieg",
+      "tone": "red",
+      "at": 0.7,
+      "x": 190,
+      "y": 210,
+      "hit": true
+     },
+     {
+      "day": "27.",
+      "month": "JANUAR",
+      "text": "US-Zinsen",
+      "tone": "blue",
+      "at": 3.6,
+      "x": 734,
+      "y": 210
+     },
+     {
+      "day": "22.",
+      "month": "SEPT.",
+      "text": "Tesla",
+      "tone": "purple",
+      "at": 4.2,
+      "x": 190,
+      "y": 560
+     },
+     {
+      "day": "16.",
+      "month": "NOV.",
+      "text": "Rekord",
+      "tone": "green",
+      "at": 4.8,
+      "x": 734,
+      "y": 560
+     }
+    ],
+    "pills": [
+     {
+      "text": "Stunden später: Angriff",
+      "tone": "red",
+      "at": 2.1,
+      "size": 42,
+      "until": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxOracle",
+   "duration": 7.7,
+   "script": "0:06 · Die KI heißt Claude. Ein Unternehmer ließ sie sieben Stunden nachdenken. Heraus kamen 18 Prognosen, mit Datum und Wahrscheinlichkeit. Hier sind die wichtigsten für dein Geld.",
+   "params": {
+    "tag": "DAS EXPERIMENT",
+    "right": "veröffentlicht am 27.12.",
+    "title": "*18 Prognosen* für 2027",
+    "size": 84,
+    "cy": 350,
+    "items": [
+     {
+      "day": "7",
+      "month": "STUNDEN",
+      "text": "Rechenzeit",
+      "tone": "gold",
+      "at": 1.9,
+      "x": 190,
+      "y": 330,
+      "scale": 1.1
+     },
+     {
+      "day": "18",
+      "month": "PROGNOSEN",
+      "text": "mit Datum",
+      "tone": "purple",
+      "at": 3.5,
+      "x": 734,
+      "y": 330,
+      "scale": 1.1
+     }
+    ],
+    "pills": [
+     {
+      "text": "Millionen Aufrufe auf X",
+      "tone": "dark",
+      "at": 5.4,
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxProb",
+   "duration": 3.8,
+   "script": "0:14 · 27. Januar: Die US-Notenbank erhöht die Zinsen. Wahrscheinlichkeit laut KI: 85 Prozent.",
+   "params": {
+    "tag": "TERMIN 1",
+    "right": "laut KI",
+    "title": "*Zinsen* rauf?",
+    "size": 92,
+    "tone": "blue",
+    "day": "27",
+    "month": "JANUAR",
+    "pct": 85,
+    "dev": "record",
+    "move": "up",
+    "lines": [
+     "US-Notenbank",
+     "erhöht die Zinsen"
+    ],
+    "at": 2.4
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxProb",
+   "duration": 2.9,
+   "script": "0:17 · 2. Februar: Amazon streicht mindestens 10.000 Stellen. 55 Prozent.",
+   "params": {
+    "tag": "TERMIN 2",
+    "right": "laut KI",
+    "title": "*Amazon* baut ab?",
+    "size": 92,
+    "tone": "gold",
+    "day": "2",
+    "month": "FEBRUAR",
+    "pct": 55,
+    "dev": "box",
+    "move": "down",
+    "lines": [
+     "Amazon streicht",
+     "10.000+ Stellen"
+    ],
+    "at": 1.7
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxProb",
+   "duration": 4.1,
+   "script": "0:20 · 25. Februar: Nvidia liefert starke Zahlen und die Aktie fällt trotzdem. 51 Prozent.",
+   "params": {
+    "tag": "TERMIN 3",
+    "right": "laut KI",
+    "title": "*Nvidia* fällt trotzdem?",
+    "size": 84,
+    "tone": "red",
+    "day": "25",
+    "month": "FEBRUAR",
+    "pct": 51,
+    "dev": "chip",
+    "move": "down",
+    "lines": [
+     "Starke Zahlen,",
+     "Aktie fällt"
+    ],
+    "at": 2.6
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxProb",
+   "duration": 4.9,
+   "script": "0:24 · Bis 30. Juni: OpenAI geht an die Börse. Das ist die Firma hinter ChatGPT. 54 Prozent.",
+   "params": {
+    "tag": "TERMIN 4",
+    "right": "spätestens, laut KI",
+    "title": "*ChatGPT* an der Börse?",
+    "size": 80,
+    "tone": "blue",
+    "day": "30",
+    "month": "JUNI",
+    "pct": 54,
+    "dev": "brain",
+    "move": "up",
+    "lines": [
+     "OpenAI",
+     "Börsengang"
+    ],
+    "at": 3.4
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxProb",
+   "duration": 7.7,
+   "script": "0:29 · Und jetzt wird es wild. 22. September: Tesla und SpaceX einigen sich auf eine Fusion. 44 Prozent! Dabei haben beide ihre Gespräche erst im Dezember beendet.",
+   "params": {
+    "tag": "TERMIN 5",
+    "right": "laut KI",
+    "title": "*Tesla + SpaceX?*",
+    "size": 84,
+    "tone": "purple",
+    "day": "22",
+    "month": "SEPTEMBER",
+    "monthSize": 40,
+    "pct": 44,
+    "dev": "car",
+    "dev2": "rocket",
+    "move": "merge",
+    "lines": [
+     "Tesla und SpaceX",
+     "einigen sich auf Fusion"
+    ],
+    "lineSize": 50,
+    "subSize": 38,
+    "at": 4.2
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxProb",
+   "duration": 3.8,
+   "script": "0:37 · Und am 16. November: ein neues Rekordhoch im S&P 500. 83 Prozent.",
+   "params": {
+    "tag": "TERMIN 6",
+    "right": "laut KI",
+    "title": "*Rekord* an der Wall Street?",
+    "size": 76,
+    "tone": "green",
+    "day": "16",
+    "month": "NOVEMBER",
+    "pct": 83,
+    "dev": "record",
+    "move": "up",
+    "lines": [
+     "S&P 500",
+     "neues Rekordhoch"
+    ],
+    "at": 2.1
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxColumns",
+   "duration": 6.3,
+   "script": "0:41 · Klingt nach Hellsehen? Ist es aber nicht. Mit der Zinserhöhung im Januar rechnet auch der Markt. Mit fast genau derselben Zahl.",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "Zinserhöhung im Januar",
+    "title": "Der Markt *weiß es längst*",
+    "size": 78,
+    "tone": "blue",
+    "max": 104,
+    "items": [
+     {
+      "name": "KI",
+      "value": 85,
+      "text": "85 %",
+      "tone": "purple",
+      "at": 0.9,
+      "nameSize": 46
+     },
+     {
+      "name": "Markt",
+      "value": 84,
+      "text": "83–85 %",
+      "tone": "blue",
+      "at": 3.3,
+      "nameSize": 46
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxCheck",
+   "duration": 5.8,
+   "script": "0:47 · Und Kuba? Trump hatte schon vorher öffentlich über einen Militäreinsatz gesprochen. Den Angriff selbst hat die KI nicht vorhergesagt.",
+   "params": {
+    "tag": "UND KUBA?",
+    "right": "Faktencheck",
+    "title": "Kein *Hellsehen*",
+    "size": 92,
+    "items": [
+     {
+      "text": "War vorher Thema",
+      "sub": "Trump sprach öffentlich darüber",
+      "at": 1.8
+     },
+     {
+      "text": "Angriff nicht genannt",
+      "sub": "nur eine Abstimmung im Januar",
+      "at": 4.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxGrid",
+   "duration": 6.0,
+   "script": "0:53 · Rechnet man alle Werte zusammen, treffen nur etwa 8 der 18 Prognosen ein. Die KI erwartet also selbst, meistens danebenzuliegen!",
+   "params": {
+    "tag": "DIE WAHRHEIT",
+    "right": "alle Werte addiert",
+    "title": "Meistens *falsch*",
+    "size": 92,
+    "at": 1.5,
+    "yes": 8
+   }
+  },
+  {
+   "id": "12",
+   "type": "cxPoll",
+   "duration": 7.4,
+   "script": "0:59 · Der erste Börsentest kommt schon am 27. Januar. Speicher dir das Video, dann siehst du, ob es stimmt! Würdest du einer KI dein Geld anvertrauen?",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Test am 27. Januar",
+    "title": "Geld der *KI* geben?",
+    "size": 88,
+    "a": {
+     "text": "JA",
+     "sub": "ich vertraue ihr",
+     "tone": "blue",
+     "size": 110
+    },
+    "b": {
+     "text": "NEIN",
+     "sub": "niemals",
+     "tone": "red",
+     "size": 110
+    },
+    "note": "Keine Anlageberatung · Stand: 29.12.2026"
+   }
+  }
+ ]
+}

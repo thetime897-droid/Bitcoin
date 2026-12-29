@@ -1,0 +1,320 @@
+{
+ "name": "eu-kuba-von-der-leyen",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxLectern",
+   "duration": 6.6,
+   "script": "0:00 · Die USA greifen Kuba an. Und wen kritisiert EU-Chefin von der Leyen? Kubas Regierung! Was sie zu den USA sagt, überrascht viele.",
+   "params": {
+    "tag": "NACH DEM ANGRIFF",
+    "right": "28. Dezember 2026",
+    "title": "Von der Leyen *kritisiert Kuba*",
+    "size": 66,
+    "flags": [
+     "EU",
+     "CU"
+    ],
+    "ask": "Wen kritisiert die EU-Chefin?",
+    "askSize": 48,
+    "askAt": 0.5,
+    "answer": "KUBA!",
+    "answerSize": 120,
+    "at": 1.5,
+    "pills": [
+     {
+      "text": "Und die USA? 👀",
+      "tone": "dark",
+      "at": 4.6,
+      "size": 44
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxQuote",
+   "duration": 4.1,
+   "script": "0:06 · Sie spricht von jahrzehntelanger Unterdrückung und schweren Menschenrechtsverletzungen durch die Regierung in Havanna.",
+   "params": {
+    "tag": "DAS STATEMENT",
+    "right": "EU-Kommission",
+    "title": "Klare Worte an *Havanna*",
+    "size": 78,
+    "tone": "red",
+    "icon": "post",
+    "who": "Ursula von der Leyen",
+    "sub": "Auszug, übersetzt",
+    "text": "„Jahrzehntelange *Repression* und schwere *Menschenrechtsverletzungen* durch die kubanische Regierung“",
+    "at": 0.4,
+    "dur": 2.6,
+    "qsize": 50
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxCheck",
+   "duration": 5.8,
+   "script": "0:10 · Und die USA? Die verurteilt sie nicht ausdrücklich. Sie fordert Zurückhaltung von allen Seiten und Respekt vor dem Völkerrecht.",
+   "params": {
+    "tag": "UND DIE USA?",
+    "right": "EU-Kommission",
+    "title": "*Keine* Verurteilung",
+    "size": 88,
+    "items": [
+     {
+      "text": "Zurückhaltung",
+      "sub": "alle Seiten sollen deeskalieren",
+      "at": 3.0
+     },
+     {
+      "text": "Völkerrecht achten",
+      "sub": "inklusive UN-Charta",
+      "at": 4.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxVoice",
+   "duration": 4.9,
+   "script": "0:16 · Andere werden deutlicher. Frankreichs Präsident Macron und UN-Chef Guterres sagen: Der Angriff verstößt gegen das Völkerrecht.",
+   "params": {
+    "tag": "DIE ANDEREN",
+    "right": "Paris & UN",
+    "title": "Hier wird es *deutlich*",
+    "size": 84,
+    "tone": "blue",
+    "items": [
+     {
+      "flag": "FR",
+      "name": "Emmanuel Macron",
+      "lines": [
+       "Verstoß gegen",
+       "das Völkerrecht"
+      ],
+      "tone": "blue",
+      "at": 1.1,
+      "size": 54
+     },
+     {
+      "flag": "UN",
+      "name": "UN-Chef António Guterres",
+      "lines": [
+       "Verstoß gegen",
+       "das Völkerrecht"
+      ],
+      "tone": "red",
+      "at": 2.6,
+      "size": 54
+     }
+    ]
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxStars",
+   "duration": 8.0,
+   "script": "0:21 · Und dann platzt noch die gemeinsame Linie: Nur 26 von 27 EU-Ländern tragen die Erklärung mit. Die Slowakei macht nicht mit. Damit gibt es keine offizielle EU-Position.",
+   "params": {
+    "tag": "EU GESPALTEN",
+    "right": "Montagabend",
+    "title": "Einer *steigt aus*",
+    "size": 92,
+    "flag": "SK",
+    "at": 2.4,
+    "pills": [
+     {
+      "text": "Slowakei nicht dabei",
+      "tone": "red",
+      "at": 4.6,
+      "size": 40
+     }
+    ]
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxScale",
+   "duration": 6.3,
+   "script": "0:29 · Warum so vorsichtig? Laut einem EU-Diplomaten wollten einige Länder die USA nicht direkt beschuldigen. Denn Europa braucht sie für die Ukraine.",
+   "params": {
+    "tag": "DER GRUND",
+    "right": "laut EU-Diplomat",
+    "title": "Europa *braucht* die USA",
+    "size": 80,
+    "leftFlag": "EU",
+    "rightFlag": "US",
+    "leftDev": "law",
+    "rightDev": "shield",
+    "left": "VÖLKERRECHT",
+    "rightText": "UKRAINE-HILFE",
+    "leftAt": 1.4,
+    "tipAt": 5.4
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxVoice",
+   "duration": 4.9,
+   "script": "0:35 · Kuba macht jetzt ernst: Das Land bricht die diplomatischen Beziehungen ab und weist alle US-Diplomaten aus.",
+   "params": {
+    "tag": "DIE FOLGEN",
+    "right": "Havanna",
+    "title": "Kuba *macht dicht*",
+    "size": 88,
+    "tone": "red",
+    "items": [
+     {
+      "flag": "CU",
+      "name": "Kubas Außenminister",
+      "lines": [
+       "Beziehungen",
+       "abgebrochen"
+      ],
+      "tone": "red",
+      "at": 1.0,
+      "size": 60
+     },
+     {
+      "flag": "US",
+      "name": "US-Diplomaten",
+      "lines": [
+       "müssen das",
+       "Land verlassen"
+      ],
+      "tone": "red",
+      "at": 3.6,
+      "size": 56
+     }
+    ]
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxKnob",
+   "duration": 5.5,
+   "script": "0:40 · Trump nennt den Angriff nur Phase eins, kündigt aber gleichzeitig Gespräche an. Kubas Präsident will keine Zugeständnisse machen.",
+   "params": {
+    "tag": "WIE WEITER?",
+    "right": "Washington & Havanna",
+    "title": "Reden oder *Eskalation?*",
+    "size": 80,
+    "tone": "red",
+    "center": "LAGE",
+    "left": "REDEN",
+    "rightText": "ERNST",
+    "pills": [
+     {
+      "text": "Trump: nur „Phase eins“",
+      "tone": "red",
+      "at": 0.8,
+      "size": 38,
+      "until": 3.6
+     },
+     {
+      "text": "Kuba: keine Zugeständnisse",
+      "tone": "dark",
+      "at": 3.8,
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxZero",
+   "duration": 4.9,
+   "script": "0:46 · Und die Börse? Bleibt erstaunlich ruhig. S&P 500 und Nasdaq geben am Montag nur leicht nach.",
+   "params": {
+    "tag": "DIE BÖRSE",
+    "right": "Schluss am Montag",
+    "title": "Kaum *Panik*",
+    "size": 92,
+    "max": 1.0,
+    "items": [
+     {
+      "icon": "us",
+      "name": "S&P 500",
+      "value": -0.16,
+      "text": "−0,2 %",
+      "at": 2.4
+     },
+     {
+      "icon": "us",
+      "name": "Nasdaq 100",
+      "value": -0.28,
+      "text": "−0,3 %",
+      "at": 3.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxQuote",
+   "duration": 4.9,
+   "script": "0:50 · Warum? Ein Vermögensverwalter sagt es so: Kuba ist nicht der Iran. Die Weltwirtschaft trifft das kaum.",
+   "params": {
+    "tag": "DIE ERKLÄRUNG",
+    "right": "Einschätzung",
+    "title": "Zu *klein* für die Weltwirtschaft",
+    "size": 70,
+    "tone": "blue",
+    "icon": "bank",
+    "who": "Christopher Dembik",
+    "sub": "Pictet Asset Management",
+    "text": "„Kuba ist *nicht der Iran.*“",
+    "at": 1.5,
+    "dur": 1.2,
+    "qsize": 88
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxStorm",
+   "duration": 6.3,
+   "script": "0:55 · Getroffen hat es vor allem Kreuzfahrt-Aktien: bis zu drei Prozent im Minus. Der Grund ist die angespannte Lage in der Karibik.",
+   "params": {
+    "tag": "DER VERLIERER",
+    "right": "Schluss am Montag",
+    "title": "*Kreuzfahrt* verliert",
+    "size": 104,
+    "at": 2.1,
+    "text": "bis −3 %"
+   }
+  },
+  {
+   "id": "12",
+   "type": "cxPoll",
+   "duration": 3.5,
+   "script": "1:02 · Was meinst du: Hätte die EU die USA klarer kritisieren müssen?",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare",
+    "title": "EU zu *vorsichtig?*",
+    "size": 92,
+    "a": {
+     "text": "JA",
+     "sub": "klare Worte nötig",
+     "tone": "blue",
+     "size": 110
+    },
+    "b": {
+     "text": "NEIN",
+     "sub": "richtig so",
+     "tone": "red",
+     "size": 110
+    },
+    "note": "Keine Anlageberatung · Stand: 29.12.2026"
+   }
+  }
+ ]
+}
