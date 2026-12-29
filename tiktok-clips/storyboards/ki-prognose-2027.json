@@ -67,45 +67,20 @@
   },
   {
    "id": "02",
-   "type": "cxOracle",
+   "type": "cxPrint",
    "duration": 7.7,
    "script": "0:08 · Die KI heißt Claude. Ein Unternehmer ließ sie sieben Stunden nachdenken. Heraus kamen 18 Prognosen, mit Datum und Wahrscheinlichkeit. Hier sind die wichtigsten für dein Geld.",
    "params": {
     "tag": "DAS EXPERIMENT",
-    "right": "veröffentlicht am 27.12.",
-    "title": "*18 Prognosen* für 2027",
-    "size": 84,
-    "cy": 350,
-    "items": [
-     {
-      "day": "7",
-      "month": "STUNDEN",
-      "text": "Rechenzeit",
-      "tone": "gold",
-      "at": 1.9,
-      "x": 190,
-      "y": 330,
-      "scale": 1.1
-     },
-     {
-      "day": "18",
-      "month": "PROGNOSEN",
-      "text": "mit Datum",
-      "tone": "purple",
-      "at": 3.5,
-      "x": 734,
-      "y": 330,
-      "scale": 1.1
-     }
-    ],
-    "pills": [
-     {
-      "text": "Millionen Aufrufe auf X",
-      "tone": "dark",
-      "at": 5.4,
-      "size": 42
-     }
-    ]
+    "right": "KI-Modell: Claude",
+    "title": "7 Stunden *nachgedacht*",
+    "size": 74,
+    "hours": 7,
+    "count": 18,
+    "clockAt": 0.35,
+    "clockEnd": 3.1,
+    "at": 3.6,
+    "dur": 1.7
    }
   },
   {

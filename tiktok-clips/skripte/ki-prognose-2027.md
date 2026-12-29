@@ -22,7 +22,7 @@ Skript und Clips wurden mit Claude erstellt, also mit der KI, um die es im Video
 | Zeit | Karte | Text |
 |---|---|---|
 | 0:00 | `01-cxOracle` | Das ist die KI-Prognose für 2027! Eine KI nennt die Tage, an denen die Börse beben könnte. Mit Datum und Prozentzahl. Und eine Prognose klingt völlig verrückt! |
-| 0:08 | `02-cxOracle` | Die KI heißt Claude. Ein Unternehmer ließ sie sieben Stunden nachdenken. Heraus kamen 18 Prognosen, mit Datum und Wahrscheinlichkeit. Hier sind die wichtigsten für dein Geld. |
+| 0:08 | `02-cxPrint` | Die KI heißt Claude. Ein Unternehmer ließ sie sieben Stunden nachdenken. Heraus kamen 18 Prognosen, mit Datum und Wahrscheinlichkeit. Hier sind die wichtigsten für dein Geld. |
 | 0:15 | `03-cxProb` | 27. Januar: Die US-Notenbank erhöht die Zinsen. Wahrscheinlichkeit laut KI: 85 Prozent. |
 | 0:19 | `04-cxProb` | 2. Februar: Amazon streicht mindestens 10.000 Stellen. 55 Prozent. |
 | 0:22 | `05-cxProb` | 25. Februar: Nvidia liefert starke Zahlen und die Aktie fällt trotzdem. 51 Prozent. |
@@ -39,7 +39,7 @@ Skript und Clips wurden mit Claude erstellt, also mit der KI, um die es im Video
 | Clip | Was passiert |
 |---|---|
 | 01 `cxOracle` | Jahreszähler rast auf 2027 und knallt rein, der KI-Chip schleudert die Termine heraus, einer bleibt „???“ |
-| 02 `cxOracle` | 7 Stunden Rechenzeit, 18 Prognosen |
+| 02 `cxPrint` | Große Uhr rast durch 7 Stunden, dann druckt ein Drucker die Liste mit 18 Prognosen aus |
 | 03 bis 08 `cxProb` | Kalender blättert zum Datum, der Ring füllt sich bis zur Prozentzahl |
 | 09 `cxColumns` | KI und Markt fast gleichauf |
 | 10 `cxCheck` | Zwei Fakten zu Kuba werden abgehakt |
