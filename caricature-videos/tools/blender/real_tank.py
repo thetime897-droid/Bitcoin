@@ -94,7 +94,7 @@ def preismast(x, y, h=6.2, bild="mast", b=1.9, kraft=3.0):
     flaeche([(x - q, y - .165, h - 3.82), (x + q, y - .165, h - 3.82), (x + q, y - .165, h - .08), (x - q, y - .165, h - .08)], r.bildstoff("b" + bild, B / f"{bild}.png", .25, kraft, lack=.5))
 
 
-def regen_boden(x=30, y0=-6, y1=60): flaeche([(-x, y0, 0), (x, y0, 0), (x, y1, 0), (-x, y1, 0)], nass("nassasphalt", "asphalt_02", .45, 1.0, .5))
+def regen_boden(x=30, y0=-12, y1=60): flaeche([(-x, y0, 0), (x, y0, 0), (x, y1, 0), (-x, y1, 0)], nass("nassasphalt", "asphalt_02", .45, 1.0, .5, (.42, .54)))
 
 
 def station(dachlicht=26, mast=True):
@@ -108,28 +108,29 @@ def station(dachlicht=26, mast=True):
 
 
 # ---------------------------------------------------------------- Orte
-@szene(c=(0, -.62, 1.42, 90, 0), fokus=(.02, 0, 1.38), blende=.0075, licht=.9)
+@szene(c=(.03, -.36, 1.40, 90, 0), fokus=(.02, .0, 1.38), blende=.0060, licht=.75)
 def pistole():
-    station(); zapfpistole((-.085, .02, 1.445), (0, 14, 0), "#1F7A3A", [(-.40, .03, .10), (-.52, .25, .12), (-.6, .9, -.2)]); r.himmel(hdri="hansaplatz", kraft=.35, dreh=60); r.lampe((-.7, -.6, 2.2), (0, 0, 1.4), .5, 14, "#FFE3B8"); r.lampe((.9, .5, 1.9), (0, 0, 1.4), .4, 16, "#A9C8FF")
+    station(9); zapfpistole((-.022, .02, 1.435), (0, 14, 0), "#1F7A3A", [(-.40, .03, .10), (-.52, .25, .12), (-.6, .9, -.2)]); r.himmel(hdri="hansaplatz", kraft=.16, dreh=60); r.lampe((-.7, -.6, 2.2), (0, 0, 1.4), .5, 14, "#FFE3B8"); r.lampe((.7, .5, 1.75), (0, 0, 1.4), .3, 20, "#A9C8FF")
     q = np.random.default_rng(2); P, N = [], []
-    for _ in range(90): t = q.uniform(-.085, -.01); a = q.uniform(.15, 2.99); P.append((-.085 + t * math.cos(math.radians(14)), .02 - .034 * math.cos(a) if a < 9 else 0, 1.445 - t * math.sin(math.radians(14)) * -1 + .039 * math.sin(a))); N.append((0, -math.cos(a), math.sin(a)))
+    for _ in range(90): t = q.uniform(-.085, -.01); a = q.uniform(.15, 2.99); P.append((-.022 + t * math.cos(math.radians(14)), .02 - .034 * math.cos(a) if a < 9 else 0, 1.435 - t * math.sin(math.radians(14)) * -1 + .039 * math.sin(a))); N.append((0, -math.cos(a), math.sin(a)))
     tropfen(P, N, .0008, .0026)
 
 
-@szene(c=(0, -2.2, 1.42, 91, 0), fokus=(1.3, 4.5, 1), blende=.012, licht=.75)
-def nacht(): station(); r.himmel(hdri="hansaplatz", kraft=.30, dreh=60)
+@szene(c=(-.6, -7.4, 1.55, 95, 0), fokus=(1.3, 3.5, 1), blende=.012, licht=.55)
+def nacht():
+    station(22, False); r.himmel(hdri="hansaplatz", kraft=.30, dreh=60)
 
 
 @szene(c=(1.42, 3.32, 1.50, 90, 2), fokus=(1.35, 4.43, 1.5), blende=.012, licht=.35)
 def anzeige():
     station(); r.himmel(hdri="hansaplatz", kraft=.30, dreh=60); q = np.random.default_rng(5); kasten(.95, 1.75, 4.40, 4.428, 1.16, 1.78, stoff("saeulendunkel", "#22262B", .38), .02); flaeche([(.985, 4.398, 1.195), (1.715, 4.398, 1.195), (1.715, 4.398, 1.745), (.985, 4.398, 1.745)], r.bildstoff("lcd", B / "lcd.png", .12, 1.9, lack=1.0))
-    P = [(q.uniform(.97, 1.73), 4.397, q.uniform(1.17, 1.77)) for _ in range(170)]; tropfen(P, [(0, -1, 0)] * len(P), .0012, .0045)
+    P = [(q.uniform(.97, 1.73), 4.397, q.uniform(1.17, 1.77)) for _ in range(170)]; tropfen(P, [(0, -1, 0)] * len(P), .0022, .0075)
 
 
-@szene(c=(0, -1.95, 1.45, 90, 0), fokus=(.3, .5, 1.7), blende=.008, licht=.45)
+@szene(c=(0, -1.95, 1.45, 90, 0), fokus=(.3, .5, 1.7), blende=.008, licht=1.15)
 def kalender():
     W = stoff("ziegel", tex="red_brick_03", skala=.55, hell=1.25, satt=.8, relief=.5, fleck=.3); kasten(-6, 6, .6, 1.2, -1, 7, W, 0); flaeche([(-6, -4, 0), (6, -4, 0), (6, .6, 0), (-6, .6, 0)], nass("nassasphalt", "asphalt_02", .45, 1.0, .5)); kasten(-6, 6, .38, .62, 0, .14, stoff("sockel", tex="concrete_wall_008", skala=.6, hell=1.4, satt=.5), .02)
-    H = stoff("brett", tex="wood_table_001", skala=.8, hell=1.6, relief=.2); kasten(.02, .80, .545, .60, 1.38, 2.42, H, .012)
+    vor = set(r.bpy.data.objects); H = stoff("brett", tex="wood_table_001", skala=.8, hell=1.6, relief=.2); kasten(.02, .80, .545, .60, 1.38, 2.42, H, .012)
     for i in range(9): kasten(.10 + .0006 * i, .72 + .0006 * i, .537 - .0022 * i, .539 - .0022 * i, 1.46, 2.24, stoff("papier", "#EDE8DC", .85, relief=.12, fleck=.05), 0)
     n = 26; v, f = [], []                                                                      # oberstes Blatt wölbt sich unten ab
     for j in range(n + 1): t = j / n; v += [(.105, .515 - .10 * t ** 3.0, 2.24 - .78 * t + .02 * t ** 4), (.725, .515 - .055 * t ** 3.0, 2.24 - .78 * t + .012 * t ** 4)]
@@ -137,6 +138,7 @@ def kalender():
     o = netz(v, f, r.bildstoff("blatt", B / "kalender.png", .8, relief=(40, .08), durch=.15), glatt=True); l = o.data.uv_layers.new()
     for q in o.data.loops: i = q.vertex_index; l.data[q.index].uv = (i % 2, 1 - (i // 2) / n)
     kasten(.08, .74, .49, .545, 2.24, 2.36, stoff("klemme", "#8E1F1B", .35, .3, relief=.05, fleck=.2, lack=.5), .012); [zyl(x, 2.30, .478, .492, .012, stoff("schraube", "#C8CACC", .25, 1), achse="y") for x in (.14, .68)]
+    for q in set(r.bpy.data.objects) - vor: q.location.z -= .22
     A = stoff("lampenschirm", "#1F3A33", .3, .5, lack=.6, relief=.05); rohr([(.41, .6, 3.05), (.41, .35, 3.18), (.41, .12, 3.12), (.41, .08, 2.98)], .014, A); dreh([(.03, 0), (.05, -.02), (.17, -.12), (.175, -.125), (.16, -.12), (.03, -.02)], .41, .08, 2.98, A); kugel(.41, .08, 2.89, .035, leucht("birne", "#FFD9A0", 60)); r.lampe((.41, .08, 2.86), (.41, .4, 1.6), .14, 26, "#FFCE8C"); r.lampe((-2.5, -2.5, 3.2), (0, .5, 1.3), 1.5, 40, "#8FB4E8"); r.himmel(hdri="hansaplatz", kraft=.22, dreh=200)
     modell("metal_trash_can", (1.35, .1, 0), 10); modell("security_camera_01", (-1.0, .58, 2.9), 180)
 
@@ -144,8 +146,8 @@ def kalender():
 @szene(c=(0, -.34, 1.10, 82, 0), fokus=(0, .12, 1.03), blende=.005, licht=.3)
 def tacho():
     D = stoff("armatur", "#15171A", .62, relief=.45, fleck=.15, koernung=190); C = stoff("chromring", "#BFC3C7", .16, 1, relief=.03, fleck=.1)
-    flaeche([(-.115, .12, .925), (.115, .12, .925), (.115, .135, 1.153), (-.115, .135, 1.153)], r.bildstoff("tacho", B / "tacho.png", .35, 1.8)); r.loft([[(rr * math.cos(t), yy, 1.04 + rr * math.sin(t)) for t in np.linspace(0, math.tau, 96, endpoint=False)] for rr, yy in ((.106, .118), (.110, .108), (.114, .106), (.118, .112))], C)
-    r.loft([[(rr * math.cos(t), yy, 1.04 + rr * math.sin(t) * (1.0 if math.sin(t) < 0 else 1 + .10 * k)) for t in np.linspace(0, math.tau, 96, endpoint=False)] for rr, yy, k in ((.117, .112, 0), (.122, .08, .2), (.130, .02, 1), (.142, .0, 1.2), (.17, .02, 1.3), (.26, .10, 1.4), (.6, .2, 1.5))], D)
+    flaeche([(-.115, .12, .925), (.115, .12, .925), (.115, .135, 1.153), (-.115, .135, 1.153)], r.bildstoff("tacho", B / "tacho.png", .35, 1.8)); r.loft([[(rr * math.cos(t), yy, 1.04 + rr * math.sin(t)) for t in np.linspace(0, math.tau, 96, endpoint=False)] for rr, yy in ((.106, .118), (.110, .108), (.114, .106), (.118, .112))], C, False)
+    r.loft([[(rr * math.cos(t), yy, 1.04 + rr * math.sin(t) * (1.0 if math.sin(t) < 0 else 1 + .10 * k)) for t in np.linspace(0, math.tau, 96, endpoint=False)] for rr, yy, k in ((.117, .112, 0), (.122, .08, .2), (.130, .02, 1), (.142, .0, 1.2), (.17, .02, 1.3), (.26, .10, 1.4), (.6, .2, 1.5))], D, False)
     a = math.radians(90 + 0); N = leucht("nadel", "#FF5A1E", 3.2); L = .078; Z = 1.012; rohr([(0, .108, Z), (L * math.cos(a) * .98, .109, Z + L * math.sin(a))], .0016, N, 8, False); zyl(0, Z, .092, .116, .013, stoff("nabe", "#0E0F10", .3, .2, lack=.5), achse="y")
     kasten(-3, 3, .3, .9, .9, 1.225, D, .03); [kugel(q[0], q[1], q[2], q[3], leucht("bk%d" % i, q[4], q[5])) for i, q in enumerate(((-.9, 6, 1.75, .10, "#FFB45A", 40), (.5, 7, 1.9, .11, "#FFE7C0", 34), (1.1, 6, 1.6, .09, "#FF3A2A", 26), (-.3, 9, 2.2, .13, "#7FB0FF", 24), (-1.5, 8, 2.3, .12, "#FFE7C0", 30), (.1, 6.5, 1.55, .08, "#FF3A2A", 22), (1.4, 9, 2.6, .13, "#FFC880", 26)))]
     r.himmel(hdri="hansaplatz", kraft=.10, dreh=30); r.lampe((-.5, -.3, 1.7), (0, .1, 1), .3, 3.0, "#9DBBEA"); r.lampe((.6, -.1, 1.6), (0, .1, 1.05), .2, 2.2, "#FFD6A0")
@@ -153,7 +155,7 @@ def tacho():
 
 @szene(c=(0, -2.6, 1.25, 99, 0), fokus=(1.0, 5, 4), blende=.010, licht=.55)
 def mast():
-    regen_boden(); r.himmel(hdri="neuer_zollhof", kraft=.55, dreh=95); preismast(.95, 4.0, 6.0, "mast12", 2.1, 2.6); I = stoff("bord", tex="concrete_floor_worn_001", skala=.7, hell=1.7, satt=.6); kasten(-.4, 2.4, 3.4, 4.6, 0, .16, I, .03); dach(-13, -3.6, 9, 17, 4.6, 22); [zyl(x, 13, 0, 4.6, .13, stoff("stuetze", "#C9CDD0", .32, .6)) for x in (-10, -5.5)]; saeule(-5.5, 12); saeule(-9, 12); laden(20, -13, -3)
+    regen_boden(); r.himmel(hdri="neuer_zollhof", kraft=.55, dreh=95); preismast(1.18, 4.0, 4.2, "mast12", 2.1, 2.6); I = stoff("bord", tex="concrete_floor_worn_001", skala=.7, hell=1.7, satt=.6); kasten(-.4, 2.4, 3.4, 4.6, 0, .16, I, .03); dach(-13, -3.6, 9, 17, 4.6, 22); [zyl(x, 13, 0, 4.6, .13, stoff("stuetze", "#C9CDD0", .32, .6)) for x in (-10, -5.5)]; saeule(-5.5, 12); saeule(-9, 12); laden(20, -13, -3)
     modell("street_lamp_01", (5.2, 14, 0), 0, 1.0); modell("covered_car", (4.6, 9.0, 0), 95)
 
 
@@ -169,7 +171,7 @@ def blech(mitte=(.25, .5, 1.12), offen=True, farbe="#7A1C1C"):
         for i in range(w - 1):
             if q((X[i] + X[i + 1]) / 2, (Z[j] + Z[j + 1]) / 2) > R + .006: f.append((j * w + i, j * w + i + 1, (j + 1) * w + i + 1, (j + 1) * w + i))
     netz(v, f, L, glatt=True); T = np.linspace(0, math.tau, 96, endpoint=False); ring = lambda rr, d: [(x0 + rr * math.cos(t), hx(x0 + rr * math.cos(t), z0 + rr * math.sin(t)) + d, z0 + rr * math.sin(t)) for t in T]
-    r.loft([ring(R + .022, -.0006), ring(R + .004, -.0012), ring(R, .002), ring(R - .002, .012)], L); r.loft([ring(R - .001, .010), ring(R - .008, .055), ring(R - .02, .072), ring(.034, .075)], G); r.loft([ring(.034, .075), ring(.034, .040), ring(.031, .034), ring(.027, .036), ring(.026, .10)], stoff("stutzen", "#9EA3A7", .3, 1, relief=.05, fleck=.2)); r.loft([ring(.027, .085), ring(.001, .088)], stoff("loch", "#050505", .9, 0, relief=0))
+    r.loft([ring(R + .022, -.0006), ring(R + .004, -.0012), ring(R, .002), ring(R - .002, .012)], L, False); r.loft([ring(R - .001, .010), ring(R - .008, .055), ring(R - .02, .072), ring(.034, .075)], G, False); r.loft([ring(.034, .075), ring(.034, .040), ring(.031, .034), ring(.027, .036), ring(.026, .10)], stoff("stutzen", "#9EA3A7", .3, 1, relief=.05, fleck=.2), False); r.loft([ring(.027, .085), ring(.001, .088)], stoff("loch", "#050505", .9, 0, relief=0), False)
     return x0, hx(x0, z0), z0, L, G, ring
 
 
@@ -184,20 +186,20 @@ def tankszene(zu):
     else: tankdeckel(x - .035, y - .030, z - .150); rohr([(x + .02, y + .05, z - .06), (x + .03, y - .03, z - .085), (x + .01, y - .045, z - .11), (x - .02, y - .035, z - .125)], .0028, G)
     q = np.random.default_rng(8); P, N = [], []
     for _ in range(520):
-        a, b = q.uniform(-.55, .85), q.uniform(.72, 1.62)
+        a, b = q.uniform(-.15, .46), q.uniform(.80, 1.50)
         if math.hypot(a - x, b - z) > .115: P.append((a, .5 + .16 * ((b - 1.28) / .9) ** 2 + .03 * (a - x) ** 2 + .012 * math.exp(-((b - .93) / .018) ** 2) - .010 * math.exp(-((b - .90) / .03) ** 2) - .0004, b)); N.append((0, -1, .15))
-    tropfen(P, N, .0010, .0036, 9); flaeche([(-6, -5, 0), (6, -5, 0), (6, 4, 0), (-6, 4, 0)], nass("nassasphalt", "asphalt_02", .45, 1.0, .5)); r.himmel(hdri="neuer_zollhof" if zu else "potsdamer_platz", kraft=.9 if zu else .85, dreh=250); r.lampe((-1.4, -1.6, 2.4), (.2, .5, 1.1), 1.2, 30 if zu else 16, "#FFE2BC" if zu else "#DCE8FF")
+    tropfen(P, N, .0016, .0058, 9); RL = r.bpy.data.materials.new('ruecklicht'); k = K(RL); k.b.inputs['Base Color'].default_value = (.35, .004, .004, 1); k.b.inputs['Roughness'].default_value = .06; k.b.inputs['Coat Weight'].default_value = 1; k.b.inputs['Emission Color'].default_value = (1, .03, .01, 1); k.b.inputs['Emission Strength'].default_value = .5; [kasten(.40, 1.1, .455, .53, 1.24 + .052 * i, 1.287 + .052 * i, RL, .012) for i in range(2)]; kasten(.392, 1.1, .47, .53, 1.23, 1.352, stoff('gummischwarz', '#121315', .6), .01); flaeche([(-6, -5, 0), (6, -5, 0), (6, 4, 0), (-6, 4, 0)], nass("nassasphalt", "asphalt_02", .45, 1.0, .5)); r.himmel(hdri="neuer_zollhof" if zu else "potsdamer_platz", kraft=.9 if zu else .85, dreh=250); r.lampe((-1.4, -1.6, 2.4), (.2, .5, 1.1), 1.2, 30 if zu else 16, "#FFE2BC" if zu else "#DCE8FF")
 
 
-@szene(c=(.06, -.62, 1.13, 90, 0), fokus=(.25, .48, 1.1), blende=.006, licht=.5)
+@szene(c=(.28, -.24, 1.13, 90, 0), fokus=(.25, .49, 1.1), blende=.0055, licht=1.0)
 def deckel_offen(): tankszene(False)
 
 
-@szene(c=(.06, -.62, 1.13, 90, 0), fokus=(.25, .48, 1.1), blende=.006, licht=.5)
+@szene(c=(.28, -.24, 1.13, 90, 0), fokus=(.25, .49, 1.1), blende=.0055, licht=1.0)
 def deckel_zu(): tankszene(True)
 
 
-@szene(c=(0, -3.2, 1.7, 94, 0), fokus=(2, 14, 4), blende=.012, licht=.45)
+@szene(c=(0, -3.2, 1.7, 94, 0), fokus=(2, 14, 4), blende=.012, licht=.85)
 def tanklager():
     flaeche([(-60, -8, 0), (60, -8, 0), (60, 120, 0), (-60, 120, 0)], stoff("betonplatz", tex="concrete_floor_worn_001", skala=.28, hell=1.5, satt=.7, relief=.35, fleck=.4)); W = stoff("tankweiss", "#D8D7D0", .42, .25, relief=.06, fleck=.22, koernung=2.5, lack=.2); D = stoff("gelaender", "#C79A1E", .4, .3, relief=.05, fleck=.2); G = stoff("rohrgrau", "#9AA0A4", .35, .7, relief=.08, fleck=.3); RS = stoff("rostfahne", "#6B3E22", .8, .1)
     def tank(x, y, R, h, treppe=True):
@@ -214,7 +216,7 @@ def tanklager():
     modell("barrel_03", (-2.6, 7.4, 0), 30); modell("barrel_03", (-3.4, 7.7, 0), 80); modell("concrete_road_barrier", (4.4, 6.6, 0), 4); r.himmel(hdri="abandoned_tank_farm_03", kraft=.55, dreh=160); r.sonne(24, -52, 2.6, 1.2, "#FFD9A6")
 
 
-@szene(c=(0, -2.4, 1.6, 90, 0), fokus=(1, 9, 3), blende=.010, licht=.6)
+@szene(c=(0, -2.4, 1.6, 95, 0), fokus=(1, 9, 3), blende=.010, licht=.6)
 def autobahn():
     flaeche([(-60, -8, 0), (60, -8, 0), (60, 300, 0), (-60, 300, 0)], stoff("wiese", tex="leafy_grass", skala=.25, hell=.7, satt=.7, relief=.5)); flaeche([(-13, -8, .02), (-1.8, -8, .02), (6.2, 300, .02), (-5, 300, .02)], nass("nassasphalt", "asphalt_02", .30, .9, .5, (.52, .66)))
     X = lambda y: 8 * (y + 8) / 308; S_ = stoff("strichweiss", "#DADAD4", .45, relief=.3, fleck=.3)
@@ -224,12 +226,12 @@ def autobahn():
     Y = np.linspace(-4, 200, 60); r.loft([[(-1.25 + X(y) - a, y, .48 + z) for a, z in pr] + [(-1.24 + X(y), y, .48 + z) for a, z in pr[::-1]] for y in Y], Z); [kasten(-1.24 + X(y), -1.14 + X(y), y - .04, y + .04, 0, .8, Z, .005) for y in np.arange(-4, 120, 2)]
     q = np.random.default_rng(6)
     for i in range(16): a = q.choice([-4.6, -9.4]) + q.uniform(-.75, .75); h = q.uniform(.55, .85); y0 = q.uniform(1, 30); y1 = y0 + q.uniform(30, 160); rohr([(a + X(y0), y0, h), (a + X(y1), y1, h)], .022 + .012 * q.random(), leucht("spur" + ("r" if a > -7 else "w"), "#FF2A18" if a > -7 else "#FFF0D8", 26), 8, False)
-    preismast(2.6, 11, 9.2, "mast_ab", 2.5, 3.0); A = stoff("schildblau", "#0E4C92", .35, .1, lack=.3, relief=.02); [zyl(x, 6.8, 0, 3.0, .045, Z) for x in (-.35 + 1, .75 + .6)]; flaeche([(.35, 6.72, 1.75), (1.65, 6.72, 1.75), (1.65, 6.72, 3.05), (.35, 6.72, 3.05)], r.bildstoff("abschild", B / "abschild.png", .35, .55, lack=.3)); dach(4.5, 17, 24, 34, 5, 24); [zyl(x, 29, 0, 5, .15, Z) for x in (7, 13)]; saeule(8, 28); saeule(12, 28); laden(40, 5, 17); r.himmel(hdri="neuer_zollhof", kraft=.40, dreh=200); [modell("street_lamp_01", (4.2 + X(y), y, 0), 0, 1.5) for y in (30, 55)]
+    preismast(2.6, 11, 6.5, "mast_ab", 2.5, 3.0); A = stoff("schildblau", "#0E4C92", .35, .1, lack=.3, relief=.02); [zyl(x, 6.8, 0, 3.0, .045, Z) for x in (-.2, .5)]; flaeche([(-.5, 6.72, 1.75), (.8, 6.72, 1.75), (.8, 6.72, 3.05), (-.5, 6.72, 3.05)], r.bildstoff("abschild", B / "abschild.png", .35, .55, lack=.3)); dach(4.5, 17, 24, 34, 5, 24); [zyl(x, 29, 0, 5, .15, Z) for x in (7, 13)]; saeule(8, 28); saeule(12, 28); laden(40, 5, 17); r.himmel(hdri="neuer_zollhof", kraft=.40, dreh=200); [modell("street_lamp_01", (4.2 + X(y), y, 0), 0, 1.5) for y in (30, 55)]
 
 
-@szene(c=(0, -.95, 1.36, 83, 0), fokus=(.1, .25, 1.2), blende=.007, licht=.45)
+@szene(c=(.27, -.46, 1.31, 90, 0), fokus=(.29, .12, 1.3), blende=.006, licht=1.0)
 def bon():
-    H = stoff("theke", tex="wood_table_001", skala=.9, hell=1.8, satt=.9, relief=.15, lack=.4); kasten(-2, 2, -.9, .9, .96, 1.0, H, .012); laden(4.5, -6, 6); kasten(-9, 9, -3, 12, -.02, 0, stoff("fliesen", "#B9B4A8", .2), 0); modell("CashRegister_01", (-.16, .42, 1.0), 8); W = stoff("druckerkorpus", "#1D1F22", .45, relief=.25, koernung=120, lack=.1); kasten(.14, .44, .16, .46, 1.0, 1.15, W, .015); kasten(.18, .40, .20, .23, 1.148, 1.156, stoff("schlitz", "#060606", .6), 0)
+    H = stoff("theke", tex="wood_table_001", skala=.9, hell=1.8, satt=.9, relief=.15, lack=.4); kasten(-2, 2, -.9, .9, .96, 1.0, H, .012); laden(4.5, -6, 6); kasten(-9, 9, -3, 12, -.02, 0, stoff("fliesen", "#B9B4A8", .2), 0); W = stoff("druckerkorpus", "#1D1F22", .45, relief=.25, koernung=120, lack=.1); kasten(.14, .44, .16, .46, 1.0, 1.15, W, .015); kasten(.18, .40, .20, .23, 1.148, 1.156, stoff("schlitz", "#060606", .6), 0)
     n = 60; v, f = [], []
     for j in range(n + 1): t = j / n; a = 1.25 * t ** 1.6; v += [(.19 + .01 * t, .215 - .20 * t ** 2.2, 1.15 + .36 * t - .05 * t ** 4), (.39 + .012 * t, .215 - .19 * t ** 2.2, 1.15 + .36 * t - .045 * t ** 4)]
     for j in range(n): f.append((2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2))

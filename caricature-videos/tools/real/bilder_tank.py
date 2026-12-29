@@ -9,7 +9,7 @@ def sieben(d, t, x, y, h, an, aus=None, dick=.15, schraeg=.10):
     """echte Siebensegment-Anzeige"""
     b = h * .56; q = h * dick; f = lambda px, py: (x + px + (h - py) * schraeg, y + py)
     for c in t:
-        if c in ",.": d.ellipse([*f(-q * .2, h - q), *(np.array(f(-q * .2, h - q)) + q * 1.05)], fill=an); x += q * 1.5; continue
+        if c in ",.": d.ellipse([*f(-q * .2, h - q), *(np.array(f(-q * .2, h - q)) + q * 1.05)], fill=an); c == "," and d.polygon([f(q * .75, h - q * .4), f(-q * .35, h + q * 1.1), f(-q * .05, h - q * .3)], fill=an); x += q * 1.5; continue
         P = dict(a=((0, 0), (b, 0)), b=((b, 0), (b, h / 2)), c=((b, h / 2), (b, h)), d=((0, h), (b, h)), e=((0, h / 2), (0, h)), f=((0, 0), (0, h / 2)), g=((0, h / 2), (b, h / 2)))
         for s, (p, r) in P.items():
             col = an if s in SEG[c] else aus
@@ -25,8 +25,8 @@ def breite(t, h, dick=.15): return sum(h * dick * 1.5 if c in ",." else h * .56 
 def glueh(im, r=14, k=1.0): return ImageChops.add(im, im.filter(ImageFilter.GaussianBlur(r)).point(lambda v: int(v * k)))
 
 
-def lcd(name, gross=True):                                                               # Zapfsäulen-Display
-    im = Image.new("RGB", (1460, 1100), "#0B1016"); d = ImageDraw.Draw(im); z = [("LITER", "50,00"), ("RABATT CENT/L", "16,7"), ("ERSPARNIS EURO", "8,35")]
+def lcd(name, z=(("LITER", "50,00"), ("RABATT CENT/L", "16,7"), ("ERSPARNIS EURO", "8,35"))):                                                               # Zapfsäulen-Display
+    im = Image.new("RGB", (1460, 1100), "#0B1016"); d = ImageDraw.Draw(im)
     for i, (a, b) in enumerate(z):
         y = 40 + i * 350; g = i == 2; d.rounded_rectangle((40, y, 1420, y + 320), 22, fill="#C9D8C2" if not g else "#F3D36B"); d.text((78, y + 24), a, font=F(LB, 52), fill="#27302A"); h = 196; w = breite(b, h); sieben(d, b, 1340 - w, y + 92, h, "#10150F", "#B9C8B2" if not g else "#E4C45E", .16, .06)
     im.save(B + name + ".png")
@@ -35,7 +35,7 @@ def lcd(name, gross=True):                                                      
 def mast(name, zeilen, kopf, h=2600):
     im = Image.new("RGB", (1240, h), "#0D2540"); d = ImageDraw.Draw(im); k = F(I, 150); d.text((620, 130), kopf, font=k, fill="#F6F8FA", anchor="mm"); d.rectangle((60, 235, 1180, 243), fill="#6E88A6"); n = len(zeilen); q = (h - 300) / n; L = Image.new("RGB", im.size, 0); l = ImageDraw.Draw(L)
     for i, (a, b, c) in enumerate(zeilen):
-        y = 275 + i * q; d.rounded_rectangle((60, y, 1180, y + q - 34), 26, fill="#05080C"); d.text((100, y + 34), a, font=F(I, 92), fill="#E9EEF3"); hh = min(q - 250, 330); w = breite(b, hh) + (hh * .42 if c else 0); x = sieben(l, b, 1130 - w - 20, y + 165, hh, "#FF7A1F", "#140A05", .15, .07); c and sieben(l, c, x + 6, y + 160, hh * .45, "#FF7A1F", "#140A05", .17, .07)
+        y = 275 + i * q; d.rounded_rectangle((60, y, 1180, y + q - 34), 26, fill="#05080C"); d.text((100, y + 34), a, font=F(I, 92), fill="#E9EEF3"); hh = min(q - 290, 300); w = breite(b, hh) + (hh * .42 if c else 0); x = sieben(l, b, 1130 - w - 20, y + 195, hh, "#FF7A1F", "#140A05", .15, .07); c and sieben(l, c, x + 6, y + 190, hh * .45, "#FF7A1F", "#140A05", .17, .07)
     L = np.array(L).astype("f4"); r = (np.add.outer(np.arange(h) % 12 < 9, np.arange(1240) % 12 < 9) == 2)[..., None]; L = Image.fromarray((L * (.55 + .45 * r)).astype("u1")); im = ImageChops.add(im, glueh(L, 16, .55)); im.save(B + name + ".png")
 
 
@@ -49,7 +49,7 @@ def tacho():
     for i in range(33):
         w = math.radians(150 - 120 * i / 32); g = i % 8 == 0; a, b = 640, 640 - (110 if g else 70 if i % 4 == 0 else 42); col = "#FF3A22" if i < 4 else "#EAF2FF"; d.line((c[0] + a * math.cos(w), c[1] - a * math.sin(w), c[0] + b * math.cos(w), c[1] - b * math.sin(w)), fill=col, width=16 if g else 8)
     d.arc((c[0] - 662, c[1] - 662, c[0] + 662, c[1] + 662), 210, 330, fill="#5B6B80", width=5)
-    for t, i in (("0", 0), ("½", 16), ("1", 32)): w = math.radians(150 - 120 * i / 32); d.text((c[0] + 440 * math.cos(w), c[1] - 440 * math.sin(w)), t, font=F(I, 170), fill="#F2F6FF", anchor="mm")
+    for t, i in (("0", 0), ("½", 16), ("1", 32)): w = math.radians(150 - 120 * i / 32); q = 760 if i == 16 else 440; d.text((c[0] + q * math.cos(w), c[1] - q * math.sin(w)), t, font=F(I, 170), fill="#F2F6FF", anchor="mm")
     x, y = 800, 1290; d.rounded_rectangle((x - 78, y - 100, x + 40, y + 100), 14, outline="#FFB52E", width=18); d.rectangle((x - 46, y - 66, x + 8, y - 16), fill="#FFB52E"); d.line((x - 104, y + 104, x + 66, y + 104), fill="#FFB52E", width=18); d.line((x + 40, y - 6, x + 78, y - 6, x + 78, y + 60, x + 112, y + 60, x + 112, y - 50, x + 74, y - 92), fill="#FFB52E", width=14, joint="curve")
     ImageChops.add(im, glueh(L, 18, .5)).save(B + "tacho.png")
 
@@ -65,7 +65,7 @@ def bon():
     im.save(B + "bon.png")
 
 
-lcd("lcd"); lcd("lcd_klein"); kalender(); tacho(); abschild(); bon()
+lcd("lcd"); lcd("lcd_klein", (("EURO", "0,00"), ("LITER", "0,00"), ("EURO/LITER", "2,069"))); kalender(); tacho(); abschild(); bon()
 Z = [("Super E5", "2,06", "9"), ("Super E10", "2,00", "9"), ("Diesel", "2,18", "9")]; mast("mast", Z, "TANKEN"); mast("mast12", [("Super E5", "2,19", "9"), ("Super E10", "2,13", "9"), ("Diesel", "2,31", "9")], "TANKEN"); mast("mast_ab", [("Super E5", "2,51", "9"), ("Super E10", "2,45", "9"), ("Diesel", "2,73", "9")], "AUTOBAHN")
 b = [Image.open(B + f"{n}.png").resize((int(700 * Image.open(B + f"{n}.png").width / Image.open(B + f"{n}.png").height), 700)) for n in ("lcd", "mast", "kalender", "tacho", "abschild", "bon")]; s = Image.new("RGB", (sum(i.width for i in b), 700)); x = 0
 for i in b: s.paste(i, (x, 0)); x += i.width

@@ -765,3 +765,8 @@ Vorlagen waren drei fremde Videos: zehn Blender-Prompts für Realismus sowie New
 - **Quellen, alle kostenlos, nur Bilddaten:** Oberflächen und Himmel Poly Haven (CC0, `tools/real/texdl.py`, `hdridl.py`, `himmel.py`); Satellitenbild ESA WorldCover 2021 (CC BY 4.0, Zeile „ESA WorldCover / Copernicus 2021, bearbeitet“ muss im Video stehen); Höhen Terrain Tiles (AWS Open Data).
   Netzfreigabe `dl.polyhaven.org` und `ambientcg.com` vom Nutzer erteilt; ambientCG leitet Downloads auf einen gesperrten Server um, also Poly Haven nehmen. Kopfbytes prüfen und Datei vollständig dekodieren, dann erst benutzen.
 - Arbeitsordner `/tmp/claude-0/real` (`REAL=`): `tex/`, `sat/`, `bild/`, `puff/`; Skripte dafür in `tools/real/`.
+- **Prompt für neue Echt-Videos:** `prompts/echt-look_panda-talks.md` (Tabelle je Satz ausfüllen, Abnahmeliste vor dem Zeigen).
+- **Kopfzeile:** `"hinweis": "Nachgestellte Animation"` in der Beispiel-JSON. Nach dem Render an die TikTok-Kennzeichnung für KI-Inhalte erinnern.
+- **Storyboard im Echt-Look:** Kulissen in `tools/blender/real_tank.py`, Entwurf `--skala .3 --proben 12`, danach `bash tools/real/tankboard.sh PLATTENORDNER` (Panda, Titel, Untertitel) und `tools/storyboard_pdf.py`.
+- **Platz für den Titel:** Hauptmotive beginnen unterhalb von y = 540, sonst liegt der Titel darauf.
+- **Modelle:** nur mit `tools/real/modelldl.py` (Poly Haven, CC0, mit Prüfung), jede Quelle in `SOURCES.md`.

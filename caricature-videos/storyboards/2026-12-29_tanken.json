@@ -1,0 +1,153 @@
+{
+ "titel": "Tanken: 3 Dinge",
+ "unter": "Storyboard, 29. Dezember 2026, Panda investiert Talks",
+ "fuss": "Rund 45 Sekunden, 9 Szenen. Die Zeiten sind aus deinem Sprechtempo geschätzt, bis deine Aufnahme da ist.",
+ "szenen": [
+  {
+   "name": "Der Tropfen",
+   "zeit": "0,0 bis 4,2 s",
+   "bilder": [
+    45,
+    105
+   ],
+   "text": "Diese 3 Dinge zum Tanken musst du jetzt wissen, bevor es am Donnerstagabend zu spät ist.",
+   "bewegung": "Im ersten Bild füllt ein Zapfhahn fast den Schirm. Nach 0,2 s fällt ein Tropfen Benzin, die Kamera geht mit und fährt weich zurück: Tankstelle bei Nacht, nasser Boden, Regen.",
+   "panda": "Läuft von links ins Licht, hebt drei Finger und schaut dich an.",
+   "ton": "Heller Tropfen, danach ein weicher Whoosh"
+  },
+  {
+   "name": "Der Rabatt endet",
+   "zeit": "4,2 bis 9,5 s",
+   "bilder": [
+    165
+   ],
+   "text": "Erstens: Der Tankrabatt von knapp 17 Cent pro Liter endet am 31. Dezember. Bei 50 Litern sind das rund 8 Euro.",
+   "bewegung": "Nah an der Zapfsäule. Die Liter zählen hoch bis 50, unten wächst die Ersparnis mit. Regentropfen laufen über das Glas.",
+   "panda": "Nicht im Bild, die Zahl ist der Star.",
+   "ton": "Leise Zählklicks, ein Ton bei 8 Euro"
+  },
+  {
+   "name": "Spätestens Mittwoch",
+   "zeit": "9,5 bis 12,0 s",
+   "bilder": [
+    225
+   ],
+   "text": "Der ADAC rät deshalb: Tanke spätestens am Mittwoch.",
+   "bewegung": "Abreißkalender an der Ziegelwand unter einer Lampe. Das Blatt vom 29. reißt ab und segelt weg, der 30. erscheint.",
+   "panda": "Zieht das Blatt selbst ab, seine Hand bleibt genau am Papier.",
+   "ton": "Papier reißt, kurz und hell"
+  },
+  {
+   "name": "Tank noch halb voll?",
+   "zeit": "12,0 bis 18,1 s",
+   "bilder": [
+    285
+   ],
+   "text": "Ist dein Tank noch halb voll, lohnt sich aber keine Extrafahrt. Laut ADAC könnten die Preise sogar schon vor Silvester anziehen.",
+   "bewegung": "Tankuhr im dunklen Auto. Die Nadel pendelt sich auf halb ein, Lichter ziehen vorbei. Bei „vor Silvester“ spiegeln sich im Glas steigende Preise.",
+   "panda": "Nicht im Bild.",
+   "ton": "Ein Klick, wenn die Nadel steht"
+  },
+  {
+   "name": "12-Uhr-Regel weg",
+   "zeit": "18,1 bis 24,7 s",
+   "bilder": [
+    345
+   ],
+   "text": "Zweitens: Ab Januar fällt die 12-Uhr-Regel weg. Tankstellen dürfen ihre Preise dann wieder jederzeit erhöhen, nicht mehr nur einmal am Tag.",
+   "bewegung": "Preismast im Morgengrauen. Erst springt der Preis einmal, dann mehrmals hintereinander nach oben. Das Tageslicht wandert dabei schnell weiter.",
+   "panda": "Schaut nach oben, erschrickt bei jedem Sprung ein bisschen mehr.",
+   "ton": "Leise Klicks der Anzeige, sie werden schneller"
+  },
+  {
+   "name": "Der Deckel fehlt noch",
+   "zeit": "24,7 bis 32,7 s",
+   "bilder": [
+    405,
+    465
+   ],
+   "text": "Und drittens, das übersehen viele: Der neue Spritpreisdeckel kommt nicht sofort. Er gilt erst ab dem 6. Januar um 12 Uhr. Dazwischen gibt es weder Rabatt noch Deckel.",
+   "bewegung": "Unser stärkstes Bild: Der Tank steht offen, der Deckel baumelt daneben. Die Tage laufen durch. Am 6. Januar um 12 Uhr dreht sich der Deckel zu. Bei „dazwischen“ springt das Bild zurück zum offenen Tank.",
+   "panda": "Nur seine Hand schraubt den Deckel zu.",
+   "ton": "Zwei helle Rasten beim Zudrehen"
+  },
+  {
+   "name": "Kein fester Preis",
+   "zeit": "32,7 bis 39,8 s",
+   "bilder": [
+    525
+   ],
+   "text": "Auch danach ist der Deckel kein fester Preis. Die Obergrenze wird an Werktagen neu berechnet und richtet sich nach den Einkaufspreisen im Großhandel.",
+   "bewegung": "Großes Tanklager in der Sonne. Eine rote Grenzlinie rund um den Tank wandert Tag für Tag etwas hoch und runter.",
+   "panda": "Folgt der Linie mit der Hand und zuckt mit den Schultern.",
+   "ton": "Ein weicher Ton je Schritt"
+  },
+  {
+   "name": "An der Autobahn",
+   "zeit": "39,8 bis 41,3 s",
+   "bilder": [
+    585
+   ],
+   "text": "An der Autobahn liegt sie höher.",
+   "bewegung": "Autobahn in der Dämmerung, Lichtspuren rauschen vorbei. Auf dem Mast stehen deutlich höhere Preise als vorher in der Stadt.",
+   "panda": "Steht sicher hinter der Leitplanke und schaut skeptisch.",
+   "ton": "Leises Vorbeirauschen"
+  },
+  {
+   "name": "Bis zu 100.000 Euro",
+   "zeit": "41,3 bis 45,2 s",
+   "bilder": [
+    645
+   ],
+   "text": "Tankstellen, die sich nicht daran halten, riskieren bis zu 100.000 Euro Bußgeld.",
+   "bewegung": "Ein Bon schiebt sich Zeile für Zeile aus dem Drucker, die rote Summe kommt genau auf das Wort. Das letzte Bild passt zum ersten: Ein Tropfen fällt auf die Theke.",
+   "panda": "Kommt am Ende kurz von rechts ins Bild und zwinkert dir zu.",
+   "ton": "Feines Druckergeräusch, Schluss mit dem letzten Wort"
+  }
+ ],
+ "besser": [
+  "Echte Orte statt gezeichneter Kulissen, der Panda bleibt genau wie er ist",
+  "Jede Szene hat eigenes Licht: Regennacht, Laternenlicht, Morgengrauen, Mittagssonne, Abendrot",
+  "Nahaufnahmen ohne Panda, dort wo die Zahl zählt",
+  "Ein roter Faden: Der echte Tankdeckel steht für den Spritpreisdeckel",
+  "Der Tropfen am Anfang kommt am Ende wieder"
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Der Tankrabatt von knapp 17 Cent je Liter endet am 31. Dezember. 50 Liter mal 16,7 Cent sind 8,35 Euro."
+  ],
+  [
+   "Stimmt",
+   "Der ADAC rät, spätestens am 30. Dezember zu tanken, und hält steigende Preise schon vor Silvester für möglich."
+  ],
+  [
+   "Stimmt",
+   "Die 12-Uhr-Regel endet mit dem 31. Dezember."
+  ],
+  [
+   "Stimmt",
+   "Der Deckel startet laut Bundesratsbeschluss am 6. Januar. Er wird an Werktagen neu berechnet und liegt an der Autobahn 35 Cent höher."
+  ],
+  [
+   "Stimmt",
+   "Bis zu 100.000 Euro Bußgeld sind möglich."
+  ],
+  [
+   "Bitte beachten",
+   "„Halb voll, keine Extrafahrt“ habe ich beim ADAC nicht gefunden. Als dein eigener Tipp ist der Satz okay, deshalb steht im Bild kein ADAC dabei."
+  ],
+  [
+   "Bitte beachten",
+   "Die Uhrzeit 12 Uhr am 6. Januar nennen mehrere Berichte. Den Gesetzestext selbst konnte ich nicht öffnen."
+  ],
+  [
+   "Bitte beachten",
+   "Alle Preise auf Mast und Säule sind Beispiele. Amtliche Startwerte gibt es noch nicht."
+  ],
+  [
+   "Muss schnell gehen",
+   "Der wichtigste Tipp gilt nur bis Mittwoch, 30. Dezember. Danach passt der Anfang nicht mehr."
+  ]
+ ]
+}
