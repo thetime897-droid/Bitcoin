@@ -9,6 +9,8 @@ export type Story = {
   name: string; data: any; program: Program; show: [number, number][];
   base?: (t: number) => { dx: number; z: number };                       // steht auf einem Podest / rutscht: Versatz in Panda-Einheiten
   props?: (t: number, s: ActorState) => Partial<ActorState>;
+  maske?: (t: number, K: any) => string | null;                          // Pfad der sichtbaren Fläche: was darunter liegt, steckt z. B. im Schnee
+  kopf?: (t: number, s: ActorState) => React.ReactNode;                  // sitzt fest auf dem Kopf (Schneehaube)
   Signs?: React.FC<{ t: number }>; Graphics: React.FC<{ t: number; E: Record<string, number>; K: any }>;
   Caption?: React.FC<{ D: any; t: number; x: number; y: number; w: number }>;          // eigener Untertitel-Stil statt Bangers
 };
@@ -26,7 +28,7 @@ const Boden: React.FC<{ s: ActorState; nass: number }> = ({ s, nass }) => { cons
     {nass > 0 && <g mask="url(#spm)" opacity={nass * o}><g filter="url(#spb)"><g transform="translate(0,14) scale(1,-1)"><PandaActor s={s} id="spiegel" /></g></g></g>}
     <ellipse cx={s.x + s.wx * 0.5 + 40} cy={8} rx={330} ry={50} fill="url(#bsh)" opacity={o * 0.9} />{[s.flx, s.frx].map((x, i) => <ellipse key={i} cx={x} cy={0} rx={96} ry={17} fill="url(#bsh)" opacity={o * Math.max(0, 1 - (i ? s.fry : s.fly) / 60)} />)}</g>; };
 
-export const story = ({ name, data: D, program, show, base, props, Signs, Graphics, Caption = Cap }: Story): React.FC => {
+export const story = ({ name, data: D, program, show, base, props, maske, kopf, Signs, Graphics, Caption = Cap }: Story): React.FC => {
   let cache: ActorState[] | null = null;
   const actor = () => (cache ??= simulate(program, D.frames, D.fps, D.lev, D.mouth.map((m: number) => MOUTHS[m]), D.blinks, () => 0));
   return () => {
@@ -34,7 +36,7 @@ export const story = ({ name, data: D, program, show, base, props, Signs, Graphi
     useEffect(() => { Promise.all([["Anton", "fox/anton.woff2"], ["Inter", "fox/inter.otf"], ["Bangers", "quant/bangers.woff2"], ["Bangers", "quant/bangers-ext.woff2", "U+0100-024F"]].map(async ([n, u, r]) => (document.fonts as any).add(await new FontFace(n, `url(${staticFile(u)})`, r ? { unicodeRange: r } : {}).load()))).then(() => continueRender(h)); }, [h]);
     const f = Math.min(useCurrentFrame(), D.frames - 1), t = f / D.fps, st = D.st.find((s: any) => t < s.t1) ?? D.st[D.st.length - 1], P = D.panda[f], s = actor()[f];
     const on = P && show.some(([a, b]) => t >= a && t < b), K = Object.fromEntries(Object.entries(D.anker).map(([k, v]: any) => [k, v[f]])), b = base?.(t) ?? { dx: 0, z: 0 };
-    const cv = st.caps.find((q: any) => t >= q[0] && t < q[1]), cap = cv ? cv.slice(2) : st.cap === "kopf" ? [st.capx?.[0] ?? 540, Math.max(955, P ? P[1] - 850 * P[2] : 955), st.capx?.[1] ?? 800] : Array.isArray(st.cap) ? st.cap : [540, st.cap, 800], ar = Math.max(0, s.air);
+    const cv = st.caps.find((q: any) => t >= q[0] && t < q[1]), mk = maske?.(t, K), cap = cv ? cv.slice(2) : st.cap === "kopf" ? [st.capx?.[0] ?? 540, Math.max(955, P ? P[1] - 850 * P[2] : 955), st.capx?.[1] ?? 800] : Array.isArray(st.cap) ? st.cap : [540, st.cap, 800], ar = Math.max(0, s.air);
     return (
       <AbsoluteFill style={{ background: "#FBFBFD" }}>
         <Img src={staticFile(`${name}/bg/f_${String(f).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920 }} />
@@ -46,13 +48,14 @@ export const story = ({ name, data: D, program, show, base, props, Signs, Graphi
           {D.kopf && <><defs><linearGradient id="kopfband" x1="0" x2="0" y1="0" y2="1"><stop offset="0.45" stopColor="#06090F" stopOpacity={0.46} /><stop offset="1" stopColor="#06090F" stopOpacity={0} /></linearGradient></defs><rect width={1080} height={340} fill="url(#kopfband)" /></>}
           {D.safe ? <text x={74} y={184} fontFamily="Inter" fontWeight={600} fontSize={19} fill={Caption === Cap ? "#3E4250" : "#fff"} opacity={Caption === Cap ? 0.55 : 0.85} style={Caption === Cap ? undefined : { textShadow: "0 1px 2px rgba(8,14,26,.85), 0 0 9px rgba(8,14,26,.75)" }}>Panda investiert Talks · {D.date} · Keine Anlageberatung{D.hinweis ? ` · ${D.hinweis}` : ""}</text> : <><text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
           <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text></>}
-          {on && <g clipPath={P[3] !== undefined ? "url(#kante)" : undefined}><g transform={`translate(${P[0] + b.dx * P[2]},${P[1] - b.z * P[2]}) scale(${P[2]})`}>
+          {on && mk && <mask id="steckt" maskUnits="userSpaceOnUse" x={-200} y={-200} width={1500} height={2400}><path d={mk} fill="#fff" style={{ filter: "blur(1.6px)" }} /></mask>}
+          {on && <g mask={mk ? "url(#steckt)" : undefined}><g clipPath={P[3] !== undefined ? "url(#kante)" : undefined}><g transform={`translate(${P[0] + b.dx * P[2]},${P[1] - b.z * P[2]}) scale(${P[2]})`}>
             {D.licht === "kino" && <g transform={`translate(${s.x + s.wx * 0.5},-6) skewX(-58) scale(1,${0.34 * (1 - Math.min(0.5, ar / 260))})`} opacity={Math.max(0, 1 - ar / 300)}><ellipse cx={0} cy={-250} rx={205} ry={300} fill="url(#sh)" /><ellipse cx={0} cy={-560} rx={215} ry={215} fill="url(#sh)" /></g>}
             {P[3] === undefined && <ellipse cx={s.x + s.wx * 0.5} cy={-4} rx={250 * (1 - Math.min(0.45, ar / 260))} ry={34 * (1 - Math.min(0.45, ar / 260))} fill="url(#sh)" opacity={Math.max(0, 1 - ar / 300)} />}
             {D.boden && <Boden s={s} nass={D.boden[st.room] ?? 0} />}
-            <PandaActor s={{ ...s, ...(props?.(t, s) ?? {}) }} />
+            <PandaActor s={{ ...s, ...(props?.(t, s) ?? {}) }} head={kopf?.(t, s)} />
             {Signs && <g transform={`translate(${s.x},${-Math.min(0, s.air)})`}><Signs t={t} /></g>}
-          </g></g>}
+          </g></g></g>}
           <Graphics t={t} E={D.E} K={K} />
           <Caption D={D} t={t} x={cap[0]} y={cap[1]} w={cap[2]} />
         </svg>

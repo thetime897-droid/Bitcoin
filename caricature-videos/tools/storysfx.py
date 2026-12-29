@@ -70,6 +70,12 @@ def make(kind, **a):
         d = a.get("d", 1.1); t = _t(d); f = 11 - 5 * t / d; return _norm(_bp(r.normal(0, 1, len(t)), 1200, 6500) * (0.5 + 0.5 * np.sin(2 * np.pi * np.cumsum(f) / SR)) ** 2 * np.minimum(1, t / 0.05) * (1 - t / d) ** 1.4)
     if kind == "led":                                       # Anzeige springt um: trockener Klick mit kurzem hellem Ton
         t = _t(0.11); f = a.get("f", 1200); return _norm(0.8 * np.sin(2 * np.pi * f * t) * np.exp(-t * 48) * np.minimum(1, t / 0.001) + 0.30 * np.sin(2 * np.pi * f * 2.01 * t) * np.exp(-t * 75) + 0.5 * _bp(r.normal(0, 1, len(t)), 2200, 8000) * np.exp(-t * 330))
+    if kind == "schneeplatsch":                             # lockerer Schnee klatscht auf: weich, hell, viele Körnchen, kein Rumms
+        d = a.get("d", 0.42); t = _t(d); x = _bp(r.normal(0, 1, len(t)), 900, 5200) * np.minimum(1, t / 0.006) * np.exp(-t * 15) + 0.5 * _bp(r.normal(0, 1, len(t)), 2600, 9000) * r.random(len(t)) ** 6 * 6 * np.exp(-t * 8); return _norm(x)
+    if kind == "knirsch":                                   # Schnee knirscht: kurze, dichte Körner
+        d = a.get("d", 0.2); t = _t(d); k = np.repeat(r.random(int(len(t) / 90) + 1) ** 3, 90)[:len(t)]; return _norm(_bp(r.normal(0, 1, len(t)), 1500, 6500) * k * np.sin(np.pi * np.minimum(1, t / d)) ** 0.7)
+    if kind == "wind":                                      # heller Wind mit Böen (nichts unter 500 Hz)
+        d = a.get("d", 3.0); t = _t(d); b = 0.55 + 0.3 * np.sin(2 * np.pi * 0.7 * t + 1) + 0.15 * np.sin(2 * np.pi * 1.9 * t); x = _bp(r.normal(0, 1, len(t)), 520, 1500, 1) * (1 - 0.5 * b) + 0.8 * _bp(r.normal(0, 1, len(t)), 1300, 3400, 1) * b; h = a.get("blende", 0.4); return _norm(x * b) * np.minimum(1, np.minimum(t / h, (d - t) / h))
     if kind == "regen":                                     # heller Nieselregen mit einzelnen Tropfen (nichts unter 1,4 kHz)
         d = a.get("d", 4.0); t = _t(d); x = 0.5 * _bp(r.normal(0, 1, len(t)), 2200, 9500, 1) * (0.9 + 0.1 * np.sin(2 * np.pi * 0.4 * t)); n = int(d * a.get("dicht", 26)); w_ = _t(0.03)
         for _ in range(n): f = r.uniform(1800, 5200); j = int(r.uniform(0, d - 0.04) * SR); x[j:j + len(w_)] += np.sin(2 * np.pi * f * w_) * np.exp(-w_ * 220) * r.uniform(0.3, 1.5)
@@ -424,3 +430,29 @@ def score_tanken(plan, E, baked):
         if n > alt: a("holz", t, 0.026, (0, 0), f=2300 + 90 * (n % 3), d=0.025, dull=1.8, seed=270 + n); alt = n
         t += 1 / 120
     pop(E["hundert"], 0.09, 430); a("led", E["hundert"] + 0.02, 0.040, (0, 0), f=1200, seed=290); pop(E["euro14"], 0.06, 480); a("glanz", E["bussgeld"], 0.026); return S
+
+
+def score_schnee(plan, E, baked):
+    """Partitur „Schnee in NRW“: alles nur Begleitung (Wunsch 29.12.2026: Stimme ist das Hauptding). Schnee klatscht und knirscht hell, weicher Wind, je Aussage ein leiser Ton."""
+    import schnee_wisch as SW; from regie_schnee import stand
+    S = []; st = {s["room"]: s for s in plan["stations"]}
+    def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
+    def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
+    def pop(t, g=0.06, f=430): a("blase", t, g, (0, 0), f=f)
+    for r_, p in (("zeitung", (0, 0)), ("thermometer", (-0.6, 0.6)), ("berge", (0, 0)), ("tal", (0, 0)), ("windsack", (-0.7, 0.7)), ("rakete", (0.6, -0.6)), ("strasse", (0, 0)), ("schwanken", (-0.6, 0.6)), ("modelle", (0.6, -0.6))): wh(st[r_]["t0"] - 0.6, 1.25, 0.070, p, 420, 3600, 0.5, 3 + len(r_))
+    # 1 Ladung auf den Kopf, schütteln, Hand, Sprung, Landung
+    a("schneeplatsch", 0.11, 0.150, (0, 0), d=0.5, seed=2); [a("schneeplatsch", t, 0.050, (p, p), d=0.28, seed=5 + i) for i, (t, p) in enumerate(((0.66, -0.3), (0.80, 0.3), (0.96, -0.2)))]; wh(0.38, 0.95, 0.055, (0.1, -0.1), 420, 4000, 0.42, 51)
+    a("knirsch", E["drei"] - 0.2, 0.060, (-0.2, -0.2), d=0.2, seed=8); pop(E["drei"], 0.055, 500); a("schneeplatsch", E["sprung"] + 0.02, 0.120, d=0.5, seed=9); a("knirsch", E["sprung"] + 0.62, 0.095, d=0.22, seed=10); pop(E["nrw"], 0.060, 470)
+    # 2 Hand wischt, Stift kratzt
+    Z = SW.zeiten(E); [a("knirsch", Z[i], 0.070, p, d=Z[i + 1] - Z[i], seed=20 + i) for i, p in ((0, (-0.3, 0.3)), (2, (0.3, -0.3)), (4, (-0.3, 0.3)))]; pop(E["bis30"], 0.055, 440); a("knirsch", E["kringel"], 0.035, d=0.6, seed=26); pop(E["dahinter"], 0.05, 520)
+    # 3 Säule fällt: absteigende Tropfen
+    [a("tropfen", E["silvester"] + i * (E["kaelter"] + 0.1 - E["silvester"]) / 5, 0.030, (0, 0), f=1250 - 110 * i) for i in range(6)]; a("glanz", E["kaelter"] + 0.05, 0.022); pop(E["kaelter"], 0.055, 400)
+    # 4 Berge, 5 Regen
+    pop(E["nacht"], 0.045, 480); pop(E["wetterdienst"], 0.045, 440); pop(E["m300"], 0.055, 470); pop(E["m400"], 0.055, 530); a("glanz", E["schnee4"], 0.022)
+    q = st["tal"]; a("regen", q["t0"] - 0.25, 0.034, (-0.2, 0.2), d=q["t1"] - q["t0"] + 0.5, seed=6, dicht=34); pop(E["regen"], 0.050, 410)
+    # 6 Sturm, 7 Rakete, 8 Glätte
+    q = st["windsack"]; a("wind", q["t0"] - 0.4, 0.085, (-0.5, 0.5), d=st["rakete"]["t1"] - q["t0"] + 0.7, seed=12); a("flattern", q["t0"] + 0.1, 0.030, (0.2, 0.5), d=q["t1"] - q["t0"], seed=13); pop(E["stuermisch"], 0.050, 450)
+    [a("holz", E["kipp"] + d, g, (0.3, 0.3), f=f, d=0.06, dull=1.6, seed=30 + i) for i, (d, g, f) in enumerate(((0.10, 0.045, 1500), (0.38, 0.026, 1750)))]; pop(E["auf"], 0.055, 420); pop(E["vorsichtig"], 0.045, 440); a("glanz", E["glaette"], 0.028); pop(E["glaette"], 0.055, 500)
+    # 9 Schnee steigt und fällt, 10 Gläser füllen sich
+    [a("knirsch", E[k] + d, g, d=0.36, seed=40 + i) for i, (k, d, g) in enumerate((("d30", -0.25, 0.050), ("zentimeter", 0.45, 0.040), ("sichere", -0.15, 0.040), ("vorhersage", -0.15, 0.035)))]; pop(E["zentimeter"], 0.05, 540); pop(E["keine"], 0.065, 400); pop(E["vorhersage"], 0.045, 430)
+    a("regen", E["so"] - 0.05, 0.016, (-0.2, 0.1), d=E["wettermodelle"] + 0.6 - E["so"], seed=50, dicht=60); pop(E["einzelne"] + 0.3, 0.05, 540); pop(E["wettermodelle"] + 0.3, 0.05, 440); pop(E["sauer13"], 0.045, 480); pop(E["samstag"], 0.055, 430); return S

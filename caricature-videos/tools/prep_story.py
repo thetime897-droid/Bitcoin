@@ -79,7 +79,12 @@ def main():
             if st[i].get("mit") and st[i]["t0"] - 0.7 < t < st[i]["t0"] + 1.2:
                 A, B = (lage(sc.camera(ruhe, t, k), st[k], t) for k in (i - 1, i)); u = sc.sm((t - st[i]["t0"] + 0.35) / 1.1); q = [round(a + (b - a) * u, 4) for a, b in zip(A, B)]
         panda.append(q)
-        for k, P in cfg.get("anker", {}).items(): a = sc.project(c, punkt(P, f / FPS)); anker[k].append([round(z, 1) for z in a] if a else None)
+        for k, P in cfg.get("anker", {}).items():
+            if isinstance(P, dict) and "linie" in P:                                             # Punktfolge im Raum (z. B. Schneekante, hinter der der Panda steckt)
+                if P["room"] == s["room"]: L = [sc.project(c, q) for q in json.loads((ROOT / P["linie"]).read_text())]; anker[k].append([[round(z, 1) for z in a] for a in L if a])
+                else: anker[k].append(None)
+                continue
+            a = sc.project(c, punkt(P, f / FPS)); anker[k].append([round(z, 1) for z in a] if a else None)
 
     hop = SR / FPS; db = np.array([10 * math.log10(np.mean(v[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-12) if int((i + 1) * hop) < len(v) else -90 for i in range(nfr)])
     lev = np.convolve(np.clip((db - (np.percentile(db, 97) - 30)) / 24, 0, 1), np.ones(3) / 3, mode="same")
@@ -113,6 +118,10 @@ def main():
         elif kind.startswith("ui:"): put(_load_ui(kind[3:]), tt, g, *pan)
         else: put(storysfx.make(kind, **x), tt, g, *pan)
         log.append((round(tt, 2), kind))
+    if cfg.get("ducken"):                                                                      # Effekte sind nur Begleitung: solange gesprochen wird, gehen sie weich zurück (die Stimme bleibt unberührt)
+        h = SR // 100; e = np.sqrt(np.add.reduceat(np.r_[v, np.zeros(max(0, N - len(v)))][:N] ** 2, np.arange(0, N, h)) / h); e = np.clip(e / (np.percentile(e, 90) * .5 + 1e-9), 0, 1); d = [0.0]
+        for q in e: d.append(d[-1] + (q - d[-1]) * (.45 if q > d[-1] else .07))
+        fx *= (1 - cfg["ducken"] * np.interp(np.arange(N), np.arange(len(e)) * h, d[1:]))[:, None]
     aus = fx if orig else mix; mix += 0 if orig else fx; aus[-int(0.3 * SR):] *= np.linspace(1, 0, int(0.3 * SR))[:, None]; mix += fx if orig else 0        # Originalstimme nie ausblenden, nur Effekte
     import soundfile as sf
     tmp = pub / "mix_raw.wav"; sf.write(tmp, mix, SR, subtype="FLOAT"); g = 0.0 if orig else cfg["mix_lufs"] - lufs(tmp); print(f"Spitze vor dem Schreiben {np.abs(mix).max():.3f}")

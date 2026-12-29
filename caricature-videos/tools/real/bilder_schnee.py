@@ -13,6 +13,14 @@ def pegel():                                                                    
     im.save(B + "pegel.png")
 
 
+def pegel_gross():                                                                    # breite Latte mit großen Zahlen: im Film auch von weitem lesbar (1,40 × 0,24 m)
+    im = Image.new("RGB", (480, 2800), "#F2C21B"); d = ImageDraw.Draw(im)
+    for c in range(0, 141, 2):
+        y = 2800 - c * 20; l = 200 if c % 10 == 0 else 80; d.rectangle((0, y - (5 if c % 10 == 0 else 3), l, y + (5 if c % 10 == 0 else 3)), fill="#15161A")
+        if c % 10 == 0 and 0 < c < 140: d.text((466, y + 62), str(c), font=F(I, 168 if c < 100 else 126), fill="#C4161C" if c == 30 else "#15161A", anchor="rs")
+    im.save(B + "pegel_gross.png")
+
+
 def zeitung():
     im = Image.new("RGB", (1500, 2000), "#E9E4D8"); d = ImageDraw.Draw(im); q = np.random.default_rng(2); k = "#1B1A18"; d.text((750, 130), "Winterpost", font=F(S, 190), fill=k, anchor="mm"); d.line((70, 255, 1430, 255), fill=k, width=5); d.text((750, 292), "Beispielausgabe      Wetter      Dezember 2026", font=F(S, 40), fill=k, anchor="mm"); d.line((70, 330, 1430, 330), fill=k, width=3)
     d.text((750, 480), "30 Zentimeter", font=F(S, 210), fill=k, anchor="mm"); d.text((750, 690), "Neuschnee?", font=F(S, 210), fill="#A3171B", anchor="mm")
@@ -40,4 +48,4 @@ def schild():
     im.save(B + "schild.png")
 
 
-pegel(); zeitung(); thermometer(); schild()
+pegel(); pegel_gross(); zeitung(); thermometer(); schild()
