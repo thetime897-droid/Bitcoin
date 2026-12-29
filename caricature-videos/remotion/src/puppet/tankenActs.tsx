@@ -44,11 +44,11 @@ g(E.hoeher - 0.04, { r: ["kopf", "offen"], l: H, f: "staun", lean: -4, turn: 3, 
 g(E.tankst14 + 0.35, { r: ["stopp", "eins"], l: H, f: "ernst", lean: 4, tilt: 3, gx: 0, x: 0 }); wob(E.tankst14 + 0.5, E.halten + 0.2, "ra2", 9, 2.8);
 // 9 Bon: kommt hinter der Theke hervor, staunt über die Summe, zwinkert dir zu
 neu(ST.bon.t0, { r: ["haeng", "locker"], l: ["haeng", "locker"], f: "neutral", gx: -0.9, gy: 0.4, x: 520 });
-neu(E.euro14 - 0.04, { r: ["wange", "offen"], l: H, f: "staun", lean: -3, turn: -4, gx: -0.9, gy: 0.4, x: 0 });
-g(E.bussgeld + 0.02, { r: ["zeig", "eins", -40], l: H, f: "froh", lean: 3, tilt: 5, turn: 0, gx: 0, x: 0 });
+neu(E.euro14 - 0.04, { r: ["wange", "offen"], l: H, f: "staun", lean: -3, turn: -4, gx: -0.9, gy: 0.4, x: 95 });
+g(E.bussgeld + 0.02, { r: ["zeig", "eins", -40], l: H, f: "froh", lean: 3, tilt: 5, turn: 0, gx: 0, x: 50 });
 
 export const PROGRAM: Program = {
-  run: [{ a: 1.02, b: 1.95 }], walks: [{ a: 0.98, b: 2.0, from: -760, to: 0, c: 330 }, { a: E.hundert + 0.2, b: E.euro14 + 0.02, from: 460, to: 0, c: 300 }], zwinker: [E.bussgeld + 0.1],
+  run: [{ a: 1.02, b: 1.95 }], walks: [{ a: 0.98, b: 2.0, from: -760, to: 0, c: 330 }, { a: E.hundert + 0.35, b: E.euro14 + 0.06, from: 460, to: 95, c: 300 }], zwinker: [E.bussgeld + 0.1],
   kontakt: [[2.0, E.donnerstag - 0.1], [E.spaet - 0.1, ST.nacht.t1], [E.mittwoch - 0.1, ST.kalender.t1], [ST.mast.t0, E.regel - 0.15], [E.weg, E.jederzeit - 0.2], [E.tag - 0.1, ST.mast.t1], [ST.tanklager.t0, E.obergrenze - 0.3], [E.einkauf, ST.tanklager.t1], [E.tankst14 + 0.2, ST.autobahn.t1], [E.bussgeld - 0.05, 99]],
   keys, hops, osc, alive: true, lead: true, beats: [E.spaet, E.mittwoch, E.regel, E.weg, E.jederzeit, E.erhoehen, E.nicht7, E.einmal, E.drittens, E.viele, E.fester, ...TL, E.gross, E.hoeher, E.halten, E.hundert, E.bussgeld], resets: [ST.kalender.t0, ST.mast.t0, ST.tanklager.t0, ST.autobahn.t0, ST.bon.t0] };
 export const SHOW: [number, number][] = [[1.0, ST.nacht.t1], [ST.kalender.t0, ST.kalender.t1], [ST.mast.t0, ST.mast.t1], [ST.tanklager.t0, 99]];
