@@ -73,6 +73,13 @@ Fehlt ein Szenentyp für eine gute Idee im Skript, neuen Typ in
 `tiktok-clips/engine/scenes.js` im gleichen Stil ergänzen (zeitbasiertes
 `update(t)`, keine CSS-Transitions) und in README/STYLE eintragen.
 
+## Clean-Standard (Pflicht für neue Videos)
+
+Vor dem Bauen den Abschnitt „Clean-Standard“ in `tiktok-clips/STYLE.md` lesen: ruhiges weißes
+Layout, ein Hauptobjekt pro Clip, realistische und ausgearbeitete Animation, Signalfarben
+(Grün/Rot/Orange/Blau) in jedem Börsenvideo. Vor dem Export
+`node check.cjs storyboards/<name>.json --boerse` ausführen und Hinweise beheben.
+
 ## Hook & Reveal (Standard für jedes Skript)
 
 - Satz 1 + Clip 1 = die stärkste, konkreteste Info (Zahl, Skandal, Insider) –

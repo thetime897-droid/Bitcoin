@@ -21,13 +21,26 @@
   const op = (e, v) => e.setAttribute('opacity', v);
   const grad = (F, a, b, vert = true) => { const id = 'cx' + ++uid; const l = C.s('linearGradient', { id, x1: 0, y1: 0, x2: vert ? 0 : 1, y2: vert ? 1 : 0 }, F.defs); C.s('stop', { offset: 0, 'stop-color': a }, l); C.s('stop', { offset: 1, 'stop-color': b }, l); return `url(#${id})`; };
 
+  // Light pass: flat fills become lit materials (soft light from the top left).
+  const light = (F) => {
+    const memo = {}; F.svg.querySelectorAll('rect,circle,ellipse,path').forEach((e) => {
+      let c = e.getAttribute('fill'); if (!c || c[0] !== '#' || +(e.getAttribute('opacity') ?? 1) < 0.5 && +e.getAttribute('opacity') > 0 || e.closest('defs')) return;
+      if (c.length === 4) c = '#' + [...c.slice(1)].map((q) => q + q).join('');
+      let b; try { b = e.getBBox(); } catch (_) { return; } if (Math.min(b.width, b.height) < 16) return;
+      const ball = e.tagName === 'circle', wht = c === '#ffffff', id = memo[c + ball] = memo[c + ball] || (() => {
+        const q = 'cxl' + ++uid, G = C.s(ball ? 'radialGradient' : 'linearGradient', ball ? { id: q, cx: 0.5, cy: 0.5, r: 0.62, fx: 0.36, fy: 0.28 } : { id: q, x1: 0.15, y1: 0, x2: 0.4, y2: 1 }, F.defs);
+        (wht ? [[0, '#ffffff'], [0.6, '#ffffff'], [1, '#eef1f6']] : [[0, mix(c, '#ffffff', ball ? 0.34 : 0.2)], [0.5, c], [1, mix(c, '#000000', 0.17)]]).forEach(([o, h]) => C.s('stop', { offset: o, 'stop-color': h }, G)); return q; })();
+      e.setAttribute('fill', `url(#${id})`);
+    });
+  };
+
   // ---- frame: header, word-by-word headline, big stage with camera ----
   const frame = (st, p, ctx, o = {}) => {
     const W = 924, SH = p.stageH || o.SH || 760, col = X[p.tone || o.tone || 'red'];
     const card = T.card(st, { pad: 30 });
     const head = C.h('div', { class: 'ctr', style: { justifyContent: 'space-between', gap: '16px', padding: '4px 6px 0' } }, card);
-    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '9px 20px', borderRadius: '12px', background: col, color: '#fff', fontSize: '28px', fontWeight: 900, letterSpacing: '2px' } }, head);
-    const dot = C.h('span', { style: { width: '14px', height: '14px', borderRadius: '50%', background: '#fff' } }, tag);
+    const tag = C.h('div', { style: { display: 'inline-flex', alignItems: 'center', gap: '12px', padding: '8px 18px', borderRadius: '999px', background: col + '17', color: col, fontSize: '26px', fontWeight: 900, letterSpacing: '1.5px' } }, head);
+    const dot = C.h('span', { style: { width: '14px', height: '14px', borderRadius: '50%', background: col } }, tag);
     tag.insertAdjacentHTML('beforeend', `<span>${p.tag || 'NEWS'}</span>`);
     if (p.right) C.h('div', { style: { fontSize: '28px', fontWeight: 800, color: X.grey } }, head, p.right);
     const hl = C.h('div', { style: { fontSize: (p.size || 76) + 'px', fontWeight: 900, color: X.dark, letterSpacing: '-2.5px', lineHeight: 1.04, margin: '16px 6px 18px' } }, card);
@@ -38,17 +51,16 @@
       if (!w || /^\s+$/.test(w)) { if (w) hl.appendChild(document.createTextNode(' ')); return; }
       words.push(C.h('span', { style: { display: 'inline-block', color: on ? col : 'inherit' } }, hl, w));
     });
-    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'linear-gradient(180deg,#ffffff 0%,#f3f5f9 62%,#e6eaf1 100%)', boxShadow: 'inset 0 0 0 2px #e9ecf1' } }, card);
+    const stage = C.h('div', { style: { position: 'relative', height: SH + 'px', borderRadius: '30px', overflow: 'hidden', background: 'radial-gradient(120% 90% at 50% 20%,#ffffff 0%,#fbfcfd 55%,#eef1f5 100%)' } }, card);
     stage.dataset.own = 1;
     const svg = C.s('svg', { viewBox: `0 0 ${W} ${SH}`, width: W, height: SH, style: 'position:absolute;left:0;top:0' }, stage);
     const defs = C.s('defs', {}, svg);
-    defs.innerHTML = '<filter id="cxsh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="12" stdDeviation="12" flood-color="#101828" flood-opacity=".18"/></filter><filter id="cxgl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>';
+    defs.innerHTML = '<filter id="cxsh" x="-40%" y="-40%" width="180%" height="190%"><feDropShadow dx="0" dy="3" stdDeviation="3" flood-color="#101828" flood-opacity=".16"/><feDropShadow dx="0" dy="18" stdDeviation="16" flood-color="#101828" flood-opacity=".16"/></filter><filter id="cxgr" x="-30%" y="-150%" width="160%" height="400%"><feGaussianBlur stdDeviation="11"/></filter><filter id="cxgl" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="22"/></filter>';
     const F = { card, stage, svg, defs, W, SH, col, ctx, shake: 0, zoom: o.zoom ?? 0.05, fx: W / 2, fy: SH / 2, list: [] };
     const back = g(svg), world = (F.w = g(svg)); F.top = g(svg);
-    const glow = circ(back, W / 2, SH * 0.45, 260, col, { filter: 'url(#cxgl)', opacity: 0.1 });
-    // slow light rays and floating dust give the white room some depth
-    const rays = g(back); for (let i = 0; i < 9; i++) path(rays, `M0 0L${Math.cos(i / 9 * TAU) * 1000} ${Math.sin(i / 9 * TAU) * 1000}L${Math.cos((i + 0.42) / 9 * TAU) * 1000} ${Math.sin((i + 0.42) / 9 * TAU) * 1000}Z`, col, { opacity: 0.035 });
-    const dust = [...Array(16)].map((_, i) => circ(back, 0, 0, 3 + R(i) * 5, i % 3 ? col : X.dark, { opacity: 0.13 }));
+    const glow = circ(back, W / 2, SH * 0.45, 260, col, { filter: 'url(#cxgl)', opacity: 0 });
+    // clean studio: no rays, no dust. Volume comes from light on the objects.
+    F.ground = (x, y, rx, parent = world) => C.s('ellipse', { cx: x, cy: y, rx, ry: rx * 0.11, fill: '#101828', opacity: 0.22, filter: 'url(#cxgr)' }, parent);
     ctx.cue('whoosh', 0, 0.55);
     F.pill = (x, y, s, a, o2 = {}) => {
       const e = C.h('div', { style: { position: 'absolute', left: x + 'px', top: y + 'px', padding: '10px 22px', borderRadius: '16px', background: X[o2.tone || 'dark'], color: '#fff', fontSize: (o2.size || 34) + 'px', fontWeight: 900, whiteSpace: 'nowrap', opacity: 0, boxShadow: '0 12px 26px rgba(16,24,40,.24)', zIndex: 5 } }, stage, s);
@@ -63,10 +75,14 @@
       ctx.cue('stamp', a, 0.8);
       F.list.push((t) => { e.style.opacity = k(t, a, 0.07); e.style.transform = `translate(-50%,-50%) rotate(${o2.rot ?? -7}deg) scale(${2.4 - 1.4 * k(t, a, 0.2, 'in')})`; F.shake += hit(t, a + 0.2, 0.4, 11); });
     };
+    // short hot sparks with drag and gravity plus one shock ring
     F.burst = (x, y, a, c = col, n = 22, parent = F.top) => {
-      const els = [...Array(n)].map((_, i) => i % 2 ? circ(parent, 0, 0, 5 + R(i + 3) * 6, i % 3 ? c : X.dark) : rect(parent, -9, -4, 18, 8, 3, i % 4 ? c : X.gold));
-      els.forEach((e) => op(e, 0));
-      F.list.push((t) => els.forEach((e, i) => { const u = t - a; if (u < 0 || u > 1) return op(e, 0); const an = (i / n) * TAU + R(i) * 0.6, v = 260 + R(i + 9) * 330; op(e, 1 - u); at(e, x + Math.cos(an) * v * u, y + Math.sin(an) * v * u + 520 * u * u, 1 - u * 0.5, u * 500); }));
+      const m = Math.max(6, Math.min(14, Math.round(n * 0.4))), ring = circ(parent, x, y, 10, 'none', { stroke: c, opacity: 0 });
+      const els = [...Array(m)].map((_, i) => line(parent, '', i % 4 ? c : '#ffb340', 3 + R(i + 3) * 3, { opacity: 0 }));
+      F.list.push((t) => {
+        const u = (t - a) / 0.55, on = u > 0 && u < 1; op(ring, on ? 0.45 * (1 - u) : 0); if (on) { ring.setAttribute('r', 60 + 55 * (1 - (1 - u) ** 3)); ring.setAttribute('stroke-width', 9 * (1 - u) + 1); }
+        els.forEach((e, i) => { if (!on) return op(e, 0); const q = i / m * TAU + R(i) * 0.5, v = 130 + R(i + 9) * 150, d = (z) => 70 + v * (1 - (1 - Math.max(0, z)) ** 3), P = (z) => `${x + Math.cos(q) * d(z)} ${y + Math.sin(q) * d(z) + 90 * z * z}`; e.setAttribute('d', `M${P(u - 0.1)}L${P(u)}`); op(e, 1 - u); });
+      });
     };
     F.flag = (code, x, y, w, h, a = 0.2) => {
       const N = 24, pole = C.h('div', { style: { position: 'absolute', left: x - 9 + 'px', top: y - 14 + 'px', width: '9px', height: h * 1.75 + 'px', borderRadius: '5px', background: 'linear-gradient(90deg,#c3c8d1,#868d99)', zIndex: 3 } }, stage);
@@ -75,16 +91,14 @@
       F.list.push((t) => { const o3 = k(t, a, 0.25); pole.style.opacity = o3; strips.forEach((e, i) => { const u = i / N, ph = t * 6 - u * 7; e.style.opacity = o3; e.style.transform = `translateY(${Math.sin(ph) * 9 * u}px)`; e.style.filter = `brightness(${1 + Math.cos(ph) * 0.13 * u})`; }); });
     };
     F.fin = (t) => {
+      if (!F.lit) { F.lit = 1; light(F); }
       F.shake = 0; F.list.forEach((f) => f(t));
       T.enter(card, t);
       words.forEach((e, i) => { const a = 0.05 + i * 0.085, q = k(t, a, 0.26, 'out'); e.style.opacity = k(t, a, 0.08); e.style.transform = `translateY(${(1 - q) * 26}px) scale(${0.6 + 0.4 * q})`; e.style.filter = q < 1 ? `blur(${(1 - q) * 7}px)` : 'none'; });
       const z = 1 + F.zoom * k(t, 0, 8, 'inOut') + (F.punch || 0);
       world.setAttribute('transform', `translate(${F.fx + (F.shakeX || 0)} ${F.fy}) scale(${z}) translate(${-F.fx} ${-F.fy})`);
-      rays.setAttribute('transform', `translate(${W / 2} ${SH * 0.45}) rotate(${t * 5})`);
-      op(glow, 0.1 + 0.04 * Math.sin(t * 3));
-      dust.forEach((e, i) => { e.setAttribute('cx', (R(i + 20) * W + Math.sin(t * 0.5 + i) * 26)); e.setAttribute('cy', SH - ((R(i + 40) * SH + t * (16 + R(i) * 26)) % SH)); });
-      const ph = (t * 1.8) % 1; dot.style.boxShadow = `0 0 0 ${ph * 12}px rgba(255,255,255,${0.6 * (1 - ph)})`;
-      card.style.translate = `${F.shake + (F.extra || 0)}px 0`;
+      const ph = (t * 1.8) % 1; dot.style.boxShadow = `0 0 0 ${ph * 10}px ${col}${Math.round(90 * (1 - ph)).toString(16).padStart(2, '0')}`;
+      card.style.translate = `${(F.shake + (F.extra || 0)) * 0.55}px 0`;
     };
     return F;
   };

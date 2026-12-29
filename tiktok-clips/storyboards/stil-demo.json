@@ -1,0 +1,102 @@
+{
+ "name": "stil-demo",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxMonitor",
+   "duration": 6,
+   "script": "Stil-Demo",
+   "params": {
+    "tag": "LIVE AM MARKT",
+    "right": "Beispiel",
+    "title": "Erst Panik, dann *Gewinn*",
+    "size": 72,
+    "tone": "green",
+    "name": "Beispiel-Aktie",
+    "note": "Schema, keine echten Kurse",
+    "closes": [
+     100,
+     101.5,
+     100.6,
+     98,
+     95.5,
+     96.2,
+     93.4,
+     91.8,
+     93.9,
+     96.8,
+     99.5,
+     102.4,
+     104.6,
+     108.2
+    ],
+    "at": 0.3,
+    "dur": 3.4,
+    "result": "+8,2 %"
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxFlap",
+   "duration": 6,
+   "script": "Stil-Demo",
+   "params": {
+    "tag": "DIE KURSTAFEL",
+    "right": "28.12.2026",
+    "title": "Gewinner und *Verlierer*",
+    "size": 76,
+    "tone": "red",
+    "rows": [
+     {
+      "name": "Seltene Erden",
+      "sub": "USA Rare Earth",
+      "text": "+13%",
+      "tone": "green",
+      "at": 0.4
+     },
+     {
+      "name": "Rheinmetall",
+      "sub": "Rüstung",
+      "text": "+3,3%",
+      "tone": "green",
+      "at": 1.1
+     },
+     {
+      "name": "Tesla",
+      "sub": "Elektroautos",
+      "text": "−2,0%",
+      "tone": "red",
+      "at": 1.8
+     },
+     {
+      "name": "Kreuzfahrt",
+      "sub": "bis zu",
+      "text": "−3,0%",
+      "tone": "red",
+      "at": 2.5
+     }
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxStorm",
+   "duration": 6.3,
+   "script": "0:57 · Getroffen hat es vor allem Kreuzfahrt-Aktien: bis zu drei Prozent im Minus. Der Grund ist die angespannte Lage in der Karibik.",
+   "params": {
+    "tag": "DER VERLIERER",
+    "right": "Schluss am Montag",
+    "title": "*Kreuzfahrt* verliert",
+    "size": 104,
+    "at": 2.1,
+    "text": "bis −3 %"
+   }
+  }
+ ]
+}

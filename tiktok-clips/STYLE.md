@@ -156,3 +156,23 @@ Typische Bausteine, die wir nachbauen sollen, wenn ein Video es braucht:
 Wenn der Nutzer diesen Stil anfragt (oder ein Video über eine einzelne Aktie / Steuern / Einstellungen
 macht): als eigenes Theme (`"theme": "neon"`) bauen – transparenter Hintergrund, Export `--tiktok` und
 `--alpha`, Sound wie bei den Broker-Karten (Whoosh, Pop, Tick, Kasse).
+
+## Clean-Standard (Vorgabe des Nutzers, ab 29.12.2026)
+
+**Layout clean, Animation stark und realistisch.**
+
+- **Ein Held pro Clip:** ein großes Objekt mit einer klaren Handlung. Dazu Titel (max. 30 Zeichen) und höchstens ein Label gleichzeitig. Viel Weißraum.
+- **Ruhiger Hintergrund:** weiß, ohne Lichtstrahlen, Staub, Farbscheiben oder Konfetti. Treffer zeigen nur kurze Funken und einen feinen Ring.
+- **Realistisch:** Objekte mit Volumen, Licht von links oben und weichem Bodenschatten (`F.ground`). Der Rahmen in `cx.js` gibt flachen Farbflächen automatisch Material (`light`). Bewegung mit Gewicht: Anlauf, Aufprall, Nachfedern, nie nur einblenden.
+- **Ausgearbeitet:** Details, die man wiedererkennt (Uhrzeiger, Druckerschlitz, Monitorfuß, Klapptafel). Keine Szene, die aus zwei Kästen mit Text besteht.
+- **Abwechslung:** nie zweimal hintereinander die gleiche Szene. Clip 01 und 02 müssen sich in Objekt und Farbe unterscheiden.
+- **Signalfarben in jedem Börsenvideo:**
+  | Farbe | Bedeutung |
+  |---|---|
+  | Grün | Gewinn, steigt, gut |
+  | Rot | Verlust, fällt, Gefahr |
+  | Orange | Achtung, offen, Wende |
+  | Blau | neutral, Info |
+  Grün und Rot kommen in jedem Börsenvideo beide vor. Pro Clip führt eine Farbe. Ein Minus steht nie in Grün.
+- **Neue Börsenszenen:** `cxMonitor` (Handelsmonitor, Kerzen laufen live, Kursschild wechselt die Farbe) und `cxFlap` (mechanische Kurstafel mit Klappziffern). Erfundene Kursverläufe immer als „Schema, keine echten Kurse“ kennzeichnen.
+- **Vor dem Export:** `node check.cjs storyboards/<name>.json --boerse`
