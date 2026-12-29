@@ -30,7 +30,7 @@ g(E.getroffen + 0.1, { r: ["brust", "flach"], l: ["haeng", "locker"], f: "sorge"
 // 4 Beweis
 neu(ST.beweis.t0, { r: ["zeig", "eins", -24], l: H, f: "neutral", lean: 3, turn: 4, gx: 0.9, gy: -0.7, x: 0 });
 g(E.laut + 0.05, { r: ["stopp", "eins"], l: H, f: "skeptisch", tilt: 4, gx: 0, x: 0 });
-g(E.bestaetigt, { r: ["praes", "offen"], l: ["kinn", "eins"], f: "skeptisch", lean: 7, turn: 4, gx: 0.9, gy: 0.3, x: 0 });
+g(E.bestaetigt, { r: ["zeig", "eins", -24], l: ["kinn", "eins"], f: "skeptisch", lean: 7, turn: 4, gx: 0.9, gy: 0.3, x: 0 });
 g(E.nicht - 0.25, { r: ["zaehl", "eins"], l: H, f: "ernst", tilt: 3, gx: 0, x: 0 }); wob(E.nicht - 0.2, E.nicht + 0.25, "ra2", 12, 3);
 // 5 Nähe: Frage nah an dich, geht zurück, folgt dem Maßband
 neu(ST.naehe.t0, { r: ["schulter", "offen", -14], l: ["kinn", "eins"], f: "skeptisch", tilt: 6, gx: 0, x: 0 });

@@ -94,7 +94,7 @@ def main():
     for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45), 3)
     blinks, t = [], 1.7
     while t < total - 0.4: blinks.append(round(t, 2)); t += 2.3 + 1.5 * ((len(blinks) * 7919) % 10) / 10
-    out = dict(fps=FPS, frames=nfr, date=cfg["date"], safe=cfg.get("safe"), licht=cfg.get("licht"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), panda=bool(s["panda"])) for s in st],
+    out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), licht=cfg.get("licht"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), panda=bool(s["panda"])) for s in st],
                panda=panda, anker=anker, mouth=mouth, lev=[round(float(x), 3) for x in sm], blinks=blinks, caps=caps)
     (gen / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"{total:.2f} s, {nfr} Bilder", [(s["room"], s["t0"]) for s in st])

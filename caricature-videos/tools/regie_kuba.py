@@ -41,7 +41,7 @@ def post(t, E, S, c, si, st):
 def hafen(t, E, S, c, si, st):
     im, _ = S.fest(c, si, [1.0]); A = S.m["anker"]; a = E["getroffen"] - 0.02
     for i, (k, v) in enumerate(((1, 0.0), (2, 0.16), (0, 0.42))): P = A["hallen"][k]; im = blitz(im, c, si, P, t - a - v, 1.3, 0.5); im = rauch().fahne(im, c, si, P, t - a - v, wind=(0.62, 0.05, 0.95), rate=22, gr=(0.55, 2.3), saat=5 + i, dunkel=(0.58, 1.02))
-    for i in (1, 2): u = (t - E["jets"] + 0.25 - 0.18 * i) / 1.7; im = frei(im, S, c, si, f"jet{i}", (-9.5 + 19 * u, 0, -0.9 + 2.6 * u ** 1.4 + 0.08 * math.sin(5 * t + i)), a=1.0 if -0.1 < u < 1.4 else 0)
+    for i in (1, 2): u = (t - E["jets"] + 0.25 - 0.18 * i) / 1.7; im = frei(im, S, c, si, f"jet{i}", (-9.5 + 19 * u, 0, -0.9 + 2.6 * max(u, 0.0) ** 1.4 + 0.08 * math.sin(5 * t + i)), a=1.0 if -0.1 < u < 1.4 else 0)
     return im
 
 
@@ -148,3 +148,11 @@ def ende(t, E, S, c, si, st):
 
 
 SZENE = {f.__name__: f for f in (karte, post, hafen, beweis, naehe, schiffe, kontert, kreml, drohung, waage, ende)}
+
+
+def _warm(f):
+    """Innenräume: warmes Fensterlicht statt Kaltstich (BGR)"""
+    return lambda *a: np.clip(f(*a) * np.array([0.90, 1.00, 1.055], "f4") * 1.07, 0, 1)
+
+
+for _n in ("post", "waage", "ende"): SZENE[_n] = _warm(SZENE[_n])
