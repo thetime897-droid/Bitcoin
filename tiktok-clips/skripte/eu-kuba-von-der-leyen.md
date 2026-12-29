@@ -1,14 +1,14 @@
-# FACELESS SHORT: DIE USA GREIFEN AN – UND VON DER LEYEN KRITISIERT KUBA
+# FACELESS SHORT: VON DER LEYEN ZEIGT MIT DEM FINGER AUF KUBA
 
-*216 Wörter, Clips zusammen 65.7 s. Gezeichnete Filmszenen (`cx`), Intro-Pop und Soundeffekte. Stand: 29.12.2026.*
+*221 Wörter, Clips zusammen 67.1 s. Gezeichnete Filmszenen (`cx`), Intro-Pop und Soundeffekte. Stand: 29.12.2026.*
 
-**Hook-Text (On-Screen):** **USA GREIFEN KUBA AN 😳 UND VON DER LEYEN KRITISIERT… KUBA!**
+**Hook-Text (On-Screen):** **VON DER LEYEN ZEIGT MIT DEM FINGER AUF KUBA 👉🇨🇺**
 
 > ⚠ **Politisches Thema mit schneller Nachrichtenlage.** Am Dienstag ab 16 Uhr deutscher Zeit tagt der UN-Sicherheitsrat. Vor dem Posten kurz prüfen, ob es neue Angriffe oder Gespräche gibt.
 
 ## Storytelling / Spannungsbogen
 
-- **Hook:** Die USA greifen an, kritisiert wird Kubas Regierung. Und was sagt sie zu den USA?
+- **Hook:** Von der Leyen zeigt mit dem Finger auf Kuba, obwohl die USA angegriffen haben. Offene Schleife: Was sagt sie zu Amerika?
 - **Auflösung:** keine Verurteilung der USA, aber der Aufruf zu Zurückhaltung und Völkerrecht.
 - **Kontrast:** Macron und der UN-Chef werden deutlicher.
 - **Eskalation:** Die gemeinsame EU-Linie platzt, nur 26 von 27 Ländern sind dabei. Kuba bricht die Beziehungen zu den USA ab.
@@ -21,24 +21,24 @@ Der Text bleibt neutral: Er gibt wieder, wer was gesagt hat, und bewertet nicht.
 
 | Zeit | Karte | Text |
 |---|---|---|
-| 0:00 | `01-cxLectern` | Die USA greifen Kuba an. Und wen kritisiert EU-Chefin von der Leyen? Kubas Regierung! Was sie zu den USA sagt, überrascht viele. |
-| 0:06 | `02-cxQuote` | Sie spricht von jahrzehntelanger Unterdrückung und schweren Menschenrechtsverletzungen durch die Regierung in Havanna. |
-| 0:10 | `03-cxCheck` | Und die USA? Die verurteilt sie nicht ausdrücklich. Sie fordert Zurückhaltung von allen Seiten und Respekt vor dem Völkerrecht. |
-| 0:16 | `04-cxVoice` | Andere werden deutlicher. Frankreichs Präsident Macron und UN-Chef Guterres sagen: Der Angriff verstößt gegen das Völkerrecht. |
-| 0:21 | `05-cxStars` | Und dann platzt noch die gemeinsame Linie: Nur 26 von 27 EU-Ländern tragen die Erklärung mit. Die Slowakei macht nicht mit. Damit gibt es keine offizielle EU-Position. |
-| 0:29 | `06-cxScale` | Warum so vorsichtig? Laut einem EU-Diplomaten wollten einige Länder die USA nicht direkt beschuldigen. Denn Europa braucht sie für die Ukraine. |
-| 0:35 | `07-cxVoice` | Kuba macht jetzt ernst: Das Land bricht die diplomatischen Beziehungen ab und weist alle US-Diplomaten aus. |
-| 0:40 | `08-cxKnob` | Trump nennt den Angriff nur Phase eins, kündigt aber gleichzeitig Gespräche an. Kubas Präsident will keine Zugeständnisse machen. |
-| 0:46 | `09-cxZero` | Und die Börse? Bleibt erstaunlich ruhig. S&P 500 und Nasdaq geben am Montag nur leicht nach. |
-| 0:50 | `10-cxQuote` | Warum? Ein Vermögensverwalter sagt es so: Kuba ist nicht der Iran. Die Weltwirtschaft trifft das kaum. |
-| 0:55 | `11-cxStorm` | Getroffen hat es vor allem Kreuzfahrt-Aktien: bis zu drei Prozent im Minus. Der Grund ist die angespannte Lage in der Karibik. |
-| 1:02 | `12-cxPoll` | Was meinst du: Hätte die EU die USA klarer kritisieren müssen? |
+| 0:00 | `01-cxPoint` | Von der Leyen zeigt mit dem Finger auf Kuba! Dabei waren es die USA, die gerade angegriffen haben. Und was sie zu Amerika sagt, klingt ganz anders. |
+| 0:08 | `02-cxQuote` | Sie spricht von jahrzehntelanger Unterdrückung und schweren Menschenrechtsverletzungen durch die Regierung in Havanna. |
+| 0:12 | `03-cxCheck` | Und die USA? Die verurteilt sie nicht ausdrücklich. Sie fordert Zurückhaltung von allen Seiten und Respekt vor dem Völkerrecht. |
+| 0:17 | `04-cxVoice` | Andere werden deutlicher. Frankreichs Präsident Macron und UN-Chef Guterres sagen: Der Angriff verstößt gegen das Völkerrecht. |
+| 0:22 | `05-cxStars` | Und dann platzt noch die gemeinsame Linie: Nur 26 von 27 EU-Ländern tragen die Erklärung mit. Die Slowakei macht nicht mit. Damit gibt es keine offizielle EU-Position. |
+| 0:30 | `06-cxScale` | Warum so vorsichtig? Laut einem EU-Diplomaten wollten einige Länder die USA nicht direkt beschuldigen. Denn Europa braucht sie für die Ukraine. |
+| 0:37 | `07-cxVoice` | Kuba macht jetzt ernst: Das Land bricht die diplomatischen Beziehungen ab und weist alle US-Diplomaten aus. |
+| 0:41 | `08-cxKnob` | Trump nennt den Angriff nur Phase eins, kündigt aber gleichzeitig Gespräche an. Kubas Präsident will keine Zugeständnisse machen. |
+| 0:47 | `09-cxZero` | Und die Börse? Bleibt erstaunlich ruhig. S&P 500 und Nasdaq geben am Montag nur leicht nach. |
+| 0:52 | `10-cxQuote` | Warum? Ein Vermögensverwalter sagt es so: Kuba ist nicht der Iran. Die Weltwirtschaft trifft das kaum. |
+| 0:57 | `11-cxStorm` | Getroffen hat es vor allem Kreuzfahrt-Aktien: bis zu drei Prozent im Minus. Der Grund ist die angespannte Lage in der Karibik. |
+| 1:03 | `12-cxPoll` | Was meinst du: Hätte die EU die USA klarer kritisieren müssen? |
 
 ## Clips & Visuals
 
 | Clip | Was passiert |
 |---|---|
-| 01 `cxLectern` | EU-Rednerpult im Scheinwerferlicht, der Stempel „KUBA!“ knallt rein |
+| 01 `cxPoint` | Gezeichnete Rednerin am EU-Pult, der Arm schießt heraus und zeigt auf Kubas Flagge, Stempel „KUBA!“, Jets fliegen vorbei |
 | 02 `cxQuote` | Zitat aus dem Statement tippt sich Wort für Wort |
 | 03 `cxCheck` | Zurückhaltung und Völkerrecht werden abgehakt |
 | 04 `cxVoice` | Wehende Flaggen Frankreichs und der UN mit Sprechblasen |
@@ -53,6 +53,7 @@ Der Text bleibt neutral: Er gibt wieder, wer was gesagt hat, und bewertet nicht.
 
 ## Faktencheck
 
+- **„Zeigt mit dem Finger auf Kuba“** ⚠ Redewendung für ihre Kritik an Kubas Regierung, keine echte Geste. Die Figur in Clip 01 ist eine symbolische Zeichnung ohne Gesicht. Sie gibt Kuba nicht die Schuld am Angriff.
 - **Von der Leyen** ✔ Erklärung vom 28.12.2026. Sie verweist auf „jahrzehntelange Repression und schwere Menschenrechtsverletzungen“ der kubanischen Regierung. Sie fordert auch größtmögliche Zurückhaltung, Deeskalation und die Achtung des Völkerrechts, einschließlich der UN-Charta.
 - **Keine ausdrückliche Verurteilung der USA** ✔ So berichten es auch mehrere Medien. Wichtig: Sie hat den Angriff auch nicht unterstützt.
 - **Macron und Guterres** ✔ Beide sprechen von einem Verstoß gegen das Völkerrecht. Im Clip steht der sinngemäße Kern, kein wörtliches Zitat.
@@ -66,7 +67,7 @@ Der Text bleibt neutral: Er gibt wieder, wer was gesagt hat, und bewertet nicht.
 
 ## Caption & Hashtags
 
-Die USA greifen Kuba an, und von der Leyen kritisiert Kubas Regierung. Was sie zu den USA sagt 👀 Stand: 29.12. Keine Anlageberatung.
+Von der Leyen zeigt mit dem Finger auf Kuba 👉 Und was sagt sie zu den USA? 👀 Stand: 29.12. Keine Anlageberatung.
 
 #eu #kuba #vonderleyen #börse #news
 

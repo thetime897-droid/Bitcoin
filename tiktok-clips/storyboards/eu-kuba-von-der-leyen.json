@@ -9,30 +9,31 @@
  "scenes": [
   {
    "id": "01",
-   "type": "cxLectern",
-   "duration": 6.6,
-   "script": "0:00 · Die USA greifen Kuba an. Und wen kritisiert EU-Chefin von der Leyen? Kubas Regierung! Was sie zu den USA sagt, überrascht viele.",
+   "type": "cxPoint",
+   "duration": 8.0,
+   "script": "0:00 · Von der Leyen zeigt mit dem Finger auf Kuba! Dabei waren es die USA, die gerade angegriffen haben. Und was sie zu Amerika sagt, klingt ganz anders.",
    "params": {
     "tag": "NACH DEM ANGRIFF",
     "right": "28. Dezember 2026",
-    "title": "Von der Leyen *kritisiert Kuba*",
-    "size": 66,
-    "flags": [
-     "EU",
-     "CU"
-    ],
-    "ask": "Wen kritisiert die EU-Chefin?",
-    "askSize": 48,
-    "askAt": 0.5,
-    "answer": "KUBA!",
-    "answerSize": 120,
-    "at": 1.5,
+    "title": "Von der Leyen *gegen Kuba*",
+    "size": 74,
+    "flag": "CU",
+    "at": 0.45,
+    "stamp": "KUBA!",
+    "jetAt": 2.8,
     "pills": [
      {
-      "text": "Und die USA? 👀",
+      "text": "Angegriffen haben die USA",
       "tone": "dark",
-      "at": 4.6,
-      "size": 44
+      "at": 3.1,
+      "size": 42,
+      "until": 5.7
+     },
+     {
+      "text": "Und Amerika? 👀",
+      "tone": "red",
+      "at": 5.8,
+      "size": 46
      }
     ]
    }
@@ -41,7 +42,7 @@
    "id": "02",
    "type": "cxQuote",
    "duration": 4.1,
-   "script": "0:06 · Sie spricht von jahrzehntelanger Unterdrückung und schweren Menschenrechtsverletzungen durch die Regierung in Havanna.",
+   "script": "0:08 · Sie spricht von jahrzehntelanger Unterdrückung und schweren Menschenrechtsverletzungen durch die Regierung in Havanna.",
    "params": {
     "tag": "DAS STATEMENT",
     "right": "EU-Kommission",
@@ -61,7 +62,7 @@
    "id": "03",
    "type": "cxCheck",
    "duration": 5.8,
-   "script": "0:10 · Und die USA? Die verurteilt sie nicht ausdrücklich. Sie fordert Zurückhaltung von allen Seiten und Respekt vor dem Völkerrecht.",
+   "script": "0:12 · Und die USA? Die verurteilt sie nicht ausdrücklich. Sie fordert Zurückhaltung von allen Seiten und Respekt vor dem Völkerrecht.",
    "params": {
     "tag": "UND DIE USA?",
     "right": "EU-Kommission",
@@ -85,7 +86,7 @@
    "id": "04",
    "type": "cxVoice",
    "duration": 4.9,
-   "script": "0:16 · Andere werden deutlicher. Frankreichs Präsident Macron und UN-Chef Guterres sagen: Der Angriff verstößt gegen das Völkerrecht.",
+   "script": "0:17 · Andere werden deutlicher. Frankreichs Präsident Macron und UN-Chef Guterres sagen: Der Angriff verstößt gegen das Völkerrecht.",
    "params": {
     "tag": "DIE ANDEREN",
     "right": "Paris & UN",
@@ -122,7 +123,7 @@
    "id": "05",
    "type": "cxStars",
    "duration": 8.0,
-   "script": "0:21 · Und dann platzt noch die gemeinsame Linie: Nur 26 von 27 EU-Ländern tragen die Erklärung mit. Die Slowakei macht nicht mit. Damit gibt es keine offizielle EU-Position.",
+   "script": "0:22 · Und dann platzt noch die gemeinsame Linie: Nur 26 von 27 EU-Ländern tragen die Erklärung mit. Die Slowakei macht nicht mit. Damit gibt es keine offizielle EU-Position.",
    "params": {
     "tag": "EU GESPALTEN",
     "right": "Montagabend",
@@ -144,7 +145,7 @@
    "id": "06",
    "type": "cxScale",
    "duration": 6.3,
-   "script": "0:29 · Warum so vorsichtig? Laut einem EU-Diplomaten wollten einige Länder die USA nicht direkt beschuldigen. Denn Europa braucht sie für die Ukraine.",
+   "script": "0:30 · Warum so vorsichtig? Laut einem EU-Diplomaten wollten einige Länder die USA nicht direkt beschuldigen. Denn Europa braucht sie für die Ukraine.",
    "params": {
     "tag": "DER GRUND",
     "right": "laut EU-Diplomat",
@@ -164,7 +165,7 @@
    "id": "07",
    "type": "cxVoice",
    "duration": 4.9,
-   "script": "0:35 · Kuba macht jetzt ernst: Das Land bricht die diplomatischen Beziehungen ab und weist alle US-Diplomaten aus.",
+   "script": "0:37 · Kuba macht jetzt ernst: Das Land bricht die diplomatischen Beziehungen ab und weist alle US-Diplomaten aus.",
    "params": {
     "tag": "DIE FOLGEN",
     "right": "Havanna",
@@ -201,7 +202,7 @@
    "id": "08",
    "type": "cxKnob",
    "duration": 5.5,
-   "script": "0:40 · Trump nennt den Angriff nur Phase eins, kündigt aber gleichzeitig Gespräche an. Kubas Präsident will keine Zugeständnisse machen.",
+   "script": "0:41 · Trump nennt den Angriff nur Phase eins, kündigt aber gleichzeitig Gespräche an. Kubas Präsident will keine Zugeständnisse machen.",
    "params": {
     "tag": "WIE WEITER?",
     "right": "Washington & Havanna",
@@ -232,7 +233,7 @@
    "id": "09",
    "type": "cxZero",
    "duration": 4.9,
-   "script": "0:46 · Und die Börse? Bleibt erstaunlich ruhig. S&P 500 und Nasdaq geben am Montag nur leicht nach.",
+   "script": "0:47 · Und die Börse? Bleibt erstaunlich ruhig. S&P 500 und Nasdaq geben am Montag nur leicht nach.",
    "params": {
     "tag": "DIE BÖRSE",
     "right": "Schluss am Montag",
@@ -261,7 +262,7 @@
    "id": "10",
    "type": "cxQuote",
    "duration": 4.9,
-   "script": "0:50 · Warum? Ein Vermögensverwalter sagt es so: Kuba ist nicht der Iran. Die Weltwirtschaft trifft das kaum.",
+   "script": "0:52 · Warum? Ein Vermögensverwalter sagt es so: Kuba ist nicht der Iran. Die Weltwirtschaft trifft das kaum.",
    "params": {
     "tag": "DIE ERKLÄRUNG",
     "right": "Einschätzung",
@@ -281,7 +282,7 @@
    "id": "11",
    "type": "cxStorm",
    "duration": 6.3,
-   "script": "0:55 · Getroffen hat es vor allem Kreuzfahrt-Aktien: bis zu drei Prozent im Minus. Der Grund ist die angespannte Lage in der Karibik.",
+   "script": "0:57 · Getroffen hat es vor allem Kreuzfahrt-Aktien: bis zu drei Prozent im Minus. Der Grund ist die angespannte Lage in der Karibik.",
    "params": {
     "tag": "DER VERLIERER",
     "right": "Schluss am Montag",
@@ -295,7 +296,7 @@
    "id": "12",
    "type": "cxPoll",
    "duration": 3.5,
-   "script": "1:02 · Was meinst du: Hätte die EU die USA klarer kritisieren müssen?",
+   "script": "1:03 · Was meinst du: Hätte die EU die USA klarer kritisieren müssen?",
    "params": {
     "tag": "DEINE MEINUNG",
     "right": "Kommentare",
