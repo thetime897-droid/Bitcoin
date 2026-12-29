@@ -1,0 +1,146 @@
+{
+ "titel": "Schnee in NRW",
+ "unter": "Storyboard, 29. Dezember 2026, Panda investiert Talks",
+ "fuss": "33 Sekunden, 9 Szenen. Die Zeiten kommen aus deiner Aufnahme, die Pausen sind schon herausgeschnitten.",
+ "szenen": [
+  {
+   "name": "Der Schneepegel",
+   "zeit": "0,0 bis 3,6 s",
+   "bilder": [
+    45,
+    105
+   ],
+   "text": "Schnee zum Jahreswechsel: Diese 3 Dinge sind jetzt wichtig, wenn du in NRW lebst.",
+   "bewegung": "Im ersten Bild füllt ein gelber Messstab im Schnee den Schirm, die rote 30 ist sofort lesbar. Ein Klumpen Schnee rutscht ab, dann zieht die Kamera schnell und weich zurück: verschneites Mittelgebirge, Flocken in drei Tiefen.",
+   "panda": "Stapft von links ins Bild, zeigt drei Finger und schaut dich an.",
+   "ton": "Schnee knirscht, danach ein weicher Whoosh"
+  },
+  {
+   "name": "Die Schlagzeile",
+   "zeit": "3,6 bis 8,4 s",
+   "bilder": [
+    165
+   ],
+   "text": "Vielleicht hast du schon von bis zu 30 Zentimetern Neuschnee gelesen. Was wirklich dahintersteckt, kommt gleich.",
+   "bewegung": "Eine Zeitung liegt auf einem verschneiten Holztisch. Erst ist nur eine Ecke zu sehen, dann wischt eine Hand den Schnee weg und die Überschrift erscheint. Die Kamera geht langsam auf das Fragezeichen.",
+   "panda": "Nur seine Hand im schwarzen Handschuh wischt den Schnee weg.",
+   "ton": "Weiches Wischen, Papier raschelt"
+  },
+  {
+   "name": "Es wird kälter",
+   "zeit": "8,4 bis 10,0 s",
+   "bilder": [
+    225
+   ],
+   "text": "Erstens: An Silvester wird es kälter.",
+   "bewegung": "Thermometer an der Ziegelwand. Die rote Säule fällt sichtbar, am Rand wächst Reif und kleine Eiszapfen glänzen.",
+   "panda": "Nicht im Bild, das Thermometer ist der Star.",
+   "ton": "Feines Knistern, ein heller Ton"
+  },
+  {
+   "name": "Oben Schnee, unten Regen",
+   "zeit": "10,0 bis 17,6 s",
+   "bilder": [
+    285
+   ],
+   "text": "In der Nacht zu Neujahr rechnet der Deutsche Wetterdienst oberhalb von etwa 300 bis 400 Metern mit Schnee oder Schneeregen. Weiter unten fällt stellenweise eher Regen.",
+   "bewegung": "Flug über ein Tal. Eine gestrichelte Linie zieht sich über die Hänge, darüber wird es weiß, darunter fällt Regen auf Wald und Dorf. Bei „weiter unten“ sinkt die Kamera ins Tal.",
+   "panda": "Schaut kurz am unteren Rand herein, Schirm auf, und zeigt nach oben.",
+   "ton": "Leiser Wind, dann Regen auf dem Schirm"
+  },
+  {
+   "name": "Stürmisch",
+   "zeit": "17,6 bis 20,0 s",
+   "bilder": [
+    345
+   ],
+   "text": "Zweitens: Es kann stürmisch werden, vor allem in höheren Lagen.",
+   "bewegung": "Ein Windsack knattert waagerecht im Wind, der Schnee fliegt quer durchs Bild. Die Kamera schwankt ganz leicht mit.",
+   "panda": "Stemmt sich gegen den Wind und hält sich den Kopf.",
+   "ton": "Heller Wind und flatternder Stoff"
+  },
+  {
+   "name": "Feuerwerk",
+   "zeit": "20,0 bis 21,4 s",
+   "bilder": [
+    405
+   ],
+   "text": "Pass also beim Feuerwerk auf",
+   "bewegung": "Eine Rakete steht in einer Flasche im Schnee, eine Böe drückt sie schief. Weit hinten im Tal leuchten kleine Lichter.",
+   "panda": "Hebt die Hand zum Stopp und tritt einen Schritt zurück.",
+   "ton": "Glas klirrt leise, kurzes Zischen"
+  },
+  {
+   "name": "Glatte Straße",
+   "zeit": "21,4 bis 25,2 s",
+   "bilder": [
+    465
+   ],
+   "text": "und fahre in den Bergen vorsichtig. Dort droht Glätte, zum Beispiel in der Eifel oder im Sauerland.",
+   "bewegung": "Tiefe Fahrt über eine glänzende Straße durch den Winterwald, vorbei an Leitpfosten bis zum Glätteschild. Auf dem Eis spiegeln sich die Bäume.",
+   "panda": "Nicht im Bild, damit die Fahrt wirkt.",
+   "ton": "Reifen auf nassem Eis"
+  },
+  {
+   "name": "Keine sichere Vorhersage",
+   "zeit": "25,2 bis 28,6 s",
+   "bilder": [
+    525
+   ],
+   "text": "Drittens: Die 30 Zentimeter. Das ist keine sichere Vorhersage.",
+   "bewegung": "Zurück am Pegel, diesmal liegt nur wenig Schnee. Der Schnee steigt und sinkt am Stab, als könnte er sich nicht entscheiden.",
+   "panda": "Hebt den Zeigefinger, zieht eine Augenbraue hoch und schaut dich an.",
+   "ton": "Ein weicher, klarer Ton"
+  },
+  {
+   "name": "Zwei Modelle, zwei Zahlen",
+   "zeit": "28,6 bis 33,3 s",
+   "bilder": [
+    585
+   ],
+   "text": "So viel berechnen einzelne Wettermodelle für die Mittelgebirge, zum Beispiel im Sauerland bis Samstag.",
+   "bewegung": "Zwei Glaszylinder am Fenster füllen sich mit Schnee: links bis 30, rechts nur bis 15 Zentimeter. Die Kamera fährt langsam heran und bleibt bis zum letzten Wort in Bewegung.",
+   "panda": "Lehnt hinter dem Tisch, blickt von einem Glas zum anderen und am Schluss zu dir.",
+   "ton": "Rieselnder Schnee, ein Ton je Glas"
+  }
+ ],
+ "besser": [
+  "Der Pegel vom Anfang kommt in Szene 8 wieder, dann mit weniger Schnee. So versteht man den Punkt auch ohne Ton.",
+  "Jede Szene hat ihr eigenes Wetter und Licht.",
+  "Die zweite Zahl von 15 Zentimetern zeigt sofort, warum die 30 unsicher sind."
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Der Deutsche Wetterdienst erwartet in NRW laut Berichten Schnee oberhalb von 300 bis 400 Metern."
+  ],
+  [
+   "Stimmt",
+   "Die 30 Zentimeter kommen aus dem europäischen Wettermodell, für das Sauerland von Donnerstagabend bis Samstag."
+  ],
+  [
+   "Stimmt",
+   "Das deutsche Modell zeigt dort höchstens 15 Zentimeter. Das sagst du nicht, es steht nur im Bild."
+  ],
+  [
+   "Stimmt",
+   "Am Donnerstag wird es deutlich kälter als am Mittwoch. Glätte im Bergland wird gemeldet."
+  ],
+  [
+   "Bitte beachten",
+   "Die Schneegrenze ist nicht überall gleich angegeben. Für Samstag nennt ein Bericht 400 bis 600 Meter."
+  ],
+  [
+   "Bitte beachten",
+   "Beim Sturm gehen die Berichte auseinander: Ein Wetterdienst schreibt, der Neujahrssturm im Bergland falle wohl aus, andere erwarten dort Sturmböen. „Kann stürmisch werden“ passt noch."
+  ],
+  [
+   "Bitte beachten",
+   "Ich habe die Zahlen aus Nachrichtenberichten. Die Seite des Wetterdienstes selbst konnte ich nicht öffnen."
+  ],
+  [
+   "Muss schnell gehen",
+   "Die Vorhersage ändert sich täglich. Das Video sollte spätestens am 30. Dezember online gehen, vor dem Bau prüfe ich die Zahlen noch einmal."
+  ]
+ ]
+}

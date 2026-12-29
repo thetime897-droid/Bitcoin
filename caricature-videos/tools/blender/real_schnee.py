@@ -87,7 +87,7 @@ def zeitung():
     r.himmel(**LAND); r.sonne(28, 50, 1.6, 4, "#FFE9CF")
 
 
-@szene(c=(0, -.50, 1.55, 90, 0), fokus=(0, 0, 1.55), blende=.006, licht=.35)
+@szene(c=(0, -.72, 1.645, 90, 0), fokus=(0, 0, 1.55), blende=.006, licht=.35)
 def thermometer():
     flaeche([(-3, .10, 0), (3, .10, 0), (3, .10, 4), (-3, .10, 4)], stoff("hauswand", tex="red_brick_03", skala=.75, hell=.8, satt=.7, relief=.6)); kasten(-.095, .095, .055, .098, 1.27, 1.83, stoff("thermoholz", "#4A3324", .5, relief=.3, fleck=.3, koernung=40, lack=.2), .010)
     flaeche([(-.080, .0535, 1.30), (.080, .0535, 1.30), (.080, .0535, 1.795), (-.080, .0535, 1.795)], r.bildstoff("thermo", B / "thermometer.png", .25, 0, lack=.7)); z = lambda g: 1.795 - (1080 - (g + 20) * 15.4) / 1300 * .495; R = leucht("saeule", "#D8121A", .8); zyl(0, .049, z(-24), z(3), .0036, R); kugel(0, .049, z(-25.5), .011, R); zyl(0, .049, z(-24), z(41), .0062, klarglas("rohrglas"))

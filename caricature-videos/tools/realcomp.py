@@ -240,7 +240,7 @@ def main():
         return im
     fr = [int(float(x) * fps) for x in a.at.split(",")] if a.at else range(*[(int(p[0]), min(int(p[1]), plan["frames"])) for p in [(a.frames or f"0:{plan['frames']}").split(":")]][0], a.step)
     for f in fr:
-        t = f / fps; v = sc.speed(plan, t); n = int(min(16 if getattr(re_, "SCHLIEREN", False) else 9, max(1, v / 9, *[q for a_, b_, q in plan.get("schlieren") or [] if a_ <= t < b_ and getattr(re_, "SCHLIEREN", False)]))); im = shot(t)
+        t = f / fps; v = sc.speed(plan, t); n = int(min(16 if getattr(re_, "SCHLIEREN", False) else 9, max(1, v / 9, *[min(q, max(3, math.ceil(v / 5))) for a_, b_, q in plan.get("schlieren") or [] if a_ <= t < b_ and getattr(re_, "SCHLIEREN", False)]))); im = shot(t)
         for k in range(1, n): im = im + shot(t + k / n * 0.5 / fps)
         cv2.imwrite(str(out / f"f_{f:04d}.jpg"), np.clip(look(im / n, f, **getattr(re_, "LOOK", {})) * 255 + 0.5, 0, 255).astype(np.uint8), [cv2.IMWRITE_JPEG_QUALITY, 93])
     print("fertig", len(fr))
