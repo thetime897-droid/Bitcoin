@@ -69,7 +69,7 @@ def bon():
 
 def film():
     """leere Anzeigen (Ziffern kommen im Zusammenbau dazu) + das Blatt vom 29."""
-    lcd("lcd_leer", leer=True); kalender("29", "Dienstag", "kalender29"); mast("mast12", [("Super E5", "8,88", "9"), ("Super E10", "8,88", "9"), ("Diesel", "8,88", "9")], "TANKEN", leer=True); mast("tafel_leer", [("Super E10", "8,88", "9")], "TANKEN", 780, True)
+    lcd("lcd_leer", leer=True); kalender("29", "Dienstag", "kalender29"); mast("mast12", [("Super E5", "8,88", "9"), ("Super E10", "8,88", "9"), ("Diesel", "8,88", "9")], "TANKEN", leer=True); mast("mastab_leer", [("Super E5", "8,88", "9"), ("Super E10", "8,88", "9"), ("Diesel", "8,88", "9")], "AUTOBAHN", leer=True); mast("tafel_leer", [("Super E10", "8,88", "9")], "TANKEN", 780, True)
 
 
 if "film" in sys.argv: film()

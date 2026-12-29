@@ -70,7 +70,7 @@ def main():
         return q
     def punkt(P, t):                                                                       # Anker: fester Punkt oder Griff eines Hebels {um, laenge, winkel, dreh: [[Grad, ab, Dauer]]}
         if not isinstance(P, dict): return P
-        if "modul" in P: return getattr(__import__(P["modul"]), P["weg"])(t - T(P["ab"]))                                       # bewegter Gegenstand mit eigener Bahn (z. B. tank_blatt.griff)
+        if "modul" in P: g = getattr(__import__(P["modul"]), P["weg"]); return g(t - T(P["ab"])) if "ab" in P else g(t, E)                                       # bewegter Gegenstand mit eigener Bahn (z. B. tank_blatt.griff)
         w = math.radians(P["winkel"] - sum(g * sc.sm((t - T(a)) / d) for g, a, d in P["dreh"])); x, y, z = P["um"]; return (x + P["laenge"] * math.sin(w), y, z + P["laenge"] * math.cos(w))
     panda, anker = [], {k: [] for k in cfg.get("anker", {})}
     for f in range(nfr):

@@ -210,10 +210,11 @@ def tankdeckel(x, y, z, achse="y", G=None):
     pr = [(.001, 0), (.030, 0), (.044, .004), (.046, .010), (.046, .024), (.042, .029), (.020, .030)]; P = stoff("deckelkunststoff", "#1B1D20", .42, relief=.12, koernung=120, lack=.2); dreh([(a, -h) for a, h in pr], x, y, z, P, 72, "y"); kasten(x - .036, x + .036, y - .044, y - .024, z - .008, z + .008, P, .006); [kasten(x + .046 * math.cos(t) - .0022, x + .046 * math.cos(t) + .0022, y - .024, y - .008, z + .046 * math.sin(t) - .0022, z + .046 * math.sin(t) + .0022, P, .001) for t in np.linspace(0, math.tau, 30, endpoint=False)]
 
 
-def tankszene(zu):
+def tankszene(zu, kappe=True):
     x, y, z, L, G, ring = blech(); T = np.linspace(-.9, .9, 40)
     r.loft([[(x + .098 + (.004 if k else 0) + .085 * (1 - math.cos(a)) * 0 + rr * .18, y - .004 - .095 * 1 - rr * math.cos(t) , z + rr * math.sin(t)) for t in np.linspace(0, math.tau, 64, endpoint=False) for a in (0,)] for rr, k in ((.001, 0), (.086, 0), (.089, 1), (.086, 1), (.001, 1))], L)   # Klappe offen
-    if zu: tankdeckel(x, y + .040, z)
+    if not kappe: pass
+    elif zu: tankdeckel(x, y + .040, z)
     else: tankdeckel(x - .035, y - .030, z - .150); rohr([(x + .02, y + .05, z - .06), (x + .03, y - .03, z - .085), (x + .01, y - .045, z - .11), (x - .02, y - .035, z - .125)], .0028, G)
     q = np.random.default_rng(8); P, N = [], []
     for _ in range(520):
@@ -248,26 +249,26 @@ def tanklager():
 
 
 @szene(c=(0, -2.4, 1.6, 95, 0), fokus=(1, 9, 3), blende=.010, licht=.6)
-def autobahn():
-    flaeche([(-60, -8, 0), (60, -8, 0), (60, 300, 0), (-60, 300, 0)], stoff("wiese", tex="leafy_grass", skala=.25, hell=.7, satt=.7, relief=.5)); flaeche([(-13, -8, .02), (-1.8, -8, .02), (6.2, 300, .02), (-5, 300, .02)], nass("nassasphalt", "asphalt_02", .30, .9, .5, (.52, .66)))
+def autobahn(film=False):
+    flaeche([(-60, -8, 0), (60, -8, 0), (60, 300, 0), (-60, 300, 0)], stoff("wiese", tex="leafy_grass", skala=.25, hell=.42 if film else .7, satt=1.25 if film else .7, relief=.5)); flaeche([(-13, -8, .02), (-1.8, -8, .02), (6.2, 300, .02), (-5, 300, .02)], nass("nassasphalt", "asphalt_02", .30, .55 if film else .9, .5, (.52, .66)))
     X = lambda y: 8 * (y + 8) / 308; S_ = stoff("strichweiss", "#DADAD4", .45, relief=.3, fleck=.3)
     for y in np.arange(-6, 280, 12): netz([(-7.1 + X(y), y, .03), (-6.95 + X(y), y, .03), (-6.95 + X(y + 6), y + 6, .03), (-7.1 + X(y + 6), y + 6, .03)], [(0, 1, 2, 3)], S_)
     for a in (-2.3, -12.4): netz([(a + X(-8), -8, .03), (a + .25 + X(-8), -8, .03), (a + .25 + X(290), 290, .03), (a + X(290), 290, .03)], [(0, 1, 2, 3)], S_)
     Z = stoff("leitplanke", "#A4A8AA", .35, .9, relief=.1, fleck=.35); pr = [(0, .0), (.05, .03), (.05, .10), (0, .15), (0, .19), (.05, .24), (.05, .31), (0, .34)]
     Y = np.linspace(-4, 200, 60); r.loft([[(-1.25 + X(y) - a, y, .48 + z) for a, z in pr] + [(-1.24 + X(y), y, .48 + z) for a, z in pr[::-1]] for y in Y], Z); [kasten(-1.24 + X(y), -1.14 + X(y), y - .04, y + .04, 0, .8, Z, .005) for y in np.arange(-4, 120, 2)]
     q = np.random.default_rng(6)
-    for i in range(16): a = q.choice([-4.6, -9.4]) + q.uniform(-.75, .75); h = q.uniform(.55, .85); y0 = q.uniform(1, 30); y1 = y0 + q.uniform(30, 160); rohr([(a + X(y0), y0, h), (a + X(y1), y1, h)], .022 + .012 * q.random(), leucht("spur" + ("r" if a > -7 else "w"), "#FF2A18" if a > -7 else "#FFF0D8", 26), 8, False)
-    preismast(2.6, 11, 6.5, "mast_ab", 2.5, 3.0); A = stoff("schildblau", "#0E4C92", .35, .1, lack=.3, relief=.02); [zyl(x, 6.8, 0, 3.0, .045, Z) for x in (-.2, .5)]; flaeche([(-.5, 6.72, 1.75), (.8, 6.72, 1.75), (.8, 6.72, 3.05), (-.5, 6.72, 3.05)], r.bildstoff("abschild", B / "abschild.png", .35, .55, lack=.3)); dach(4.5, 17, 24, 34, 5, 24); [zyl(x, 29, 0, 5, .15, Z) for x in (7, 13)]; saeule(8, 28); saeule(12, 28); laden(40, 5, 17); r.himmel(hdri="neuer_zollhof", kraft=.40, dreh=200); [modell("street_lamp_01", (4.2 + X(y), y, 0), 0, 1.5) for y in (30, 55)]
+    for i in range(0 if film else 16): a = q.choice([-4.6, -9.4]) + q.uniform(-.75, .75); h = q.uniform(.55, .85); y0 = q.uniform(1, 30); y1 = y0 + q.uniform(30, 160); rohr([(a + X(y0), y0, h), (a + X(y1), y1, h)], .022 + .012 * q.random(), leucht("spur" + ("r" if a > -7 else "w"), "#FF2A18" if a > -7 else "#FFF0D8", 26), 8, False)
+    preismast(1.32 if film else 2.6, 11, 6.5, "mastab_leer" if film else "mast_ab", 2.5, 3.0); A = stoff("schildblau", "#0E4C92", .35, .1, lack=.3, relief=.02); [zyl(x, 6.8, 0, 3.0, .045, Z) for x in (() if film else (-.2, .5))]; film or flaeche([(-.5, 6.72, 1.75), (.8, 6.72, 1.75), (.8, 6.72, 3.05), (-.5, 6.72, 3.05)], r.bildstoff("abschild", B / "abschild.png", .35, .55, lack=.3)); dach(4.5, 17, 24, 34, 5, 24); [zyl(x, 29, 0, 5, .15, Z) for x in (7, 13)]; saeule(8, 28); saeule(12, 28); laden(40, 5, 17); r.himmel(hdri="neuer_zollhof", kraft=.40, dreh=200); [modell("street_lamp_01", (4.2 + X(y), y, 0), 0, 1.5) for y in (30, 55)]
 
 
 @szene(c=(.27, -.46, 1.31, 90, 0), fokus=(.29, .12, 1.3), blende=.006, licht=1.0)
-def bon():
+def bon(film=False):
     H = stoff("theke", tex="wood_table_001", skala=.9, hell=1.8, satt=.9, relief=.15, lack=.4); kasten(-2, 2, -.9, .9, .96, 1.0, H, .012); laden(4.5, -6, 6); kasten(-9, 9, -3, 12, -.02, 0, stoff("fliesen", "#B9B4A8", .2), 0); W = stoff("druckerkorpus", "#1D1F22", .45, relief=.25, koernung=120, lack=.1); kasten(.14, .44, .16, .46, 1.0, 1.15, W, .015); kasten(.18, .40, .20, .23, 1.148, 1.156, stoff("schlitz", "#060606", .6), 0)
-    n = 60; v, f = [], []
-    for j in range(n + 1): t = j / n; a = 1.25 * t ** 1.6; v += [(.19 + .01 * t, .215 - .20 * t ** 2.2, 1.15 + .36 * t - .05 * t ** 4), (.39 + .012 * t, .215 - .19 * t ** 2.2, 1.15 + .36 * t - .045 * t ** 4)]
+    n = 0 if film else 60; v, f = [], []
+    for j in range(n + 1): t = j / max(n, 1); a = 1.25 * t ** 1.6; v += [(.19 + .01 * t, .215 - .20 * t ** 2.2, 1.15 + .36 * t - .05 * t ** 4), (.39 + .012 * t, .215 - .19 * t ** 2.2, 1.15 + .36 * t - .045 * t ** 4)]
     for j in range(n): f.append((2 * j, 2 * j + 1, 2 * j + 3, 2 * j + 2))
-    o = netz(v, f, r.bildstoff("bon", B / "bon.png", .6, .05, relief=(60, .05), durch=.2), glatt=True); l = o.data.uv_layers.new()
-    for q in o.data.loops: i = q.vertex_index; l.data[q.index].uv = (i % 2, (i // 2) / n)
+    if not film: o = netz(v, f, r.bildstoff("bon", B / "bon.png", .6, .05, relief=(60, .05), durch=.2), glatt=True); l = o.data.uv_layers.new()
+    for q in (() if film else o.data.loops): i = q.vertex_index; l.data[q.index].uv = (i % 2, (i // 2) / n)
     r.himmel(hdri="hansaplatz", kraft=.15); r.lampe((-1.2, -1.2, 2.4), (.2, .2, 1.2), .6, 34, "#FFE0B2"); r.lampe((1.4, .3, 2.0), (.2, .3, 1.2), .4, 18, "#BFD4FF"); r.lampe((0, 2.5, 2.8), (0, .3, 1), .8, 40, "#FFD9A0")
 
 

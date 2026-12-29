@@ -1,4 +1,4 @@
-"""Regie „Tanken, 3 Dinge“ (Szenen 1 bis 5): was sich je Szene wann bewegt. Zeiten = Wörter (E). Wird von realcomp.py geladen."""
+"""Regie „Tanken, 3 Dinge“ (9 Szenen): was sich je Szene wann bewegt. Zeiten = Wörter (E). Wird von realcomp.py geladen."""
 import math
 import sys
 from pathlib import Path
@@ -10,6 +10,7 @@ from realcomp import F, H, W, frei, punkt, sc, sm, staubkorn
 
 sys.path[:0] = [str(Path(__file__).parent / "real"), str(Path(__file__).parent / "blender")]
 import tank_blatt as TB  # noqa: E402
+import tank_kappe as TK  # noqa: E402
 from bilder_tank import breite, sieben  # noqa: E402
 
 LOOK = dict(gamma=0.90, kontrast=0.10, warm=0.012, vig=0.16, glanz=0.20, saett=1.05); NAH = 0.10; STREU = ("nacht",); SCHLIEREN = True
@@ -156,4 +157,59 @@ def mast(t, E, S, c, si, st):
     return tafel(im, c, si, [(x0, y, z1), (x1, y, z1), (x1, y, z0), (x0, y, z0)], b, "led", k=k)
 
 
-SZENE = {f.__name__: f for f in (nacht, anzeige, kalender, tacho, mast)}
+def deckel(t, E, S, c, si, st):
+    """offener Tank: Deckel baumelt, wird zugedreht (Licht wird warm) und wieder aufgedreht"""
+    u = TK.lauf(t, E); w = sm((u - .55) / .45); im, _ = S.fest(c, si, [1 - w, w]); im = staubkorn(im, t, 40, saat=5, k=.18)
+    b = E["zubis"]; g = max(0, 1 - abs(t - b - .10) / .28)                                                # Lichtreflex läuft beim Einrasten übers Blech
+    if g > 0: x = np.arange(W)[None] - (200 + (t - b + .18) / .56 * 900) + (np.arange(H)[:, None] - 960) * .35; im = im + (np.exp(-(x / 90.) ** 2) * .16 * g)[..., None].astype("f4") * (.3 + im)
+    return frei(im, S, c, si, "kappe", j=round(u * (TK.BILDER - 1)), dreh=-TK.pendel(t, E), um=TK.HALT, schatten=(7, 16 - 10 * u, 1.0, 9, .42 * (1 - sm((u - .5) / .3))))
+
+
+def grenze(E):
+    """Obergrenze am Tank: jeder Werktag ein neuer Wert (Höhe in m)"""
+    return list(zip((E["obergrenze"] - .10, E["werktagen"] - .05, E["neu"], E["berechnet"] + .15, E["richtet"] + .05), (5.35, 4.95, 5.70, 5.25, 5.95)))
+
+
+def tanklager(t, E, S, c, si, st):
+    im, d = S.fest(c, si, [1.0]); D = cv2.resize(d.astype("f4"), (W, H), interpolation=cv2.INTER_NEAREST); k, cx, cy = si; R = sc.basis(c[3], c[4]); yy, xx = np.mgrid[0:H, 0:W].astype("f4"); V = np.stack([(xx - cx) / k / F, -(yy - cy) / k / F, -np.ones_like(xx)], -1) @ R.T.astype("f4")
+    wx, wy = c[0] + V[..., 0] * D, c[1] + V[..., 1] * D; s = np.sin(wx * .23 + t * .55) * np.sin(wy * .11 - t * .38 + 1) + .5 * np.sin(wx * .51 - wy * .2 + t * .8); im = im * (1 - .20 * np.clip(s, 0, 1) * (D < 200))[..., None]       # Wolkenschatten ziehen über den Platz
+    X0, Y0, RR = 3.6, 16.0, 5.02; a = V[..., 0] ** 2 + V[..., 1] ** 2; ox, oy = c[0] - X0, c[1] - Y0; b = ox * V[..., 0] + oy * V[..., 1]; q = b * b - a * (ox * ox + oy * oy - RR * RR); ok = q > 0; T = (-b - np.sqrt(np.maximum(q, 0))) / a; z = c[2] + V[..., 2] * T; frei_ = (ok & (T < D + .16) & (z > .1) & (z < 8.2)).astype("f4")
+    L = grenze(E); h = 4.4
+    for i, (ta, v) in enumerate(L): h += (v - (L[i - 1][1] if i else 4.4)) * (1 - math.exp(-7 * max(0, t - ta)) * math.cos(9 * max(0, t - ta)))
+    an_ = sm((t - st["t0"] - .55) / .45); w = np.arctan2(c[1] + V[..., 1] * T - Y0, c[0] + V[..., 0] * T - X0); w0 = math.atan2(oy, ox); lauf_ = np.clip((an_ * 3.4 - (w - w0 + 1.6)) * 4, 0, 1); dz = z - h; px = np.maximum(T / (F * k), 1e-4)
+    li = np.clip((.085 - np.abs(dz)) / px + .5, 0, 1); un = np.where(dz < 0, np.exp(dz / .75) * .42, 0); scheiben = np.clip(im.mean(2, keepdims=True) * 1.25, .25, 1)
+    im = im * (1 - (un * frei_ * lauf_)[..., None] * np.array([.80, .78, .10], "f4")); m = (li * frei_ * lauf_)[..., None]; im = im * (1 - m) + m * np.array([.10, .07, .86], "f4") * scheiben
+    if not hasattr(S, "_t"): from bilder_tank import F as FT, I as IN; g = Image.new("L", (1500, 230), 0); ImageDraw.Draw(g).text((750, 115), "Obergrenze", font=FT(IN, 210), fill=255, anchor="mm"); S._t = np.asarray(g).astype("f4") / 255
+    bo = (w - (w0 - .30)) * RR; B, Ho = 3.9, .60; tx, ty = (bo / B + .5) * 1500, (.5 - (dz - .52) / Ho) * 230; tt = cv2.remap(cv2.GaussianBlur(S._t, (0, 0), 1.6), np.where(ok, tx, -9).astype("f4"), np.where(ok, ty, -9).astype("f4"), cv2.INTER_LINEAR, borderValue=0) * frei_ * sm((t - st["t0"] - .95) / .25); m = tt[..., None]; return im * (1 - m) + m * np.array([.10, .07, .80], "f4") * scheiben
+
+
+def autobahn(t, E, S, c, si, st):
+    """Lichter ziehen als Leuchtspur vorbei, die Preise springen bei „höher“ um 35 Cent"""
+    im, d = S.fest(c, si, [1.0]); D = cv2.resize(d.astype("f4"), (W, H), interpolation=cv2.INTER_NEAREST); r = np.random.default_rng(6); X = lambda y: 8 * (y + 8) / 308; o, Z = np.zeros((H, W, 3), "f4"), np.full((H, W), 1e3, "f4")
+    k, cx, cy = si; R = sc.basis(c[3], c[4]); yy, xx = np.mgrid[0:H, 0:W].astype("f4"); V = np.stack([(xx - cx) / k / F, -(yy - cy) / k / F, -np.ones_like(xx)], -1) @ R.T.astype("f4"); wx, wy, wz = (c[i] + V[..., i] * D for i in range(3)); fb = cv2.GaussianBlur(((wz < .25) & (wx < -1.45 + X(wy)) & (wx > -13 + X(wy)) & (D < 400)).astype("f4"), (0, 0), 1.2)[..., None]; im = im * (1 - fb) + fb * im.mean(2, keepdims=True) * np.array([.50, .40, .36], "f4"); im = im * (1 - (wz < .3)[..., None] * (D < 400)[..., None] * np.array([.0, .10, .20], "f4"))      # Fahrbahn dunkel und kühl wie in der Dämmerung
+    sp = np.zeros_like(o)
+    for i in range(46):
+        weg = i % 2 == 0; a = (-4.6 if weg else -9.6) + r.choice([-1.6, 1.6]) + r.uniform(-.15, .15); v = r.uniform(30, 42) * (1 if weg else -1); y = (r.uniform(0, 190) + v * t) % 190 - 6; h = r.uniform(.62, .80); f = np.array([.05, .09, 1.0] if weg else [.85, .95, 1.0], "f4") * (1.3 if weg else 1.7)
+        for s in (-.72, .72):
+            ya, yb = y, y - v * .11; ya, yb = max(ya, c[1] + .9), max(yb, c[1] + .9)
+            if abs(ya - yb) < .05: continue
+            P, Q = punkt(c, si, (a + s + X(ya), ya, h)), punkt(c, si, (a + s + X(yb), yb, h)); n = max(1, int(round(105 / max(1.5, P[2])))); pt = lambda p: (int(np.clip(p[0], -4000, 5000) * 8), int(np.clip(p[1], -4000, 5000) * 8)); cv2.line(o, pt(P), pt(Q), f.tolist(), n, cv2.LINE_AA, 3); cv2.line(Z, pt(P), pt(Q), float(P[2]), n + 2, cv2.LINE_8, 3)
+            P, Q = punkt(c, si, (a + s + X(ya), ya, -h)), punkt(c, si, (a + s + X(yb), yb, -h)); cv2.line(sp, pt(P), pt(Q), (f * .30).tolist(), n * 2, cv2.LINE_AA, 3)
+    vor = (Z < D + .6)[..., None]; o = o * vor; g = cv2.resize(cv2.GaussianBlur(cv2.resize(o, (W // 4, H // 4), interpolation=cv2.INTER_AREA), (0, 0), 7), (W, H)); strasse = cv2.GaussianBlur(((np.arange(H)[:, None] > punkt(c, si, (0, 60, 0))[1]) & (D > 3)).astype("f4"), (0, 0), 2)[..., None]; im = im + cv2.GaussianBlur(sp, (0, 0), sigmaX=4, sigmaY=16) * strasse * (.35 + im); im = im * (1 - np.clip(o.max(2, keepdims=True), 0, 1)) + o + g * .8
+    q = E["hoeher"] - .06; u = min(1, max(0, (t - q) / .38)); v = round(35 * (1 - (1 - u) ** 2)); bl = math.exp(-max(0, t - q - .3) * 4) * (t > q); y = 11 - .17; x0, x1, z0, z1 = 1.32 - 1.17, 1.32 + 1.17, 6.5 - 3.82, 6.5 - .08
+    m = np.zeros((2600, 1240), "u1")
+    for i in range(3): y_ = 275 + i * 2300 / 3; m[int(y_ + 150):int(y_ + 2300 / 3 - 44), 75:1165] = 255
+    m = cv2.warpPerspective(m, cv2.getPerspectiveTransform(np.float32([[0, 0], [1240, 0], [1240, 2600], [0, 2600]]), np.float32([punkt(c, si, p)[:2] for p in ((x0, y, z1), (x1, y, z1), (x1, y, z0), (x0, y, z0))])), (W, H), flags=cv2.INTER_AREA)[..., None] / 255.; im = im * (1 - m) + np.minimum(im, .05) * m.astype("f4")      # Lampen, die sich im Glas spiegeln, stören die Zahlen
+    return tafel(im, c, si, [(x0, y, z1), (x1, y, z1), (x1, y, z0), (x0, y, z0)], led([206 + v, 200 + v, 218 + v], 2600), "led", k=1.0 + .55 * bl)
+
+
+def druck(t, E, st):
+    """Anteil des Bons, der schon aus dem Drucker ist: zeilenweise, die rote Summe kommt genau auf „100.000“"""
+    a, b, e = st["t0"] + .10, E["hundert"] + .12, E["euro14"] + .22; u = .16 + (.60 - .16) * min(1, max(0, (t - a) / (b - a))) + .40 * min(1, max(0, (t - b) / (e - b))); return u - .008 * math.sin(t * 60) * (a < t < e)
+
+
+def bon(t, E, S, c, si, st):
+    im, _ = S.fest(c, si, [1.0]); u = druck(t, E, st); im = im * (1 + .015 * math.sin(t * 17) * math.sin(t * 5.3)); im = staubkorn(im, t, 40, saat=8, k=.22); return frei(im, S, c, si, "zettel", j=min(31, max(0, round(u * 32) - 1)), hell=1.28)
+
+
+SZENE = {f.__name__: f for f in (nacht, anzeige, kalender, tacho, mast, deckel, tanklager, autobahn, bon)}

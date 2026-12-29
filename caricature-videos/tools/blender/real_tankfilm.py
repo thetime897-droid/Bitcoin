@@ -67,6 +67,42 @@ def tacho(v=0):
 def mast(v=0): T.S["mast"][0]()
 
 
+@szene(blicke=[(.28, -.24, 1.13, 90, 0)], rand=1.45, licht=1.0, fest=2, fokus={"fest": (.73, .0055)}, frei={"kappe": ((.28, -.24, 1.13, 90, 0), 1.0)}, folge={"kappe": 24})
+def deckel(v=0):
+    """offener Tank, v0 grau (1. bis 6. Januar), v1 warm (Deckel gilt); die Kappe ist eine eigene Bildfolge: hängen, hochschwenken, zudrehen"""
+    from mathutils import Matrix
+    T.tankszene(bool(v), False)
+    if v: return
+    x, z = .25, 1.12; y = .5 + .16 * ((z - 1.28) / .9) ** 2; G = stoff("gummischwarz", "#121315", .6, relief=.2, koernung=80); a = set(bpy.data.objects); T.tankdeckel(0, 0, 0); V = [o for o in bpy.data.objects if o not in a]; bpy.context.view_layer.update(); s = lambda u, p, q: (lambda w: w * w * (3 - 2 * w))(min(1, max(0, (u - p) / (q - p)))); A = r.Vector((x + .02, y + .05, z - .06))
+    for j in range(24):
+        u = j / 23; h, e, k = s(u, 0, .42), s(u, .40, .80), s(u, .36, 1); P = r.Vector((x - .035 * (1 - h), y - .030 - .060 * math.sin(math.pi * min(1, u / .62)) ** 1 * (1 - e) + .070 * e, z - .150 * (1 - h))); M = Matrix.Translation(P) @ Matrix.Rotation(-math.tau * k, 4, "Y")
+        for o in V: c = o.copy(); bpy.context.collection.objects.link(c); c.matrix_world = M @ o.matrix_world; c["ebene"] = f"kappe.{j}"
+        with r.ebene(f"kappe.{j}"): E_ = P + r.Vector((.015 * (1 - h), -.005, .025 * (1 - h) - .047 * h)); m = (A + E_) / 2; rohr([tuple(A), (A.x * .7 + m.x * .3 + .01, m.y - .02, A.z * .6 + m.z * .4), (m.x + .012, m.y - .03 + .02 * e, m.z - .012 * h), tuple(E_)], .0028, G)
+    for o in V: bpy.data.objects.remove(o)
+
+
+@szene(blicke=[(0, -3.2, 1.7, 94, 0)], rand=1.4, licht=.85)
+def tanklager(v=0): T.tanklager()
+
+
+@szene(blicke=[(-.22, -2.4, 1.6, 95, 0)], rand=1.35, licht=.6)
+def autobahn(v=0): T.autobahn(True)
+
+
+ZETTEL = 32
+@szene(blicke=[(.29, -.46, 1.31, 90, 0)], rand=1.4, licht=1.0, fokus={"fest": (.66, .006)}, frei={"zettel": ((.29, -.46, 1.31, 90, 0), 1.0)}, folge={"zettel": ZETTEL})
+def bon(v=0):
+    """Bon schiebt sich aus dem Drucker: Bild j zeigt den Anteil (j+1)/ZETTEL, oben kommt zuerst"""
+    T.bon(True); M = r.bildstoff("bon", B / "bon.png", .6, .30, relief=(60, .05), durch=.2); n = 40
+    for j in range(ZETTEL):
+        u = (j + 1) / ZETTEL; X, f = [], []
+        for i in range(n + 1): t = u * i / n; X += [(.19 + .01 * t, .215 - .20 * t ** 2.2, 1.15 + .36 * t - .05 * t ** 4), (.39 + .012 * t, .215 - .19 * t ** 2.2, 1.15 + .36 * t - .045 * t ** 4)]
+        for i in range(n): f.append((2 * i, 2 * i + 1, 2 * i + 3, 2 * i + 2))
+        with r.ebene(f"zettel.{j}"):
+            o = netz(X, f, M, glatt=True); l = o.data.uv_layers.new()
+            for q in o.data.loops: i = q.vertex_index; l.data[q.index].uv = (i % 2, 1 - u + u * (i // 2) / n)
+
+
 def main():
     a = sys.argv; opt = lambda n, d: type(d)(a[a.index(n) + 1]) if n in a else d; ziel = Path(a[1]); sk, pr, fa = opt("--skala", .8), opt("--proben", 40), opt("--faden", 1); nur = opt("--nur", "").split(",") if "--nur" in a else None
     for n in a[2].split(","):
@@ -76,7 +112,7 @@ def main():
             def licht(e): [setattr(o.data, "energy", w if e in q else 0) for o, q, w in L]
             for i, c in enumerate(k["blicke"]):
                 if nur and f"fest_{i}" not in nur: continue
-                licht("fest"); r.kamera(c, k["rand"], *fk.get("fest", (None, 0)), sk); r.sichtbar(lambda e: (e == "fest",) * 2); r.rendern(Z / f"fest_{i}_{v}.png")
+                licht("fest"); fo = fk.get("fest", (None, 0)); r.kamera(c, k["rand"], *(fo[i] if isinstance(fo, list) else fo), sk); r.sichtbar(lambda e: (e == "fest",) * 2); r.rendern(Z / f"fest_{i}_{v}.png")
                 if v == 0: r.tiefe(Z / f"fest_{i}_z.exr"); KB.exr_npy(Z / f"fest_{i}_z.exr")
             if v: continue
             for e, (c, fein) in k.get("frei", {}).items():

@@ -375,17 +375,17 @@ def score_kubareal(plan, E, baked):
 
 def score_tanken(plan, E, baked):
     """Partitur „Tanken, 3 Dinge“: Tropfen, Regen, Zählklicks, Papierriss, Preissprünge, die immer schneller kommen. Nichts Dumpfes, je Aussage ein weicher Ton."""
-    import math; from regie_tank import liter, spruenge
+    import math; import tank_kappe as TK; from regie_tank import druck, grenze, liter, spruenge
     S = []; st = {s["room"]: s for s in plan["stations"]}
     def a(k, t, g, p=(0, 0), **x): S.append((k, t, g, p, x))
     def wh(t, d, g, p=(0, 0), lo=420, hi=3800, peak=0.5, seed=1): a("whoosh", t, g, p, d=d, lo=lo, hi=hi, peak=peak, seed=seed)
     def pop(t, g=0.07, f=430): a("blase", t, g, (0, 0), f=f)
     # Ortswechsel
-    for r_, p in (("anzeige", (-0.7, 0.7)), ("kalender", (0, 0)), ("tacho", (0.2, -0.2)), ("mast", (0, 0))): wh(st[r_]["t0"] - 0.6, 1.25, 0.075, p, 420, 3800, 0.5, 3 + len(r_))
+    for r_, p in (("anzeige", (-0.7, 0.7)), ("kalender", (0, 0)), ("tacho", (0.2, -0.2)), ("mast", (0, 0)), ("deckel", (0.1, -0.1)), ("tanklager", (0, 0)), ("autobahn", (0.7, -0.7)), ("bon", (0, 0))): wh(st[r_]["t0"] - 0.6, 1.25, 0.075, p, 420, 3800, 0.5, 3 + len(r_))
     # 1 Nacht: Tropfen löst sich, Kamera zieht zurück, Tropfen schlägt auf, Panda kommt
     a("glanz", 0.0, 0.028); a("tropfen", 0.15, 0.085, (0.25, 0.25), f=980); a("tropfen", 0.70, 0.095, (0.1, 0.1), f=720); a("tropfen", 0.80, 0.04, (0.2, 0.2), f=1250); wh(0.40, 1.05, 0.075, (0.15, -0.25), 420, 4200, 0.42, 51)
     a("regen", 0.0, 0.040, (-0.1, 0.1), d=st["nacht"]["t1"] + 0.2, seed=5, sofort=0.3); [a("holz", 1.10 + 0.155 * i, 0.034, (-0.6 + 0.09 * i,) * 2, f=1050 + 130 * (i % 2), d=0.05, dull=1.7, seed=60 + i) for i in range(6)]
-    pop(1.44, 0.07, 480); pop(2.02, 0.06, 540); [a("holz", E["donnerstag"] + 0.10 + 0.24 * i, 0.030, (0, 0), f=1900 - 250 * (i % 2), d=0.04, dull=1.5, seed=70 + i) for i in range(3)]; pop(E["spaet"], 0.085, 430)
+    pop(1.44, 0.07, 480); pop(2.02, 0.06, 540); pop(E["donnerstag"], 0.055, 500); pop(E["spaet"], 0.085, 430)
     # 2 Anzeige: je Liter ein feiner Klick, am Ende rastet die Zahl ein
     t = st["anzeige"]["t0"]; alt = int(liter(t, E) / 2)
     while t < E["acht"]:
@@ -399,8 +399,28 @@ def score_tanken(plan, E, baked):
     q = st["tacho"]["t0"] + 0.30; [a("holz", q + d, 0.045 * k, (0, 0), f=f, d=0.045, dull=1.5, seed=120 + i) for i, (d, k, f) in enumerate(((0.05, 1, 1350), (0.62, 0.7, 1700), (1.22, 0.45, 1550)))]; pop(E["halb"], 0.07, 440); pop(E["keine"], 0.06, 480)
     a("regen", q - 0.3, 0.030, (-0.2, 0.2), d=st["tacho"]["t1"] - q + 0.4, seed=7, dicht=34); [wh(t_, 0.8, 0.026, (-0.8, 0.8), 700, 4200, 0.45, 80 + i) for i, t_ in enumerate((st["tacho"]["t0"] + 1.45, E["laut5"] + 1.45))]; wh(E["laut5"] - 0.15, 1.1, 0.045, (0, 0), 600, 4600, 0.45, 91)
     [a("led", E[k] + d, 0.050 + 0.008 * i, (0.15, 0.15), f=1050 + 110 * i, seed=130 + i) for i, (k, d) in enumerate((("preise5", -0.05), ("sogar", 0), ("silvester", -0.02), ("anziehen", 0)))]; pop(E["anziehen"], 0.07, 500)
-    a("regen", st["kalender"]["t0"] - 0.1, 0.016, d=st["kalender"]["t1"] - st["kalender"]["t0"] + 0.2, seed=8, dicht=12); a("regen", st["mast"]["t0"] - 0.2, 0.030, (0.2, -0.2), d=plan["frames"] / plan["fps"] - st["mast"]["t0"] + 0.2 if "frames" in plan else 7.3, seed=11, dicht=22, blende=0.2)
+    a("regen", st["kalender"]["t0"] - 0.1, 0.016, d=st["kalender"]["t1"] - st["kalender"]["t0"] + 0.2, seed=8, dicht=12); a("regen", st["mast"]["t0"] - 0.2, 0.030, (0.2, -0.2), d=st["mast"]["t1"] - st["mast"]["t0"] + 0.4, seed=11, dicht=22, blende=0.2)
     # 5 Preismast: ein Sprung, dann immer schneller und höher
     pop(E["zweitens"] + 0.1, 0.055, 520); pop(E["weg"], 0.08, 430)
     for i, (t, k) in enumerate(spruenge(E)): a("led", t, 0.066 + 0.004 * i, (0.25, 0.25), f=1000 * 2 ** (i / 12), seed=140 + i); a("holz", t, 0.022, (0.25, 0.25), f=2100, d=0.03, dull=1.6, seed=150 + i)
-    pop(E["jederzeit"], 0.07, 470); wh(E["jederzeit"] - 0.1, 2.0, 0.040, (-0.3, 0.3), 600, 5000, 0.85, 95); pop(E["einmal"], 0.06, 440); pop(E["tag"], 0.075, 560); return S
+    pop(E["jederzeit"], 0.07, 470); wh(E["jederzeit"] - 0.1, 2.0, 0.040, (-0.3, 0.3), 600, 5000, 0.85, 95); pop(E["einmal"], 0.06, 440); pop(E["tag"], 0.075, 560); pop(E["drittens"], 0.07, 520); pop(E["viele"], 0.05, 460)
+    # 6 Deckel: Hand greift zu, Gewinde klickt, zwei helle Rasten, dann alles zurück
+    pop(E["kommt"], 0.065, 440); pop(E["sofort"], 0.06, 400); wh(E["zuab"] - 0.55, 0.7, 0.030, (0.6, 0.1), 700, 4200, 0.5, 201); wh(E["aufbis"] - 0.05, 0.6, 0.028, (0.1, 0.6), 700, 4200, 0.45, 202)
+    a("holz", E["zuab"] - 0.04, 0.040, (0.1, 0.1), f=1250, d=0.05, dull=1.6, seed=203); t, alt = E["zuab"], 0
+    while t < E["aufbis"]:
+        n = int(TK.ort(TK.lauf(t, E))[1] * 13)
+        if n != alt: a("holz", t, 0.020, (0.05, 0.05), f=1750 + 25 * n, d=0.03, dull=1.6, seed=210 + n); alt = n
+        t += 1 / 120
+    [a("holz", E["zubis"] - 0.10 + d, 0.062, (0, 0), f=f, d=0.05, dull=1.4, seed=230 + i) for i, (d, f) in enumerate(((0, 1900), (0.10, 2450)))]; a("glanz", E["zubis"] + 0.05, 0.030); pop(E["jan6"], 0.07, 480); a("holz", E["aufbis"] + 0.03, 0.034, (0, 0), f=1150, d=0.05, dull=1.6, seed=240); pop(E["weder"], 0.065, 430); pop(E["noch10"], 0.06, 390)
+    # 7 Tanklager: je Werktag ein weicher Ton, so hoch wie die Grenze
+    pop(E["kein"], 0.065, 460); pop(E["fester"], 0.055, 420); [pop(t, 0.075, 430 * 2 ** ((h - 5.35) * 0.55)) for t, h in grenze(E)]; pop(E["gross"], 0.055, 500)
+    # 8 Autobahn: Autos rauschen hell vorbei, Preis springt
+    [wh(st["autobahn"]["t0"] + x, 0.75, 0.034, p, 750, 4600, 0.5, 250 + i) for i, (x, p) in enumerate(((0.25, (-0.9, -0.1)), (0.95, (-0.2, -0.9)), (1.55, (-0.9, -0.1)), (2.15, (-0.2, -0.9))))]
+    [a("led", E["hoeher"] - 0.06 + 0.075 * i, 0.050 + 0.005 * i, (0.2, 0.2), f=1000 * 2 ** (i / 9), seed=260 + i) for i in range(5)]; pop(E["hoeher"] + 0.34, 0.075, 540); pop(E["halten"], 0.055, 450)
+    # 9 Bon: feiner Drucker, die Summe sitzt auf dem Wort, letzter Ton auf dem letzten Wort
+    t, alt = st["bon"]["t0"], 0
+    while t < E["euro14"] + 0.25:
+        n = int(druck(t, E, st["bon"]) * 30)
+        if n > alt: a("holz", t, 0.026, (0, 0), f=2300 + 90 * (n % 3), d=0.025, dull=1.8, seed=270 + n); alt = n
+        t += 1 / 120
+    pop(E["hundert"], 0.09, 430); a("led", E["hundert"] + 0.02, 0.040, (0, 0), f=1200, seed=290); pop(E["euro14"], 0.06, 480); a("glanz", E["bussgeld"], 0.026); return S
