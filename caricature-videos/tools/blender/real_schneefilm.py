@@ -116,7 +116,7 @@ def strasse(v=0):
 
 
 HOEHEN = (.10, .14, .18, .22, .26, .30)
-@szene(blicke=[(0, -3.3, 1.5, 94.5, 0)], rand=1.35, licht=-.1, fest=6)
+@szene(blicke=[(-.22, -3.2, 1.5, 94.5, 0)], rand=1.55, licht=-.1, fest=6)
 def schwanken(v=0):
     """Pegel, an dem der Schnee steigt und sinkt: Platte v = Höhe HOEHEN[v]"""
     h = HOEHEN[v] - .15; X = np.concatenate([-1.2 - np.sinh(np.linspace(3.6, .05, 100)) / math.sinh(3.6) * 44, np.linspace(-1.2, 1.6, 240), 1.6 + np.sinh(np.linspace(.05, 3.6, 100)) / math.sinh(3.6) * 44]); Y = -4 + (np.exp(np.linspace(0, 4.2, 330)) - 1) / (math.exp(4.2) - 1) * 60

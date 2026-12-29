@@ -125,7 +125,7 @@ def strasse(t, E, S, c, si, st):
 HOEHEN = (.10, .14, .18, .22, .26, .30)
 def stand(t, E):
     """Schneehöhe (Stufe 0–5): mal hoch, mal tief, niemand weiß es genau"""
-    P = [(st_, v) for st_, v in ((E["drittens"] - .8, 1.5), (E["d30"] - .30, 1.6), (E["zentimeter"] + .02, 5.0), (E["zentimeter"] + .42, 5.0), (E["keine"] - .02, 1.0), (E["sichere"] + .12, 3.8), (E["vorhersage"] + .10, .4), (E["vorhersage"] + .70, 2.2), (99, 2.2))]
+    P = [(st_, v) for st_, v in ((E["drittens"] - .8, 1.5), (E["d30"] - .30, 1.6), (E["zentimeter"] + .02, 4.2), (E["zentimeter"] + .42, 4.3), (E["keine"] - .02, 1.0), (E["sichere"] + .12, 3.8), (E["vorhersage"] + .10, .4), (E["vorhersage"] + .70, 2.2), (99, 2.2))]
     for (a, p), (b, q) in zip(P, P[1:]):
         if t < b: return p + (q - p) * sm((t - a) / (b - a))
     return 2.2
@@ -141,9 +141,9 @@ def fuellung(t, E):
 
 
 def modelle(t, E, S, c, si, st):
-    im, _ = S.fest(c, si, [1.0]); im = flocken(im, t, c, si, 160, ((-2, 2), (2.8, 6), (.2, 3)), v=.6, r=.010, saat=23, k=.55, scharf=3.5) * 1.0; q = np.random.default_rng(29)
+    im, d = S.fest(c, si, [1.0]); aus = cv2.GaussianBlur((gross(d) > 3.2).astype("f4"), (0, 0), 1)[..., None]; im = im + (flocken(im, t, c, si, 260, ((-2, 2), (2.8, 6), (.2, 3)), v=.6, r=.010, saat=23, k=.8, scharf=3.5) - im) * aus; q = np.random.default_rng(29)
     for n, u, x0, ho, N in zip(("links", "rechts"), fuellung(t, E), (-.215, .215), (.30, .15), (23, 13)):
-        im = frei(im, S, c, si, n, j=round(u * N)); o = np.zeros((H, W), "f4")
+        vor = im; im = frei(im, S, c, si, n, j=round(u * N)); g_ = cv2.GaussianBlur((np.abs(im - vor).max(2) > .02).astype("f4"), (0, 0), 2)[..., None]; im = im + (weiss(im, 1.5) - im) * g_; o = np.zeros((H, W), "f4")
         if .004 < u < .985:
             for a, b, e, g in q.random((70, 4)):                                                       # Flocken rieseln ins Glas
                 w = a * math.tau; r = .080 * b ** .5; zz = .985 + .55 - ((e * .55 + t * (.55 + .3 * g)) % .55)

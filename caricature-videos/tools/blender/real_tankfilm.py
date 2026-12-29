@@ -1,5 +1,5 @@
 """Tank-Video, Echt-Look: bewegliche Szenen (Platten mit Tiefe + Freisteller) für tools/realcomp.py. 1 Einheit = 1 Meter.
-    REAL=/tmp/claude-0/real /tmp/claude-0/bpyenv/bin/python tools/blender/real_tankfilm.py ZIEL szene[,szene] [--skala .8] [--proben 40] [--faden 1] [--nur fest_0,blatt] [--bilder 20:40]"""
+    REAL=/tmp/claude-0/real /tmp/claude-0/bpyenv/bin/python tools/blender/real_tankfilm.py ZIEL szene[,szene] [--skala .8] [--proben 40] [--faden 1] [--nur fest_0,blatt] [--bilder 20:40] [--fassung 1,2]"""
 import json, math, sys
 from pathlib import Path
 import numpy as np
@@ -108,6 +108,7 @@ def main():
     for n in a[2].split(","):
         f, k = S[n]; Z = ziel / n; Z.mkdir(parents=True, exist_ok=True); mp = Z / "meta.json"; meta = json.loads(mp.read_text()) if mp.exists() else {}; meta.update(rand=k["rand"], blicke=k["blicke"], anker={}, wasser=False, skala=sk); meta.setdefault("frei", {}); fk = k.get("fokus", {})
         for v in range(k.get("fest", 1)):
+            if "--fassung" in a and v not in map(int, opt("--fassung", "").split(",")): continue
             r.neu(); f(v); r.werte(pr, k["licht"], faden=fa); bpy.context.view_layer.update(); L = [(o, o["nur"].split(","), o.data.energy) for o in bpy.data.objects if o.get("nur")]
             def licht(e): [setattr(o.data, "energy", w if e in q else 0) for o, q, w in L]
             for i, c in enumerate(k["blicke"]):
