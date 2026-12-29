@@ -4,7 +4,7 @@
 
 ## 1. Das ändert sich nie
 - Panda aus `PandaActor`: Zeichnung, Farben, Anzug, Mimik, Gang. Kein Fell, kein 3D, kein Korn, kein Farbfilter, keine Unschärfe auf ihm.
-- Originalstimme ohne Bearbeitung, erster Ton ab Millisekunde 0, Ende genau mit dem letzten Wort.
+- Originalstimme ohne Bearbeitung und mit vollständigen Satzenden (keine Schnitte in Wörtern), erster Ton ab Millisekunde 0, Ende genau mit dem letzten Wort.
 - Rote Safezone, Untertitel weiß mit gelbem Sprechwort, kleine Kopfzeile oben links.
 
 ## 2. Erst die Idee, dann das Bild
@@ -21,7 +21,7 @@ Vor dem Bauen je Satz ausfüllen:
 Findet sich kein Gegenstand, ist der Satz zu abstrakt: Satz ändern, nicht das Bild vollstopfen.
 
 ## 3. Bauplan für Aufmerksamkeit
-- **0,0 s:** ein Gegenstand füllt das Bild und bewegt sich schon. **0,2 s:** etwas passiert (Tropfen fällt). **0,5 bis 1,2 s:** weiche Rückfahrt, Ort und Panda sind da.
+- **0,0 s:** das **Gesicht des Pandas** füllt das Bild, der wichtigste Gegenstand oder die Schlüsselzahl steht direkt daneben und bewegt sich schon. **0,2 s:** ihm passiert etwas zum Thema (Schneeladung fällt auf den Kopf). **0,5 bis 1,2 s:** er reagiert, weiche Rückfahrt, der Ort ist da. Der Panda ist den ganzen Hook über zu sehen (Pflicht).
 - Alle 3 bis 5 s eine neue Bildidee, dazwischen nur kleine Bewegungen.
 - **Ein roter Faden:** Gegenstände kommen wieder (Tank offen, später zu). Am Schluss Bezug zum ersten Bild.
 - Der wichtigste Nutzen steht in den ersten 15 Sekunden.
