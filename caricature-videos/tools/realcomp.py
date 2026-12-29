@@ -121,7 +121,7 @@ class Meer:
     """Wellen aus FFT-Spektren, Fresnel-Spiegelung des Himmels, Tiefenfarbe, Sonnenglitzern, Schaumkronen, Dunst am Horizont"""
     def __init__(s, z=-0.55, wind=(0.8, 0.6), saat=3):
         s.z = z; N = s.N = 256; r = np.random.default_rng(saat); s.T = []
-        for L, amp, lo, hi in ((34.0, 0.085, 0.5, 26), (9.3, 0.10, 3, 60)):
+        for L, amp, lo, hi in ((34.0, 0.060, 0.5, 26), (9.3, 0.075, 3, 60)):
             n = np.fft.fftfreq(N, 1 / N); kx, ky = np.meshgrid(n * math.tau / L, n * math.tau / L); K = np.hypot(kx, ky); K[0, 0] = 1; m = np.hypot(*np.meshgrid(n, n)); co = (kx * wind[0] + ky * wind[1]) / K; P = np.exp(-1 / (K * 2.4) ** 2) / K ** 4 * (0.12 + co ** 2) * (m >= lo * L / 34 * 1.0) * np.exp(-(m / hi) ** 2); h = np.sqrt(P) * (r.normal(size=(N, N)) + 1j * r.normal(size=(N, N))); h[0, 0] = 0; om = np.sqrt(4.2 * K); sl = np.fft.ifft2(1j * kx * h * N * N).real.std(); s.T.append((L, kx, ky, h * amp / sl, om * np.sign(co + 1e-9)))
         q = cv2.GaussianBlur(np.pad(r.random((256, 256)).astype("f4"), 8, "wrap"), (0, 0), 1.2)[8:-8, 8:-8]; s.rausch = (q - q.mean()) / q.std()
 
@@ -131,10 +131,10 @@ class Meer:
         d = D[y0:]; dz = np.minimum(d[..., 2], -0.0015); r = (s.z - c[2]) / dz; X, Y = c[0] + d[..., 0] * r, c[1] + d[..., 1] * r; fp = r / (F * k); fs = fp / np.maximum(-dz, 0.004); sx = sy = hh = 0; var = 0.0
         for L, kx, ky, h0, om in s.T:
             A = h0 * np.exp(1j * om * t); S_ = np.fft.ifft2((1j * kx - ky) * A * s.N ** 2); Hh = np.fft.ifft2(A * s.N ** 2).real.astype("f4"); mx, my = ((X / L * s.N) % s.N).astype("f4"), ((Y / L * s.N) % s.N).astype("f4"); kc = 9 * math.tau / L; w = np.exp(-(fs * kc * 0.33) ** 2) * 0.86 + 0.14 * np.exp(-(fs * kc * 0.05) ** 2); re = lambda a: cv2.remap(a.astype("f4"), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); a, b = re(S_.real), re(S_.imag); amp = float(S_.real.std()); sx = sx + a * w; sy = sy + b * w; hh = hh + re(Hh) * w; var = var + amp ** 2 * (1 - w ** 2)
-        n = np.stack([-sx, -sy, np.ones_like(sx)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); cs = np.clip(-(d * n).sum(-1), 0.0, 1); cs = np.sqrt(cs ** 2 + var * 0.35 + 0.0004); Fr = 0.02 + 0.98 * (1 - np.clip(cs, 0, 1)) ** 5; q = d + 2 * np.clip(-(d * n).sum(-1), 0, 1)[..., None] * n; q[..., 2] = np.abs(q[..., 2]) + np.sqrt(var) * 0.8; q /= np.linalg.norm(q, axis=-1, keepdims=True); Hi = himmel(q)
-        tief = np.array([0.150, 0.098, 0.016], "f4"); gr = np.array([0.27, 0.26, 0.05], "f4"); koe = tief + gr * np.clip(0.25 + 2.6 * hh + 1.1 * np.clip(-(sx * 0.5 + sy * 0.6), 0, 1), 0, 1.3)[..., None] * np.exp(-r / 90)[..., None]; L_ = koe * (1 - Fr[..., None]) + Hi * Fr[..., None]
+        n = np.stack([-sx, -sy, np.ones_like(sx)], -1); n /= np.linalg.norm(n, axis=-1, keepdims=True); cs = np.clip(-(d * n).sum(-1), 0.0, 1); cs = np.sqrt(cs ** 2 + var * 0.35 + 0.016); Fr = 0.02 + 0.98 * (1 - np.clip(cs, 0, 1)) ** 5; q = d + 2 * np.clip(-(d * n).sum(-1), 0, 1)[..., None] * n; q[..., 2] = np.abs(q[..., 2]) + np.sqrt(var) * 0.8; q /= np.linalg.norm(q, axis=-1, keepdims=True); Hi = himmel(q)
+        tief = np.array([0.185, 0.125, 0.020], "f4"); gr = np.array([0.33, 0.32, 0.06], "f4"); koe = tief + gr * np.clip(0.25 + 2.6 * hh + 1.1 * np.clip(-(sx * 0.5 + sy * 0.6), 0, 1), 0, 1.3)[..., None] * np.exp(-r / 90)[..., None]; L_ = koe * (1 - Fr[..., None]) + Hi * Fr[..., None]
         hv = np.array(sonne[0], "f4") - d; hv /= np.linalg.norm(hv, axis=-1, keepdims=True); e2 = ((hv[..., 0] / hv[..., 2] - n[..., 0] / n[..., 2]) ** 2 + (hv[..., 1] / hv[..., 2] - n[..., 1] / n[..., 2]) ** 2); sg = var * 0.5 + 0.0016; gl = np.exp(-e2 / (2 * sg)) / (math.tau * sg) * Fr * 0.10 * sonne[1]; L_ += np.minimum(gl, 6)[..., None] * np.array([0.72, 0.9, 1.0], "f4")
-        ra = cv2.remap(s.rausch, ((X * 11) % 256).astype("f4"), ((Y * 11 + t * 1.5) % 256).astype("f4"), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); fo = np.clip((hh - 0.30) * 8 + ra * 0.13 - 0.12, 0, 1) * np.exp(-r / 45); L_ = L_ * (1 - fo[..., None] * 0.8) + 0.85 * fo[..., None] * 0.8
+        ra = cv2.remap(s.rausch, ((X * 11) % 256).astype("f4"), ((Y * 11 + t * 1.5) % 256).astype("f4"), cv2.INTER_LINEAR, borderMode=cv2.BORDER_WRAP); fo = np.clip((hh - 0.24) * 8 + ra * 0.13 - 0.12, 0, 1) * np.exp(-r / 45); L_ = L_ * (1 - fo[..., None] * 0.8) + 0.85 * fo[..., None] * 0.8
         nebel = 1 - np.exp(-np.maximum(r - 30, 0) / 520); hor = himmel(np.concatenate([d[..., :2], np.full_like(d[..., :1], 0.02)], -1)); L_ = L_ * (1 - nebel[..., None]) + hor * nebel[..., None]; o[y0:] = np.clip(L_, 0, None) ; al[y0:] = np.clip((-D[y0:, :, 2] - 0.0005) / 0.0012, 0, 1); f = np.zeros((H, W, 2), "f4"); f[y0:] = np.stack([sx, sy], -1); return o, al, f
 
 
@@ -178,8 +178,8 @@ def staubkorn(im, t, n=70, saat=2, k=0.35, zone=None):
     o = cv2.resize(cv2.GaussianBlur(o, (0, 0), 0.9), (W, H)); o = o if zone is None else o * zone; return im + (o * k)[..., None]
 
 
-def look(im, saat, kontrast=0.10, warm=0.02, vig=0.16, glanz=0.16, korn=0.011, saett=1.06):
-    kl = cv2.resize(np.clip(im - 0.78, 0, 1), (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(kl, (0, 0), 9) * 0.6 + cv2.GaussianBlur(kl, (0, 0), 28) * 0.7; im = im + cv2.resize(b, (W, H)) * glanz * 2.2; im = np.clip(im, 0, 1); im = im + kontrast * (im * im * (3 - 2 * im) - im) * 1.6; g = im @ np.array([0.11, 0.59, 0.30], "f4"); im = g[..., None] + (im - g[..., None]) * saett; t = (g - 0.5)[..., None] * 2; im = im + t * np.array([-warm, 0.0, warm], "f4") + (1 - np.abs(t)) * 0; global _V
+def look(im, saat, gamma=1.0, kontrast=0.10, warm=0.02, vig=0.16, glanz=0.16, korn=0.011, saett=1.06):
+    kl = cv2.resize(np.clip(im - 0.78, 0, 1), (W // 4, H // 4), interpolation=cv2.INTER_AREA); b = cv2.GaussianBlur(kl, (0, 0), 9) * 0.6 + cv2.GaussianBlur(kl, (0, 0), 28) * 0.7; im = im + cv2.resize(b, (W, H)) * glanz * 2.2; im = np.clip(im, 0, 1) ** gamma; im = im + kontrast * (im * im * (3 - 2 * im) - im) * 1.6; g = im @ np.array([0.11, 0.59, 0.30], "f4"); im = g[..., None] + (im - g[..., None]) * saett; t = (g - 0.5)[..., None] * 2; im = im + t * np.array([-warm, 0.0, warm], "f4") + (1 - np.abs(t)) * 0; global _V
     if "_V" not in globals(): y, x = np.mgrid[0:H, 0:W]; _V = (np.clip(np.hypot((x - 540) / 760, (y - 960) / 1240) - 0.55, 0, None) ** 1.7).astype("f4")[..., None]
     im = im * (1 - vig * 1.5 * _V); r = np.random.default_rng(saat); k = cv2.resize(r.normal(0, 1, (H // 2, W // 2)).astype("f4"), (W, H), interpolation=cv2.INTER_LINEAR); return im + (k * korn * (1 - 0.55 * g))[..., None]
 

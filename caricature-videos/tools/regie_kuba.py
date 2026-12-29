@@ -7,7 +7,7 @@ import cv2
 import numpy as np
 from realcomp import F, H, W, Meer, Rauch, frei, lade, lege, punkt, sc, schnee, sm, staubkorn
 
-REAL = Path(os.environ.get("REAL", "/tmp/claude-0/real")); LOOK = dict(kontrast=0.12, warm=0.018, vig=0.15, glanz=0.15, saett=1.10)
+REAL = Path(os.environ.get("REAL", "/tmp/claude-0/real")); LOOK = dict(gamma=0.86, kontrast=0.12, warm=0.018, vig=0.15, glanz=0.15, saett=1.10)
 an = lambda t, a, d: sm((t - a) / d)
 aus = lambda t, a, d: 1 - (1 - min(1, max(0, (t - a) / d))) ** 3          # schnell los, weich an
 _r, _m = [], {}

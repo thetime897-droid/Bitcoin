@@ -186,7 +186,7 @@ def schiffe():
     with ebene("tanker"):
         with gruppe() as g: r.tanker()
         g.setz((1.1, 21, -.55), (0, 0, -7), 1.02)
-    with ebene("bojen"): r.sperre([(.35 + .10 * i + .25 * math.sin(i * .5), 13.0 + 1.0 * i) for i in range(17)], .55)
+    with ebene("bojen"): r.sperre([(.7 + .46 * i, 15.6 - .10 * i + .30 * math.sin(i * .55)) for i in range(17)], .50)
     with ebene("kriegsschiff"):
         with gruppe() as g: r.kriegsschiff()
         g.setz((2.0, 12.0, -.5), (0, 0, -13), 1.02)
