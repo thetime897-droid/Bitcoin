@@ -26,7 +26,7 @@ def blitz(im, c, si, P, t, gr=1.6, k=0.55):
 
 def karte(t, E, S, c, si, st):
     im, _ = S.fest(c, si, [1.0]); A = S.m["anker"]; H_ = np.array(A["havanna"]); a = E["angriff"] + 0.05
-    im = blitz(im, c, si, H_, t - a, 0.8); im = rauch().fahne(im, c, si, H_, t - a, wind=(0.35, 0.1, 0.62), rate=20, gr=(0.16, 0.85), saat=1, dunkel=(0.85, 1.25))
+    im = blitz(im, c, si, H_, t - a, 0.8); im = rauch().fahne(im, c, si, H_, t - a, wind=(0.34, 0.05, 0.56), rate=34, gr=(0.13, 0.58), saat=1, dunkel=(0.40, 0.85), dichte=0.7)
     u = an(t, 0.30, 1.35); J = np.array(S.m["frei"]["jet"]["mitte"]); z = H_ + np.array([1.5, 1.6, 2.2]) - J; d = z * u ** 1.25 + np.array([0.05 * math.sin(9 * t), 0, 0.10 * math.sin(6.5 * t) - 0.35 * (1 - an(t, 0, 0.5))]) * (1 - u); w = an(t, 1.7, 1.6)
     d = d + np.array([2.2, 3.5, 2.6]) * w; return frei(im, S, c, si, "jet", d, (1 - 0.70 * u) * (1 - 0.4 * w), dreh=-10 * an(t, 0.1, 0.5) + 16 * u, a=1 - an(t, 2.7, 0.5))
 
@@ -40,7 +40,7 @@ def post(t, E, S, c, si, st):
 
 def hafen(t, E, S, c, si, st):
     im, _ = S.fest(c, si, [1.0]); A = S.m["anker"]; a = E["getroffen"] - 0.02
-    for i, (k, v) in enumerate(((1, 0.0), (2, 0.16), (0, 0.42))): P = A["hallen"][k]; im = blitz(im, c, si, P, t - a - v, 1.3, 0.5); im = rauch().fahne(im, c, si, P, t - a - v, wind=(0.62, 0.05, 0.95), rate=22, gr=(0.55, 2.3), saat=5 + i, dunkel=(0.85, 1.25))
+    for i, (k, v) in enumerate(((1, 0.0), (2, 0.16), (0, 0.42))): P = A["hallen"][k]; im = blitz(im, c, si, P, t - a - v, 1.3, 0.5); im = rauch().fahne(im, c, si, P, t - a - v, wind=(0.62, 0.05, 0.95), rate=22, gr=(0.55, 2.3), saat=5 + i, dunkel=(0.58, 1.02))
     for i in (1, 2): u = (t - E["jets"] + 0.25 - 0.18 * i) / 1.7; im = frei(im, S, c, si, f"jet{i}", (-9.5 + 19 * u, 0, -0.9 + 2.6 * u ** 1.4 + 0.08 * math.sin(5 * t + i)), a=1.0 if -0.1 < u < 1.4 else 0)
     return im
 
@@ -111,7 +111,7 @@ def kontert(t, E, S, c, si, st):
             if z < 0.54: tl = (vz + math.sqrt(vz * vz + 19.6 * (z0 - 0.54))) / 9.8; x = 1.7 + vx * tl + vx * 0.15 * min(1, (q - tl) * 3); z = 0.54
             px, py, pz = punkt(c, si, (x, 5.75, z)); gr = r.uniform(0.025, 0.075) * si[0] * F / pz; w = r.uniform(0, 6.28) + (0 if z <= 0.54 else 9 * q); P = np.array([[px + gr * (0.8 + 0.4 * math.sin(k * 2.7 + i)) * math.cos(w + k * 1.257), py - gr * (0.8 + 0.4 * math.sin(k * 2.7 + i)) * math.sin(w + k * 1.257)] for k in range(5)]); o = im.copy(); to = r.uniform(0.42, 0.68); cv2.fillPoly(o, [np.round(P * 16).astype(int)], (to * 0.86, to * 0.95, to), cv2.LINE_AA, 4); al = 1 - an(q, 1.6, 0.5); im = im * (1 - al) + o * al if al < 1 else o
         for i in range(14): r = np.random.default_rng(i + 80); x, y, z = punkt(c, si, (1.7 + r.normal() * (0.15 + 0.5 * g), 5.7, 0.8 + 2.6 * i / 14 + 0.25 * g)); im = rauch().teil(im, x, y, (0.30 + 0.9 * aus(g, 0, 1.6)) * si[0] * F / z, r.uniform(0, 360) + 12 * g, i, 0.30 * min(1, g / 0.08) * (1 - g / 2.2) ** 1.4, 1.25)
-    return im
+    return im * 1.16
 
 
 def _wisch(c, si, S, n, u):

@@ -30,13 +30,19 @@ def lade(p):
     return a
 
 
+DUNST_Y = {"karte": 16.5, "hafen": 18.5, "naehe": 16.0}
+
+
 class Szene:
     def __init__(s, pfad):
         s.p = Path(pfad); s.m = json.loads((s.p / "meta.json").read_text()); s.v = [np.array(c, float) for c in s.m["blicke"]]; s.q = s.m["skala"]; s.bild, s.z, s.sp = {}, {}, {}
         for i in range(len(s.v)):
             for f in sorted(s.p.glob(f"fest_{i}_[0-9].png")): s.bild[i, int(f.stem[-1])] = lade(f)
             s.z[i] = np.minimum(np.load(s.p / f"fest_{i}_z.npy"), 800).astype(np.float32)
-        s.res = [sc.basis(c[3], c[4]) for c in s.v]
+        s.res = [sc.basis(c[3], c[4]) for c in s.v]; yd = DUNST_Y.get(s.p.name)
+        if yd is not None:  # durchsichtiges Dunstband zählt für die Tiefe als Himmel, sonst schneidet es die Wolken ab
+            for i, v in enumerate(s.v):
+                Z = s.z[i]; h, w = Z.shape; f = F * s.q; u, q = np.meshgrid((np.arange(w) + .5 - w / 2) / f, -(np.arange(h) + .5 - h / 2) / f); y = v[1] + Z * (u * s.res[i][1, 0] + q * s.res[i][1, 1] - s.res[i][1, 2]); Z[np.abs(y - yd) < 0.06] = 800
 
     def frei(s, n, j=0):
         """Freisteller mit Verkleinerungsstufen"""
@@ -64,18 +70,22 @@ class Szene:
             # Punkt auf der Platte in Tiefe zq → Tiefe in der neuen Kamera
             Q = np.stack([(mx - zw / 2) / f * zq, -(my - zh / 2) / f * zq, -zq], -1) @ Ri.T - o; dn = np.maximum(Q @ fw, 0.05).astype(np.float32); d = dn if it < 3 else 0.5 * d + 0.5 * dn
         d = cv2.GaussianBlur(cv2.medianBlur(d.astype(np.float32), 5), (0, 0), 0.8); P = (o + D * d[..., None]) @ Ri; t = np.maximum(-P[..., 2], 0.05); mx = zw / 2 + f * P[..., 0] / t - 0.5; my = zh / 2 - f * P[..., 1] / t - 0.5
+        zq = cv2.remap(Z, (mx).astype(np.float32), (my).astype(np.float32), cv2.INTER_NEAREST, borderMode=cv2.BORDER_REPLICATE); s.gut = cv2.resize(cv2.GaussianBlur((np.abs(zq - t) / np.maximum(np.minimum(zq, t), .1) < 0.25).astype(np.float32), (0, 0), 1.5), (W, H), interpolation=cv2.INTER_LINEAR)
         return cv2.resize(mx.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), cv2.resize(my.astype(np.float32), (W, H), interpolation=cv2.INTER_LINEAR), d
 
     def fest(s, c, sicht, mische):
         """Hintergrund aus den nächsten Platten; mische = Gewichte der Schatten-Fassungen"""
         k, cx, cy = sicht; R = sc.basis(c[3], c[4]); d = np.array([np.linalg.norm(v[:3] - np.array(c[:3])) for v in s.v]); o = np.argsort(d)[:2]; w = [1.0]
-        if len(o) > 1: e = np.linalg.norm(s.v[o[0]][:3] - s.v[o[1]][:3]); x = sm(0.5 + (d[o[1]] - d[o[0]]) / max(e, 1e-3) * 0.9); w = [x, 1 - x]
-        aus = 0; tief = None
-        for i, g in zip(o, w):
-            if g < 0.01: continue
-            q = next((mische[j] for j in (0,)), None); b = s.bild[i, 0]; mx, my, dd = s.karte(i, c, k, cx, cy, R)
+        if len(o) > 1: e = np.linalg.norm(s.v[o[0]][:3] - s.v[o[1]][:3]); vor = 1.0 if s.v[o[0]][1] > s.v[o[1]][1] else -1.0; x = sm(0.5 + ((d[o[1]] - d[o[0]]) / max(e, 1e-3) - 0.42 * vor) * 2.6); w = [x, 1 - x]  # hintere Platte früher nehmen: sie sieht mehr
+        aus = 0; tief = None; ges = 0; rest = [int(i) for i in np.argsort(d)]; w = {int(i): g for i, g in zip(o, w)}
+        for i in rest:
+            g = w.get(i, 0.0); offen = tief is not None and float(np.min(ges)) < 0.05  # Rand der nahen Platten reicht nicht: nächste Platte füllt auf
+            if g < 0.01 and not offen: continue
+            b = s.bild[i, 0]; mx, my, dd = s.karte(i, c, k, cx, cy, R); zh, zw = b.shape[:2]
             if len(mische) > 1 and (i, 1) in s.bild and mische[1] > 0.003: b = b * (1 - mische[1]) + s.bild[i, 1] * mische[1]
-            aus = aus + g * cv2.remap(b, mx, my, cv2.INTER_CUBIC if s.q >= 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101); tief = dd if tief is None else tief
+            m = max(g, 0.001) * (np.clip(np.minimum(np.minimum(mx, zw - 1 - mx), np.minimum(my, zh - 1 - my)) / 160, 0, 1) ** 2 * s.gut ** 2 + 1e-6) if len(s.v) > 1 else np.ones_like(mx)
+            aus = aus + m[..., None] * cv2.remap(b, mx, my, cv2.INTER_CUBIC if s.q >= 1 else cv2.INTER_LINEAR, borderMode=cv2.BORDER_REFLECT_101); ges = ges + m; tief = dd if tief is None else tief
+        aus = aus / ges[..., None]
         return np.clip(aus, 0, 1).astype(np.float32), tief
 
 
