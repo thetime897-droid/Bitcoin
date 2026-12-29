@@ -1,0 +1,285 @@
+{
+ "name": "cheeseburger-inflation",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxBurger",
+   "duration": 5.2,
+   "script": "0:00 · Dieser Cheeseburger hat mal einen Euro gekostet. Einen! Und er zeigt dir, was mit deinem Geld passiert.",
+   "params": {
+    "tag": "DAMALS",
+    "right": "Cheeseburger-Preis",
+    "title": "Der kostete mal *1 Euro!*",
+    "size": 78,
+    "tone": "red",
+    "price": "1 €",
+    "at": 1.3,
+    "pills": [
+     {
+      "text": "Und was kostet er heute?",
+      "tone": "dark",
+      "at": 3.6,
+      "size": 42
+     }
+    ]
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxDiner",
+   "duration": 2.7,
+   "script": "0:05 · 2006. Du gehst mit 100 Euro zu McDonald’s.",
+   "params": {
+    "tag": "RÜCKBLICK",
+    "right": "vor 20 Jahren",
+    "title": "Mit *100 Euro* essen gehen",
+    "size": 72,
+    "tone": "blue",
+    "year": "2006",
+    "at": 0.7
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxBurgerGrid",
+   "duration": 2.6,
+   "script": "0:07 · Dafür bekommst du hundert Cheeseburger!",
+   "params": {
+    "tag": "2006",
+    "right": "1 € pro Stück",
+    "title": "100 € = *100 Burger*",
+    "size": 88,
+    "tone": "green",
+    "at": 0.05,
+    "dur": 1.1
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxRegister",
+   "duration": 2.6,
+   "script": "0:10 · Heute kostet einer ungefähr 2,50 Euro.",
+   "params": {
+    "tag": "HEUTE",
+    "right": "Preis je nach Restaurant",
+    "title": "Und *heute?*",
+    "size": 96,
+    "tone": "red",
+    "from": 1,
+    "to": 2.5,
+    "at": 0.3,
+    "dur": 0.9
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxBurgerGrid",
+   "duration": 3.5,
+   "script": "0:13 · Gleiche 100 Euro. Nur noch vierzig Burger. Sechzig Burger. Einfach weg!",
+   "params": {
+    "tag": "HEUTE",
+    "right": "2,50 € pro Stück",
+    "title": "100 € = nur noch *40*",
+    "size": 84,
+    "tone": "red",
+    "lose": 60,
+    "at": 0,
+    "loseAt": 0.45,
+    "loseDur": 1.2,
+    "gone": "−60 Burger",
+    "goneAt": 2.1
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxSafe",
+   "duration": 2.6,
+   "script": "0:16 · Und niemand hat dich beklaut.",
+   "params": {
+    "tag": "SPURENSUCHE",
+    "right": "Kein Einbruch",
+    "title": "*Kein* Dieb weit und breit",
+    "size": 76,
+    "tone": "blue",
+    "at": 1.0,
+    "result": "✓ Nichts gestohlen",
+    "resultSize": 46
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxPillow",
+   "duration": 4.1,
+   "script": "0:19 · Dein Geld lag zwanzig Jahre lang sicher unterm Kopfkissen. Zumindest dachtest du das.",
+   "params": {
+    "tag": "20 JAHRE",
+    "right": "unterm Kopfkissen",
+    "title": "Sicher? *Nicht ganz.*",
+    "size": 88,
+    "tone": "gold",
+    "at": 0.2,
+    "runAt": 0.6,
+    "dur": 2.0,
+    "result": "Kaufkraft weg",
+    "resultAt": 2.8
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxInflate",
+   "duration": 3.8,
+   "script": "0:23 · Klar, nicht alles wurde so viel teurer. Aber das Prinzip heißt Inflation.",
+   "params": {
+    "tag": "DER GRUND",
+    "right": "nicht alles stieg so stark",
+    "title": "Das ist *Inflation*",
+    "size": 92,
+    "pumps": [
+     0.15,
+     0.75,
+     1.35,
+     1.95,
+     2.55
+    ],
+    "top": "PREISE"
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxGlobe",
+   "duration": 6.3,
+   "script": "0:27 · Und jetzt pass auf! Was, wenn die 100 Euro 2006 im MSCI World gelandet wären? Also in über tausend Firmen weltweit?",
+   "params": {
+    "tag": "WAS WÄRE, WENN …",
+    "right": "MSCI World",
+    "title": "100 € in die *ganze Welt*",
+    "size": 76,
+    "tone": "blue",
+    "at": 1.9,
+    "dur": 2.3
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxStacks",
+   "duration": 3.2,
+   "script": "0:33 · Daraus wären rund 567 Euro geworden, vor Kosten und Steuern.",
+   "params": {
+    "tag": "NACH 20 JAHREN",
+    "right": "vor Kosten & Steuern",
+    "title": "Aus 100 € wurden *567 €*",
+    "size": 78,
+    "tone": "green",
+    "values": [
+     100,
+     104,
+     85,
+     130,
+     185,
+     240,
+     330,
+     425,
+     567
+    ],
+    "at": 0.05,
+    "dur": 1.7,
+    "pills": [
+     {
+      "text": "vereinfachter Verlauf",
+      "tone": "dark",
+      "at": 0.4,
+      "size": 30,
+      "cue": ""
+     }
+    ]
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxAvalanche",
+   "duration": 3.8,
+   "script": "0:36 · Und jetzt rechne das mal in Burger um: Das sind zweihundertsechsundzwanzig Cheeseburger!",
+   "params": {
+    "tag": "UMGERECHNET",
+    "right": "567 € ÷ 2,50 €",
+    "title": "*226 Burger!*",
+    "size": 104,
+    "tone": "green",
+    "n": 226,
+    "at": 0.3,
+    "dur": 2.1
+   }
+  },
+  {
+   "id": "12",
+   "type": "cxTwoTowers",
+   "duration": 2.7,
+   "script": "0:40 · Vierzig oder zweihundertsechsundzwanzig. Gleiches Geld. Gleiche zwanzig Jahre.",
+   "params": {
+    "tag": "DER VERGLEICH",
+    "right": "100 € im Jahr 2006",
+    "title": "40 oder *226?*",
+    "size": 104,
+    "tone": "green",
+    "a": {
+     "n": 40,
+     "label": "Kopfkissen",
+     "tone": "red",
+     "at": 0.05
+    },
+    "b": {
+     "n": 226,
+     "label": "MSCI World",
+     "tone": "green",
+     "at": 0.6
+    }
+   }
+  },
+  {
+   "id": "13",
+   "type": "cxCoaster",
+   "duration": 7.7,
+   "script": "0:43 · Aber ehrlich: Im schlimmsten Jahr ging es fast 38 Prozent runter. Da musst du erst mal ruhig bleiben. Und niemand garantiert dir, dass es so weitergeht.",
+   "params": {
+    "tag": "ABER EHRLICH",
+    "right": "MSCI World in Euro",
+    "title": "Die Fahrt ist *hart*",
+    "size": 92,
+    "tone": "red",
+    "at": 1.6,
+    "text": "−38 %",
+    "textAt": 2.3,
+    "sub": "Jahr 2008",
+    "pills": [
+     {
+      "text": "Keine Garantie für die Zukunft",
+      "tone": "dark",
+      "at": 5.2,
+      "size": 38
+     }
+    ]
+   }
+  },
+  {
+   "id": "14",
+   "type": "cxEuroAsk",
+   "duration": 3.8,
+   "script": "0:50 · Jetzt du: Was hat früher einen Euro gekostet und ist heute unbezahlbar?",
+   "params": {
+    "tag": "JETZT DU",
+    "right": "Kommentare",
+    "title": "Was kostete mal *1 Euro?*",
+    "size": 78,
+    "tone": "gold",
+    "ctaAt": 1.2,
+    "note": "Keine Anlageberatung · Stand: 29.12.2026"
+   }
+  }
+ ]
+}

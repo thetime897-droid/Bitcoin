@@ -56,10 +56,43 @@
    }
   },
   {
+   "id": "01b",
+   "type": "cxThree",
+   "duration": 2.6,
+   "script": "0:05 · Diese drei Dinge musst du jetzt wissen.",
+   "params": {
+    "tag": "GUT ZU WISSEN",
+    "right": "Aktien & Steuer",
+    "title": "*3 Dinge* musst du wissen",
+    "size": 78,
+    "tone": "red",
+    "rows": [
+     {
+      "text": "Das Beispiel",
+      "sub": "0 € Gewinn, trotzdem Steuer",
+      "tone": "blue",
+      "at": 0.05
+     },
+     {
+      "text": "Der Knall",
+      "sub": "Urteil aus Karlsruhe",
+      "tone": "red",
+      "at": 0.55
+     },
+     {
+      "text": "Der Haken",
+      "sub": "Es gilt trotzdem weiter",
+      "tone": "gold",
+      "at": 1.05
+     }
+    ]
+   }
+  },
+  {
    "id": "02",
    "type": "cxMonitor",
-   "duration": 5.2,
-   "script": "0:05 · Diese drei Dinge musst du jetzt wissen. Erstens: Stell dir vor, du verlierst 3.000 Euro mit Aktien.",
+   "duration": 3.2,
+   "script": "0:08 · Erstens: Stell dir vor, du verlierst 3.000 Euro mit Aktien.",
    "params": {
     "tag": "1. DAS BEISPIEL",
     "right": "Aktienverlust",
@@ -84,8 +117,8 @@
      89.7,
      85.0
     ],
-    "at": 0.5,
-    "dur": 3.7,
+    "at": 0.2,
+    "dur": 1.9,
     "pct": false,
     "result": "−3.000 €",
     "resultTone": "red"
@@ -95,7 +128,7 @@
    "id": "03",
    "type": "cxJar",
    "duration": 2.7,
-   "script": "0:10 · Gleichzeitig bekommst du 3.000 Euro Zinsen und Dividenden.",
+   "script": "0:11 · Gleichzeitig bekommst du 3.000 Euro Zinsen und Dividenden.",
    "params": {
     "tag": "1. DAS BEISPIEL",
     "right": "Kapitalerträge",
@@ -111,7 +144,7 @@
    "id": "04",
    "type": "cxBalance",
    "duration": 2.7,
-   "script": "0:13 · Unterm Strich hast du also nichts verdient. Null!",
+   "script": "0:14 · Unterm Strich hast du also nichts verdient. Null!",
    "params": {
     "tag": "1. DAS BEISPIEL",
     "right": "Unterm Strich",
@@ -170,7 +203,7 @@
    "id": "07",
    "type": "cxCrack",
    "duration": 3.2,
-   "script": "0:22 · Zweitens, der Knall: Das Bundesverfassungsgericht sagt, diese Regel ist verfassungswidrig!",
+   "script": "0:23 · Zweitens, der Knall: Das Bundesverfassungsgericht sagt, diese Regel ist verfassungswidrig!",
    "params": {
     "tag": "2. DER KNALL",
     "right": "Bundesverfassungsgericht",
@@ -196,7 +229,7 @@
    "id": "08",
    "type": "cxLanes",
    "duration": 4.9,
-   "script": "0:25 · Denn bei Aktienfonds gibt es diese Sperre nicht. Und dafür fehlt laut Gericht ein guter Grund.",
+   "script": "0:26 · Denn bei Aktienfonds gibt es diese Sperre nicht. Und dafür fehlt laut Gericht ein guter Grund.",
    "params": {
     "tag": "DER GRUND",
     "right": "laut Gericht",
@@ -218,7 +251,7 @@
    "id": "09",
    "type": "cxHourglass",
    "duration": 4.6,
-   "script": "0:30 · Drittens, und jetzt kommt der Haken: Die Regel gilt trotzdem weiter. Längstens bis Ende 2027.",
+   "script": "0:31 · Drittens, und jetzt kommt der Haken: Die Regel gilt trotzdem weiter. Längstens bis Ende 2027.",
    "params": {
     "tag": "3. DER HAKEN",
     "right": "Übergangsfrist",
@@ -263,7 +296,7 @@
    "id": "12",
    "type": "cxCage",
    "duration": 3.5,
-   "script": "0:40 · Im schlechtesten Fall trifft sie bald auch ETFs. Ja, richtig gehört!",
+   "script": "0:41 · Im schlechtesten Fall trifft sie bald auch ETFs. Ja, richtig gehört!",
    "params": {
     "tag": "SCHLECHTESTER FALL",
     "right": "mögliches Szenario",
@@ -293,7 +326,7 @@
    "id": "14",
    "type": "cxPoll",
    "duration": 4.1,
-   "script": "0:49 · Also: Gerecht oder Abzocke? Schreib es in die Kommentare! Keine Anlage- oder Steuerberatung.",
+   "script": "0:50 · Also: Gerecht oder Abzocke? Schreib es in die Kommentare! Keine Anlage- oder Steuerberatung.",
    "params": {
     "tag": "DEINE MEINUNG",
     "right": "Kommentare",

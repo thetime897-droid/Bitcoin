@@ -1,6 +1,6 @@
 # FACELESS SHORT: 0 € GEWINN, 527 € STEUER: DIE AKTIEN-SPERRE
 
-*170 Wörter, Clips zusammen 53.8 s. Gezeichnete Filmszenen (`cx`), Intro-Pop und Soundeffekte. Stand: 29.12.2026.*
+*170 Wörter, Clips zusammen 54.4 s. Gezeichnete Filmszenen (`cx`), Intro-Pop und Soundeffekte. Stand: 29.12.2026.*
 
 **Hook-Text (On-Screen):** **0 € GEWINN, 527 € STEUER 😳**
 
@@ -11,25 +11,27 @@ Der Sprechertext ist wörtlich dein Skript.
 | Zeit | Karte | Text |
 |---|---|---|
 | 0:00 | `01-cxStamp` | Du machst null Euro Gewinn und zahlst trotzdem über 500 Euro Steuern! Klingt verrückt? Ist aber geltendes Recht. |
-| 0:05 | `02-cxMonitor` | Diese drei Dinge musst du jetzt wissen. Erstens: Stell dir vor, du verlierst 3.000 Euro mit Aktien. |
-| 0:10 | `03-cxJar` | Gleichzeitig bekommst du 3.000 Euro Zinsen und Dividenden. |
-| 0:13 | `04-cxBalance` | Unterm Strich hast du also nichts verdient. Null! |
+| 0:05 | `01b-cxThree` | Diese drei Dinge musst du jetzt wissen. |
+| 0:08 | `02-cxMonitor` | Erstens: Stell dir vor, du verlierst 3.000 Euro mit Aktien. |
+| 0:11 | `03-cxJar` | Gleichzeitig bekommst du 3.000 Euro Zinsen und Dividenden. |
+| 0:14 | `04-cxBalance` | Unterm Strich hast du also nichts verdient. Null! |
 | 0:16 | `05-cxBarrier` | Doch das Finanzamt sagt: Moment! Aktienverluste zählen nur gegen Aktiengewinne. |
 | 0:19 | `06-cxCalc` | Also zahlst du. Selbst mit vollem Freibetrag rund 527 Euro. |
-| 0:22 | `07-cxCrack` | Zweitens, der Knall: Das Bundesverfassungsgericht sagt, diese Regel ist verfassungswidrig! |
-| 0:25 | `08-cxLanes` | Denn bei Aktienfonds gibt es diese Sperre nicht. Und dafür fehlt laut Gericht ein guter Grund. |
-| 0:30 | `09-cxHourglass` | Drittens, und jetzt kommt der Haken: Die Regel gilt trotzdem weiter. Längstens bis Ende 2027. |
+| 0:23 | `07-cxCrack` | Zweitens, der Knall: Das Bundesverfassungsgericht sagt, diese Regel ist verfassungswidrig! |
+| 0:26 | `08-cxLanes` | Denn bei Aktienfonds gibt es diese Sperre nicht. Und dafür fehlt laut Gericht ein guter Grund. |
+| 0:31 | `09-cxHourglass` | Drittens, und jetzt kommt der Haken: Die Regel gilt trotzdem weiter. Längstens bis Ende 2027. |
 | 0:35 | `10-cxParliament` | Bis dahin muss die Politik ein neues Gesetz liefern. |
 | 0:38 | `11-cxBarrier` | Im besten Fall fällt die Sperre komplett. |
-| 0:40 | `12-cxCage` | Im schlechtesten Fall trifft sie bald auch ETFs. Ja, richtig gehört! |
+| 0:41 | `12-cxCage` | Im schlechtesten Fall trifft sie bald auch ETFs. Ja, richtig gehört! |
 | 0:44 | `13-cxCarry` | Deine alten Verluste sind aber nicht weg. Sie werden weiter vorgetragen, bis du sie mit Aktiengewinnen verrechnen kannst. |
-| 0:49 | `14-cxPoll` | Also: Gerecht oder Abzocke? Schreib es in die Kommentare! Keine Anlage- oder Steuerberatung. |
+| 0:50 | `14-cxPoll` | Also: Gerecht oder Abzocke? Schreib es in die Kommentare! Keine Anlage- oder Steuerberatung. |
 
 ## Clips & Visuals
 
 | Clip | Was passiert |
 |---|---|
 | 01 `cxStamp` | Schwerer Holzstempel knallt dreimal auf den Steuerbescheid |
+| 01b `cxThree` | Drei schwere Zahlenblöcke krachen auf den Boden: Beispiel, Knall, Haken |
 | 02 `cxMonitor` | Handelsmonitor, Kurs fällt live, −3.000 € |
 | 03 `cxJar` | Münzen füllen ein Glas, Zähler läuft auf +3.000 € |
 | 04 `cxBalance` | Messingwaage pendelt sich ein: 0 € |
