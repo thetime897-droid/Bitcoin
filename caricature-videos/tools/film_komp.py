@@ -55,7 +55,7 @@ def main():
         if s.get("vorn") and p:
             h, w = d.shape; c = sc.camera(plan, t, i)[:5]; R = sc.basis(*c[3:5]); y, x = np.mgrid[0:h, 0:w].astype("f4"); FF = sc.F * h / H; vx, vy = (x + .5 - w / 2) / FF, -(y + .5 - h / 2) / FF; Y = c[1] + d * (R[1, 0] * vx + R[1, 1] * vy - R[1, 2]); Zz = c[2] + d * (R[2, 0] * vx + R[2, 1] * vy - R[2, 2]); g = s["panda"][1] - .012 * s.get("mass", .1) / .1; m = (Y < g) & (d < 50)
             if meta[s["room"]].get("pult") is None: m &= Zz > .0025
-            m = cv2.GaussianBlur(cv2.erode(m.astype("f4"), np.ones((2, 2), "u1")) if False else m.astype("f4"), (0, 0), .6); al = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR); al = np.clip((al - .32) / .5, 0, 1)
+            m = cv2.GaussianBlur(cv2.medianBlur(m.astype("u1") * 255, 7).astype("f4") / 255, (0, 0), 1.0); al = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR); al = np.clip((al - .22) / .6, 0, 1)
             if zoom: al = cv2.warpAffine(al, M, (W, H))
             r = p[2]; x0, x1, y0, y1 = (int(np.clip(q, 0, g_)) for q, g_ in ((p[0] - 520 * r, W), (p[0] + 520 * r, W), (p[1] - 1000 * r, H), (p[1] + 90 * r, H))); e = np.zeros_like(al); e[y0:y1, x0:x1] = al[y0:y1, x0:x1]
             if e.max() > .05: cv2.imwrite(str(v), np.dstack([np.where(e[..., None] > 0, np.clip(im, 0, 255), 0), e * 255]).astype("u1"), [cv2.IMWRITE_PNG_COMPRESSION, 2])

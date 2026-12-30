@@ -6,7 +6,7 @@ import { An, BLAU, GOLD, GRUEN, Kurs, Quelle, ROT, Schild, Titel, W, Zahl, zaehl
 
 const B = buch(data), { E, ST, neu, g, roh, wob, hop, H, L } = B;
 // 1 Wettschein: träumt vom Geld, der Schein knallt hin, Schreck, dann redet er mit dir
-neu(0, { r: ["kinn", "faust"], l: H, f: "froh", gx: 0.2, gy: 0.8, tilt: 4 });
+neu(0, { r: ["kinn", "faust"], l: H, f: "froh", gx: 0.2, gy: 0.8, tilt: 4, y: -170 });
 roh(0.17, { r: ["wange", "offen"], l: ["wange", "offen"], f: "panik", gx: 0.1, gy: 0.7, tilt: -6, y: 34, nod: -2 }); hop(0.20, 60, 0.30);
 roh(0.62, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "staun", gx: -0.4, gy: -0.3, tilt: -3 });
 neu(E.kennen - 0.05, { r: ["stopp", "eins"], l: H, f: "ernst", lean: 3, tilt: 3 }); wob(E.kennen, E.kennen + 0.55, "ra2", 9, 3);
@@ -37,8 +37,8 @@ g(E.n200 - 0.06, { r: ["kratz", "offen"], l: H, f: "staun", tilt: -5, gx: 0.3, g
 neu(ST.crash.t0, { r: ["zeig", "eins", -14], l: H, f: "froh", turn: 3, gx: 0.8, gy: -0.3 });
 g(E.n2008, { r: ["jubel", "faust"], l: H, f: "begeistert", turn: 3, gx: 0.7, gy: -0.7 });
 g(E.börse - 0.02, { r: ["zeig", "eins", -40], l: H, f: "staun", turn: 3, gx: 0.6, gy: -1, nod: -3 });
-roh(E.kracht + 0.03, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -13, gx: 0.6, gy: 0, tilt: -6, y: 16 }); hop(E.kracht + 0.05, 95, 0.36);
-neu(E.kracht + 0.52, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -8, y: 62, tilt: -5, lidL: 0.35, lidR: 0.35, gx: 0.5 });
+roh(E.kracht + 0.03, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -7, gx: 0.6, gy: 0, tilt: -6, y: 16 }); hop(E.kracht + 0.05, 95, 0.36);
+neu(E.kracht + 0.52, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", lean: -4, y: 40, tilt: -5, lidL: 0.35, lidR: 0.35, gx: 0.5 });
 g(E.buffett2 - 0.05, { r: ["mund", "offen"], l: H, f: "sorge", turn: 3, gx: 0.8, gy: 0.2, lean: 2 });
 g(E.hinten - 0.05, { r: ["schulter", "offen", -14], l: ["schulter", "offen", -14], f: "sorge", tilt: 5 });
 // 7 Runde 1
@@ -89,7 +89,7 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   return <>
     <Titel t={t} a={E.wette - 0.02} b={ST.hook.t1 - 0.24} s={104}>Die <W t={t} a={E.wette}>Millionen-Wette</W></Titel>
     <Titel t={t} {...w} s={84} platte>Einer gegen <W t={t} a={E.wall - 0.1}>Wall Street</W></Titel>
-    <Titel t={t} {...e} s={102}>Einfach gegen <W t={t} a={E.teuren - 0.05}>teuer</W></Titel><Quelle t={t} a={E.n10} b={e.b}>10 Jahre lang, nach allen Kosten</Quelle>
+    <Titel t={t} {...e} s={96} platte>Einfach gegen <W t={t} a={E.teuren - 0.05}>teuer</W></Titel><Quelle t={t} a={E.n10} b={e.b} y={492}>10 Jahre lang, nach allen Kosten</Quelle>
     <An t={t} a={E.stinknormaler} b={e.b} k={K.sockelL} dy={62}><Zahl t="Indexfonds" u="500 Firmen in einem" c={BLAU} s={46} /></An><An t={t} a={E.teuren} b={e.b} k={K.sockelR} dy={62}><Zahl t="Hedgefonds" u="teure Profis" c={GOLD} s={46} /></An>
     <Titel t={t} {...gi} s={98}>Wette <W t={t} a={E.nimmt} c={GRUEN}>angenommen</W></Titel>
     <Titel t={t} {...f} s={92}>5 Fonds voller <W t={t} a={E.stecken}>Hedgefonds</W></Titel><Quelle t={t} a={E.wählte} b={f.b}>Die Profis, die gegen ihn antreten</Quelle>

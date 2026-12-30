@@ -773,6 +773,12 @@ Wunsch wörtlich: „diesen realistischen Style behalten, aber … diese weiße,
 - **Farbwandlung:** `weiss.werte()` (Khronos PBR Neutral), sonst wird das Weiß grau.
 - Der Abschnitt darunter gilt weiter für Material, Licht auf den Dingen und Technik, aber nicht mehr für die Orte.
 
+### Film auf weißer Bühne: echte 3D-Animation (Nutzer, 30.12.2026: „richtig geile Animationen … geiler und realistischer“) – Standard ab jetzt
+- **Ablauf:** `tools/regie_film_NAME.py` (Szenen, Kamera, Panda-Platz, Geräusche `KLANG`, alles an Wörtern festgemacht: `"kracht+0.05"`) → `python3 tools/prep_story.py examples/NAME.json` → `tools/blender/film_NAME.py` (je Szene eine Funktion) mit `film.py NAME alle --skala .667 --proben 4 --faden 2` rechnen (zwei Aufrufe mit je halber Szenenliste gleichzeitig; Abbruch ist egal, fertige Bilder bleiben) → `remotion/src/puppet/NAMEFilm.tsx` (Regiebuch + Schrift) → `tools/film.sh NAME probe 0,.2,…` zum Prüfen → `tools/film.sh NAME video demo/NAME.mp4`. Wortnamen anzeigen: `--zeiten`.
+- **Bewegung statt Standbild:** jede Szene hat eine Handlung mit Gewicht: fällt, federt, zerbricht, schießt aus dem Boden, beißt, kippt, blättert. Zerbrechen mit `bruch.zerlege` + `F.physik` (echte Starrkörper, Zeitlupe über `tempo`), Splitter mit `bruch.spritzer`. Vor dem Bruch den heilen Körper zeigen, Bruchstücke erst ab dem Einschlag.
+- **Kommt gut:** Hochhäuser (`stadt.py`) schießen um den kleinen blauen Block aus dem Boden; rote Kerze schlägt in grüne Balken ein; Burger beißt sich durch den Hunderter; Waage aus Balken, deren roter Teil zerbricht.
+- **Regeln:** hohe Motive hinter dem Titel → `Titel platte`. Am Übergang alles 0,3 s vorher fertig (letzte 0,3 s schwenkt die Kamera weg). Panda bei Kamerafahrt nach vorn nicht an den Rand treiben lassen (`lage.py`-Prüfung: Füße y ≤ 1850, x ≥ 200 bei Größe .6). Teile, die ihren Platz tauschen, 0,01 s vor dem Bild ausblenden, sonst stehen sie ein Bild lang ineinander.
+
 ### Stil „Echt“: fotorealistische Umgebung, Panda unverändert (Nutzer, 28.12.2026: „die ganze Umgebung muss noch realistischer sein … minimalistisch … professioneller“)
 Vorlagen waren drei fremde Videos: zehn Blender-Prompts für Realismus sowie News mit gekippten Satellitenkarten. Übernommen ist nur die Machart, keine Bilder daraus. Erstes Video: `demo/kuba_angriff_v2_panda.mp4`.
 - **Ablauf:** `tools/blender/real.py` (Baukasten: Material, Modelle, Licht) → `tools/blender/real_kuba.py ZIEL szene entwurf|fertig` (Cycles: je Ort eine Platte mit Überstand 1,5 + Tiefe als `.npy` + Freisteller mit Alpha) →

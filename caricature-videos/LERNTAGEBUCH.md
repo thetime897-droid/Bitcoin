@@ -47,3 +47,8 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
 - Feste Farben je Seite (Blau = Indexfonds, Schwarz-Gold = Profis) machen jede Szene ohne Ton verständlich.
 - Jahreswerte gegen veröffentlichte Zwischenstände nachrechnen; was nur als Schnitt belegt ist, auch nur als Schnitt zeigen.
 - Rückmeldung steht noch aus.
+
+## 30.12.2026: Drei Filme auf der weißen Bühne (Wette, Burger, Steuer)
+- Nutzer: „richtig geile Animationen für einer gegen die gesamte Wall Street und als die Börse zusammenbricht … geiler und realistischer“. Lösung: keine bewegten Standbilder mehr, sondern jede Szene als echte 3D-Animation mit Physik und Bewegungsunschärfe.
+- „Über 200 Hedgefonds“ ist belegt (Buffetts Brief, u. a. Fortune 25.02.2017), 2008 lagen alle fünf Profi-Fonds vor dem Indexfonds.
+- Gelernt: vier Lichtproben reichen mit Entrauschen; langsame Bewegungen nur jedes zweite bis achte Bild rechnen, den Rest liefert der Bildfluss (`film_komp.py`).

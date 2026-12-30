@@ -21,7 +21,7 @@ def zerlege(o, n, innen, saat=1, unruhe=.35, richtung=None):
         b.free()
     R = []
     for i, b in enumerate(L):
-        c = Vector(np.mean([v.co for v in b.verts], 0)); bmesh.ops.translate(b, verts=b.verts, vec=-c); bmesh.ops.recalc_face_normals(b, faces=b.faces); me = bpy.data.meshes.new("stueck"); b.to_mesh(me); b.free(); [me.materials.append(x) for x in ma]; p = bpy.data.objects.new("stueck", me); bpy.context.scene.collection.objects.link(p); p.location = c; p["ebene"] = "fest"; R.append(p)
+        c = Vector(np.mean([v.co for v in b.verts], 0)); bmesh.ops.translate(b, verts=b.verts, vec=-c); bmesh.ops.recalc_face_normals(b, faces=b.faces); [setattr(x, "smooth", False) for x in b.faces]; me = bpy.data.meshes.new("stueck"); b.to_mesh(me); b.free(); [me.materials.append(x) for x in ma]; p = bpy.data.objects.new("stueck", me); bpy.context.scene.collection.objects.link(p); p.location = c; p["ebene"] = "fest"; R.append(p)
     bpy.data.objects.remove(o); bpy.context.view_layer.update(); return R
 
 

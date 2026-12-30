@@ -113,7 +113,7 @@ def stapel(F, x, y, n0, n1, d, k, ta, t0, t1, saat=1, fall=.34):
 
 # ---------------------------------------------------------------- Einstieg: der Wettschein knallt auf den Tisch, das Geld fliegt
 def hook(F):
-    E = F.E; q = np.random.default_rng(11); st.unterlage(); tk = .17; G = F.teil(lambda: w.geldstapel(-.01, -.09, 46, .0036, band=0, k=1.05, dr=6), um=(-.01, -.09, 0)); G.aus(tk)
+    E = F.E; q = np.random.default_rng(11); st.unterlage(); tk = .17; G = F.teil(lambda: w.geldstapel(-.01, -.09, 46, .0036, band=0, k=1.05, dr=6), um=(-.01, -.09, 0)); G.aus(tk - .012)
     S = F.teil([w.schein_wette("wette_offen")], um=(0, -.055, .0036)); S.bewegt(lambda t: ((-.01 * (1 - klemm(t / tk)), -.020 * (1 - klemm(t / tk)), .155 * (1 - klemm(t / tk) ** 1.6) + (.012 * math.sin(math.pi * klemm((t - tk) / .14)) if t > tk else 0)), (24 * (1 - klemm(t / tk) ** 1.4) - 3.0 * math.sin(math.pi * klemm((t - tk) / .16)), -13 * (1 - klemm(t / tk)), -11 * (1 - klemm(t / tk))), (1, 1, 1)))
     for i in range(34):                                                                       # zur Seite und nach hinten, das Gesicht des Pandas bleibt frei
         a = TAU * i / 34 + q.normal(0, .1); s = 1 if math.cos(a) > 0 else -1; v = (s * q.uniform(.7, 1.9), q.uniform(-.15, .75), q.uniform(.9, 2.5)); ld = i % 5 == 0
