@@ -41,3 +41,9 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
 - **Sound:** feinere, räumliche Geräusche passend zur Handlung, mehr Abwechslung bei Pops; Sound-Regel in `CLAUDE.md` gilt weiter.
 - **Aufnahme:** Die Datei vom 23.12. hatte oberhalb von etwa 4,5 kHz fast keine Höhen mehr (vermutlich App-Rauschunterdrückung oder starker Export). Nicht künstlich
   ergänzen (abgelehnt); bessere Qualität nur über die Aufnahme selbst.
+
+## 30.12.2026: Storyboard „Die Millionen-Wette“ (Buffett, Indexfonds gegen Hedgefonds)
+- Erstes Storyboard, das von Anfang an nach der Regel „Gesamtzusammenhang“ gebaut ist: Wettschein, blauer Block aus 500 Würfeln, schwarz-goldene Kiste und Geldstapel tragen alle 14 Szenen. Zahlen stecken in der Menge (185 von 500 Würfeln fallen = −37 %, 136 und 226 Hunderter).
+- Feste Farben je Seite (Blau = Indexfonds, Schwarz-Gold = Profis) machen jede Szene ohne Ton verständlich.
+- Jahreswerte gegen veröffentlichte Zwischenstände nachrechnen; was nur als Schnitt belegt ist, auch nur als Schnitt zeigen.
+- Rückmeldung steht noch aus.

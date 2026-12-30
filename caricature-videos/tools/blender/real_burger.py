@@ -121,12 +121,12 @@ def faehnchen(bild, x, y, z, b=.075, h=.046, hoch=.075, dr=0):
     return r.verschmelz([o for o in bpy.data.objects if o not in alt], (x, y, z), (0, 0, dr))
 
 
-def schein(ort, dr=0, biss=(), k=1.0, welle=.004, name="schein"):
+def schein(ort, dr=0, biss=(), k=1.0, welle=.004, name="schein", bild=None):
     """100er (eigene Zeichnung), 14,7 × 8,2 cm; biss = [(u, v, Radius)] fehlt im Papier"""
     n, m = 150, 84; V, F, U = [], [], []; W = lambda u, v: any((((u - a) * .147) ** 2 + ((v - b) * .082) ** 2) ** .5 < R + .0011 * math.sin(math.atan2((v - b) * .082, (u - a) * .147) * 9 + a * 30) for a, b, R in biss)
     for j in range(m + 1):
         for i in range(n + 1): u, v = i / n, j / m; V.append(((u - .5) * .147, (v - .5) * .082, .0012 + welle * (.5 + .5 * math.sin(u * 7 + v * 2)) * (.4 + abs(u - .5)) + .0008 * fb(u * 9, v * 6)))
-    F = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n) if not W((i + .5) / n, (j + .5) / m)]; o = netz(V, F, r.bildstoff(name, B / "schein.png", .6, 0, relief=(700, .1), durch=.12), glatt=True); l = o.data.uv_layers.new()
+    F = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n) if not W((i + .5) / n, (j + .5) / m)]; o = netz(V, F, r.bildstoff(name, bild or B / "schein.png", .6, 0, relief=(700, .1), durch=.12), glatt=True); l = o.data.uv_layers.new()
     for q_ in o.data.loops: i = q_.vertex_index; l.data[q_.index].uv = ((i % (n + 1)) / n, (i // (n + 1)) / m)
     o.location = ort; o.rotation_euler = [math.radians(a) for a in (dr if isinstance(dr, tuple) else (0, 0, dr))]; o.scale = (k,) * 3; return o
 

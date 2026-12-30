@@ -1,0 +1,210 @@
+{
+ "titel": "Die Millionen-Wette",
+ "unter": "Storyboard, 30. Dezember 2026, Panda investiert Talks",
+ "fuss": "61 Sekunden, 14 Szenen. Die Zeiten kommen aus deiner Aufnahme. Sie ist schon lückenlos, ich schneide nichts heraus.",
+ "szenen": [
+  {
+   "name": "Der Wettschein",
+   "zeit": "0,0 bis 3,5 s",
+   "bilder": [
+    45,
+    105,
+    165
+   ],
+   "text": "Diese Wette musst du kennen, bevor du irgendjemandem dein Geld gibst.",
+   "bewegung": "Die drei Bilder zeigen nur die erste Sekunde: Vor dem Panda liegt sein Geld. Nach 0,2 Sekunden knallt der Wettschein auf den Tisch, die Scheine fliegen ihm um die Ohren. Dann zieht die Kamera weich zurück.",
+   "panda": "Träumt vom Geld, zuckt zusammen und greift sich an den Kopf.",
+   "ton": "Heller Papierschlag, leises Flattern"
+  },
+  {
+   "name": "Einer gegen Wall Street",
+   "zeit": "3,5 bis 7,1 s",
+   "bilder": [
+    225
+   ],
+   "text": "Warren Buffett forderte 2007 die gesamte Wall Street heraus.",
+   "bewegung": "Ein kleiner blauer Block steht vor riesigen schwarz-goldenen Türmen. Die Kamera fährt von unten nach oben.",
+   "panda": "Steht neben dem Block und zeigt auf die Türme.",
+   "ton": "Weicher Whoosh, ein Ton"
+  },
+  {
+   "name": "Einfach gegen teuer",
+   "zeit": "7,2 bis 12,9 s",
+   "bilder": [
+    285
+   ],
+   "text": "Seine Ansage, ein stinknormaler Indexfonds schlägt euren teuren Hedgefonds 10 Jahre lang nach allen Kosten",
+   "bewegung": "Die beiden Gegner auf Sockeln: Der blaue Block besteht aus genau 500 Würfeln, für jede Firma einer. In die schwarze Kiste kann man nicht hineinsehen.",
+   "panda": "Steht dazwischen und wägt ab.",
+   "ton": "Leise Klicks, wenn die Würfel zusammenspringen"
+  },
+  {
+   "name": "Die Wette gilt",
+   "zeit": "13,3 bis 16,2 s",
+   "bilder": [
+    345
+   ],
+   "text": "und die Wall Street reagiert, ein Profi nimmt an.",
+   "bewegung": "Nah am Wettschein: Der Füller setzt die zweite Unterschrift.",
+   "panda": "Kommt hier nicht vor.",
+   "ton": "Feines Kratzen der Feder"
+  },
+  {
+   "name": "5 Fonds, über 200 Hedgefonds",
+   "zeit": "16,3 bis 20,2 s",
+   "bilder": [
+    405
+   ],
+   "text": "Er wählte 5 Fonds, dahinter stecken über 200 Hedgefonds.",
+   "bewegung": "Fünf Sockel klappen auf, aus jedem wachsen viele kleine schwarze Kisten.",
+   "panda": "Kratzt sich am Kopf und kommt mit dem Zählen nicht nach.",
+   "ton": "Schnelle leise Pops"
+  },
+  {
+   "name": "Die Börse kracht",
+   "zeit": "20,3 bis 24,7 s",
+   "bilder": [
+    465
+   ],
+   "text": "Runde 1, 2008, die Börse kracht zusammen und Buffett liegt hinten,",
+   "bewegung": "Der blaue Block bricht ein. Genau 185 der 500 Würfel fallen heraus, das sind 37 Prozent.",
+   "panda": "Springt zurück und hält sich den Kopf.",
+   "ton": "Helles Prasseln der Würfel"
+  },
+  {
+   "name": "Runde 1",
+   "zeit": "24,8 bis 28,1 s",
+   "bilder": [
+    525
+   ],
+   "text": "alle 5 Gegner sind im ersten Jahr besser als er. Aber warte.",
+   "bewegung": "Alle Verluste hängen an einer Nulllinie: Der blaue Balken reicht am tiefsten, die fünf schwarzen sind kürzer.",
+   "panda": "Hebt bei „Aber warte“ die Hand und kommt einen Schritt nach vorn.",
+   "ton": "Sechs leise Klicks, dann kurz Ruhe"
+  },
+  {
+   "name": "Die Profis nach 10 Jahren",
+   "zeit": "28,1 bis 32,9 s",
+   "bilder": [
+    585
+   ],
+   "text": "Nach 10 Jahren steht fest, die Hedgefonds im Schnitt rund 36% plus.",
+   "bewegung": "Eine goldene Linie zieht sich durch zehn Jahre und endet bei +36 %.",
+   "panda": "Läuft mit und zeigt auf das Ende der Linie.",
+   "ton": "Ein weicher Ton am Ende"
+  },
+  {
+   "name": "Der Indexfonds zieht vorbei",
+   "zeit": "33,1 bis 36,8 s",
+   "bilder": [
+    645
+   ],
+   "text": "Buffetts langweiliger Indexfonds fast 126%.",
+   "bewegung": "Im selben Chart schießen die Balken hoch: 2008 rot, danach jedes Jahr grün. Sie überholen die goldene Linie und enden bei +126 %.",
+   "panda": "Reißt die Arme hoch.",
+   "ton": "Klicks, die immer heller werden, Schimmer"
+  },
+  {
+   "name": "In echtem Geld",
+   "zeit": "36,8 bis 44,4 s",
+   "bilder": [
+    705,
+    765
+   ],
+   "text": "Heißt für dich, aus 10.000 Dollar wurden bei den Profis 13.600 Dollar. Beim Indexfonds rund 22.600 Dollar.",
+   "bewegung": "Zwei Geldstapel, beide starten mit 10.000 $ in der Banderole. Was darüber liegt, ist Gewinn. Die Scheine sind genau gezählt: 136 und 226 Hunderter.",
+   "panda": "Zeigt erst auf den kleinen Stapel, dann staunt er über den großen.",
+   "ton": "Blättern von Geldscheinen, ein Schimmer"
+  },
+  {
+   "name": "Die Gebühren",
+   "zeit": "44,8 bis 49,8 s",
+   "bilder": [
+    825
+   ],
+   "text": "Ein wichtiger Grund, die Gebühren. Die zahlst du jedes Jahr auch dann, wenn es mies läuft.",
+   "bewegung": "Zehn Scheine für zehn Jahre fliegen einer nach dem anderen vom Stapel in die schwarze Kiste.",
+   "panda": "Schaut den Scheinen nach und zeigt hinauf.",
+   "ton": "Leises Flattern, ein Klick je Schein"
+  },
+  {
+   "name": "Auch Indexfonds fallen",
+   "zeit": "50,0 bis 54,0 s",
+   "bilder": [
+    885
+   ],
+   "text": "Aber Vorsicht, auch ein Indexfonds kann abstürzen. Das hat 2008 gezeigt",
+   "bewegung": "Die Kamera fährt im Chart zurück und ganz nah an den roten Balken von 2008.",
+   "panda": "Bleibt ernst und zeigt auf den roten Balken.",
+   "ton": "Kurzer heller Whoosh, ein Klick"
+  },
+  {
+   "name": "Kein Versprechen",
+   "zeit": "54,1 bis 57,1 s",
+   "bilder": [
+    945
+   ],
+   "text": "und vergangene Gewinne sind kein Versprechen für die Zukunft.",
+   "bewegung": "Nach 2017 werden die Balken durchsichtig und laufen in zwei Richtungen: weiter hoch oder tief nach unten.",
+   "panda": "Zuckt mit den Schultern.",
+   "ton": "Ruhiger Ton"
+  },
+  {
+   "name": "Wem vertraust du?",
+   "zeit": "57,1 bis 61,4 s",
+   "bilder": [
+    1005
+   ],
+   "text": "Also wem vertraust du dein Geld an, den Profis oder doch lieber einem einfachen ETF?",
+   "bewegung": "Zurück am Tisch vom Anfang: das Geld in der Mitte, links die schwarze Kiste, rechts der blaue Block.",
+   "panda": "Hält beide Hände auf und schaut dich an.",
+   "ton": "Ein Pop, Ende genau mit deinem letzten Wort"
+  }
+ ],
+ "besser": [
+  "Block, Kiste und Geld erzählen das ganze Video.",
+  "Würfel und Geldscheine sind genau gezählt."
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Der Indexfonds auf den S&P 500 machte in 10 Jahren 125,8 Prozent plus, dein „fast 126“ passt."
+  ],
+  [
+   "Stimmt",
+   "Die fünf Fonds machten 21,7, 42,3, 87,7, 2,8 und 27,0 Prozent, im Schnitt 36,3."
+  ],
+  [
+   "Stimmt",
+   "Aus 10.000 Dollar werden damit rund 13.600 und 22.600 Dollar."
+  ],
+  [
+   "Stimmt",
+   "2008 fiel der Indexfonds um 37 Prozent, die fünf Fonds im Schnitt um 23,9."
+  ],
+  [
+   "Stimmt",
+   "Hohe Gebühren gelten als wichtiger Grund. Bei Dachfonds kommen sie sogar doppelt."
+  ],
+  [
+   "Bitte beachten",
+   "„Über 200 Hedgefonds“ fand ich nicht bestätigt, Buffetts Brief konnte ich hier nicht öffnen. Eine gute Quelle schreibt „weit über 100“."
+  ],
+  [
+   "Bitte beachten",
+   "Dass 2008 jeder einzelne der fünf besser war, fand ich nur als Durchschnitt bestätigt. Deshalb sind die fünf Balken gleich hoch und zeigen den Schnitt."
+  ],
+  [
+   "Bitte beachten",
+   "Die Wette wurde 2007 geschlossen und lief von 2008 bis 2017. Alle Werte sind in Dollar."
+  ],
+  [
+   "Bitte beachten",
+   "Für die goldene Linie zeige ich nur die Stände, die veröffentlicht sind: 2008, 2015 und 2017."
+  ],
+  [
+   "Bitte beachten",
+   "Warren Buffett kommt nur mit Namen vor, ohne Bild. Die Unterschriften sind erfunden."
+  ]
+ ]
+}
