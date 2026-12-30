@@ -90,7 +90,7 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     <Titel t={t} a={E.wette - 0.02} b={ST.hook.t1 - 0.24} s={104}>Die <W t={t} a={E.wette}>Millionen-Wette</W></Titel>
     <Titel t={t} {...w} s={84} platte>Einer gegen <W t={t} a={E.wall - 0.1}>Wall Street</W></Titel>
     <Titel t={t} {...e} s={96} platte>Einfach gegen <W t={t} a={E.teuren - 0.05}>teuer</W></Titel><Quelle t={t} a={E.n10} b={e.b} y={492}>10 Jahre lang, nach allen Kosten</Quelle>
-    <An t={t} a={E.stinknormaler} b={e.b} k={K.sockelL} dy={62}><Zahl t="Indexfonds" u="500 Firmen in einem" c={BLAU} s={46} /></An><An t={t} a={E.teuren} b={e.b} k={K.sockelR} dy={62}><Zahl t="Hedgefonds" u="teure Profis" c={GOLD} s={46} /></An>
+    <An t={t} a={E.stinknormaler} b={e.b} k={K.sockelL} dx={-30} dy={62}><Zahl t="Indexfonds" u="500 Firmen" c={BLAU} s={46} /></An><An t={t} a={E.teuren} b={e.b} k={K.sockelR} dx={30} dy={62}><Zahl t="Hedgefonds" u="teure Profis" c={GOLD} s={46} /></An>
     <Titel t={t} {...gi} s={98}>Wette <W t={t} a={E.nimmt} c={GRUEN}>angenommen</W></Titel>
     <Titel t={t} {...f} s={92}>5 Fonds voller <W t={t} a={E.stecken}>Hedgefonds</W></Titel><Quelle t={t} a={E.wählte} b={f.b}>Die Profis, die gegen ihn antreten</Quelle>
     <Titel t={t} a={ST.crash.t0 + 0.1} b={tk - 0.22} s={112}>Runde 1: <W t={t} a={E.n2008} c={BLAU}>2008</W></Titel><Quelle t={t} a={ST.crash.t0 + 0.3} b={tk - 0.22}>Beispielkurs</Quelle>
