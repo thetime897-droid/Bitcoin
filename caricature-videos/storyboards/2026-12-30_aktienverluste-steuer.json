@@ -1,0 +1,191 @@
+{
+ "titel": "0 € Gewinn, 527 € Steuer",
+ "unter": "Storyboard, 30. Dezember 2026, Panda investiert Talks",
+ "fuss": "62 Sekunden, 13 Szenen. Die Zeiten kommen aus deiner Aufnahme. Sie ist schon lückenlos, ich schneide nichts heraus.",
+ "szenen": [
+  {
+   "name": "Der Stempel",
+   "zeit": "0,0 bis 3,6 s",
+   "bilder": [
+    45,
+    105,
+    165
+   ],
+   "text": "Du machst 0 Euro Gewinn und zahlst über 500 Euro Steuer.",
+   "bewegung": "Die drei Bilder zeigen nur die erste Sekunde: Der Stempel hängt über dem Blatt, knallt nach 0,2 Sekunden auf und hinterlässt „Steuer 527 €“. Dann zieht die Kamera weich zurück.",
+   "panda": "Freut sich gerade noch, zuckt beim Stempel zusammen und greift sich an den Kopf.",
+   "ton": "Heller, trockener Stempelschlag, Papier flattert"
+  },
+  {
+   "name": "Das Gesetzbuch",
+   "zeit": "3,8 bis 7,7 s",
+   "bilder": [
+    225
+   ],
+   "text": "Klingt verrückt, ist aber geltendes Recht, diese 3 Dinge musst du jetzt wissen.",
+   "bewegung": "Das Einkommensteuergesetz liegt auf dem Tisch, darauf ein Paragrafzeichen aus Messing. Das Licht wandert darüber.",
+   "panda": "Zeigt drei Finger und schaut dich an.",
+   "ton": "Weicher Whoosh, ein Ton"
+  },
+  {
+   "name": "3.000 € Verlust",
+   "zeit": "7,9 bis 11,0 s",
+   "bilder": [
+    285
+   ],
+   "text": "Stell dir vor, du verlierst 3.000 Euro mit Aktien.",
+   "bewegung": "Das Glas „Aktien“ kippt um, die Münzen rollen über die Tischkante.",
+   "panda": "Schaut entsetzt hinterher.",
+   "ton": "Glas klirrt leise, Münzen rollen"
+  },
+  {
+   "name": "Die Waage",
+   "zeit": "11,2 bis 17,0 s",
+   "bilder": [
+    345
+   ],
+   "text": "Gleichzeitig bekommst du 3.000 Euro Zinsen und Dividenden, unterm Strich hast du also nichts verdient.",
+   "bewegung": "Links liegt ein Gewicht für den Verlust, rechts wachsen Münzen. Die Waage pendelt und bleibt genau gerade stehen.",
+   "panda": "Kommt hier nicht vor, damit die Waage wirkt.",
+   "ton": "Feines Pendeln, Klick bei 0 €"
+  },
+  {
+   "name": "Die Sperre",
+   "zeit": "17,1 bis 22,1 s",
+   "bilder": [
+    405
+   ],
+   "text": "Doch das Finanzamt sagt: Moment, Aktienverluste zählen nur gegen Aktiengewinne.",
+   "bewegung": "Zwischen den beiden Gläsern fährt ein Gitter hoch, das Schloss schnappt zu.",
+   "panda": "Steht dahinter und hebt beide Hände: Stopp.",
+   "ton": "Metallklick, hell"
+  },
+  {
+   "name": "Die Rechnung",
+   "zeit": "22,1 bis 26,6 s",
+   "bilder": [
+    465
+   ],
+   "text": "Also zahlst du, selbst mit vollem Freibetrag rund 527 Euro.",
+   "bewegung": "Ein Kassenbon läuft Zeile für Zeile heraus. Die rote Summe kommt zum Schluss.",
+   "panda": "Kommt hier nicht vor.",
+   "ton": "Leises Drucken, ein Ton bei der Summe"
+  },
+  {
+   "name": "Karlsruhe",
+   "zeit": "26,6 bis 31,0 s",
+   "bilder": [
+    525
+   ],
+   "text": "Aber Achtung, das Bundesverfassungsgericht sagt, diese Regel ist verfassungswidrig.",
+   "bewegung": "In einer Steinwand steht Artikel 3 des Grundgesetzes. Ein Lichtstreifen zieht über die Buchstaben.",
+   "panda": "Steht klein davor und zeigt hinauf.",
+   "ton": "Ruhiger, warmer Ton"
+  },
+  {
+   "name": "Zwei Spuren",
+   "zeit": "31,1 bis 36,4 s",
+   "bilder": [
+    585
+   ],
+   "text": "Denn bei Aktienfonds gibt es diese Sperre nicht und dafür fehlt laut Gericht ein guter Grund.",
+   "bewegung": "Zwei Schranken: Bei Aktien bleibt sie unten, bei Aktienfonds geht sie auf.",
+   "panda": "Steht dazwischen und hebt fragend die Hände.",
+   "ton": "Schrankenmotor, leiser Klick"
+  },
+  {
+   "name": "Der Haken",
+   "zeit": "36,6 bis 42,4 s",
+   "bilder": [
+    645
+   ],
+   "text": "Und jetzt kommt der Haken, die Regel gilt weiter, längstens bis Ende 2027.",
+   "bewegung": "Ein Kalender hängt mit Kette und Schloss an der Wand. Die Blätter laufen bis zum 31. Dezember 2027.",
+   "panda": "Zeigt auf das Datum.",
+   "ton": "Blättern, Kettenklirren"
+  },
+  {
+   "name": "Der beste Fall",
+   "zeit": "42,7 bis 47,9 s",
+   "bilder": [
+    705
+   ],
+   "text": "Bis dahin muss die Politik ein neues Gesetz liefern, im besten Fall fällt die Sperre komplett weg.",
+   "bewegung": "Dieselben Schranken im Morgenlicht. Beide gehen auf.",
+   "panda": "Jubelt.",
+   "ton": "Schrankenmotor, Schimmer"
+  },
+  {
+   "name": "Der schlechteste Fall",
+   "zeit": "48,0 bis 50,8 s",
+   "bilder": [
+    765
+   ],
+   "text": "Im schlechtesten Fall trifft sie bald auch die ETFs.",
+   "bewegung": "Es wird Nacht und regnet. Beide Schranken gehen zu.",
+   "panda": "Erschrickt und greift sich an den Kopf.",
+   "ton": "Regen, ein Klick"
+  },
+  {
+   "name": "Der Verlust bleibt",
+   "zeit": "50,8 bis 58,5 s",
+   "bilder": [
+    825
+   ],
+   "text": "Ja, richtig gehört, und deine alten Verluste sind aber nicht weg, sie werden weiter vorgetragen, bis du sie mit Aktiengewinnen verrechnen kannst.",
+   "bewegung": "Ein Regal mit Jahren. Das Glas „Verlust“ wandert von 2026 nach 2027 und 2028.",
+   "panda": "Schiebt das Glas im Video von Fach zu Fach, zu sehen ist nur seine Hand.",
+   "ton": "Glas auf Holz, drei leise Klicks"
+  },
+  {
+   "name": "Deine Meinung",
+   "zeit": "58,6 bis 62,0 s",
+   "bilder": [
+    885
+   ],
+   "text": "Ich hab dazu eine klare Meinung, ist das gerecht oder Abzocke?",
+   "bewegung": "Zwei Gläser zum Abstimmen: Gerecht und Abzocke. Münzen fallen hinein.",
+   "panda": "Hält beide Hände auf und fragt dich.",
+   "ton": "Zwei Münzen, Ende genau mit deinem letzten Wort"
+  }
+ ],
+ "besser": [
+  "Ein Steuerthema ohne Aktenstapel: Stempel, Waage, Gitter und Schranken erklären alles auch ohne Ton.",
+  "Die Schranken kommen dreimal wieder. So sieht man sofort, was heute gilt und was kommen kann.",
+  "Im Video zähle ich die drei Dinge klein mit, denn du kündigst sie an, nummerierst sie aber nicht."
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Das Bundesverfassungsgericht hat die Regel für verfassungswidrig erklärt. Der Beschluss ist vom 17. November 2026, veröffentlicht am 8. Dezember."
+  ],
+  [
+   "Stimmt",
+   "Der Grund: Aktien und Aktienfonds werden ungleich behandelt, ohne ausreichende Rechtfertigung."
+  ],
+  [
+   "Stimmt",
+   "Die Regel gilt weiter, bis ein neues Gesetz kommt, längstens bis 31. Dezember 2027."
+  ],
+  [
+   "Stimmt",
+   "3.000 Euro minus 1.000 Euro Freibetrag, davon 26,375 Prozent, sind 527,50 Euro."
+  ],
+  [
+   "Stimmt",
+   "Nicht verrechnete Aktienverluste werden in die nächsten Jahre mitgenommen."
+  ],
+  [
+   "Bitte beachten",
+   "Die 527,50 Euro gelten für Ledige ohne Kirchensteuer. Das steht klein im Bild."
+  ],
+  [
+   "Bitte beachten",
+   "Dass es auch ETFs trifft, ist nur eine Möglichkeit. Beschlossen ist nichts, das steht so im Bild."
+  ],
+  [
+   "Bitte beachten",
+   "Das Video erklärt die Regel. Es ist keine Steuerberatung."
+  ]
+ ]
+}

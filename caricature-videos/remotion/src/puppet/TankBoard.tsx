@@ -5,7 +5,7 @@ import { ActorState, PandaActor } from "./PandaActor";
 import { Key, Spec, pose, simulate } from "./acting";
 
 const RED = "#D3222F", BLUE = "#1F5FD0", SH = "0 2px 5px rgba(8,14,26,.45), 0 6px 30px rgba(8,14,26,.55)", H: any = ["huefte", "faust"];
-export type B = { bild: string; titel: React.ReactNode; s?: number; quelle?: string; cap: [string, string, string?]; p?: [number, number, number]; pose?: Spec; extra?: React.ReactNode; schatten?: number; kante?: number };
+export type B = { bild: string; titel: React.ReactNode; s?: number; quelle?: string; cap: [string, string, string?]; p?: [number, number, number]; pose?: Spec; extra?: React.ReactNode; schatten?: number; kante?: number; vorn?: boolean };
 export const W: React.FC<{ c?: string; children: React.ReactNode }> = ({ c = RED, children }) => <span style={{ background: c, borderRadius: "0.13em", padding: "0.11em 0.2em 0.13em", textShadow: "none", boxShadow: "0 8px 30px rgba(8,14,26,.35)" }}>{children}</span>;
 export const BOARDS: B[] = [
   { bild: "pistole", titel: <W>Zu spät?</W>, s: 128, cap: ["Diese", "3", "Dinge"] },
@@ -21,7 +21,7 @@ export const BOARDS: B[] = [
   { bild: "bon", titel: <W>Bis 100.000 €</W>, s: 112, quelle: "Bußgeld bei Verstoß", cap: ["bis zu", "100.000", "Euro"] },
 ];
 /** baut aus einer Motivliste ein Storyboard (Bilder aus public/ORDNER) */
-export const brett = (BOARDS: B[], ordner: string): React.FC => {
+export const brett = (BOARDS: B[], ordner: string, datum = "29. Dezember 2026"): React.FC => {
 const N = BOARDS.length * 60; let cache: ActorState[] | null = null;
 const actor = () => (cache ??= simulate({ keys: BOARDS.map((b, i): Key => ({ t: i * 2, p: pose((b.pose ?? { f: "neutral", x: 0 }) as Spec) })), osc: [], hops: [], beats: [] } as any, N, 30, new Array(N).fill(0.3), new Array(N).fill("klein"), [], () => 0));
 return () => {
@@ -29,11 +29,12 @@ return () => {
   const f = useCurrentFrame(), b = BOARDS[Math.min(BOARDS.length - 1, Math.floor(f / 60))], s = actor()[f], zeile: React.CSSProperties = { position: "absolute", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "Inter", fontWeight: 800, whiteSpace: "nowrap" };
   return <AbsoluteFill style={{ background: "#000" }}><Img src={staticFile(`${ordner}/${b.bild}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920 }} />
     <div style={{ position: "absolute", left: 0, top: 0, width: 1080, height: 330, background: "linear-gradient(rgba(6,9,16,.50) 45%, rgba(6,9,16,0))" }} />
-    <div style={{ position: "absolute", left: 74, top: 162, fontFamily: "Inter", fontWeight: 600, fontSize: 19, color: "#fff", opacity: 0.9, textShadow: "0 1px 2px rgba(8,14,26,.85), 0 0 9px rgba(8,14,26,.75)" }}>Panda investiert Talks · 29. Dezember 2026 · Keine Anlageberatung · Nachgestellte Animation</div>
+    <div style={{ position: "absolute", left: 74, top: 162, fontFamily: "Inter", fontWeight: 600, fontSize: 19, color: "#fff", opacity: 0.9, textShadow: "0 1px 2px rgba(8,14,26,.85), 0 0 9px rgba(8,14,26,.75)" }}>Panda investiert Talks · {datum} · Keine Anlageberatung · Nachgestellte Animation</div>
+    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><defs><radialGradient id="sh"><stop offset="0" stopColor="#05070c" stopOpacity={0.62} /><stop offset="0.55" stopColor="#05070c" stopOpacity={0.3} /><stop offset="1" stopColor="#05070c" stopOpacity={0} /></radialGradient></defs>{!b.vorn && b.extra}
+      {b.kante && <clipPath id="kante"><rect x={-200} y={-200} width={1500} height={b.kante + 200} /></clipPath>}{b.p && <g clipPath={b.kante ? "url(#kante)" : undefined}><g transform={`translate(${b.p[0]},${b.p[1]}) scale(${b.p[2]})`}><ellipse cx={s.x + 60} cy={6} rx={330} ry={52} fill="url(#sh)" /><ellipse cx={s.x} cy={-2} rx={190} ry={24} fill="url(#sh)" /><PandaActor s={s} /></g></g>}</svg>
+    {b.vorn && <><Img src={staticFile(`${ordner}/${b.bild}_vorn.png`)} style={{ position: "absolute", width: 1080, height: 1920 }} /><svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>{b.extra}</svg></>}
     <div style={{ ...zeile, left: 0, width: 1080, top: 236, height: 220, gap: (b.s ?? 100) * 0.2, fontSize: b.s, letterSpacing: "-0.025em", color: "#fff", textShadow: SH }}>{b.titel}</div>
     {b.quelle && <div style={{ ...zeile, left: 0, width: 1080, top: 420, height: 80 }}><span style={{ fontSize: 31, color: "#12151B", background: "rgba(255,255,255,.93)", padding: "10px 22px 11px", borderRadius: 10 }}>{b.quelle}</span></div>}
-    <svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}><defs><radialGradient id="sh"><stop offset="0" stopColor="#05070c" stopOpacity={0.62} /><stop offset="0.55" stopColor="#05070c" stopOpacity={0.3} /><stop offset="1" stopColor="#05070c" stopOpacity={0} /></radialGradient></defs>{b.extra}
-      {b.kante && <clipPath id="kante"><rect x={-200} y={-200} width={1500} height={b.kante + 200} /></clipPath>}{b.p && <g clipPath={b.kante ? "url(#kante)" : undefined}><g transform={`translate(${b.p[0]},${b.p[1]}) scale(${b.p[2]})`}><ellipse cx={s.x + 60} cy={6} rx={330} ry={52} fill="url(#sh)" /><ellipse cx={s.x} cy={-2} rx={190} ry={24} fill="url(#sh)" /><PandaActor s={s} /></g></g>}</svg>
     <div style={{ ...zeile, left: 0, width: 960, top: 1550, height: 130, gap: 18, fontSize: 74, letterSpacing: "-0.02em", color: "#fff", WebkitTextStroke: "9px rgba(12,16,24,.88)", paintOrder: "stroke fill", textShadow: "0 5px 20px rgba(8,14,26,.5)" } as any}>{b.cap.filter(Boolean).map((w, i) => <span key={i} style={{ color: i === 1 ? "#FFD91F" : "#fff" }}>{w}</span>)}</div>
   </AbsoluteFill>;
 };

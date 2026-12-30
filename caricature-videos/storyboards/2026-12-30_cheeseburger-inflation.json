@@ -1,0 +1,218 @@
+{
+ "titel": "Der 1-Euro-Burger",
+ "unter": "Storyboard, 30. Dezember 2026, Panda investiert Talks",
+ "fuss": "62 Sekunden, 15 Szenen. Die Zeiten kommen aus deiner Aufnahme. Sie ist schon lückenlos, ich schneide nichts heraus.",
+ "szenen": [
+  {
+   "name": "Das Preisschild",
+   "zeit": "0,0 bis 2,9 s",
+   "bilder": [
+    45,
+    105,
+    165
+   ],
+   "text": "Dieser Cheeseburger hat mal einen Euro gekostet, einen,",
+   "bewegung": "Die drei Bilder zeigen nur die erste Sekunde: Der Burger füllt den Schirm, das Fähnchen schlägt nach 0,2 Sekunden ins Brötchen, die Sesamkörner springen. Dann zieht die Kamera schnell und weich zurück.",
+   "panda": "Ist ab dem ersten Bild groß da, träumt vom Burger, erschrickt und schaut auf den Preis.",
+   "ton": "Helles Klack beim Einstich, leises Rieseln der Körner"
+  },
+  {
+   "name": "Der angebissene Schein",
+   "zeit": "2,9 bis 5,8 s",
+   "bilder": [
+    225
+   ],
+   "text": "und er zeigt dir, was mit deinem Geld passiert.",
+   "bewegung": "Ein 100-Euro-Schein liegt neben dem Burger. Stück für Stück fehlt eine Ecke, als würde jemand abbeißen.",
+   "panda": "Beugt sich darüber und fasst sich an den Kopf.",
+   "ton": "Papierknistern, ein leiser Pop je Biss"
+  },
+  {
+   "name": "Die Theke 2006",
+   "zeit": "6,1 bis 8,4 s",
+   "bilder": [
+    285
+   ],
+   "text": "2006, du gehst mit 100 Euro zu McDonald's,",
+   "bewegung": "Eine Theke von früher, auf der Tafel steht 1,00 €. Die Kamera fährt seitlich an der Kasse vorbei.",
+   "panda": "Kommt herein und zeigt auf die Tafel.",
+   "ton": "Weicher Whoosh, Kassenklick"
+  },
+  {
+   "name": "100 Stück",
+   "zeit": "8,4 bis 11,4 s",
+   "bilder": [
+    345
+   ],
+   "text": "dafür bekommst du 100 Cheeseburger.",
+   "bewegung": "Ein Regal füllt sich reihenweise, bis genau 100 Burger liegen.",
+   "panda": "Steht daneben und jubelt.",
+   "ton": "Schnelle leise Pops, ein Schimmer am Ende"
+  },
+  {
+   "name": "Der neue Preis",
+   "zeit": "11,5 bis 14,4 s",
+   "bilder": [
+    405
+   ],
+   "text": "Heute kostet einer ungefähr 2,50 Euro,",
+   "bewegung": "Nahaufnahme ohne Panda: Das Fähnchen dreht sich und zeigt 2,50 €.",
+   "panda": "Kommt hier nicht vor, damit nur der Preis zählt.",
+   "ton": "Papierflattern, ein Klick"
+  },
+  {
+   "name": "60 sind weg",
+   "zeit": "14,4 bis 18,4 s",
+   "bilder": [
+    465
+   ],
+   "text": "die gleichen 100 Euro nur noch 40 Burger, 60 Burger einfach weg.",
+   "bewegung": "Dasselbe Regal wie vorher. Reihe für Reihe verschwindet, übrig bleiben 40.",
+   "panda": "Läuft hinterher und greift sich an den Kopf.",
+   "ton": "Pops rückwärts, dann ein ruhiger Ton"
+  },
+  {
+   "name": "Unterm Kopfkissen",
+   "zeit": "18,5 bis 24,6 s",
+   "bilder": [
+    525,
+    585
+   ],
+   "text": "Und niemand hat dich beklaut, dein Geld lag 20 Jahre lang sicher unterm Kopfkissen, zumindest dachtest du das.",
+   "bewegung": "Warmes Schlafzimmer. Das Kissen liegt auf dem Schein, dann wird es hochgezogen, und der Schein ist angefressen.",
+   "panda": "Ist erst stolz und müde, hebt das Kissen und erschrickt.",
+   "ton": "Stoffrascheln, leiser Ton bei der Enthüllung"
+  },
+  {
+   "name": "Das heißt Inflation",
+   "zeit": "24,6 bis 28,5 s",
+   "bilder": [
+    645
+   ],
+   "text": "Klar, nicht alles wurde so viel teurer, aber das Prinzip heißt Inflation.",
+   "bewegung": "Burger gegen Einkaufskorb: plus 150 Prozent gegen plus 50 Prozent. Erst kommt das eine Schild, dann das andere.",
+   "panda": "Kommt hier nicht vor.",
+   "ton": "Zwei leise Klicks"
+  },
+  {
+   "name": "1.000 Firmen",
+   "zeit": "28,5 bis 36,1 s",
+   "bilder": [
+    705
+   ],
+   "text": "Und jetzt pass auf, was wenn die 100 Euro 2006 im MSCI World gelandet wären, also in über 1000 Firmen weltweit.",
+   "bewegung": "Der Schein rutscht in einen Globus wie in eine Spardose. Der Globus dreht sich, für die Firmen gehen Lichter an.",
+   "panda": "Zeigt auf den Schlitz und schaut den Lichtern nach.",
+   "ton": "Münzklang, dann feines Schimmern"
+  },
+  {
+   "name": "Aus 100 werden 567",
+   "zeit": "36,2 bis 40,4 s",
+   "bilder": [
+    765
+   ],
+   "text": "Daraus wären 567 Euro geworden, vor Kosten und Steuern.",
+   "bewegung": "21 Münzstapel wachsen von links nach rechts. Sie folgen dem Kurs Jahr für Jahr, auch der Knick 2008 ist zu sehen.",
+   "panda": "Steht hinter den niedrigen Stapeln und staunt nach oben.",
+   "ton": "Münzklicken, das immer schneller wird"
+  },
+  {
+   "name": "226 Burger",
+   "zeit": "40,6 bis 44,7 s",
+   "bilder": [
+    825
+   ],
+   "text": "Und jetzt rechne das mal in Burger um, das sind 226 Cheeseburger.",
+   "bewegung": "Die Kamera fährt an einem hohen Regal nach oben, bis alle 226 Burger zu sehen sind.",
+   "panda": "Steht klein darunter, kratzt sich am Kopf.",
+   "ton": "Leise Pops, ein Schimmer"
+  },
+  {
+   "name": "40 oder 226",
+   "zeit": "44,9 bis 48,8 s",
+   "bilder": [
+    885
+   ],
+   "text": "40 oder über 200. Gleiches Geld, gleiche 20 Jahre.",
+   "bewegung": "Beide Regale nebeneinander. Die Kamera geht vom kleinen zum großen.",
+   "panda": "Steht auf dem kleinen Regal und schaut hinauf.",
+   "ton": "Weicher Whoosh"
+  },
+  {
+   "name": "Das schlimmste Jahr",
+   "zeit": "48,9 bis 54,3 s",
+   "bilder": [
+    945
+   ],
+   "text": "Das ist keine Anlageberatung, aber ehrlich, im schlimmsten Jahr ging es fast 38 % runter.",
+   "bewegung": "Der Stapel von 2008 kippt, Münzen fallen in Zeitlupe auf die Kamera zu.",
+   "panda": "Will die Münzen fangen und erschrickt.",
+   "ton": "Münzen prasseln, hell und leise"
+  },
+  {
+   "name": "Keine Garantie",
+   "zeit": "54,3 bis 58,1 s",
+   "bilder": [
+    1005
+   ],
+   "text": "Da musst du erstmal ruhig bleiben und niemand garantiert dir, dass es so weitergeht.",
+   "bewegung": "Hinter den Stapeln liegt Nebel. Darin stehen nur Schilder mit Fragezeichen.",
+   "panda": "Atmet durch, die Hand auf der Brust.",
+   "ton": "Ruhiger Ton, etwas Wind"
+  },
+  {
+   "name": "Deine Antwort",
+   "zeit": "58,1 bis 62,4 s",
+   "bilder": [
+    1065
+   ],
+   "text": "Jetzt du, was hat früher einen Euro gekostet und ist heute unbezahlbar?",
+   "bewegung": "Croissant, Kuchen und Burger mit leeren Fragen. Die Kamera landet wieder nah am Burger, so passt das Ende an den Anfang.",
+   "panda": "Kommt nach vorn und zeigt auf dich.",
+   "ton": "Ein Pop, Ende genau mit deinem letzten Wort"
+  }
+ ],
+ "besser": [
+  "Fähnchen, Schein und Burgerregal ziehen sich durch das ganze Video. Man versteht die Rechnung auch ohne Ton.",
+  "Die Burger sind genau gezählt: 100, 40 und 226.",
+  "Panda steht jetzt auch hinter Gegenständen, nicht nur davor."
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Der Cheeseburger kostete 2006 einen Euro. Das war der Preis im „Einmaleins“."
+  ],
+  [
+   "Stimmt",
+   "100 geteilt durch 2,50 sind 40 Burger, 567 geteilt durch 2,50 sind 226."
+  ],
+  [
+   "Stimmt",
+   "Aus 100 Euro wären im MSCI World rund 567 Euro geworden. Ich habe es von Ende November 2006 bis Ende November 2026 nachgerechnet, mit Dividenden, vor Kosten und Steuern."
+  ],
+  [
+   "Stimmt",
+   "Im Jahr 2008 fiel der Index in Euro um 37,6 Prozent."
+  ],
+  [
+   "Stimmt",
+   "Der Index enthält aktuell 1.249 Firmen."
+  ],
+  [
+   "Bitte beachten",
+   "Die 2,50 Euro stammen von Vergleichsseiten. Der Preis ist je Filiale verschieden, dein „ungefähr“ passt also gut."
+  ],
+  [
+   "Bitte beachten",
+   "Preise insgesamt stiegen seit 2006 um rund 50 Prozent, der Burger um 150. Das sagst du nur kurz, deshalb steht es im Bild."
+  ],
+  [
+   "Bitte beachten",
+   "Für die ersten beiden Münzstapel (2006 und 2007) fand ich keine Quelle. 2009 und 2010 habe ich aus Dollarwerten umgerechnet. Das Endergebnis von 567 Euro passt."
+  ],
+  [
+   "Bitte beachten",
+   "Du nennst McDonald's beim Namen. Im Bild kommen kein Logo und keine Markenfarben als Zeichen vor."
+  ]
+ ]
+}
