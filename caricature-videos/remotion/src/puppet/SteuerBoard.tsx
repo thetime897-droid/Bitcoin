@@ -1,6 +1,9 @@
 // Storyboard „0 € Gewinn, 527 € Steuer“ (Aktienverluste, Karlsruhe): Standbilder aus real_steuer.py + Panda + Schrift.
 import React from "react";
 import { B, W, brett } from "./TankBoard";
+import { Kurs } from "./BurgerBoard";
+
+const Posten: React.FC<{ x: number; t: string; u: string[]; c: string }> = ({ x, t, u, c }) => <g transform={`translate(${x},1440)`} fontFamily="Inter" fontWeight={800} textAnchor="middle"><text y={0} fontSize={42} fill={c}>{t}</text>{u.map((z, i) => <text key={i} y={42 + i * 34} fontSize={29} fill="#3C424E">{z}</text>)}</g>;
 
 const BLUE = "#1F5FD0", GR = "#15713A", H: any = ["huefte", "faust"], P = (o: any) => ({ x: 0, l: H, ...o }) as any;
 export const BOARDS: B[] = [
@@ -8,10 +11,10 @@ export const BOARDS: B[] = [
   { bild: "hook1", titel: null, cap: ["Du machst", "0", "Euro Gewinn"], vorn: true, p: [370, 1610, 1.5], pose: P({ r: ["wange", "offen"], l: ["wange", "offen"], f: "staun", gx: 0.3, gy: 0.9, tilt: -5 }) },
   { bild: "hook", titel: null, cap: ["Du machst", "0", "Euro Gewinn"], vorn: true, p: [370, 1580, 1.42], pose: P({ r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", gx: 0.2, gy: 0.9, tilt: -3 }) },
   { bild: "gesetz", titel: <>3 <W>Dinge</W></>, s: 128, cap: ["Diese", "3", "Dinge"], vorn: true, p: [235, 1500, 0.95], pose: P({ r: ["zaehl", "drei"], f: "ernst", lean: 2, gx: 0 }) },
-  { bild: "verlust", titel: <>Aktien: <W>−3.000 €</W></>, s: 104, cap: ["du verlierst", "3.000", "Euro"], vorn: true, p: [720, 1500, 1.0], pose: P({ r: ["wange", "offen"], l: ["wange", "offen"], f: "sorge", gx: -0.5, gy: 0.8 }) },
+  { bild: "verlust", titel: <>Aktien: <W>−3.000 €</W></>, s: 104, quelle: "Beispielkurs", cap: ["du verlierst", "3.000", "Euro"], p: [245, 1770, 0.78], pose: P({ r: ["kopf", "offen"], l: ["kopf", "offen"], f: "sorge", gx: 0.8, gy: -0.5 }), extra: <Kurs x={860} y={1325} t="−3.000 €" c="#C4161C" /> },
   { bild: "waage", titel: <>Gewinn: <W>0 €</W></>, s: 124, cap: ["also", "nichts", "verdient"] },
   { bild: "sperre", titel: <>Verrechnen <W>gesperrt</W></>, s: 94, quelle: "Aktienverluste nur gegen Aktiengewinne", cap: ["nur gegen", "Aktiengewinne"], vorn: true, p: [540, 1430, 1.0], pose: P({ r: ["stopp", "offen"], l: ["stopp", "offen"], f: "skeptisch", gx: 0 }) },
-  { bild: "bon", titel: <>Trotzdem <W>527 €</W></>, s: 108, quelle: "Beispiel: ledig, ohne Kirchensteuer", cap: ["rund", "527", "Euro"] },
+  { bild: "bon", titel: <>Trotzdem <W>527 €</W></>, s: 108, quelle: "Beispiel: ledig, ohne Kirchensteuer. Der Aktienverlust zählt nicht", cap: ["rund", "527", "Euro"], vorn: true, p: [766, 1284, 0.6], pose: P({ r: ["kopf", "offen"], l: ["kopf", "offen"], f: "sorge", gx: 0, gy: 0.9 }), extra: <><Posten x={167} t="3.000 €" u={["Zinsen,", "Dividenden"]} c="#0C8A4C" /><Posten x={366} t="−1.000 €" u={["Freibetrag"]} c="#5B6472" /><Posten x={566} t="2.000 €" u={["zu", "versteuern"]} c="#1F5FD0" /><Posten x={766} t="527,50 €" u={["Steuer"]} c="#C4161C" /></> },
   { bild: "gericht", titel: <W>Verfassungswidrig</W>, s: 96, quelle: "Bundesverfassungsgericht, 17. November 2026", cap: ["ist", "verfassungswidrig"], p: [215, 1790, 0.6], pose: P({ r: ["zeig", "eins", -40], f: "staun", turn: 3, gx: 0.6, gy: -0.9 }) },
   { bild: "spur_mix", titel: <>Fonds: <W c={GR}>frei</W></>, s: 124, cap: ["diese", "Sperre", "nicht"], p: [540, 1775, 0.66], pose: P({ r: ["praes", "offen"], l: ["praes", "offen"], f: "skeptisch", gx: 0 }) },
   { bild: "kalender", titel: <>Gilt <W>weiter</W></>, s: 124, quelle: "längstens bis 31. Dezember 2027", cap: ["bis Ende", "2027"], p: [225, 1770, 0.84], pose: P({ r: ["zeig", "eins", -26], f: "ernst", turn: 3, gx: 0.8, gy: -0.6 }) },

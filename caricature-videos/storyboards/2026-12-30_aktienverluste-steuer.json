@@ -34,9 +34,9 @@
     285
    ],
    "text": "Stell dir vor, du verlierst 3.000 Euro mit Aktien.",
-   "bewegung": "Das Glas „Aktien“ kippt um, die Münzen rollen nach vorn aus dem Bild.",
-   "panda": "Schaut entsetzt hinterher.",
-   "ton": "Glas klirrt leise, Münzen rollen"
+   "bewegung": "Ein Kurschart fällt Balken für Balken nach rechts unten. Am letzten Balken springt die Marke auf −3.000 €.",
+   "panda": "Steht davor und greift sich an den Kopf.",
+   "ton": "Leise Klicks, die tiefer werden"
   },
   {
    "name": "Die Waage",
@@ -45,7 +45,7 @@
     345
    ],
    "text": "Gleichzeitig bekommst du 3.000 Euro Zinsen und Dividenden, unterm Strich hast du also nichts verdient.",
-   "bewegung": "Links liegt ein Gewicht für den Verlust, rechts wachsen Münzen. Die Waage pendelt und bleibt genau gerade stehen.",
+   "bewegung": "Links stehen drei rote Balken für den Aktienverlust, rechts wachsen Münzen. Die Waage pendelt und bleibt genau gerade stehen.",
    "panda": "Kommt hier nicht vor, damit die Waage wirkt.",
    "ton": "Feines Pendeln, Klick bei 0 €"
   },
@@ -56,7 +56,7 @@
     405
    ],
    "text": "Doch das Finanzamt sagt: Moment, Aktienverluste zählen nur gegen Aktiengewinne.",
-   "bewegung": "Zwischen den beiden Gläsern fährt ein Gitter hoch, das Schloss schnappt zu.",
+   "bewegung": "Links ein Glas voller roter Verlustbalken, rechts eins mit Münzen. Dazwischen fährt ein Gitter hoch, das Schloss schnappt zu.",
    "panda": "Steht dahinter und hebt beide Hände: Stopp.",
    "ton": "Metallklick, hell"
   },
@@ -67,9 +67,9 @@
     465
    ],
    "text": "Also zahlst du, selbst mit vollem Freibetrag rund 527 Euro.",
-   "bewegung": "Ein Kassenbon liegt auf dunkler Unterlage und wird Zeile für Zeile sichtbar. Die rote Summe kommt zum Schluss.",
-   "panda": "Kommt hier nicht vor.",
-   "ton": "Leises Drucken, ein Ton bei der Summe"
+   "bewegung": "Die Steuer als Balkenchart: 3.000 € Zinsen und Dividenden, minus 1.000 € Freibetrag, bleiben 2.000 €. Der rote Steuerbalken kommt zum Schluss.",
+   "panda": "Steht auf dem roten Balken und kann es nicht fassen.",
+   "ton": "Vier leise Klicks, ein Ton bei der Summe"
   },
   {
    "name": "Karlsruhe",
@@ -133,7 +133,7 @@
     825
    ],
    "text": "Ja, richtig gehört, und deine alten Verluste sind aber nicht weg, sie werden weiter vorgetragen, bis du sie mit Aktiengewinnen verrechnen kannst.",
-   "bewegung": "Ein Regal mit Jahren. Das Glas „Verlust“ wandert von 2026 nach 2027 und 2028.",
+   "bewegung": "Ein Regal mit Jahren. Das Glas mit den roten Balken wandert von 2026 nach 2027 und 2028.",
    "panda": "Schiebt das Glas im Video von Fach zu Fach, zu sehen ist nur seine Hand.",
    "ton": "Glas auf Holz, drei leise Klicks"
   },
@@ -150,8 +150,8 @@
   }
  ],
  "besser": [
-  "Dieselbe weiße Bühne wie beim Burger-Video.",
-  "Ich zähle deine drei Dinge klein im Bild mit."
+  "Neu: Kurschart für den Verlust, Balkenchart für die Steuer.",
+  "Rote Balken stehen im ganzen Video für den Verlust."
  ],
  "check": [
   [

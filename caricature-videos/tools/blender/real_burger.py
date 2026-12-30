@@ -6,6 +6,7 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import real as r  # noqa: E402
+import chart
 import weiss  # noqa: E402
 from weiss import buehne  # noqa: E402
 import real_tank as T  # noqa: E402
@@ -152,7 +153,7 @@ def kissen(ort, dr=(0, 0, 0), b=.36, t=.24, druck=5.0, saat=0, mat=None):
 
 def muenze_():
     """1-Euro-Münze (eigene Zeichnung), Ø 23 mm, 2,3 mm dick"""
-    G, SI = stoff("muenzgold", "#C99A3C", .28, 1.0, relief=.10, fleck=.18, koernung=500), stoff("muenzsilber", "#BFC3C6", .26, 1.0, relief=.10, fleck=.18, koernung=500); alt = set(bpy.data.objects); dreh([(.0001, 0), (.0112, 0), (.01162, .0004), (.01162, .0019), (.0112, .0023), (.0106, .00205), (.0082, .00205), (.0082, .0001)], 0, 0, 0, G, 72); dreh([(.0081, .00208), (.0001, .00208)], 0, 0, 0, SI, 60)
+    G, SI = stoff("muenzgold", "#F0B73F", .20, 1.0, relief=.08, fleck=.10, koernung=500), stoff("muenzsilber", "#BFC3C6", .26, 1.0, relief=.10, fleck=.18, koernung=500); alt = set(bpy.data.objects); dreh([(.0001, 0), (.0112, 0), (.01162, .0004), (.01162, .0019), (.0112, .0023), (.0106, .00205), (.0082, .00205), (.0082, .0001)], 0, 0, 0, G, 72); dreh([(.0081, .00208), (.0001, .00208)], 0, 0, 0, SI, 60)
     for i in range(12): a = i * TAU / 12; kugel(.0094 * math.cos(a), .0094 * math.sin(a), .00205, .0007, G, .5, 8)
     r.schrift("1", -.0014, 0, .0021, .0125, SI, (0, 0, 0), tief=.00025); r.schrift("EURO", .0043, -.0022, .0021, .0028, SI, (0, 0, 0), tief=.0002)
     T_ = [o for o in bpy.data.objects if o not in alt]; bpy.ops.object.select_all(action="DESELECT")
@@ -271,21 +272,20 @@ def globus():
 def reihe(): M_ = muenze_(); [stapel(M_, round(v / 4), (i - 10) * .0272, 0, 0, i) for i, v in enumerate(KURS)]; return M_
 
 
-@szene(c=(0, -.83, .235, 90, 0), blende=.0022, fokus=(0, 0, .15), vorn=.88)
-def muenzen(): buehne(.35); reihe()
+JAHRE = list(zip(KURS, KURS[1:]))  # je Balken ein Jahr: Wert am Jahresanfang, Wert am Jahresende
 
 
-@szene(c=(-.205, -.27, .075, 88, 0), blende=.0026, fokus=(-.215, 0, .04), vorn=.32)
-def absturz():
-    buehne(.20); M_ = reihe(); q = np.random.default_rng(6); x = (2 - 10) * .0272
-    for i in range(11): a, R = q.uniform(math.pi, TAU), q.uniform(.028, .085); kop(M_, (x + R * math.cos(a) * 1.1, R * math.sin(a) * .9 - .005, .0002 + (i % 2) * .0023), q.uniform(0, TAU))
-    for i in range(8): o = kop(M_, (x + .012 + (-1) ** i * q.uniform(.043, .072), q.uniform(-.055, .01), .045 + .009 * i + q.uniform(0, .02)), 0); o.rotation_euler = q.uniform(-1.4, 1.4, 3)
-    
+@szene(c=(0, -.83, .235, 90, 0), blende=.0018, fokus=(0, 0, .15), vorn=.88)
+def muenzen(): buehne(.35); chart.kerzen(JAHRE, -.258, .0233, .05, .00062, .78); chart.linien((100, 200, 300, 400, 500), -.29, .205, .05, .00062, text=lambda w: f"{w} €")
+
+
+@szene(c=(0, -.83, .235, 90, 0), blende=.0022, fokus=(0, 0, .2))
+def absturz(): buehne(.35); z = lambda w: (w - 55) * .0078; chart.kerzen(JAHRE[:4], -.160, .125, z(0), .0078, .66, tief=.07); chart.linien((60, 70, 80, 90, 100), -.30, .285, z(0), .0078)
 
 
 @szene(c=(.0, -.46, .20, 84, 0), blende=.0022, fokus=(-.05, 0, .12), nebel=(.56, 1.75, "#F3F5F8"))
 def nebel():
-    buehne(.35); M_ = muenze_(); [stapel(M_, round(v / 6), -.135 + i * .030, .02 - i * .008, 0, i) for i, v in enumerate((361.7, 457.9, 489, 567))]
+    buehne(.35); chart.kerzen(JAHRE[-5:], -.150, .030, -.190, .00072, .72)
     for i, (n, x, y) in enumerate((("j2027", .035, .10), ("j2036", .085, .42), ("j2046", -.03, .95))): k = 1 + i * .55; zyl(x, y, 0, .004, .020 * k, stoff("messing", "#E2B566", .3, 1.0, relief=.05)); faehnchen(n, x, y, .0, .085 * k, .054 * k, .075 * k, 6)
     
 

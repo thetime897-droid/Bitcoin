@@ -112,9 +112,9 @@
     765
    ],
    "text": "Daraus wären 567 Euro geworden, vor Kosten und Steuern.",
-   "bewegung": "21 Münzstapel wachsen von links nach rechts. Sie folgen dem Kurs Jahr für Jahr, auch der Knick 2008 ist zu sehen.",
-   "panda": "Steht hinter den niedrigen Stapeln und zeigt auf die hohen.",
-   "ton": "Münzklicken, das immer schneller wird"
+   "bewegung": "Ein echter Börsenchart baut sich auf: 20 Balken für 20 Jahre, grün für Gewinn, rot für Verlust. Rechts stehen die Werte in Euro, am Ende springt die Marke auf 567 €.",
+   "panda": "Läuft unter dem Chart mit und zeigt auf den letzten Balken.",
+   "ton": "Leise Klicks, die mit dem Kurs heller werden"
   },
   {
    "name": "226 Burger",
@@ -145,9 +145,9 @@
     945
    ],
    "text": "Das ist keine Anlageberatung, aber ehrlich, im schlimmsten Jahr ging es fast 38 % runter.",
-   "bewegung": "Der Stapel von 2008 kippt, die Münzen fallen in Zeitlupe.",
-   "panda": "Will die Münzen fangen und erschrickt.",
-   "ton": "Münzen prasseln, hell und leise"
+   "bewegung": "Die Kamera fährt im selben Chart ganz nah an 2008. Der rote Balken rauscht nach unten, danach kommen 2009 und 2010 in Grün.",
+   "panda": "Greift sich an den Kopf, der Balken fällt neben ihm.",
+   "ton": "Kurzer heller Whoosh, ein Klick"
   },
   {
    "name": "Keine Garantie",
@@ -156,7 +156,7 @@
     1005
    ],
    "text": "Da musst du erstmal ruhig bleiben und niemand garantiert dir, dass es so weitergeht.",
-   "bewegung": "Die Schilder 2027, 2036 und 2046 verschwinden immer mehr im Weiß. Niemand weiß, was dort steht.",
+   "bewegung": "Die letzten Balken sind klar zu sehen. Die Schilder 2027, 2036 und 2046 verschwinden immer mehr im Weiß.",
    "panda": "Atmet durch, die Hand auf der Brust.",
    "ton": "Ruhiger Ton"
   },
@@ -173,8 +173,8 @@
   }
  ],
  "besser": [
-  "Alles spielt auf einer festen weißen Bühne, ohne Räume und Straßen.",
-  "Die Burger sind genau gezählt: 100, 40 und 226."
+  "Neu: echter Börsenchart mit grünen und roten Balken.",
+  "Das Gold glänzt jetzt wie echtes Metall."
  ],
  "check": [
   [
@@ -207,7 +207,7 @@
   ],
   [
    "Bitte beachten",
-   "Für die ersten beiden Münzstapel (2006 und 2007) fand ich keine Quelle. 2009 und 2010 habe ich aus Dollarwerten umgerechnet. Das Endergebnis von 567 Euro passt."
+   "Die Balken folgen Jahreswerten. Für die ersten beiden (2006 und 2007) fand ich keine Quelle. 2009 und 2010 habe ich aus Dollarwerten umgerechnet. Das Endergebnis von 567 Euro passt."
   ],
   [
    "Bitte beachten",
