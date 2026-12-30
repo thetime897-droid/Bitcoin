@@ -54,7 +54,8 @@ def main():
         cv2.imwrite(str(Z / f"f_{f:04d}.jpg"), np.clip(im, 0, 255).astype("u1"), [cv2.IMWRITE_JPEG_QUALITY, 93]); p = G["panda"][f]; v = Z / f"v_{f:04d}.png"; v.unlink(missing_ok=True)
         if s.get("vorn") and p:
             h, w = d.shape; c = sc.camera(plan, t, i)[:5]; R = sc.basis(*c[3:5]); y, x = np.mgrid[0:h, 0:w].astype("f4"); FF = sc.F * h / H; vx, vy = (x + .5 - w / 2) / FF, -(y + .5 - h / 2) / FF; Y = c[1] + d * (R[1, 0] * vx + R[1, 1] * vy - R[1, 2]); Zz = c[2] + d * (R[2, 0] * vx + R[2, 1] * vy - R[2, 2]); g = s["panda"][1] - .012 * s.get("mass", .1) / .1; m = (Y < g) & (d < 50)
-            if meta[s["room"]].get("pult") is None: m &= Zz > .0025
+            if meta[s["room"]].get("pult") is None:                                    # Boden zählt nie als „davor“; bei schneller Kamera ist die Tiefe über die Belichtung gemittelt, also mehr Spielraum
+                ZZ = [(lambda q, S: q[2] + d * (S[2, 0] * vx + S[2, 1] * vy - S[2, 2]))(q, sc.basis(*q[3:5])) for q in (sc.camera(plan, t + e_, i)[:5] for e_ in (-.5 / FPS, .5 / FPS))]; m &= Zz > .0025 + .6 * np.abs(ZZ[1] - ZZ[0])
             m = cv2.GaussianBlur(cv2.medianBlur(m.astype("u1") * 255, 7).astype("f4") / 255, (0, 0), 1.0); al = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR); al = np.clip((al - .22) / .6, 0, 1)
             if zoom: al = cv2.warpAffine(al, M, (W, H))
             r = p[2]; x0, x1, y0, y1 = (int(np.clip(q, 0, g_)) for q, g_ in ((p[0] - 520 * r, W), (p[0] + 520 * r, W), (p[1] - 1000 * r, H), (p[1] + 90 * r, H))); e = np.zeros_like(al); e[y0:y1, x0:x1] = al[y0:y1, x0:x1]
