@@ -183,3 +183,5 @@ macht): als eigenes Theme (`"theme": "neon"`) bauen – transparenter Hintergrun
 - `cx4.js` (Inflation/Kaufkraft): `cxBurger`, `cxDiner`, `cxBurgerGrid`, `cxRegister`, `cxSafe`, `cxPillow`, `cxInflate`, `cxGlobe`, `cxStacks`, `cxAvalanche`, `cxTwoTowers`, `cxCoaster`, `cxThree` (3 Zahlenblöcke für „diese drei Dinge“), `cxEuroAsk`
 - Export: höchstens 3 Render-Prozesse gleichzeitig, je Prozess nur eine Szene, sonst reicht der Arbeitsspeicher nicht.
 - `cx5.js` (Serie „Hebelideen im Test“): `cxCatapult`, `cxClapper`, `cxCrane`, `cxPro` (Profi-Chart aus `engine/data-<aktie>.js`: Kerzen, 50-/200-Tage-Linie, RSI, Kamera, Zonen, Pfade), `cxGears`, `cxTen`, `cxValue`, `cxLaser`, `cxTicket`, `cxTubes`
+- `cx6.js` (Buffett-Wette): `cxCase`, `cxRing`, `cxRace`, `cxSign`, `cxFive`, `cxCrash`, `cxHang`, `cxCalendar`, `cxLift`, `cxDuel`, `cxPallets`, `cxTap`, `cxBridge`, `cxButtons`
+- `cx7.js` (Chipindustrie): `cxLithoX`, `cxTransfer`, `cxPattern`, `cxShipment`, `cxServerUp`, `cxThrone`, `cxFountain`, `cxRug`, `cxShutter`, `cxSaw`, `cxFlood`, `cxMagnify`, `cxPuzzle`, `cxSwipe`
