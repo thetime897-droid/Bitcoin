@@ -45,8 +45,8 @@ def glas_topf(x, y, z=0., R=.055, H=.15, schildname=None, muenzen=0, M=None, lie
     return e
 
 
-def stempel(x, y, z, neig=(0, 0, 0)):
-    alt = set(bpy.data.objects); H = stoff("stempelholz", tex="oak_veneer_01", skala=6, hell=.62, satt=1.2, relief=.1, lack=.6); kasten(-.062, .062, -.032, .032, .006, .024, H, .004); kasten(-.060, .060, -.030, .030, 0, .006, stoff("stempelgummi", "#8E0F16", .6, relief=.1), .001); dreh([(.016, .022), (.013, .034), (.012, .050), (.020, .070), (.025, .092), (.021, .112), (.010, .120), (.001, .121)], 0, 0, 0, H, 64); return r.verschmelz([o for o in bpy.data.objects if o not in alt], (x, y, z), neig)
+def stempel(x, y, z, neig=(0, 0, 0), gummi="#8E0F16"):
+    alt = set(bpy.data.objects); H = stoff("stempelholz", tex="oak_veneer_01", skala=6, hell=.62, satt=1.2, relief=.1, lack=.6); kasten(-.062, .062, -.032, .032, .006, .024, H, .004); kasten(-.060, .060, -.030, .030, 0, .006, stoff("stempelgummi", gummi, .6, relief=.1), .001); dreh([(.016, .022), (.013, .034), (.012, .050), (.020, .070), (.025, .092), (.021, .112), (.010, .120), (.001, .121)], 0, 0, 0, H, 64); return r.verschmelz([o for o in bpy.data.objects if o not in alt], (x, y, z), neig)
 
 
 
@@ -63,33 +63,19 @@ def hook0(): buehne(pult=.17); kasten(-.21, .21, -.215, .100, 0, .0035, stoff("u
 def hook1(): buehne(pult=.17); kasten(-.21, .21, -.215, .100, 0, .0035, stoff("unterlage", "#1E2430", .55, relief=.2, koernung=300, fleck=.05), .0015); blatt("abrechnung_leer", 0, -.055, .0036, .328, .246, -2); stempel(.0, -.090, .002, (0, 0, 4))
 
 
+def gesetzbuch(ort, dr=7, k=1.0):
+    P = stoff("papierkante", "#E9DFC6", .8, relief=.5, koernung=400, fleck=.15); L = stoff("leder", "#7A1620", .45, relief=.3, koernung=120, fleck=.12, lack=.15); alt = set(bpy.data.objects)
+    kasten(-.150, .150, -.105, .105, .005, .068, P, .002); kasten(-.156, .156, -.112, .110, 0, .005, L, .002); kasten(-.156, .156, -.112, .110, .068, .073, L, .002); kasten(-.156, .156, -.116, -.110, 0, .073, L, .003); flaeche([(-.154, -.1166, .003), (.154, -.1166, .003), (.154, -.1166, .070), (-.154, -.1166, .070)], bild("ruecken", .45)); r.verschmelz([o for o in bpy.data.objects if o not in alt], ort, (0, 0, dr), k)
+
+
 @szene(c=(0, -.80, .33, 82, 0), blende=.0032, fokus=(.05, -.12, .12), vorn=.92)
 def gesetz():
-    buehne(pult=.22); P = stoff("papierkante", "#E9DFC6", .8, relief=.5, koernung=400, fleck=.15); L = stoff("leder", "#7A1620", .45, relief=.3, koernung=120, fleck=.12, lack=.15); alt = set(bpy.data.objects)
-    kasten(-.150, .150, -.105, .105, .005, .068, P, .002); kasten(-.156, .156, -.112, .110, 0, .005, L, .002); kasten(-.156, .156, -.112, .110, .068, .073, L, .002); kasten(-.156, .156, -.116, -.110, 0, .073, L, .003); flaeche([(-.154, -.1166, .003), (.154, -.1166, .003), (.154, -.1166, .070), (-.154, -.1166, .070)], bild("ruecken", .45)); r.verschmelz([o for o in bpy.data.objects if o not in alt], (.055, -.06, 0), (0, 0, 7), 1.0)
+    buehne(pult=.22); gesetzbuch((.055, -.06, 0))
     r.schrift("§", .065, -.06, .190, .27, ME(), (90, 0, 9), tief=.016)
 
 
 @szene(c=(0, -.83, .235, 90, 0), blende=.0020, fokus=(0, 0, .2))
 def verlust(): buehne(.35); chart.kerzen(chart.beispielkurs(12, 100, 10, 5, .085), -.235, .0385, .035, .0031, .70); chart.linien((0, 25, 50, 75, 100), -.29, .27, .035, .0031)
-
-
-@szene(c=(0, -.84, .30, 86, 0), blende=.0030, fokus=(0, -.05, .22))
-def waage():
-    buehne(pult=.16); G = ME(); dreh([(.001, .035), (.03, .034), (.06, .022), (.095, .014), (.10, 0), (.001, 0)], 0, 0, 0, G, 80); dreh([(.012, .03), (.009, .10), (.014, .12), (.008, .15), (.008, .40), (.016, .415), (.010, .43), (.013, .445), (.001, .455)], 0, 0, 0, G, 48); rohr([(x, 0, .405 + .018 * math.cos(x / .20 * math.pi / 2)) for x in np.linspace(-.205, .205, 30)], .0065, G, 16); tafel("null", 0, -.022, .30, .105, .060, G); M = b.muenze_()
-    for s in (-1, 1):
-        X = s * .200; kugel(X, 0, .405, .010, G, 1, 24); [rohr([(X, 0, .40), (X + .082 * math.cos(a), .082 * math.sin(a), .150)], .0010, G, 6, False) for a in (math.pi / 6, math.pi * 5 / 6, math.pi * 1.5 + .5)]; dreh([(.001, .128), (.05, .130), (.078, .142), (.088, .152), (.090, .150), (.080, .138), (.05, .125), (.001, .123)], X, 0, 0, G, 72)
-        if s > 0: [b.stapel(M, n, X + dx, dy, .130, i) for i, (n, dx, dy) in enumerate(((14, -.026, .02), (18, .004, .030), (13, .030, .012)))]
-        else: chart.verlustbalken(X, .0, .131, 1.05)
-        tafel(("minus", None, "plus")[s + 1], X, -.060, .078, .135, .084, G)
-    
-
-
-@szene(c=(0, -.72, .24, 86, 0), blende=.0030, fokus=(0, -.06, .12), vorn=.80)
-def sperre():
-    buehne(pult=.16); M = b.muenze_(); glas_topf(-.145, .0, 0, .072, .20, "minus", 0, M, sch=(.112, .070)); chart.schuettung(-.145, .0, 0, .072, .150, 62); glas_topf(.145, .0, 0, .072, .20, "plus", 90, M, sch=(.112, .070)); D = ST(); [zyl(x, -.02, 0, .205, .0048, D) for x in np.linspace(-.054, .054, 6)]; [rohr([(-.060, -.02, z), (.060, -.02, z)], .0062, D, 12, False) for z in (.015, .108, .200)]; [kasten(x - .008, x + .008, -.030, -.010, 0, .218, D, .002) for x in (-.064, .064)]
-    a = math.pi; e = r.verschmelz([kasten(-.036, .036, -.014, .014, -.052, .0, stoff("schlossmessing", "#F0B73F", .22, 1.0, relief=.1, fleck=.2), .006), rohr([(-.022, 0, -.004), (-.022, 0, .022), (-.012, 0, .040), (.012, 0, .040), (.022, 0, .022), (.022, 0, -.004)], .0055, D, 16), zyl(0, -.0145, -.036, -.018, .004, stoff("loch", "#050505", .9, relief=0))], (.0, -.050, .098), (0, 0, 0), .95)
-    
 
 
 @szene(c=(0, -.83, .235, 90, 0), blende=.0020, fokus=(0, 0, .1), vorn=.80)
@@ -104,49 +90,55 @@ def gericht():
     flaeche([(-.90, -.012, .74), (.90, -.012, .74), (.90, -.012, 1.97), (-.90, -.012, 1.97)], n); kasten(-1.0, 1.0, -.010, .28, .14, 2.10, m, .02); kasten(-1.10, 1.10, -.10, .36, 0, .14, m, .015); kasten(-1.06, 1.06, -.05, .32, 2.10, 2.20, m, .015)
 
 
-def schranken(links, rechts, schild="fonds"):
-    """zwei Schranken auf der Bühne: Aktien links, Aktienfonds rechts; Winkel 0 = zu, 78 = offen"""
-    buehne(1.6, kachel=.9); G, RO, WE = stoff("schrankenkasten", "#2A2E37", .4, .2, relief=.05, fleck=.15), stoff("schrankenrot", "#C1121F", .4, relief=.04, lack=.3), stoff("schrankenweiss", "#F0F0EC", .4, relief=.04, lack=.3)
-    for s, w in ((-1, links), (1, rechts)):
-        x0 = s * 2.45; kasten(x0 - .16, x0 + .16, -.14, .14, 0, 1.05, G, .02); kasten(x0 - .17, x0 + .17, -.15, .15, 1.05, 1.12, RO, .01); t = []
-        for i in range(7): t.append(kasten(-s * (.12 + i * .31) - .155, -s * (.12 + i * .31) + .155, -.02, .02, -.055, .055, RO if i % 2 == 0 else WE, .004))
-        z = zyl(-s * 2.20, 0, -.05, .05, .02, RO); a = w; e = r.verschmelz(t + [z], (x0, -.18, .92), (0, s * a, 0)); LA = leucht("rot_an" if w < 40 else "gruen_an", "#F01208" if w < 40 else "#0FBF4B", 1.1); kugel(x0, -.17, 1.25, .095, LA, 1, 24)
-        xs = s * 1.24; tafel(("aktien", None, schild)[s + 1], xs, 1.4, 2.78, 2.02, .673)
-    [zyl(x, 1.45, 0, 3.05, .05, ST()) for x in (-2.35, 0, 2.35)]; rohr([(-2.35, 1.45, 3.05), (2.35, 1.45, 3.05)], .05, ST(), 16, False)
-
-
-SK = dict(c=(0, -7.2, 1.75, 90, 0), blende=.010, fokus=(0, 0, 1.3))
-@szene(**SK)
-def spur_mix(): schranken(0, 78)
-
-
-@szene(**SK)
-def spur_auf(): schranken(78, 78)
-
-
-@szene(**SK)
-def spur_zu(): schranken(0, 0, "etf")
-
-
 @szene(c=(0, -1.05, 1.57, 90, 0), blende=.004, fokus=(.06, 0, 1.5))
 def kalender():
-    buehne(.45, z=1.17); P = stoff("papierkante", "#EDE6D6", .8, relief=.5, koernung=400, fleck=.15); x = .10; kasten(x - .17, x + .17, -.045, .018, 1.36, 1.80, P, .002); kasten(x - .185, x + .185, -.02, .02, 1.33, 1.86, stoff("brett", tex="oak_veneer_01", skala=3, hell=.7, relief=.15, lack=.3), .004); flaeche([(x - .168, -.0462, 1.362), (x + .168, -.0462, 1.362), (x + .168, -.0462, 1.782), (x - .168, -.0462, 1.782)], bild("kalender", .7)); [kasten(x + d - .012, x + d + .012, -.06, .10, 1.17, 1.35, ST(), .003) for d in (-.13, .13)]; [zyl(x + d, -.047, 1.802, 1.812, .006, ME()) for d in (-.1, .1)]
-    n = 24; V = [(x - .168 + .336 * u, -.050 - .11 * v ** 1.6 - .012 * math.sin(u * 3) * v, 1.782 - .14 * (1 - v) * 0 - .40 * (v - .30 * v ** 2)) for v in np.linspace(0, .62, n) for u in np.linspace(0, .42, n)]; None
-    D = ST(); [rohr([(x + .030 * math.cos(t) + dx, -.075 + .010 * math.sin(t), z + .018 * math.sin(t)) for t in np.linspace(0, TAU, 24)], .0045, D, 10) for dx, z in [(-.18 + i * .046, 1.335 + .012 * math.cos(i * 1.1)) for i in range(1, 8)]]; kasten(x - .042, x + .042, -.115, -.080, 1.230, 1.295, stoff("schlossmessing", "#F0B73F", .22, 1.0, relief=.1, fleck=.2), .008); rohr([(x - .026, -.097, 1.290), (x - .026, -.097, 1.320), (x - .012, -.097, 1.342), (x + .012, -.097, 1.342), (x + .026, -.097, 1.320), (x + .026, -.097, 1.290)], .0065, D, 16); zyl(x, -.1155, 1.252, 1.272, .005, stoff("loch", "#050505", .9, relief=0))
-    
+    buehne(.45, z=1.2315); gesetzbuch((.10, 0, 1.2315), 0, 1.35); P = stoff("papierkante", "#EDE6D6", .8, relief=.5, koernung=400, fleck=.15); x = .10; kasten(x - .17, x + .17, -.045, .018, 1.36, 1.80, P, .002); kasten(x - .185, x + .185, -.02, .02, 1.33, 1.86, stoff("brett", tex="oak_veneer_01", skala=3, hell=.7, relief=.15, lack=.3), .004); flaeche([(x - .168, -.0462, 1.362), (x + .168, -.0462, 1.362), (x + .168, -.0462, 1.782), (x - .168, -.0462, 1.782)], bild("kalender", .7)); [zyl(x + d, -.047, 1.802, 1.812, .006, ME()) for d in (-.1, .1)]  # der Kalender steht auf dem Gesetz: gilt bis zu diesem Tag
 
 
-@szene(c=(0, -1.10, .34, 88, 0), blende=.0035, fokus=(0, -.04, .30))
-def vortrag():
-    H = stoff("regalholz", tex="oak_veneer_01", skala=2.2, hell=.62, satt=1.1, relief=.15, lack=.3); M = b.muenze_(); buehne(.40, z=-.16); [kasten(s * .43 - .011, s * .43 + .011, -.11, .22, -.16, .66, H, .003) for s in (-1, 1)]
-    for i, j in enumerate((2026, 2027, 2028)): z = .46 - i * .235; kasten(-.42, .42, -.11, .22, z - .022, z, H, .003); tafel(f"j{j}", -.235, -.118, z - .011 + .034, .115, .043, ME())
-    for i, (x, z) in enumerate(((.05, .46), (.10, .225), (.21, -.01))): glas_topf(x, .02, z, .068, .180, "verlust", 0, M, sch=(.112, .070)) if i == 1 else None
-    chart.schuettung(.10, .02, .225, .068, .135, 54)
-    
+NL = dict(c=(0, -.83, .235, 90, 0), blende=.0020, fokus=(0, 0, .15)); HK = dict(c=(0, -.50, .40, 60, 0), blende=.0030, fokus=(0, -.10, .0), vorn=.72)
+def unterlage(): buehne(pult=.17); kasten(-.21, .21, -.215, .100, 0, .0035, stoff("unterlage", "#1E2430", .55, relief=.2, koernung=300, fleck=.05), .0015)
 
 
-@szene(c=(0, -.70, .27, 82, 0), blende=.0030, fokus=(0, -.14, .08), vorn=.80)
-def meinung(): buehne(pult=.10); M = b.muenze_(); glas_topf(-.152, -.12, 0, .066, .165, "gerecht", 26, M, deckel=False, sch=(.118, .0393)); glas_topf(.152, -.12, 0, .066, .165, "abzocke", 62, M, deckel=False, saat=5, sch=(.118, .0393)); [kop(M, (x, y, .0003), i) for i, (x, y) in enumerate(((-.02, -.25), (.03, -.22), (.0, -.17)))]
+def konto(zaehlt):
+    """Nulllinie: Zinsen und Dividenden nach oben, Aktienverlust nach unten; zählt der Verlust nicht, wird er durchsichtig"""
+    buehne(.35); chart.nulllinie(.19); chart.balken(-.115, .193, .343, .115, chart.GRUEN, tief=.08, fase=.003); (chart.balken if zaehlt else chart.geist)(.115, .037, .187, .115, chart.ROT, tief=.08)
+
+
+@szene(**NL)
+def null(): konto(True)
+
+
+@szene(**NL)
+def sperre(): konto(False)
+
+
+def handys(a, c):
+    buehne(.35)
+    for x, n, d in ((-.124, a, 5), (.124, c, -5)):
+        with r.gruppe() as g: r.telefon(B / f"h_{n}.png"); m = r.M.pop("schirm"); next(q for q in m.node_tree.nodes if q.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = .74
+        g.setz((x, 0, .002), (0, 0, d), .0562)
+
+
+@szene(**NL)
+def fonds(): handys("aktien", "fonds")
+
+
+@szene(**NL)
+def etf(): handys("aktien", "etf")
+
+
+@szene(**HK)
+def frei(): unterlage(); blatt("abrechnung_frei", 0, -.055, .0036, .328, .246, -2); stempel(.130, .035, .085, (-16, 20, -24), "#0E5A2E")
+
+
+@szene(**NL)
+def vortrag():                                                                         # Verlust 3.000 € → 2027 mit 1.000 € Aktiengewinn verrechnet → 2028 mit 2.000 €
+    buehne(.35); Z, k = .235, .00005; chart.nulllinie(Z); u, o = Z - .003, Z + .003; b_, t_ = .098, .07; chart.balken(-.172, u - 3000 * k, u, b_, chart.ROT, tief=t_, fase=.003); chart.balken(0, u - 2000 * k, u, b_, chart.ROT, tief=t_, fase=.003); chart.geist(0, u - 3000 * k, u - 2000 * k - .001, b_, tief=t_); chart.geist(.172, u - 2000 * k, u, b_, tief=t_)
+    chart.balken(0, o, o + 1000 * k, b_, chart.GRUEN, tief=t_, fase=.003); chart.balken(.172, o, o + 2000 * k, b_, chart.GRUEN, tief=t_, fase=.003)
+
+
+@szene(**HK)
+def meinung(): unterlage(); blatt("abrechnung", 0, -.055, .0036, .328, .246, -2); [b.faehnchen(str(B / n), x, .135, .0, .135, .069, .085, d) for n, x, d in (("f_gerecht", -.212, 4), ("f_abzocke", .080, -4))]
 
 
 if __name__ == "__main__": b.lauf(S)

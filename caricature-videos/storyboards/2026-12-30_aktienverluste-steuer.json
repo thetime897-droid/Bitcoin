@@ -39,26 +39,26 @@
    "ton": "Leise Klicks, die tiefer werden"
   },
   {
-   "name": "Die Waage",
+   "name": "Unterm Strich null",
    "zeit": "11,2 bis 17,0 s",
    "bilder": [
     345
    ],
    "text": "Gleichzeitig bekommst du 3.000 Euro Zinsen und Dividenden, unterm Strich hast du also nichts verdient.",
-   "bewegung": "Links stehen drei rote Balken für den Aktienverlust, rechts wachsen Münzen. Die Waage pendelt und bleibt genau gerade stehen.",
-   "panda": "Kommt hier nicht vor, damit die Waage wirkt.",
-   "ton": "Feines Pendeln, Klick bei 0 €"
+   "bewegung": "Eine Nulllinie wie im Kontoauszug: Der grüne Balken wächst 3.000 € nach oben, der rote 3.000 € nach unten. Beide sind gleich groß.",
+   "panda": "Zuckt mit den Schultern, es bleibt ja nichts übrig.",
+   "ton": "Zwei leise Klicks, ein ruhiger Ton"
   },
   {
-   "name": "Die Sperre",
+   "name": "Der Verlust zählt nicht",
    "zeit": "17,1 bis 22,1 s",
    "bilder": [
     405
    ],
    "text": "Doch das Finanzamt sagt: Moment, Aktienverluste zählen nur gegen Aktiengewinne.",
-   "bewegung": "Links ein Glas voller roter Verlustbalken, rechts eins mit Münzen. Dazwischen fährt ein Gitter hoch, das Schloss schnappt zu.",
-   "panda": "Steht dahinter und hebt beide Hände: Stopp.",
-   "ton": "Metallklick, hell"
+   "bewegung": "Dasselbe Bild. Der rote Balken wird durchsichtig, und −3.000 € wird durchgestrichen. Für das Finanzamt bleibt nur der grüne übrig.",
+   "panda": "Greift sich an den Kopf.",
+   "ton": "Kurzer heller Whoosh, ein Klick beim Durchstreichen"
   },
   {
    "name": "Die Rechnung",
@@ -83,26 +83,26 @@
    "ton": "Ruhiger, warmer Ton"
   },
   {
-   "name": "Zwei Spuren",
+   "name": "Gleicher Verlust, andere Steuer",
    "zeit": "31,1 bis 36,4 s",
    "bilder": [
     585
    ],
    "text": "Denn bei Aktienfonds gibt es diese Sperre nicht und dafür fehlt laut Gericht ein guter Grund.",
-   "bewegung": "Zwei Schranken stehen auf der Bühne: Bei Aktien bleibt sie unten, bei Aktienfonds geht sie auf.",
+   "bewegung": "Zwei Handys mit Beispieldepots: links Aktien, rechts Aktienfonds, beide 3.000 € im Minus. Links stehen 527 € Steuer, rechts 0 €.",
    "panda": "Steht dazwischen und hebt fragend die Hände.",
-   "ton": "Schrankenmotor, leiser Klick"
+   "ton": "Zwei leise Tipp-Töne"
   },
   {
-   "name": "Der Haken",
+   "name": "Gilt bis Ende 2027",
    "zeit": "36,6 bis 42,4 s",
    "bilder": [
     645
    ],
    "text": "Und jetzt kommt der Haken, die Regel gilt weiter, längstens bis Ende 2027.",
-   "bewegung": "Ein großer Kalender steht da, unten mit Kette und Schloss gesichert. Die Blätter laufen bis zum 31. Dezember 2027.",
+   "bewegung": "Ein großer Kalender steht auf dem Einkommensteuergesetz. Die Blätter laufen bis zum 31. Dezember 2027, so lange gilt es höchstens weiter.",
    "panda": "Zeigt auf das Datum.",
-   "ton": "Blättern, Kettenklirren"
+   "ton": "Blättern, ein Klick"
   },
   {
    "name": "Der beste Fall",
@@ -111,9 +111,9 @@
     705
    ],
    "text": "Bis dahin muss die Politik ein neues Gesetz liefern, im besten Fall fällt die Sperre komplett weg.",
-   "bewegung": "Dieselben Schranken: Beide gehen auf, die Lampen springen auf Grün.",
+   "bewegung": "Derselbe Steuerbescheid wie am Anfang, aber diesmal kommt ein grüner Stempel: „Steuer 0 €“.",
    "panda": "Jubelt.",
-   "ton": "Schrankenmotor, Schimmer"
+   "ton": "Heller Stempelschlag, Schimmer"
   },
   {
    "name": "Der schlechteste Fall",
@@ -122,9 +122,9 @@
     765
    ],
    "text": "Im schlechtesten Fall trifft sie bald auch die ETFs.",
-   "bewegung": "Das rechte Schild dreht sich auf „ETFs“. Beide Schranken gehen zu, die Lampen springen auf Rot.",
+   "bewegung": "Wieder die zwei Handys, rechts jetzt ein ETF. Die grüne 0 springt auf rote 527 €.",
    "panda": "Erschrickt und greift sich an den Kopf.",
-   "ton": "Schrankenmotor, ein Klick"
+   "ton": "Ein Klick beim Umspringen"
   },
   {
    "name": "Der Verlust bleibt",
@@ -133,9 +133,9 @@
     825
    ],
    "text": "Ja, richtig gehört, und deine alten Verluste sind aber nicht weg, sie werden weiter vorgetragen, bis du sie mit Aktiengewinnen verrechnen kannst.",
-   "bewegung": "Ein Regal mit Jahren. Das Glas mit den roten Balken wandert von 2026 nach 2027 und 2028.",
-   "panda": "Schiebt das Glas im Video von Fach zu Fach, zu sehen ist nur seine Hand.",
-   "ton": "Glas auf Holz, drei leise Klicks"
+   "bewegung": "Der rote Balken wandert von Jahr zu Jahr mit. Jeder Aktiengewinn löscht ein Stück davon: 3.000 €, 2.000 €, 0 €.",
+   "panda": "Läuft mit und zeigt auf die Balken.",
+   "ton": "Drei leise Klicks, die heller werden"
   },
   {
    "name": "Deine Meinung",
@@ -144,14 +144,14 @@
     885
    ],
    "text": "Ich hab dazu eine klare Meinung, ist das gerecht oder Abzocke?",
-   "bewegung": "Zwei Gläser zum Abstimmen: Gerecht und Abzocke. Münzen fallen hinein.",
-   "panda": "Hält beide Hände auf und fragt dich.",
-   "ton": "Zwei Münzen, Ende genau mit deinem letzten Wort"
+   "bewegung": "Zurück zum Steuerbescheid vom Anfang, daneben zwei Fähnchen: Gerecht oder Abzocke. So passt das Ende an den Anfang.",
+   "panda": "Beugt sich über das Pult und zeigt auf dich.",
+   "ton": "Ein Pop, Ende genau mit deinem letzten Wort"
   }
  ],
  "besser": [
-  "Neu: Kurschart und Steuer als Balkenchart.",
-  "Rote Balken stehen immer für den Verlust."
+  "Neu: ein Bescheid, ein Depot, dieselben Balken.",
+  "Keine Schranke, kein Gitter und kein Regal mehr."
  ],
  "check": [
   [
@@ -173,6 +173,10 @@
   [
    "Stimmt",
    "Nicht verrechnete Aktienverluste werden in die nächsten Jahre mitgenommen."
+  ],
+  [
+   "Stimmt",
+   "Beim gleichen Verlust mit einem Aktienfonds wären es 0 Euro: 70 Prozent zählen, also 2.100 Euro. Die restlichen 900 Euro deckt der Freibetrag."
   ],
   [
    "Bitte beachten",

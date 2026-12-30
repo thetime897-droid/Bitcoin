@@ -40,3 +40,22 @@ R, G, BL = "#C4161C", "#15713A", "#1F5FD0"
 schild("aktien", "Aktien", BL, "#FFFFFF", s=190); schild("fonds", "Aktienfonds", BL, "#FFFFFF", s=145); schild("minus", "Aktien\n−3.000 €", "#FFFFFF", R, 900, 560, 185); schild("plus", "Zinsen, Dividenden\n+3.000 €", "#FFFFFF", G, 900, 560, 185) if False else None
 im = Image.new("RGB", (900, 560), "#FFFFFF"); d = ImageDraw.Draw(im); d.rounded_rectangle((12, 12, 888, 548), 26, outline=G, width=9); d.text((450, 165), "Zinsen, Dividenden", font=F(88), fill=G, anchor="mm"); d.text((450, 360), "+3.000 €", font=F(185), fill=G, anchor="mm"); im.save(B + "plus.png")
 schild("etf", "ETFs", BL, "#FFFFFF", s=190); schild("null", "0 €", "#15181E", "#FFFFFF", 700, 400, 270); schild("verlust", "Verlust\n3.000 €", "#FFFFFF", R, 900, 560, 185); [schild(f"j{j}", str(j), "#15181E", "#FFFFFF", 700, 260, 180) for j in (2026, 2027, 2028)]; schild("gerecht", "Gerecht", G, "#FFFFFF", s=180); schild("abzocke", "Abzocke", R, "#FFFFFF", s=170)
+
+
+def handy(name, art, verlust_zaehlt, kurs, steuer):
+    """Depot-App (eigene Gestaltung, kein echter Anbieter): gleicher Verlust, unterschiedliche Steuer"""
+    w, h = 1000, 2114; im = Image.new("RGB", (w, h), "#FFFFFF"); d = ImageDraw.Draw(im); K, GR = "#12151B", "#7A8291"; t = lambda x, y, s, z, c=K, a="lm": d.text((x, y), z, font=F(s), fill=c, anchor=a)
+    t(80, 300, 58, "Beispieldepot", GR); t(80, 415, 142, art); t(80, 570, 118, "−3.000 €", R); q = np.random.default_rng(kurs); n = 13; x0, dx = 92, 66; y = np.linspace(690, 1090, n + 1); y[1:-1] += q.normal(0, 34, n - 1)
+    [d.line((70, v, 930, v), fill="#E6E9EE", width=4) for v in (690, 823, 957, 1090)]
+    for i in range(n): a, c = y[i], y[i + 1]; f = R if c > a else G; X = x0 + i * dx; d.line((X + 20, min(a, c) - 26, X + 20, max(a, c) + 26), fill=f, width=7); d.rounded_rectangle((X, min(a, c), X + 41, max(max(a, c), min(a, c) + 9)), 5, fill=f)
+    d.line((80, 1190, 920, 1190), fill="#E6E9EE", width=5); t(80, 1275, 62, "Zinsen, Dividenden", GR); t(920, 1375, 96, "+3.000 €", G, "rm"); t(80, 1490, 62, "Verlust", GR); t(920, 1490, 72, "zählt" if verlust_zaehlt else "zählt nicht", G if verlust_zaehlt else R, "rm")
+    d.rounded_rectangle((56, 1590, 944, 1990), 60, fill=G if verlust_zaehlt else R); t(500, 1690, 84, "Steuer", "#FFFFFF", "mm"); t(500, 1850, 215, steuer, "#FFFFFF", "mm"); im.save(B + name + ".png")
+
+
+def bescheid(ziel, betrag, farbe):
+    """dasselbe Blatt wie im Einstieg, anderer Stempel"""
+    im = Image.open(B + "abrechnung_leer.png").copy(); q = np.random.default_rng(4); st = Image.new("L", (1560, 700), 0); e = ImageDraw.Draw(st); e.rounded_rectangle((18, 18, 1542, 682), 64, outline=255, width=34); e.text((780, 185), "STEUER", font=F(190), fill=255, anchor="mm"); e.text((780, 450), betrag, font=F(370), fill=255, anchor="mm"); g = np.asarray(st).astype("f4"); n = np.asarray(Image.fromarray((q.random((175, 390)) * 255).astype("u1")).resize((1560, 700), Image.BICUBIC).filter(ImageFilter.GaussianBlur(3))).astype("f4"); g *= np.clip((n - 62) / 40, .25, 1); st = Image.fromarray(g.astype("u1")).rotate(4, expand=True, resample=Image.BICUBIC); im.paste(Image.new("RGB", st.size, farbe), (205, 660), st); im.save(B + ziel + ".png")
+
+
+handy("h_aktien", "Aktien", False, 5, "527 €"); handy("h_fonds", "Aktienfonds", True, 5, "0 €"); handy("h_etf", "ETF", False, 5, "527 €"); bescheid("abrechnung_frei", "0 €", G)
+for n_, t_, f_ in (("f_gerecht", "Gerecht?", G), ("f_abzocke", "Abzocke?", R)): im = Image.new("RGB", (900, 460), f_); d = ImageDraw.Draw(im); d.rounded_rectangle((24, 24, 876, 436), 32, outline="#FFFFFF", width=11); d.text((450, 235), t_, font=F(168), fill="#FFFFFF", anchor="mm"); im.save(B + n_ + ".png")

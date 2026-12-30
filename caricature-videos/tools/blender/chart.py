@@ -30,14 +30,15 @@ def beispielkurs(n, von, bis, saat=3, unruhe=.05):
     q = np.random.default_rng(saat); w = np.linspace(von, bis, n + 1); s = abs(von - bis); w[1:-1] += q.normal(0, unruhe * s, n - 1); return [(w[i], max(w[i], w[i + 1]) + abs(q.normal(0, .035 * s)), min(w[i], w[i + 1]) - abs(q.normal(0, .035 * s)), w[i + 1]) for i in range(n)]
 
 
-def verlustbalken(x, y, z, k=1.0):
-    """drei fallende rote Balken als Zeichen für den Aktienverlust"""
-    for i, h in enumerate((.088, .062, .036)): X = x + (i - 1) * .034 * k; balken(X, z, z + h * k, .025 * k, ROT, y, fase=.0014); docht(X, z + h * k, z + (h + .012) * k, ROT, y, .0011 * k)
+def geist(x, z0, z1, b, farbe=ROT, y=0., tief=None):
+    """durchsichtiger Balken mit Kanten: ist da, zählt aber nicht (oder ist schon verrechnet)"""
+    import bpy
+    n = "geist" + farbe[1:]
+    if n not in r.M:
+        m = bpy.data.materials.new(n); r.M[n] = m; k = r.K(m); k.b.inputs["Base Color"].default_value = (*r.rgb(farbe), 1); k.b.inputs["Alpha"].default_value = .13; k.b.inputs["Roughness"].default_value = .2
+    t = (tief or b) / 2; z0, z1 = min(z0, z1), max(z0, z1); r.kasten(x - b / 2, x + b / 2, y - t, y + t, z0, z1, r.M[n], .0005); E = ST(farbe); X, Y = (x - b / 2, x + b / 2), (y - t, y + t)
+    for u in X: [r.rohr([(u, v, z0), (u, v, z1)], .0011, E, 8, False) for v in Y]; [r.rohr([(u, Y[0], z), (u, Y[1], z)], .0011, E, 8, False) for z in (z0, z1)]
+    for v in Y: [r.rohr([(X[0], v, z), (X[1], v, z)], .0011, E, 8, False) for z in (z0, z1)]
 
 
-def schuettung(x, y, z, R, hoehe, n=40, saat=2):
-    """Glas voller kleiner roter Balken: gesammelte Aktienverluste"""
-    import math
-    q = np.random.default_rng(saat); m = ST(ROT); 
-    for i in range(n):
-        a, d = q.uniform(0, math.tau), (R - .021) * q.random() ** .5; o = r.kasten(-.0062, .0062, -.0062, .0062, -.017, .017, m, .0014); o.location = (x + d * math.cos(a), y + d * math.sin(a), z + .016 + (hoehe - .02) * i / n); o.rotation_euler = (q.normal(math.pi / 2, .45), q.normal(0, .4), q.uniform(0, math.tau))
+def nulllinie(z, x0=-.27, x1=.27, tief=.09): return r.kasten(x0, x1, -tief / 2, tief / 2, z - .003, z + .003, ST("#1E2430"), .0014)
