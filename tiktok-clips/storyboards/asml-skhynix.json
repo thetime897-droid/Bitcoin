@@ -1,0 +1,230 @@
+{
+ "name": "asml-skhynix",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxLithoX",
+   "duration": 5.5,
+   "script": "0:00 · ASML bekommt einen Milliardendeal! Doch was verbirgt sich wirklich hinter dem Auftrag von SK Hynix? Ein Detail überrascht.",
+   "params": {
+    "tag": "EILMELDUNG",
+    "right": "30.12.2026",
+    "title": "*ASML:* Milliardendeal!",
+    "size": 84,
+    "tone": "blue",
+    "label": "MILLIARDENDEAL",
+    "stamp": "Auftrag von SK Hynix",
+    "stampAt": 2.4
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxTransfer",
+   "duration": 4.9,
+   "script": "0:05 · 6,53 Milliarden Euro! So viel gibt der Chipriese aus Südkorea für neue Maschinen von ASML aus.",
+   "params": {
+    "tag": "DER AUFTRAG",
+    "right": "SK Hynix kauft ein",
+    "title": "*6,53 Milliarden* Euro",
+    "size": 84,
+    "tone": "green",
+    "dur": 1.5
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxPattern",
+   "duration": 6.6,
+   "script": "0:10 · Jetzt das Überraschende: Es sind gar nicht die modernsten Maschinen. Bestellt wurden sogenannte DUV-Anlagen. Sie zeichnen mit Licht winzige Muster auf Chips.",
+   "params": {
+    "tag": "DAS DETAIL",
+    "right": "so entsteht ein Chip",
+    "title": "Bestellt: *DUV-Anlagen*",
+    "size": 84,
+    "tone": "gold",
+    "printAt": 3.1
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxShipment",
+   "duration": 6.0,
+   "script": "0:17 · Geliefert wird in Etappen, bis Ende 2028. Und schon im März hat SK Hynix für rund acht Milliarden Dollar bestellt.",
+   "params": {
+    "tag": "DER ZEITPLAN",
+    "right": "Lieferung in Etappen",
+    "title": "Lieferung *bis Ende 2028*",
+    "size": 78,
+    "tone": "blue",
+    "marAt": 2.5
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxServerUp",
+   "duration": 4.6,
+   "script": "0:23 · Warum dieser Kaufrausch? Weil die Speicherchips von SK Hynix in den Rechenzentren der KI stecken.",
+   "params": {
+    "tag": "DER GRUND",
+    "right": "KI-Boom",
+    "title": "KI braucht *Speicher*",
+    "size": 92,
+    "tone": "blue",
+    "at": 1.4
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxThrone",
+   "duration": 5.8,
+   "script": "0:27 · Noch ist SK Hynix die Nummer eins. Aber Analysten erwarten: 2027 zieht Samsung vorbei, mit 40 zu 37 Prozent.",
+   "params": {
+    "tag": "DER RIVALE",
+    "right": "Marktanteil HBM-Speicher",
+    "title": "*Samsung* greift an",
+    "size": 92,
+    "tone": "red",
+    "at": 2.9,
+    "a": {
+     "text": "SK Hynix",
+     "from": 46,
+     "to": 37,
+     "color": "#f0632a"
+    },
+    "b": {
+     "text": "Samsung",
+     "from": 31,
+     "to": 40,
+     "color": "#2f5fd0"
+    }
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxFountain",
+   "duration": 4.9,
+   "script": "0:33 · Geld für den Kampf ist da: umgerechnet 62 Milliarden Dollar operativer Gewinn. In nur drei Monaten!",
+   "params": {
+    "tag": "DIE KASSE",
+    "right": "SK Hynix, 3. Quartal",
+    "title": "*Rekordgewinn* bei SK Hynix",
+    "size": 70,
+    "tone": "green",
+    "dur": 2.4
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxRug",
+   "duration": 2.6,
+   "script": "0:38 · Klingt perfekt für ASML, oder? Nicht ganz.",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "jetzt aufpassen",
+    "title": "Zu schön, *um wahr zu sein?*",
+    "size": 70,
+    "tone": "red",
+    "at": 1.3
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxShutter",
+   "duration": 7.4,
+   "script": "0:40 · Denn ein neues US-Gesetz soll den Verkauf und die Wartung von DUV-Anlagen in China einschränken. Also genau von der Technik, die SK Hynix gerade kauft.",
+   "params": {
+    "tag": "DIE GEFAHR",
+    "right": "geplantes US-Gesetz",
+    "title": "USA bremsen *ASML in China*",
+    "size": 70,
+    "tone": "red",
+    "at": 1.7,
+    "serviceAt": 2.5,
+    "note": "Gleiche Technik wie bei SK Hynix"
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxSaw",
+   "duration": 4.1,
+   "script": "0:48 · Im schlimmsten Fall fehlen ASML 2028 rund zehn Prozent Umsatz, schätzt eine Großbank.",
+   "params": {
+    "tag": "DIE FOLGE",
+    "right": "Schätzung",
+    "title": "*10 % Umsatz* in Gefahr",
+    "size": 84,
+    "tone": "red",
+    "at": 0.8
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxFlood",
+   "duration": 4.3,
+   "script": "0:52 · Und wenn alle Speicherhersteller gleichzeitig ausbauen? Dann drohen zu viele Chips und fallende Preise.",
+   "params": {
+    "tag": "RISIKO 2",
+    "right": "Speicherzyklus",
+    "title": "Droht eine *Chip-Flut?*",
+    "size": 88,
+    "tone": "red"
+   }
+  },
+  {
+   "id": "12",
+   "type": "cxMagnify",
+   "duration": 4.1,
+   "script": "0:56 · Und die Aktie? Am Tag der Meldung nicht mal ein Prozent im Plus.",
+   "params": {
+    "tag": "DIE REAKTION",
+    "right": "30.12., vormittags",
+    "title": "Die Börse *bleibt cool*",
+    "size": 88,
+    "tone": "green"
+   }
+  },
+  {
+   "id": "13",
+   "type": "cxPuzzle",
+   "duration": 4.6,
+   "script": "1:00 · Die Auflösung: Der Auftrag füllt die Bücher bis 2028. Das China-Problem löst er aber nicht.",
+   "params": {
+    "tag": "DIE AUFLÖSUNG",
+    "right": "Fazit",
+    "title": "Starker Deal, *offene Frage*",
+    "size": 76,
+    "tone": "gold",
+    "at": 1.2,
+    "missAt": 3.0
+   }
+  },
+  {
+   "id": "14",
+   "type": "cxSwipe",
+   "duration": 3.8,
+   "script": "1:05 · Was meinst du: Ist ASML jetzt spannend oder zu riskant? Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare",
+    "title": "*Spannend* oder riskant?",
+    "size": 80,
+    "tone": "green",
+    "a": {
+     "text": "SPANNEND",
+     "tone": "green"
+    },
+    "b": {
+     "text": "RISKANT",
+     "tone": "red"
+    },
+    "note": "Keine Anlageberatung · Stand: 30.12.2026"
+   }
+  }
+ ]
+}
