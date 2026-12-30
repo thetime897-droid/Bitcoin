@@ -92,7 +92,7 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     <Titel t={t} {...e} s={96} platte>Einfach gegen <W t={t} a={E.teuren - 0.05}>teuer</W></Titel><Quelle t={t} a={E.n10} b={e.b} y={492}>10 Jahre lang, nach allen Kosten</Quelle>
     <An t={t} a={E.stinknormaler} b={e.b} k={K.sockelL} dx={-30} dy={62}><Zahl t="Indexfonds" u="500 Firmen" c={BLAU} s={46} /></An><An t={t} a={E.teuren} b={e.b} k={K.sockelR} dx={30} dy={62}><Zahl t="Hedgefonds" u="teure Profis" c={GOLD} s={46} /></An>
     <Titel t={t} {...gi} s={98}>Wette <W t={t} a={E.nimmt} c={GRUEN}>angenommen</W></Titel>
-    <Titel t={t} {...f} s={92}>5 Fonds voller <W t={t} a={E.stecken}>Hedgefonds</W></Titel><Quelle t={t} a={E.wählte} b={f.b}>Die Profis, die gegen ihn antreten</Quelle>
+    <Titel t={t} {...f} s={96}>Über 200 <W t={t} a={E.stecken}>Hedgefonds</W></Titel><Quelle t={t} a={E.wählte} b={f.b}>in 5 Profi-Fonds, die gegen ihn antreten</Quelle>
     <Titel t={t} a={ST.crash.t0 + 0.1} b={tk - 0.22} s={112}>Runde 1: <W t={t} a={E.n2008} c={BLAU}>2008</W></Titel><Quelle t={t} a={ST.crash.t0 + 0.3} b={tk - 0.22}>Beispielkurs</Quelle>
     <Titel t={t} a={tk} b={ST.crash.t1 - 0.22} s={124}>2008: <W t={t} a={tk}>−37 %</W></Titel><Quelle t={t} a={tk + 0.25} b={ST.crash.t1 - 0.22}>Indexfonds auf den S&P 500</Quelle>
     <Titel t={t} {...r1} s={112}>Runde 1: <W t={t} a={r1.a + 0.1}>hinten</W></Titel><Quelle t={t} a={r1.a + 0.2} b={r1.b}>Jahr 2008, nach allen Kosten</Quelle>
