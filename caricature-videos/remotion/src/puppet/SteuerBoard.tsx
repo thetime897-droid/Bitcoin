@@ -4,9 +4,9 @@ import { B, W, brett } from "./TankBoard";
 
 const BLUE = "#1F5FD0", GR = "#15713A", H: any = ["huefte", "faust"], P = (o: any) => ({ x: 0, l: H, ...o }) as any;
 export const BOARDS: B[] = [
-  { bild: "hook0", titel: null, cap: ["Du machst", "0", "Euro Gewinn"], vorn: true, p: [370, 1740, 1.5], pose: P({ r: ["jubel", "faust"], l: ["jubel", "faust"], f: "begeistert", gx: 0.1, gy: 0.5 }) },
-  { bild: "hook1", titel: null, cap: ["Du machst", "0", "Euro Gewinn"], vorn: true, p: [370, 1720, 1.5], pose: P({ r: ["wange", "offen"], l: ["wange", "offen"], f: "staun", gx: 0.3, gy: 0.9, tilt: -5 }) },
-  { bild: "hook", titel: null, cap: ["Du machst", "0", "Euro Gewinn"], vorn: true, p: [370, 1640, 1.42], pose: P({ r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", gx: 0.2, gy: 0.9, tilt: -3 }) },
+  { bild: "hook0", titel: null, cap: ["Du machst", "0", "Euro Gewinn"], vorn: true, p: [370, 1625, 1.5], pose: P({ r: ["jubel", "faust"], l: ["jubel", "faust"], f: "begeistert", gx: 0.1, gy: 0.5 }) },
+  { bild: "hook1", titel: null, cap: ["Du machst", "0", "Euro Gewinn"], vorn: true, p: [370, 1610, 1.5], pose: P({ r: ["wange", "offen"], l: ["wange", "offen"], f: "staun", gx: 0.3, gy: 0.9, tilt: -5 }) },
+  { bild: "hook", titel: null, cap: ["Du machst", "0", "Euro Gewinn"], vorn: true, p: [370, 1580, 1.42], pose: P({ r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", gx: 0.2, gy: 0.9, tilt: -3 }) },
   { bild: "gesetz", titel: <>3 <W>Dinge</W></>, s: 128, cap: ["Diese", "3", "Dinge"], vorn: true, p: [235, 1500, 0.95], pose: P({ r: ["zaehl", "drei"], f: "ernst", lean: 2, gx: 0 }) },
   { bild: "verlust", titel: <>Aktien: <W>−3.000 €</W></>, s: 104, cap: ["du verlierst", "3.000", "Euro"], vorn: true, p: [720, 1500, 1.0], pose: P({ r: ["wange", "offen"], l: ["wange", "offen"], f: "sorge", gx: -0.5, gy: 0.8 }) },
   { bild: "waage", titel: <>Gewinn: <W>0 €</W></>, s: 124, cap: ["also", "nichts", "verdient"] },
@@ -18,7 +18,7 @@ export const BOARDS: B[] = [
   { bild: "spur_auf", titel: <>Bester Fall: <W c={GR}>frei</W></>, s: 100, cap: ["fällt die", "Sperre", "weg"], p: [540, 1775, 0.66], pose: P({ r: ["jubel", "offen"], l: ["jubel", "offen"], f: "begeistert", gx: 0, gy: -0.3 }) },
   { bild: "spur_zu", titel: <>Oder <W>auch ETFs</W></>, s: 110, quelle: "schlechtester Fall, noch nicht entschieden", cap: ["bald auch die", "ETFs"], p: [540, 1775, 0.66], pose: P({ r: ["kopf", "offen"], l: ["kopf", "offen"], f: "sorge", gx: 0 }) },
   { bild: "vortrag", titel: <>Verlust <W c={BLUE}>bleibt</W></>, s: 118, quelle: "bis du ihn mit Aktiengewinnen verrechnest", cap: ["werden weiter", "vorgetragen"], extra: <g fill="none" stroke="#1F5FD0" strokeWidth={13} strokeLinecap="round" strokeLinejoin="round" opacity={0.94}><path d="M 430 690 C 560 570, 688 640, 690 790" strokeDasharray="30 22" /><path d="M 664 766 L 690 800 L 716 766" /><path d="M 690 1130 C 695 1220, 660 1275, 606 1312" strokeDasharray="30 22" /><path d="M 640 1322 L 596 1318 L 612 1277" /></g> },
-  { bild: "meinung", titel: <>Deine <W>Meinung?</W></>, s: 116, cap: ["Gerecht oder", "Abzocke"], vorn: true, p: [540, 1500, 0.98], pose: P({ r: ["praesHoch", "offen"], l: ["praesHoch", "offen"], f: "schelm", gx: 0, tilt: 3 }) },
+  { bild: "meinung", titel: <>Deine <W>Meinung?</W></>, s: 116, cap: ["Gerecht oder", "Abzocke"], vorn: true, p: [540, 1430, 0.98], pose: P({ r: ["praesHoch", "offen"], l: ["praesHoch", "offen"], f: "schelm", gx: 0, tilt: 3 }) },
 ];
 export const N = BOARDS.length * 60;
 export const SteuerBoard = brett(BOARDS, "steuer", "30. Dezember 2026", true);
