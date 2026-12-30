@@ -39,7 +39,7 @@ def main():
         for w in words:
             if w["n"] == int(q) and nkey(w["w"]).startswith(nkey(k)): return w["s"]
         raise SystemExit(f"Wort fehlt: {ref}")
-    E = {k: round(at(r) + cfg.get("shift", {}).get(k, 0), 3) for k, r in cfg["events"].items()}
+    E = {**cfg.get("ereignisse", {}), **{k: round(at(r) + cfg.get("shift", {}).get(k, 0), 3) for k, r in cfg["events"].items()}}
 
     def T(x, t0=0.0):
         if not isinstance(x, str): return t0 + x
@@ -52,10 +52,10 @@ def main():
     print(f"Erstes Wort nach {ein * 1000:.0f} ms" + ("  ← ZU SPÄT: Stille vorn abschneiden (Regel: Ton startet sofort)" if ein > 0.03 else ""))
     st = []
     for s in cfg["stations"]:
-        t0 = 0.0 if s["at"] is None else round(at(s["at"]) - s.get("lead", 0.1), 3)
+        t0 = 0.0 if s["at"] is None else s["t0"] if "t0" in s else round(at(s["at"]) - s.get("lead", 0.1), 3)
         if st: st[-1]["t1"] = t0
-        st.append({**s, "t0": t0, "cam": [[round(T(c[0], t0), 3), *c[1:]] for c in s["cam"]], **({"fokus": [[round(T(c[0], t0), 3), *c[1:]] for c in s["fokus"]]} if "fokus" in s else {})})
-    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0), schatten=cfg.get("schatten"), licht=cfg.get("licht"), ruhig=cfg.get("ruhig", False), safe=cfg.get("safe"), stoss=[[round(T(a), 3), b] for a, b in cfg.get("stoss", [])], schwung=cfg.get("schwung"), schlieren=cfg.get("schlieren"), zoom=cfg.get("zoom") and [*cfg["zoom"][:2], [[round(T(a), 3), q, d] for a, q, d in cfg["zoom"][2]]]); sc.SAFE = cfg.get("safe") or sc.SAFE; (pub / "plan.json").write_text(json.dumps(plan))
+        st.append({**s, "t0": t0, "cam": [[round(T(c[0], 0 if "t0" in s else t0), 3), *c[1:]] for c in s["cam"]], **({"fokus": [[round(T(c[0], t0), 3), *c[1:]] for c in s["fokus"]]} if "fokus" in s else {})})
+    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0), schatten=cfg.get("schatten"), licht=cfg.get("licht"), ruhig=cfg.get("ruhig", False), safe=cfg.get("safe"), stoss=[[round(T(a), 3), b] for a, b in cfg.get("stoss", [])], schwung=cfg.get("schwung"), schlieren=cfg.get("schlieren"), staub=cfg.get("staub"), klang=cfg.get("klang"), zoom=cfg.get("zoom") and [*cfg["zoom"][:2], [[round(T(a), 3), q, d] for a, q, d in cfg["zoom"][2]]]); sc.SAFE = cfg.get("safe") or sc.SAFE; sc.NAH = .03 if cfg.get("hell") else sc.NAH; (pub / "plan.json").write_text(json.dumps(plan))
     # Bild-Lage des Pandas (Fußpunkt, Maßstab, Tischkante) und der Zahlen-Anker je Bild
     ruhe = {**plan, "stations": [{**s, "enter": ""} for s in st]}
     def lage(c, s, t):
@@ -100,7 +100,7 @@ def main():
     for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45), 3)
     blinks, t = [], 1.7
     while t < total - 0.4: blinks.append(round(t, 2)); t += 2.3 + 1.5 * ((len(blinks) * 7919) % 10) / 10
-    out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), licht=cfg.get("licht"), boden=cfg.get("boden"), kopf=cfg.get("kopf"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), panda=bool(s["panda"])) for s in st],
+    out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), hell=cfg.get("hell"), licht=cfg.get("licht"), boden=cfg.get("boden"), kopf=cfg.get("kopf"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), vorn=bool(s.get("vorn")), panda=bool(s["panda"])) for s in st],
                panda=panda, anker=anker, mouth=mouth, lev=[round(float(x), 3) for x in sm], blinks=blinks, caps=caps)
     (gen / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"{total:.2f} s, {nfr} Bilder", [(s["room"], s["t0"]) for s in st])

@@ -1,0 +1,55 @@
+"""Setzt die gerechneten Film-Bilder (tools/blender/film.py) zum lückenlosen Hintergrund zusammen: Zwischenbilder aus der Tiefe, weiche Mischung am Szenenwechsel, kleine Zooms, dazu die Ebene vor dem Panda.
+    python3 tools/film_komp.py NAME [--quelle ORDNER] [--ziel ORDNER] [--at sek,sek] [--teil k/n]     → f_0000.jpg … und v_0000.png (nur wo etwas vor dem Panda steht)"""
+import json, sys
+from pathlib import Path
+import cv2
+import numpy as np
+ROOT = Path(__file__).resolve().parents[1]; sys.path.insert(0, str(ROOT / "tools/blender"))
+import storycam as sc  # noqa: E402
+cv2.setNumThreads(1); W, H, FPS = 1080, 1920, 30
+
+
+def main():
+    a = sys.argv; opt = lambda n, d: a[a.index(n) + 1] if n in a else d; name = a[1]; pub = ROOT / f"remotion/public/{name}"; plan = json.loads((pub / "plan.json").read_text()); G = json.loads((ROOT / f"remotion/src/generated/{name}.json").read_text()); Q = Path(opt("--quelle", f"/tmp/claude-0/film/{name}")); Z = Path(opt("--ziel", str(pub / "bg"))); Z.mkdir(parents=True, exist_ok=True); st = plan["stations"]; bw = plan.get("mischung", .16); cache = {}
+    da = {s["room"]: sorted(int(p.stem[2:]) for p in (Q / s["room"]).glob("f_*.jpg")) for s in st}; meta = {s["room"]: json.loads((Q / s["room"] / "meta.json").read_text()) for s in st if (Q / s["room"] / "meta.json").exists()}
+    def lade(n, f):
+        k = (n, f)
+        if k not in cache:
+            if len(cache) > 6: cache.pop(next(iter(cache)))
+            cache[k] = cv2.imread(str(Q / n / f"f_{f:04d}.jpg")), np.load(Q / n / f"f_{f:04d}.npy").astype("f4")
+        return cache[k]
+    def versatz(d, ca, cb):
+        """wohin wandert jeder Bildpunkt von Kamera a zu Kamera b (in Pixeln des kleinen Bildes)"""
+        h, w = d.shape; F = sc.F * h / H; y, x = np.mgrid[0:h, 0:w].astype("f4"); vx, vy = (x + .5 - w / 2) / F, -(y + .5 - h / 2) / F; Ra, Rb = sc.basis(*ca[3:5]), sc.basis(*cb[3:5]); M = Rb.T @ Ra; o = Rb.T @ (np.array(ca[:3]) - np.array(cb[:3])); P = [M[i, 0] * vx * d + M[i, 1] * vy * d - M[i, 2] * d + o[i] for i in range(3)]; z = np.maximum(-P[2], 1e-3); return (F * P[0] / z + w / 2 - .5 - x).astype("f4"), (-F * P[1] / z + h / 2 - .5 - y).astype("f4")
+    def szene(i, f):
+        """Bild und Tiefe der Szene i zum Bild f"""
+        n = st[i]["room"]; L = da[n]; f = min(max(f, L[0]), L[-1])
+        if f in L: return lade(n, f)
+        v = max(q for q in L if q < f); z = min(q for q in L if q > f); c = sc.camera(plan, f / FPS, i)[:5]; R = []
+        for g in (v, z):
+            b, d = lade(n, g); dx, dy = versatz(d, sc.camera(plan, g / FPS, i)[:5], c); h, w = d.shape; y, x = np.mgrid[0:h, 0:w].astype("f4"); u, q = x - dx, y - dy
+            for _ in range(3): u, q = x - cv2.remap(dx, u, q, 1, borderMode=1), y - cv2.remap(dy, u, q, 1, borderMode=1)
+            R.append((cv2.remap(b, u, q, cv2.INTER_CUBIC, borderMode=1), cv2.remap(d, u, q, 0, borderMode=1)))
+        k = (f - v) / (z - v); return cv2.addWeighted(R[0][0], 1 - k, R[1][0], k, 0), R[0][1] if k < .5 else R[1][1]
+    def ganz(b): b = cv2.resize(b, (W, H), interpolation=cv2.INTER_CUBIC); return np.clip(b.astype("f4") * 1.45 - cv2.GaussianBlur(b, (0, 0), 1.5).astype("f4") * .45, 0, 255)
+    if "--liste" in a: (Z / "vorn.json").write_text(json.dumps(sorted(int(p.stem[2:]) for p in Z.glob("v_*.png")))); return
+    F = range(plan["frames"]) if "--at" not in a else [int(float(x) * FPS) for x in opt("--at", "").split(",")]
+    if "--teil" in a: k, n = map(int, opt("--teil", "").split("/")); m = -(-len(F) // n); F = F[k * m:(k + 1) * m]
+    for f in F:
+        t = f / FPS; i = sc.index(plan, t); b, d = szene(i, f); im = ganz(b); s = st[i]
+        for j, u in ((i - 1, .5 + (t - s["t0"]) / (2 * bw)), (i + 1, .5 + (s["t1"] - t) / (2 * bw))):
+            if 0 <= j < len(st) and u < 1 and da[st[j]["room"]]: im = im * sc.sm(u) + ganz(szene(j, f)[0]) * (1 - sc.sm(u))
+        k, cx, cy = sc.view(plan, t); M = np.float32([[k, 0, cx - k * W / 2], [0, k, cy - k * H / 2]]); zoom = abs(k - 1) > 1e-4 or abs(cx - W / 2) > .1
+        if zoom: im = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        cv2.imwrite(str(Z / f"f_{f:04d}.jpg"), np.clip(im, 0, 255).astype("u1"), [cv2.IMWRITE_JPEG_QUALITY, 93]); p = G["panda"][f]; v = Z / f"v_{f:04d}.png"; v.unlink(missing_ok=True)
+        if s.get("vorn") and p:
+            h, w = d.shape; c = sc.camera(plan, t, i)[:5]; R = sc.basis(*c[3:5]); y, x = np.mgrid[0:h, 0:w].astype("f4"); FF = sc.F * h / H; vx, vy = (x + .5 - w / 2) / FF, -(y + .5 - h / 2) / FF; Y = c[1] + d * (R[1, 0] * vx + R[1, 1] * vy - R[1, 2]); Zz = c[2] + d * (R[2, 0] * vx + R[2, 1] * vy - R[2, 2]); g = s["panda"][1] - .012 * s.get("mass", .1) / .1; m = (Y < g) & (d < 50)
+            if meta[s["room"]].get("pult") is None: m &= Zz > .0025
+            m = cv2.GaussianBlur(cv2.erode(m.astype("f4"), np.ones((2, 2), "u1")) if False else m.astype("f4"), (0, 0), .6); al = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR); al = np.clip((al - .32) / .5, 0, 1)
+            if zoom: al = cv2.warpAffine(al, M, (W, H))
+            r = p[2]; x0, x1, y0, y1 = (int(np.clip(q, 0, g_)) for q, g_ in ((p[0] - 520 * r, W), (p[0] + 520 * r, W), (p[1] - 1000 * r, H), (p[1] + 90 * r, H))); e = np.zeros_like(al); e[y0:y1, x0:x1] = al[y0:y1, x0:x1]
+            if e.max() > .05: cv2.imwrite(str(v), np.dstack([np.where(e[..., None] > 0, np.clip(im, 0, 255), 0), e * 255]).astype("u1"), [cv2.IMWRITE_PNG_COMPRESSION, 2])
+    if "--teil" not in a: (Z / "vorn.json").write_text(json.dumps(sorted(int(p.stem[2:]) for p in Z.glob("v_*.png"))))
+
+
+if __name__ == "__main__": main()

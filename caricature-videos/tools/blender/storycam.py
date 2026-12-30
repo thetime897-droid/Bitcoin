@@ -13,6 +13,7 @@ from scipy.interpolate import PchipInterpolator
 LENS, SENS, H, W = 27.0, 36.0, 1920, 1080
 F = LENS / SENS * H
 PANDA_M, UNITS = 3.5, 821.0
+NAH = 0.4                        # näher wird nichts angezeigt (kleine Bühne: 0.03)
 OUT, IN = 0.34, 0.62             # Dauer der Bewegung vor / nach dem Schnitt
 _c = {}
 SAFE = [1.0, W / 2, H / 2]       # Safezone: Maßstab und Bildmitte der ganzen Szene (plan["safe"]); TikTok-Bedienung bleibt außerhalb
@@ -64,7 +65,7 @@ def basis(pitch, yaw):
 def project(cam, P):
     """Weltpunkt → Bildschirm x, y, Pixel je Meter (None hinter der Kamera)"""
     v = basis(cam[3], cam[4]).T @ (np.array(P, float) - np.array(cam[:3])); d = -v[2]
-    k, cx, cy = SAFE; return None if d < 0.4 else (cx + k * F * v[0] / d, cy - k * F * v[1] / d, k * F / d)
+    k, cx, cy = SAFE; return None if d < NAH else (cx + k * F * v[0] / d, cy - k * F * v[1] / d, k * F / d)
 
 
 def view(plan, t):

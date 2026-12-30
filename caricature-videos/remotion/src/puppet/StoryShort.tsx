@@ -32,11 +32,12 @@ export const story = ({ name, data: D, program, show, base, props, maske, kopf, 
   let cache: ActorState[] | null = null;
   const actor = () => (cache ??= simulate(program, D.frames, D.fps, D.lev, D.mouth.map((m: number) => MOUTHS[m]), D.blinks, () => 0));
   return () => {
-    const [h] = useState(() => delayRender("Schriften"));
+    const [h] = useState(() => delayRender("Schriften")), [VORN, setVorn] = useState<Set<number> | null>(null);
+    useEffect(() => { if (!D.hell) return; const w = delayRender("Vordergrund"); fetch(staticFile(`${name}/bg/vorn.json`)).then((r) => r.json()).then((q) => { setVorn(new Set(q)); continueRender(w); }); }, []);
     useEffect(() => { Promise.all([["Anton", "fox/anton.woff2"], ["Inter", "fox/inter.otf"], ["Bangers", "quant/bangers.woff2"], ["Bangers", "quant/bangers-ext.woff2", "U+0100-024F"]].map(async ([n, u, r]) => (document.fonts as any).add(await new FontFace(n, `url(${staticFile(u)})`, r ? { unicodeRange: r } : {}).load()))).then(() => continueRender(h)); }, [h]);
     const f = Math.min(useCurrentFrame(), D.frames - 1), t = f / D.fps, st = D.st.find((s: any) => t < s.t1) ?? D.st[D.st.length - 1], P = D.panda[f], s = actor()[f];
     const on = P && show.some(([a, b]) => t >= a && t < b), K = Object.fromEntries(Object.entries(D.anker).map(([k, v]: any) => [k, v[f]])), b = base?.(t) ?? { dx: 0, z: 0 };
-    const cv = st.caps.find((q: any) => t >= q[0] && t < q[1]), mk = maske?.(t, K), cap = cv ? cv.slice(2) : st.cap === "kopf" ? [st.capx?.[0] ?? 540, Math.max(955, P ? P[1] - 850 * P[2] : 955), st.capx?.[1] ?? 800] : Array.isArray(st.cap) ? st.cap : [540, st.cap, 800], ar = Math.max(0, s.air);
+    const vorn = on && st.vorn && VORN?.has(f), cv = st.caps.find((q: any) => t >= q[0] && t < q[1]), mk = maske?.(t, K), cap = cv ? cv.slice(2) : st.cap === "kopf" ? [st.capx?.[0] ?? 540, Math.max(955, P ? P[1] - 850 * P[2] : 955), st.capx?.[1] ?? 800] : Array.isArray(st.cap) ? st.cap : [540, st.cap, 800], ar = Math.max(0, s.air);
     return (
       <AbsoluteFill style={{ background: "#FBFBFD" }}>
         <Img src={staticFile(`${name}/bg/f_${String(f).padStart(4, "0")}.jpg`)} style={{ position: "absolute", width: 1080, height: 1920 }} />
@@ -46,7 +47,7 @@ export const story = ({ name, data: D, program, show, base, props, maske, kopf, 
             {on && P[3] !== undefined && <clipPath id="kante"><rect x={-200} y={-200} width={1500} height={P[3] + 200} /></clipPath>}</defs>
           <rect width={1080} height={820} fill="url(#veil)" fillOpacity={D.licht === "kino" ? 0.25 : 1} opacity={st.veil} />
           {D.kopf && <><defs><linearGradient id="kopfband" x1="0" x2="0" y1="0" y2="1"><stop offset="0.45" stopColor="#06090F" stopOpacity={0.46} /><stop offset="1" stopColor="#06090F" stopOpacity={0} /></linearGradient></defs><rect width={1080} height={340} fill="url(#kopfband)" /></>}
-          {D.safe ? <text x={74} y={184} fontFamily="Inter" fontWeight={600} fontSize={19} fill={Caption === Cap ? "#3E4250" : "#fff"} opacity={Caption === Cap ? 0.55 : 0.85} style={Caption === Cap ? undefined : { textShadow: "0 1px 2px rgba(8,14,26,.85), 0 0 9px rgba(8,14,26,.75)" }}>Panda investiert Talks · {D.date} · Keine Anlageberatung{D.hinweis ? ` · ${D.hinweis}` : ""}</text> : <><text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
+          {D.safe ? <text x={74} y={184} fontFamily="Inter" fontWeight={600} fontSize={19} fill={D.hell ? "#4C5462" : Caption === Cap ? "#3E4250" : "#fff"} opacity={D.hell ? 0.9 : Caption === Cap ? 0.55 : 0.85} style={D.hell || Caption === Cap ? undefined : { textShadow: "0 1px 2px rgba(8,14,26,.85), 0 0 9px rgba(8,14,26,.75)" }}>{D.kanal ?? "Panda investiert Talks"} · {D.date} · Keine Anlageberatung{D.hinweis ? ` · ${D.hinweis}` : ""}</text> : <><text x={540} y={142} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#4A4E5A" stroke="#FBFBFD" strokeWidth={12} paintOrder="stroke">{D.date}</text>
           <text x={540} y={176} textAnchor="middle" fontFamily="Inter" fontWeight={600} fontSize={21} fill="#7A7F8C" stroke="#FBFBFD" strokeWidth={10} paintOrder="stroke">Keine Anlageberatung</text></>}
           {on && mk && <mask id="steckt" maskUnits="userSpaceOnUse" x={-200} y={-200} width={1500} height={2400}><path d={mk} fill="#fff" style={{ filter: "blur(1.6px)" }} /></mask>}
           {on && <g mask={mk ? "url(#steckt)" : undefined}><g clipPath={P[3] !== undefined ? "url(#kante)" : undefined}><g transform={`translate(${P[0] + b.dx * P[2]},${P[1] - b.z * P[2]}) scale(${P[2]})`}>
@@ -56,6 +57,7 @@ export const story = ({ name, data: D, program, show, base, props, maske, kopf, 
             <PandaActor s={{ ...s, ...(props?.(t, s) ?? {}) }} head={kopf?.(t, s)} />
             {Signs && <g transform={`translate(${s.x},${-Math.min(0, s.air)})`}><Signs t={t} /></g>}
           </g></g></g>}
+          {vorn && <image href={staticFile(`${name}/bg/v_${String(f).padStart(4, "0")}.png`)} x={0} y={0} width={1080} height={1920} />}
           <Graphics t={t} E={D.E} K={K} />
           <Caption D={D} t={t} x={cap[0]} y={cap[1]} w={cap[2]} />
         </svg>

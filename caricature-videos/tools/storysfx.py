@@ -456,3 +456,11 @@ def score_schnee(plan, E, baked):
     # 9 Schnee steigt und fällt, 10 Gläser füllen sich
     [a("knirsch", E[k] + d, g, d=0.36, seed=40 + i) for i, (k, d, g) in enumerate((("d30", -0.25, 0.050), ("zentimeter", 0.45, 0.040), ("sichere", -0.15, 0.040), ("vorhersage", -0.15, 0.035)))]; pop(E["zentimeter"], 0.05, 540); pop(E["keine"], 0.065, 400); pop(E["vorhersage"], 0.045, 430)
     a("regen", E["so"] - 0.05, 0.016, (-0.2, 0.1), d=E["wettermodelle"] + 0.6 - E["so"], seed=50, dicht=60); pop(E["einzelne"] + 0.3, 0.05, 540); pop(E["wettermodelle"] + 0.3, 0.05, 440); pop(E["sauer13"], 0.045, 480); pop(E["samstag"], 0.055, 430); return S
+
+
+def score_film(plan, E, baked):
+    """Partitur der weißen Bühne: Geräusche stehen in der Regie-Liste (klang = [[Zeit, Art, Pegel, links/rechts, {…}], …]), dazu ein weicher Whoosh je Szenenwechsel"""
+    S = []; st = plan["stations"]
+    for i, s in enumerate(st[1:], 1): p = {"schwenk+": (-.6, .6), "schwenk-": (.6, -.6)}.get(s["enter"], (0, 0)); S.append(("whoosh", s["t0"] - .55, .065, p, dict(d=1.2, lo=420, hi=3600, peak=.5, seed=3 + i)))
+    for t, k, g, *r in plan.get("klang") or []: p = r[0] if r else 0; x = dict(r[1]) if len(r) > 1 else {}; S.append((k, t, g, (p, p) if not isinstance(p, list) else tuple(p), x))
+    return S
