@@ -56,7 +56,7 @@ def hook(): tisch(y1=.17, tex="dark_wood", hell=1.0); blatt("abrechnung", 0, -.0
 
 
 @szene(c=(0, -.44, .36, 60, 0), blende=.0030, fokus=(0, -.10, .0), licht=.05, vorn=.66)
-def hook0(): tisch(y1=.17, tex="dark_wood", hell=1.0); blatt("abrechnung_leer", 0, -.055, 0, .328, .246, -2); stempel(.03, -.045, .115, (-10, 12, -10)); buero(.55, 270)
+def hook0(): tisch(y1=.17, tex="dark_wood", hell=1.0); blatt("abrechnung_leer", 0, -.055, 0, .328, .246, -2); stempel(.112, .010, .108, (-12, 16, -18)); buero(.55, 270)
 
 
 @szene(c=(0, -.44, .36, 60, 0), blende=.0030, fokus=(0, -.10, .0), licht=.05, vorn=.66)
@@ -125,7 +125,7 @@ SK = dict(c=(0, -7.2, 1.75, 90, 0), blende=.010, fokus=(0, 0, 1.3))
 @szene(**SK, licht=.0)
 def spur_mix(): schranken(0, 78, lambda: (r.himmel(hdri="neuer_zollhof", kraft=.75, dreh=20), r.sonne(35, -40, 2.2, 2, "#FFF0D8")))
 @szene(**SK, licht=.1)
-def spur_auf(): schranken(78, 78, lambda: (r.himmel(hdri="venice_sunset_1k", kraft=1.0, dreh=90), r.sonne(14, 150, 3.6, 2, "#FFC685"), r.lampe((-2, -5, 3), (0, 0, 1.2), 1.5, 120, "#FFE6C8")))
+def spur_auf(): schranken(78, 78, lambda: (r.himmel(hdri="venice_sunset_1k", kraft=1.9, dreh=90), r.sonne(14, 150, 3.6, 2, "#FFC685"), r.lampe((-2, -5, 3), (0, 0, 1.2), 1.5, 120, "#FFE6C8")))
 @szene(**SK, licht=-.05)
 def spur_zu(): schranken(0, 0, lambda: (r.himmel(hdri="cobblestone_street_night", kraft=.8, dreh=60), r.lampe((-3, -5, 4), (0, 0, 1.4), 1.0, 200, "#C4D6FF"), r.lampe((3, -3, 3), (0, 0, 2.2), .8, 90, "#FFD6B0")), True)
 
@@ -141,8 +141,8 @@ def kalender():
 @szene(c=(0, -.98, .36, 88, 0), blende=.0035, fokus=(0, -.04, .30), licht=.0)
 def vortrag():
     H = stoff("regalholz", tex="oak_veneer_01", skala=2.2, hell=.62, satt=1.1, relief=.15, lack=.3); M = b.muenze_(); flaeche([(-2, .22, -1), (2, .22, -1), (2, .22, 2), (-2, .22, 2)], stoff("bwand", tex="painted_plaster_wall", skala=.9, hell=.8, satt=.5, relief=.3, ton="#AEBBD0", tonf=.8))
-    for i, j in enumerate((2026, 2027, 2028)): z = .42 - i * .275; kasten(-.42, .42, -.11, .22, z - .022, z, H, .003); tafel(f"j{j}", -.235, -.118, z - .011 + .034, .115, .043, ME())
-    for i, (x, z) in enumerate(((.05, .42), (.10, .145), (.21, -.07))): glas_topf(x, .02, z, .068, .180, "verlust", 0, M, sch=(.112, .070)) if i == 1 else None
+    for i, j in enumerate((2026, 2027, 2028)): z = .46 - i * .235; kasten(-.42, .42, -.11, .22, z - .022, z, H, .003); tafel(f"j{j}", -.235, -.118, z - .011 + .034, .115, .043, ME())
+    for i, (x, z) in enumerate(((.05, .46), (.10, .225), (.21, -.01))): glas_topf(x, .02, z, .068, .180, "verlust", 0, M, sch=(.112, .070)) if i == 1 else None
     r.himmel(hdri="hotel_room", kraft=.30, dreh=100); r.lampe((-.7, -1.0, 1.0), (.1, 0, .2), .3, 16, "#FFE2BA"); r.lampe((.8, -.7, .3), (.1, 0, .2), .4, 4, "#CFE0FF")
 
 

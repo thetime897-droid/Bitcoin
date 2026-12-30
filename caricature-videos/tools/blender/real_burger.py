@@ -257,10 +257,10 @@ def korb():
     modell("croissant", (.02, -.20, 0), 30, 1.0); modell("food_apple_01", (.13, -.20, 0), 0, 1.0); modell("food_apple_01", (.20, -.17, 0), 120, .95); modell("croissant", (.08, .0, .070), -20, 1.0); modell("food_apple_01", (.16, .03, .068), 40, 1.0); modell("food_apple_01", (.09, .06, .066), 90, .95); faehnchen("plus50", .105, -.03, .115, .10, .064, .08, -5); r.himmel(hdri="brown_photostudio_02", kraft=1.25, dreh=240); r.lampe((-.6, -.7, .9), (0, 0, .05), .35, 12, "#FFEBD2")
 
 
-@szene(c=(0, -.92, .40, 90, 0), blende=.0040, fokus=(.05, -.10, .36), licht=.0, vorn=.93)
+@szene(c=(0, -.92, .40, 90, 0), blende=.0040, fokus=(.05, -.10, .36), licht=.0, vorn=1.05)
 def globus():
     """Weltkugel als Sparbüchse: der Schein steckt oben im Schlitz, 1.249 Lichter = Firmen im Index (November 2026)"""
-    tisch(y1=.4, tex="dark_wood", hell=.9); L = np.load(B / "welt.npy"); R, X, Z = .170, .085, .335; d0 = math.radians(-52); nx, ny = 360, 180; V, F, U = [], [], []
+    tisch(y1=.11, tex="dark_wood", hell=.9); L = np.load(B / "welt.npy"); R, X, Z = .170, .085, .335; d0 = math.radians(-52); nx, ny = 360, 180; V, F, U = [], [], []
     ne = math.radians(26)
     def P(lo, la, q=R): x, y, z = q * math.cos(la) * math.cos(lo + d0), q * math.cos(la) * math.sin(lo + d0), q * math.sin(la); return X + x, y * math.cos(ne) - z * math.sin(ne), Z + y * math.sin(ne) + z * math.cos(ne)
     land = lambda lo, la: L[min(2047, int((.5 - la / math.pi) * 2048)), int((lo / TAU + .5) % 1 * 4096) % 4096]
@@ -269,15 +269,15 @@ def globus():
         for i in range(nx + 1): lo, la = (i / nx - .5) * TAU, (j / ny - .5) * math.pi; V.append(P(lo, la))
     F = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]; o = netz(V, F, m, glatt=True); l = o.data.uv_layers.new()
     for q_ in o.data.loops: i = q_.vertex_index; l.data[q_.index].uv = ((i % (nx + 1)) / nx, (i // (nx + 1)) / ny)
-    LI = leucht("firma", "#FFE9B8", 7); q = np.random.default_rng(2); n = 0; ORTE = [(-74, 41, 9, 330), (-88, 42, 7, 170), (-97, 32, 6, 130), (-120, 38, 5, 150), (-83, 34, 5, 80), (-79, 44, 4, 80), (-1, 52, 3, 80), (8, 49, 5, 140), (14, 58, 5, 45), (138, 36, 3, 180), (147, -35, 5, 50), (114, 23, 1.5, 25)]
-    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=.0010); vo = r.leg(bpy.context.object, LI); vo["ebene"] = "vorlage"
+    LI = leucht("firma", "#FFD890", 2.2); q = np.random.default_rng(2); n = 0; ORTE = [(-74, 41, 9, 330), (-88, 42, 7, 170), (-97, 32, 6, 130), (-120, 38, 5, 150), (-83, 34, 5, 80), (-79, 44, 4, 80), (-1, 52, 3, 80), (8, 49, 5, 140), (14, 58, 5, 45), (138, 36, 3, 180), (147, -35, 5, 50), (114, 23, 1.5, 25)]
+    bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=.0008); vo = r.leg(bpy.context.object, LI); vo["ebene"] = "vorlage"
     for lo, la, st, anz in ORTE:
         c_ = 0
         while c_ < anz and n < 1249:
             a, b_ = math.radians(lo + q.normal(0, st)), math.radians(la + q.normal(0, st * .6))
             if land(a, b_) or q.random() < .04: kop(vo, P(a, b_, R + .0008), 0, q.uniform(.7, 1.5)); c_ += 1; n += 1
     ME = stoff("messing", "#B98A45", .3, 1.0, relief=.05); dreh([(.001, 0), (.10, 0), (.10, .012), (.03, .03), (.016, .06), (.016, .165)], X, 0, 0, ME, 64); rohr([(X + (R + .012) * math.cos(a), .0, Z + (R + .012) * math.sin(a)) for a in np.linspace(-math.pi / 2, math.pi / 2 - .5, 40)], .005, ME, 16); kasten(X - .062, X + .062, -.007, .007, Z + R - .004, Z + R + .006, ME, .002); kasten(X - .055, X + .055, -.0025, .0025, Z + R, Z + R + .0066, stoff("schlitz", "#050505", .9, relief=0), 0)
-    schein((X, 0, Z + R + .034), (90, 0, 0), (), .70, .003); r.himmel(hdri="wooden_lounge", kraft=.22, dreh=60); r.lampe((-.6, -.7, .9), (X, 0, Z), .3, 14, "#FFE0B8"); r.lampe((.7, .4, .7), (X, 0, Z), .3, 16, "#8FB6FF")
+    schein((X, 0, Z + R + .034), (90, 0, 0), (), .70, .003); r.himmel(hdri="lythwood_room", kraft=.22, dreh=180); r.lampe((-.6, -.7, .9), (X, 0, Z), .3, 14, "#FFE0B8"); r.lampe((.7, .4, .7), (X, 0, Z), .3, 16, "#8FB6FF")
 
 
 def reihe(): M_ = muenze_(); [stapel(M_, round(v / 4), (i - 10) * .0272, 0, 0, i) for i, v in enumerate(KURS)]; return M_
@@ -292,7 +292,7 @@ def absturz():
     tisch(y1=.12, tex="dark_wood", hell=.8); M_ = reihe(); q = np.random.default_rng(6); x = (2 - 10) * .0272
     for i in range(11): a, R = q.uniform(math.pi, TAU), q.uniform(.028, .085); kop(M_, (x + R * math.cos(a) * 1.1, R * math.sin(a) * .9 - .005, .0002 + (i % 2) * .0023), q.uniform(0, TAU))
     for i in range(8): o = kop(M_, (x + q.uniform(-.050, .050), q.uniform(-.055, .01), .045 + .009 * i + q.uniform(0, .02)), 0); o.rotation_euler = q.uniform(-1.4, 1.4, 3)
-    r.himmel(hdri="wooden_lounge", kraft=.14, dreh=60); r.lampe((-.6, -.5, .5), (x, 0, .04), .2, 7, "#FFD9B0"); r.lampe((.1, .35, .3), (x, 0, .04), .2, 6, "#FF6A55"); r.lampe((-.1, -.6, .2), (x, 0, .03), .3, .8, "#C8DCFF")
+    r.himmel(hdri="lythwood_room", kraft=.22, dreh=180); r.lampe((-.6, -.5, .5), (x, 0, .04), .2, 7, "#FFD9B0"); r.lampe((.1, .35, .3), (x, 0, .04), .2, 6, "#FF6A55"); r.lampe((-.1, -.6, .2), (x, 0, .03), .3, .8, "#C8DCFF")
 
 
 @szene(c=(.0, -.46, .20, 84, 0), blende=.0022, fokus=(-.05, 0, .12), licht=.1, vorn=.62, nebel=(.55, 1.7, "#A9B4C4"))
