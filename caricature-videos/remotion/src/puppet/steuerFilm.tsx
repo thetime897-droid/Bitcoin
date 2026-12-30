@@ -83,9 +83,9 @@ const RO = "#C4161C", GRAU = "#5B6472";
 const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   const z = (n: string) => ({ a: ST[n].t0 + 0.12, b: ST[n].t1 - 0.22 }), ge = z("gesetz"), v = z("verlust"), nu = z("null"), s = z("sperre"), bo = z("bon"), gr = z("gericht"), f = z("fonds"), k = z("kalender"), fr = z("frei"), et = z("etf"), vo = z("vortrag"), tz = E.zählen + 0.35;
   return <>
-    <Titel t={t} a={E.gewinn - 0.02} b={ST.hook.t1 - 0.24} s={90}>0 € Gewinn, <W t={t} a={E.n500 - 0.05}>527 € Steuer</W></Titel>
+    <Titel t={t} a={E.gewinn - 0.02} b={ST.hook.t1 - 0.40} s={90} platte>0 € Gewinn, <W t={t} a={E.n500 - 0.05}>527 € Steuer</W></Titel>
     <Titel t={t} a={ge.a} b={ge.b} s={128}>3 <W t={t} a={E.n3 - 0.05}>Dinge</W></Titel>
-    <Titel t={t} {...v} s={104}>Aktien: <W t={t} a={E.verlierst}>−{zaehl(t, E.verlierst, E.n3000 + 0.34 - E.verlierst, 0, 3000)} €</W></Titel><Quelle t={t} a={v.a + 0.2} b={v.b}>Beispielkurs</Quelle><An t={t} a={E.n3000 + 0.36} b={v.b} k={K.marke} dx={-60} dy={74}><Kurs t="−3.000 €" c={RO} /></An>
+    <Titel t={t} {...v} s={104}>Aktien: <W t={t} a={E.verlierst}>{t < E.verlierst + 0.08 ? "0 €" : `−${zaehl(t, E.verlierst, E.n3000 + 0.34 - E.verlierst, 0, 3000)} €`}</W></Titel><Quelle t={t} a={v.a + 0.2} b={v.b}>Beispielkurs</Quelle><An t={t} a={E.n3000 + 0.36} b={v.b} k={K.marke} dx={-60} dy={74}><Kurs t="−3.000 €" c={RO} /></An>
     <Titel t={t} a={nu.a} b={nu.b} s={124}>Gewinn: <W t={t} a={E.nichts - 0.05}>0 €</W></Titel>
     <An t={t} a={E.gleichzeitig + 0.35} b={nu.b} k={K.minus} dy={-96}><Zahl t="−3.000 €" u="Aktien" c={RO} /></An><An t={t} a={E.n30002 + 0.25} b={nu.b} k={K.plus} dy={94}><Zahl t="+3.000 €" u="Zinsen, Dividenden" c={KURSGRUEN} /></An>
     <Titel t={t} a={s.a} b={s.b} s={98}>Verlust <W t={t} a={E.zählen}>zählt nicht</W></Titel><Quelle t={t} a={E.nur} b={s.b}>Aktienverluste nur gegen Aktiengewinne</Quelle>
