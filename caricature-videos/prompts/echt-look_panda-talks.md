@@ -1,5 +1,7 @@
 # Prompt: Echt-Look für „Panda investiert Talks“ (verbesserte Fassung, 29.12.2026)
 
+> **Vorrang seit 30.12.2026:** Die Umgebung ist immer die weiße, cleane Bühne (`tools/blender/weiss.py`). Alles, was hier über Orte, Wetter, Straßen oder Zimmer steht, gilt nicht mehr. Material, Licht auf den Gegenständen und Bewegung gelten weiter.
+
 **Ziel:** Ein gezeichneter Panda steht in einer Welt, die wie ein Kinofilm aussieht. Dieser Kontrast ist unser Markenzeichen. Jedes Bild muss auf dem Handy in einer Sekunde verständlich sein, auch ohne Ton.
 
 ## 1. Das ändert sich nie

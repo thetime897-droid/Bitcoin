@@ -23,7 +23,7 @@
     225
    ],
    "text": "und er zeigt dir, was mit deinem Geld passiert.",
-   "bewegung": "Ein 100-Euro-Schein liegt neben dem Burger. Stück für Stück fehlt eine Ecke, als würde jemand abbeißen.",
+   "bewegung": "Auf dem weißen Pult liegt ein 100-Euro-Schein neben dem Burger. Stück für Stück fehlt eine Ecke, als würde jemand abbeißen.",
    "panda": "Beugt sich darüber und fasst sich an den Kopf.",
    "ton": "Papierknistern, ein leiser Pop je Biss"
   },
@@ -34,7 +34,7 @@
     285
    ],
    "text": "2006, du gehst mit 100 Euro zu McDonald's,",
-   "bewegung": "Eine Theke von früher, auf der Tafel steht 1,00 €. Die Kamera fährt seitlich an der Kasse vorbei.",
+   "bewegung": "Eine rote Theke steht frei auf der weißen Bühne, auf der Tafel steht 1,00 €. Die Kamera fährt langsam heran.",
    "panda": "Kommt herein und zeigt auf die Tafel.",
    "ton": "Weicher Whoosh, Kassenklick"
   },
@@ -45,7 +45,7 @@
     345
    ],
    "text": "dafür bekommst du 100 Cheeseburger.",
-   "bewegung": "Ein Regal füllt sich reihenweise, bis genau 100 Burger liegen.",
+   "bewegung": "Ein Regal wächst aus dem Boden und füllt sich reihenweise, bis genau 100 Burger liegen.",
    "panda": "Steht daneben und jubelt.",
    "ton": "Schnelle leise Pops, ein Schimmer am Ende"
   },
@@ -79,7 +79,7 @@
     585
    ],
    "text": "Und niemand hat dich beklaut, dein Geld lag 20 Jahre lang sicher unterm Kopfkissen, zumindest dachtest du das.",
-   "bewegung": "Warmes Schlafzimmer. Das Kissen liegt auf dem Schein, dann wird es hochgezogen, und der Schein ist angefressen.",
+   "bewegung": "Ein großes Kissen liegt auf dem Schein. Dann wird es hochgezogen, und der Schein ist angefressen.",
    "panda": "Ist erst stolz und müde, hebt das Kissen und erschrickt.",
    "ton": "Stoffrascheln, leiser Ton bei der Enthüllung"
   },
@@ -90,7 +90,7 @@
     645
    ],
    "text": "Klar, nicht alles wurde so viel teurer, aber das Prinzip heißt Inflation.",
-   "bewegung": "Burger gegen Einkaufskorb: plus 150 Prozent gegen plus 50 Prozent. Erst kommt das eine Schild, dann das andere.",
+   "bewegung": "Burger gegen Einkaufskorb: plus 150 Prozent gegen plus 50 Prozent. Erst kommt das eine Fähnchen, dann das andere.",
    "panda": "Kommt hier nicht vor.",
    "ton": "Zwei leise Klicks"
   },
@@ -113,7 +113,7 @@
    ],
    "text": "Daraus wären 567 Euro geworden, vor Kosten und Steuern.",
    "bewegung": "21 Münzstapel wachsen von links nach rechts. Sie folgen dem Kurs Jahr für Jahr, auch der Knick 2008 ist zu sehen.",
-   "panda": "Steht hinter den niedrigen Stapeln und staunt nach oben.",
+   "panda": "Steht hinter den niedrigen Stapeln und zeigt auf die hohen.",
    "ton": "Münzklicken, das immer schneller wird"
   },
   {
@@ -145,7 +145,7 @@
     945
    ],
    "text": "Das ist keine Anlageberatung, aber ehrlich, im schlimmsten Jahr ging es fast 38 % runter.",
-   "bewegung": "Der Stapel von 2008 kippt, Münzen fallen in Zeitlupe auf die Kamera zu.",
+   "bewegung": "Der Stapel von 2008 kippt, die Münzen fallen in Zeitlupe.",
    "panda": "Will die Münzen fangen und erschrickt.",
    "ton": "Münzen prasseln, hell und leise"
   },
@@ -156,9 +156,9 @@
     1005
    ],
    "text": "Da musst du erstmal ruhig bleiben und niemand garantiert dir, dass es so weitergeht.",
-   "bewegung": "Hinter den Stapeln liegt Nebel. Darin stehen nur Schilder mit Fragezeichen.",
+   "bewegung": "Die Schilder 2027, 2036 und 2046 verschwinden immer mehr im Weiß. Niemand weiß, was dort steht.",
    "panda": "Atmet durch, die Hand auf der Brust.",
-   "ton": "Ruhiger Ton, etwas Wind"
+   "ton": "Ruhiger Ton"
   },
   {
    "name": "Deine Antwort",
@@ -173,9 +173,9 @@
   }
  ],
  "besser": [
-  "Fähnchen, Schein und Burgerregal ziehen sich durch das ganze Video. Man versteht die Rechnung auch ohne Ton.",
-  "Die Burger sind genau gezählt: 100, 40 und 226.",
-  "Panda steht jetzt auch hinter Gegenständen, nicht nur davor."
+  "Neu nach deinem Wunsch: Alles spielt auf einer festen weißen Bühne. Keine Räume und keine Straßen mehr, nur echte Gegenstände.",
+  "Der Panda moderiert, meist als ganze Figur neben den Dingen.",
+  "Fähnchen, Schein und Burgerregal ziehen sich durch das ganze Video. Die Burger sind genau gezählt: 100, 40 und 226."
  ],
  "check": [
   [

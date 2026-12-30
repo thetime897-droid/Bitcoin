@@ -23,7 +23,7 @@
     225
    ],
    "text": "Klingt verrückt, ist aber geltendes Recht, diese 3 Dinge musst du jetzt wissen.",
-   "bewegung": "Das Einkommensteuergesetz liegt auf dem Tisch, darauf ein Paragrafzeichen aus Messing. Das Licht wandert darüber.",
+   "bewegung": "Das Einkommensteuergesetz liegt auf dem weißen Pult, darauf landet ein Paragrafzeichen aus Messing.",
    "panda": "Zeigt drei Finger und schaut dich an.",
    "ton": "Weicher Whoosh, ein Ton"
   },
@@ -34,7 +34,7 @@
     285
    ],
    "text": "Stell dir vor, du verlierst 3.000 Euro mit Aktien.",
-   "bewegung": "Das Glas „Aktien“ kippt um, die Münzen rollen über die Tischkante.",
+   "bewegung": "Das Glas „Aktien“ kippt um, die Münzen rollen nach vorn aus dem Bild.",
    "panda": "Schaut entsetzt hinterher.",
    "ton": "Glas klirrt leise, Münzen rollen"
   },
@@ -67,7 +67,7 @@
     465
    ],
    "text": "Also zahlst du, selbst mit vollem Freibetrag rund 527 Euro.",
-   "bewegung": "Ein Kassenbon läuft Zeile für Zeile heraus. Die rote Summe kommt zum Schluss.",
+   "bewegung": "Ein Kassenbon liegt auf dunkler Unterlage und wird Zeile für Zeile sichtbar. Die rote Summe kommt zum Schluss.",
    "panda": "Kommt hier nicht vor.",
    "ton": "Leises Drucken, ein Ton bei der Summe"
   },
@@ -78,7 +78,7 @@
     525
    ],
    "text": "Aber Achtung, das Bundesverfassungsgericht sagt, diese Regel ist verfassungswidrig.",
-   "bewegung": "In einer Steinwand steht Artikel 3 des Grundgesetzes. Ein Lichtstreifen zieht über die Buchstaben.",
+   "bewegung": "Eine große Steintafel mit Artikel 3 des Grundgesetzes steht auf der Bühne. Die Schatten in den Buchstaben wandern.",
    "panda": "Steht klein davor und zeigt hinauf.",
    "ton": "Ruhiger, warmer Ton"
   },
@@ -89,7 +89,7 @@
     585
    ],
    "text": "Denn bei Aktienfonds gibt es diese Sperre nicht und dafür fehlt laut Gericht ein guter Grund.",
-   "bewegung": "Zwei Schranken: Bei Aktien bleibt sie unten, bei Aktienfonds geht sie auf.",
+   "bewegung": "Zwei Schranken stehen auf der Bühne: Bei Aktien bleibt sie unten, bei Aktienfonds geht sie auf.",
    "panda": "Steht dazwischen und hebt fragend die Hände.",
    "ton": "Schrankenmotor, leiser Klick"
   },
@@ -100,7 +100,7 @@
     645
    ],
    "text": "Und jetzt kommt der Haken, die Regel gilt weiter, längstens bis Ende 2027.",
-   "bewegung": "Ein Kalender hängt mit Kette und Schloss an der Wand. Die Blätter laufen bis zum 31. Dezember 2027.",
+   "bewegung": "Ein großer Kalender steht da, unten mit Kette und Schloss gesichert. Die Blätter laufen bis zum 31. Dezember 2027.",
    "panda": "Zeigt auf das Datum.",
    "ton": "Blättern, Kettenklirren"
   },
@@ -111,7 +111,7 @@
     705
    ],
    "text": "Bis dahin muss die Politik ein neues Gesetz liefern, im besten Fall fällt die Sperre komplett weg.",
-   "bewegung": "Dieselben Schranken im Morgenlicht. Beide gehen auf.",
+   "bewegung": "Dieselben Schranken: Beide gehen auf, die Lampen springen auf Grün.",
    "panda": "Jubelt.",
    "ton": "Schrankenmotor, Schimmer"
   },
@@ -122,9 +122,9 @@
     765
    ],
    "text": "Im schlechtesten Fall trifft sie bald auch die ETFs.",
-   "bewegung": "Es wird Nacht und regnet. Beide Schranken gehen zu.",
+   "bewegung": "Das rechte Schild dreht sich auf „ETFs“. Beide Schranken gehen zu, die Lampen springen auf Rot.",
    "panda": "Erschrickt und greift sich an den Kopf.",
-   "ton": "Regen, ein Klick"
+   "ton": "Schrankenmotor, ein Klick"
   },
   {
    "name": "Der Verlust bleibt",
@@ -150,7 +150,7 @@
   }
  ],
  "besser": [
-  "Ein Steuerthema ohne Aktenstapel: Stempel, Waage, Gitter und Schranken erklären alles auch ohne Ton.",
+  "Neu nach deinem Wunsch: Alles spielt auf derselben weißen Bühne wie das Burger-Video. Keine Räume und keine Straßen mehr.",
   "Die Schranken kommen dreimal wieder. So sieht man sofort, was heute gilt und was kommen kann.",
   "Im Video zähle ich die drei Dinge klein mit, denn du kündigst sie an, nummerierst sie aber nicht."
  ],

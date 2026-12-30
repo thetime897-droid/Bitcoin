@@ -6,6 +6,8 @@ from pathlib import Path
 import numpy as np
 sys.path.insert(0, str(Path(__file__).parent))
 import real as r  # noqa: E402
+import weiss  # noqa: E402
+from weiss import buehne  # noqa: E402
 import real_tank as T  # noqa: E402
 import bpy  # noqa: E402
 from mathutils import Vector, noise  # noqa: E402
@@ -133,16 +135,14 @@ def kruemel(x0, x1, y0, y1, z, n, saat=1, s=(.0006, .0022)):
     for _ in range(n): o = kugel(q.uniform(x0, x1), q.uniform(y0, y1), z + .0005, q.uniform(*s) * q.uniform(.4, 1), m, .7, 7); farben(o, lambda *_: mi(C["hell"], C["gold"], q.random()))
 
 
-def cafe(kraft=1.0, dreh_=0, **k): r.himmel(hdri="comfy_cafe", kraft=kraft, dreh=dreh_)
 
 
-def tisch(z=0., y0=-.6, y1=.5, b=1.2, tex="oak_veneer_01", hell=.75): kasten(-b, b, y0, y1, z - .04, z, stoff("tisch", tex=tex, skala=2.2, hell=hell, satt=1.1, relief=.12, lack=.35, fleck=.1), .006)
 
 
 def kissen(ort, dr=(0, 0, 0), b=.36, t=.24, druck=5.0, saat=0, mat=None):
     """Kopfkissen: zwei vernähte Stofflagen, mit Luftdruck aufgeblasen (Stoffsimulation) → echte Falten"""
     n, m = 72, 48; V = [(x, y, s * .004 * (0 if i in (0, n) or j in (0, m) else 1)) for s in (1, -1) for j in range(m + 1) for i in range(n + 1) for x, y in [((i / n * 2 - 1) * b, (j / m * 2 - 1) * t)]]; k = (n + 1) * (m + 1); F = [(j * (n + 1) + i, j * (n + 1) + i + 1, (j + 1) * (n + 1) + i + 1, (j + 1) * (n + 1) + i) for j in range(m) for i in range(n)]
-    o = netz(V, F + [tuple(q + k for q in reversed(f)) for f in F], mat or stoff("kissen", tex="cotton_jersey", skala=3.2, hell=1.9, satt=.12, relief=.25, fleck=.05)); bpy.context.view_layer.objects.active = o; bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.remove_doubles(threshold=.0005); bpy.ops.object.mode_set(mode="OBJECT")
+    o = netz(V, F + [tuple(q + k for q in reversed(f)) for f in F], mat or stoff("kissen", tex="cotton_jersey", skala=3.2, hell=1.7, satt=.12, relief=.25, fleck=.05, ton="#8FB4E8", tonf=.75)); bpy.context.view_layer.objects.active = o; bpy.ops.object.select_all(action="DESELECT"); o.select_set(True); bpy.ops.object.mode_set(mode="EDIT"); bpy.ops.mesh.select_all(action="SELECT"); bpy.ops.mesh.remove_doubles(threshold=.0005); bpy.ops.object.mode_set(mode="OBJECT")
     c = o.modifiers.new("c", "CLOTH"); q = c.settings; q.quality = 6; q.mass = .25; q.tension_stiffness = q.compression_stiffness = 25; q.shear_stiffness = 12; q.bending_stiffness = .35; q.use_pressure = True; q.uniform_pressure_force = druck; q.effector_weights.gravity = .15; q.shrink_min = -.02; c.collision_settings.use_collision = False; c.point_cache.frame_end = 45; sc = bpy.context.scene
     for f in range(1, 46): sc.frame_set(f)
     me = bpy.data.meshes.new_from_object(o.evaluated_get(bpy.context.evaluated_depsgraph_get())); o.modifiers.clear(); o.data = me; mz = sum((v.co for v in me.vertices), Vector()) / len(me.vertices); [setattr(v, "co", v.co - mz) for v in me.vertices]; sc.frame_set(1)
@@ -173,7 +173,7 @@ def regal(x, z, reihen, voll, sp=10, dx=.125, dz=.105, saat=0, vorl=None):
     """Warmhalteregal: „voll“ Burger, von unten nach oben gefüllt"""
     ST = stoff("edelstahl", "#B9BCBE", .28, 1.0, relief=.05, fleck=.12, koernung=60); b = sp * dx / 2 + .02; V = vorl or [einer(burger(i, .16, 34)) for i in range(4)]; [o.__setitem__("ebene", "vorlage") for o in V]; q = np.random.default_rng(saat); L = leucht("waerme", "#FFB866", 9)
     for j in range(reihen + 1): kasten(x - b, x + b, -.075, .085, z + j * dz - .008, z + j * dz, ST, .002); (kasten(x - b + .01, x + b - .01, .060, .070, z + j * dz - .013, z + j * dz - .009, L, 0) if j else None)
-    for s in (-1, 1): kasten(x + s * b - .010, x + s * b + .010, -.075, .085, z - .10, z + reihen * dz + .01, ST, .003)
+    for s in (-1, 1): kasten(x + s * b - .010, x + s * b + .010, -.075, .085, 0, z + reihen * dz + .01, ST, .003)
     kasten(x - b, x + b, .080, .088, z, z + reihen * dz, stoff("rueckwand", "#6E7072", .4, .9, relief=.05, koernung=40), 0); k = 0
     for j in range(reihen):
         for i in range(sp):
@@ -183,84 +183,72 @@ def regal(x, z, reihen, voll, sp=10, dx=.125, dz=.105, saat=0, vorl=None):
     return V
 
 
-def kueche(z1=3.4, y=.5): W = stoff("fliesen", tex="long_white_tiles", skala=.55, hell=.9, satt=.6, relief=.2, lack=.4); flaeche([(-6, y, -.5), (6, y, -.5), (6, y, z1), (-6, y, z1)], W); kasten(-6, 6, -4, y, -.06, 0, stoff("boden", tex="square_tiles_02", skala=.8, hell=.45, satt=.5, relief=.15, lack=.4), 0)
 
 
-def lokal(y=1.5, hoch=.50):
-    """Hintergrund am Tisch: Fliesenwand mit rotem Sockel, rote Lampen, warme Regale (liegt in der Unschärfe)"""
-    flaeche([(-4, y, -1), (4, y, -1), (4, y, 3), (-4, y, 3)], stoff("fliesen", tex="long_white_tiles", skala=.55, hell=.9, satt=.6, relief=.2, lack=.4)); kasten(-4, 4, y - .03, y, -1, .10, stoff("sockel", "#8E1B22", .4, relief=.05, lack=.5), 0); RL, BI, W_ = stoff("lampenrot", "#A3222B", .35, lack=.5), leucht("birne", "#FFCF90", 45), leucht("waerme", "#FFB866", 6)
-    for x in (-.52, .02, .56): dreh([(.02, .14), (.045, .115), (.12, 0), (.117, 0), (.04, .11)], x, y - .35, hoch, RL, 48); zyl(x, y - .35, hoch + .13, 3, .004, stoff("kabel", "#222222")); kugel(x, y - .35, hoch + .035, .035, BI); r.lampe((x, y - .35, hoch - .02), (x, y - .1, -1), .2, 9, "#FFCF98", "DISK")
-    [kasten(-.62, .62, y - .02, y - .005, z, z + .010, W_, 0) for z in (.20, .32)]
 
 
 def auftakt(fahne=0., flug=0):
     """Burger ganz nah; fahne = Höhe über dem Einstich, flug = wegspringende Sesamkörner"""
-    tisch(y1=.08); e = r.verschmelz(burger(0, 1.6, 230)); e.location = (.002, 0, .0); e.rotation_euler[2] = .3; f = faehnchen("fahne1", .012, -.012, .062 + fahne, .056, .037, .040, 6); f.rotation_euler[1] = math.radians(-9 if fahne else 0); kruemel(-.09, .09, -.10, -.03, 0, 60); lokal(); cafe(.35, 160); r.lampe((-.35, -.40, .50), (0, 0, .03), .25, 5.5, "#FFE2BC"); r.lampe((.40, .30, .35), (0, 0, .04), .2, 5, "#FFD0A0"); r.lampe((.25, -.5, .15), (0, 0, .03), .3, 1.0, "#DCE8FF"); q = np.random.default_rng(5); SE = stoff("sesamflug", "#EBD9AE", .5, relief=.05)
+    buehne(pult=.08); e = r.verschmelz(burger(0, 1.6, 230)); e.location = (.002, 0, .0); e.rotation_euler[2] = .3; f = faehnchen("fahne1", .012, -.012, .062 + fahne, .056, .037, .040, 6); f.rotation_euler[1] = math.radians(-9 if fahne else 0); kruemel(-.09, .09, -.10, -.03, 0, 60); q = np.random.default_rng(5); SE = stoff("sesamflug", "#EBD9AE", .5, relief=.05)
     for i in range(flug): w, d = q.uniform(0, TAU), q.uniform(.012, .055); o = kugel(0, 0, 0, .0017, SE); o.scale = (1.5, 1, .6); o.location = (.012 + d * math.cos(w), -.012 + d * .6 * math.sin(w), .068 + q.uniform(.002, .038)); o.rotation_euler = q.uniform(-3, 3, 3)
 
 
-@szene(c=(0, -.185, .070, 92, 0), blende=.0020, fokus=(0, -.045, .045), licht=.0, vorn=.28)
+@szene(c=(0, -.185, .070, 92, 0), blende=.0020, fokus=(0, -.045, .045), vorn=.28)
 def hook0(): auftakt(.034)
 
 
-@szene(c=(0, -.190, .066, 93, 0), blende=.0020, fokus=(0, -.045, .045), licht=.0, vorn=.285)
+@szene(c=(0, -.190, .066, 93, 0), blende=.0020, fokus=(0, -.045, .045), vorn=.285)
 def hook1(): auftakt(0, 46)
 
 
-@szene(c=(0, -.215, .062, 94, 0), blende=.0020, fokus=(0, -.045, .045), licht=.0, vorn=.31)
+@szene(c=(0, -.215, .062, 94, 0), blende=.0020, fokus=(0, -.045, .045), vorn=.31)
 def hook(): auftakt()
 
 
-@szene(c=(0, -.62, .31, 77, 0), blende=.0028, fokus=(0, -.12, .03), licht=.0, vorn=.80)
+@szene(c=(0, -.62, .31, 77, 0), blende=.0028, fokus=(0, -.12, .03), vorn=.80)
 def biss():
-    tisch(y1=.16); e = r.verschmelz(burger(0, 1.2, 230), k=1.12); e.location = (.115, -.09, 0); e.rotation_euler[2] = .3; faehnchen("fahne1", .125, -.10, .070, .062, .041, .042, 6); schein((-.035, -.215, .0005), 9, [(1.0, .80, .021), (.93, .42, .019), (1.03, .10, .017)], 1.35); kruemel(.0, .15, -.27, -.15, 0, 70, 2); lokal(1.5, .62); cafe(.35, 160); r.lampe((-.5, -.6, .8), (0, -.1, .03), .3, 13, "#FFE2BC"); r.lampe((.6, .4, .5), (0, 0, .04), .3, 12, "#FFD0A0")
+    buehne(pult=.16); e = r.verschmelz(burger(0, 1.2, 230), k=1.12); e.location = (.115, -.09, 0); e.rotation_euler[2] = .3; faehnchen("fahne1", .125, -.10, .070, .062, .041, .042, 6); schein((-.035, -.215, .0005), 9, [(1.0, .80, .021), (.93, .42, .019), (1.03, .10, .017)], 1.35); kruemel(.0, .15, -.27, -.15, 0, 70, 2)
 
 
-@szene(c=(0, -1.95, 1.38, 90, 0), blende=.006, fokus=(0, .1, 1.3), licht=-.1)
+@szene(c=(0, -3.0, 1.25, 90, 0), blende=.006, fokus=(0, .1, 1.3))
 def theke():
-    kueche(y=1.0); H = stoff("thekenholz", tex="dark_wood", skala=1.1, hell=.9, satt=.9, relief=.2, lack=.3); kasten(-3, 3, -.02, .55, 0, .96, stoff("thekenrot", "#A3222B", .35, relief=.05, fleck=.08, lack=.5), .01); kasten(-3, 3, -.06, .60, .96, 1.0, H, .01); ST = stoff("rahmen", "#26282B", .4, .8, relief=.05)
-    kasten(-.71, .71, .93, .99, 1.55, 2.38, ST, .015); flaeche([(-.68, .925, 1.58), (.68, .925, 1.58), (.68, .925, 2.345), (-.68, .925, 2.345)], r.bildstoff("tafel", B / "tafel06.png", .4, .85)); modell("CashRegister_01", (.40, .22, 1.0), 0, .95); schein((.02, .05, 1.0015), 12, (), 1.5); v = burger(2, .7, 90); e = r.verschmelz(v); e.location = (-.33, .20, 1.0); faehnchen("fahne1", -.33, .19, 1.062, .075, .050, .05, 4)
-    for x in (-.75, 0, .75): r.lampe((x, .3, 2.6), (x, .3, 0), .25, 22, "#FFDDB0", "DISK")
-    r.lampe((-1.6, -2.2, 2.6), (0, .3, 1.2), 1.2, 60, "#FFEBD2"); cafe(.35, 100)
+    buehne(); RO = stoff("thekenrot", "#C1202B", .30, relief=.02, fleck=.03, lack=.6); kasten(-.98, .98, -.02, .50, .05, .96, RO, .02); kasten(-.94, .94, .02, .46, 0, .05, stoff("sockel", "#24262B", .5), .004); kasten(-1.02, 1.02, -.06, .54, .96, 1.0, stoff("platte", tex="oak_veneer_01", skala=1.4, hell=.95, satt=1.0, relief=.1, lack=.4), .01); ST = stoff("rahmen", "#26282B", .4, .8, relief=.05)
+    kasten(-.98, .78, .60, .66, 1.42, 2.42, ST, .015); flaeche([(-.945, .595, 1.445), (.745, .595, 1.445), (.745, .595, 2.395), (-.945, .595, 2.395)], r.bildstoff("tafel", B / "tafel06.png", .4)); [zyl(x, .63, 0, 1.40, .022, ST) for x in (-.7, .5)]; modell("CashRegister_01", (.74, .20, 1.0), -8, .80); schein((.10, .16, 1.10), (78, 0, 6), (), 2.3); e = r.verschmelz(burger(2, .7, 90), k=2.2); e.location = (-.50, .20, 1.0); faehnchen("fahne1", -.50, .18, 1.135, .13, .085, .09, 4)
 
 
-@szene(c=(0, -2.0, 1.20, 90, 0), blende=.004, fokus=(0, 0, 1.2), licht=.0)
-def hundert(): kueche(); regal(0, .80, 10, 100); r.lampe((-1.6, -2.4, 2.6), (0, 0, 1.2), 1.2, 75, "#FFEBD2"); r.lampe((1.8, -1.2, 1.6), (0, 0, 1.2), .8, 22, "#FFD2A0"); cafe(.30, 100)
+@szene(c=(0, -2.3, .86, 90, 0), blende=.004, fokus=(0, 0, .85))
+def hundert(): buehne(); regal(0, .30, 10, 100)
 
 
-@szene(c=(0, -2.0, 1.20, 90, 0), blende=.004, fokus=(0, 0, 1.2), licht=-.1)
-def vierzig(): kueche(); regal(0, .80, 10, 40); r.lampe((-1.6, -2.4, 2.6), (0, 0, 1.2), 1.2, 60, "#E8EEFF"); r.lampe((1.8, -1.2, 1.6), (0, 0, 1.2), .8, 16, "#FFD2A0"); cafe(.25, 100)
+@szene(c=(0, -2.3, .86, 90, 0), blende=.004, fokus=(0, 0, .85))
+def vierzig(): buehne(); regal(0, .30, 10, 40)
 
 
-@szene(c=(.05, -.235, .075, 91, 9), blende=.0024, fokus=(0, -.045, .06), licht=-.1)
+@szene(c=(.05, -.235, .075, 91, 9), blende=.0024, fokus=(0, -.045, .06))
 def teuer():
-    tisch(tex="dark_wood", hell=1.1); e = r.verschmelz(burger(1, 1.6, 230)); e.rotation_euler[2] = -.6; faehnchen("fahne250", -.028, -.012, .061, .072, .047, .046, -4); kruemel(-.09, .09, -.10, -.03, 0, 50, 4); lokal(1.3, .52); cafe(.22, 40); r.lampe((.35, -.45, .45), (0, 0, .03), .22, 6, "#FFE2BC"); r.lampe((-.40, .30, .35), (0, 0, .04), .2, 7, "#FF9A7A"); r.lampe((-.3, -.5, .15), (0, 0, .03), .3, .8, "#DCE8FF")
+    buehne(pult=.55); e = r.verschmelz(burger(1, 1.6, 230)); e.rotation_euler[2] = -.6; faehnchen("fahne250", -.028, -.012, .061, .072, .047, .046, -4); kruemel(-.09, .09, -.10, -.03, 0, 50, 4)
 
 
-def bett(z=.5):
-    LA = stoff("laken", tex="rough_linen", skala=2.2, hell=1.0, satt=.6, relief=.25, fleck=.08, ton="#7F9CC4", tonf=.85); X, Y = np.linspace(-1.4, 1.4, 260), np.linspace(-.72, .34, 130); n = len(X); V = [(x, y, z + .016 * fb(x * 2.6, y * 4) + .010 * abs(fb(x * 5 + y * 3, y * 2.4, 4))) for y in Y for x in X]; netz(V, [(j * n + i, j * n + i + 1, (j + 1) * n + i + 1, (j + 1) * n + i) for j in range(len(Y) - 1) for i in range(n - 1)], LA, glatt=True); kasten(-1.4, 1.4, -.70, .32, .1, z - .03, LA, .05)
-    kasten(-1.0, 1.0, .33, .38, .2, .86, stoff("kopfteil", tex="dark_wood", skala=1.4, hell=1.3, satt=1.0, relief=.2, lack=.3), .015); kasten(-6, 6, 2.0, 2.1, -.2, 4, stoff("wandblau", tex="painted_plaster_wall", skala=.6, hell=.9, satt=.5, ton="#9DB2D2", tonf=.8), 0); ME = stoff("messing", "#B98A45", .3, 1.0, relief=.05); dreh([(.001, 0), (.05, 0), (.05, .012), (.012, .02), (.010, .16)], -.40, .75, .82, ME, 40); dreh([(.13, 0), (.085, .16)], -.40, .75, .95, leucht("schirm", "#FFB870", 3.2), 48); kasten(-.8, -.1, .55, 1.0, .0, .82, stoff("nacht", tex="dark_wood", skala=1.6, hell=.9), .01)
-    r.lampe((-.40, .70, 1.12), (0, -.1, .5), .15, 9, "#FFB670", "DISK"); r.lampe((-1.2, -.9, 1.7), (0, 0, .5), .4, 20, "#FFD3A0"); r.lampe((1.3, .4, 1.9), (0, 0, .5), .4, 16, "#8FB2FF"); r.himmel(hdri="hotel_room", kraft=.12, dreh=0)
 
 
-@szene(c=(0, -1.02, .90, 78, 0), blende=.005, fokus=(0, -.16, .58), licht=.0, vorn=1.27)
-def kissen_zu(): bett(); kissen((.03, -.08, .585), (0, 0, -3), .33, .22); schein((-.13, -.33, .512), (4, -3, 14), (), 1.45)
+@szene(c=(0, -1.02, .39, 78, 0), blende=.005, fokus=(0, -.16, .07), vorn=1.27)
+def kissen_zu(): buehne(.35); kissen((.03, -.08, .075), (0, 0, -3), .33, .22); schein((-.13, -.33, .002), (4, -3, 14), (), 1.45)
 
 
-@szene(c=(0, -.92, .98, 64, 0), blende=.005, fokus=(0, -.20, .54), licht=.0, vorn=1.10)
-def kissen_auf(): bett(); kissen((.03, .13, .74), (58, 0, -5), .33, .21, 5.0, 4); schein((-.01, -.24, .520), (0, 0, 7), [(1.0, .82, .020), (.90, .45, .022), (1.02, .05, .020), (.72, 1.02, .017), (.60, -.02, .013)], 1.95, .006); kruemel(.06, .19, -.34, -.14, .515, 40, 7)
+@szene(c=(0, -.92, .47, 64, 0), blende=.005, fokus=(0, -.20, .03))
+def kissen_auf(): buehne(.35); kissen((.03, .13, .23), (58, 0, -5), .33, .21, 5.0, 4); schein((-.01, -.24, .004), (0, 0, 7), [(1.0, .82, .020), (.90, .45, .022), (1.02, .05, .020), (.72, 1.02, .017), (.60, -.02, .013)], 1.95, .006); kruemel(.06, .19, -.34, -.14, .001, 40, 7)
 
 
-@szene(c=(0, -.78, .30, 84, 0), blende=.0035, fokus=(0, -.05, .1), licht=-.1, vorn=1.02)
+@szene(c=(0, -.78, .30, 84, 0), blende=.0035, fokus=(0, -.05, .1), vorn=1.02)
 def korb():
-    tisch(y1=.24, y0=-.5); e = r.verschmelz(burger(0, 1.0, 180), k=1.15); e.location = (-.165, -.14, 0); faehnchen("plus150", -.165, -.15, .070, .088, .056, .055, 6); modell("wicker_basket_01", (.11, .02, 0), 10, .62)
-    modell("croissant", (.02, -.20, 0), 30, 1.0); modell("food_apple_01", (.13, -.20, 0), 0, 1.0); modell("food_apple_01", (.20, -.17, 0), 120, .95); modell("croissant", (.08, .0, .070), -20, 1.0); modell("food_apple_01", (.16, .03, .068), 40, 1.0); modell("food_apple_01", (.09, .06, .066), 90, .95); faehnchen("plus50", .105, -.03, .115, .10, .064, .08, -5); r.himmel(hdri="brown_photostudio_02", kraft=1.25, dreh=240); r.lampe((-.6, -.7, .9), (0, 0, .05), .35, 12, "#FFEBD2")
+    buehne(pult=.30); e = r.verschmelz(burger(0, 1.0, 180), k=1.15); e.location = (-.165, -.14, 0); faehnchen("plus150", -.165, -.15, .070, .088, .056, .055, 6); modell("wicker_basket_01", (.11, .02, 0), 10, .62)
+    modell("croissant", (.02, -.20, 0), 30, 1.0); modell("food_apple_01", (.13, -.20, 0), 0, 1.0); modell("food_apple_01", (.20, -.17, 0), 120, .95); modell("croissant", (.08, .0, .070), -20, 1.0); modell("food_apple_01", (.16, .03, .068), 40, 1.0); modell("food_apple_01", (.09, .06, .066), 90, .95); faehnchen("plus50", .105, -.03, .115, .10, .064, .08, -5)
 
 
-@szene(c=(0, -.92, .40, 90, 0), blende=.0040, fokus=(.05, -.10, .36), licht=.0, vorn=1.05)
+@szene(c=(0, -.92, .40, 90, 0), blende=.0040, fokus=(.05, -.10, .36))
 def globus():
     """Weltkugel als Sparbüchse: der Schein steckt oben im Schlitz, 1.249 Lichter = Firmen im Index (November 2026)"""
-    tisch(y1=.11, tex="dark_wood", hell=.9); L = np.load(B / "welt.npy"); R, X, Z = .170, .085, .335; d0 = math.radians(-52); nx, ny = 360, 180; V, F, U = [], [], []
+    buehne(.35); L = np.load(B / "welt.npy"); R, X, Z = .170, .085, .335; d0 = math.radians(-52); nx, ny = 360, 180; V, F, U = [], [], []
     ne = math.radians(26)
     def P(lo, la, q=R): x, y, z = q * math.cos(la) * math.cos(lo + d0), q * math.cos(la) * math.sin(lo + d0), q * math.sin(la); return X + x, y * math.cos(ne) - z * math.sin(ne), Z + y * math.sin(ne) + z * math.cos(ne)
     land = lambda lo, la: L[min(2047, int((.5 - la / math.pi) * 2048)), int((lo / TAU + .5) % 1 * 4096) % 4096]
@@ -269,57 +257,60 @@ def globus():
         for i in range(nx + 1): lo, la = (i / nx - .5) * TAU, (j / ny - .5) * math.pi; V.append(P(lo, la))
     F = [(j * (nx + 1) + i, j * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i + 1, (j + 1) * (nx + 1) + i) for j in range(ny) for i in range(nx)]; o = netz(V, F, m, glatt=True); l = o.data.uv_layers.new()
     for q_ in o.data.loops: i = q_.vertex_index; l.data[q_.index].uv = ((i % (nx + 1)) / nx, (i // (nx + 1)) / ny)
-    LI = leucht("firma", "#FFD890", 2.2); q = np.random.default_rng(2); n = 0; ORTE = [(-74, 41, 9, 330), (-88, 42, 7, 170), (-97, 32, 6, 130), (-120, 38, 5, 150), (-83, 34, 5, 80), (-79, 44, 4, 80), (-1, 52, 3, 80), (8, 49, 5, 140), (14, 58, 5, 45), (138, 36, 3, 180), (147, -35, 5, 50), (114, 23, 1.5, 25)]
+    LI = leucht("firma", "#FFD36B", 3.0); q = np.random.default_rng(2); n = 0; ORTE = [(-74, 41, 9, 330), (-88, 42, 7, 170), (-97, 32, 6, 130), (-120, 38, 5, 150), (-83, 34, 5, 80), (-79, 44, 4, 80), (-1, 52, 3, 80), (8, 49, 5, 140), (14, 58, 5, 45), (138, 36, 3, 180), (147, -35, 5, 50), (114, 23, 1.5, 25)]
     bpy.ops.mesh.primitive_ico_sphere_add(subdivisions=1, radius=.0008); vo = r.leg(bpy.context.object, LI); vo["ebene"] = "vorlage"
     for lo, la, st, anz in ORTE:
         c_ = 0
         while c_ < anz and n < 1249:
             a, b_ = math.radians(lo + q.normal(0, st)), math.radians(la + q.normal(0, st * .6))
             if land(a, b_) or q.random() < .04: kop(vo, P(a, b_, R + .0008), 0, q.uniform(.7, 1.5)); c_ += 1; n += 1
-    ME = stoff("messing", "#B98A45", .3, 1.0, relief=.05); dreh([(.001, 0), (.10, 0), (.10, .012), (.03, .03), (.016, .06), (.016, .165)], X, 0, 0, ME, 64); rohr([(X + (R + .012) * math.cos(a), .0, Z + (R + .012) * math.sin(a)) for a in np.linspace(-math.pi / 2, math.pi / 2 - .5, 40)], .005, ME, 16); kasten(X - .062, X + .062, -.007, .007, Z + R - .004, Z + R + .006, ME, .002); kasten(X - .055, X + .055, -.0025, .0025, Z + R, Z + R + .0066, stoff("schlitz", "#050505", .9, relief=0), 0)
-    schein((X, 0, Z + R + .034), (90, 0, 0), (), .70, .003); r.himmel(hdri="lythwood_room", kraft=.22, dreh=180); r.lampe((-.6, -.7, .9), (X, 0, Z), .3, 14, "#FFE0B8"); r.lampe((.7, .4, .7), (X, 0, Z), .3, 16, "#8FB6FF")
+    ME = stoff("messing", "#E2B566", .3, 1.0, relief=.05); dreh([(.001, 0), (.10, 0), (.10, .012), (.03, .03), (.016, .06), (.016, .165)], X, 0, 0, ME, 64); rohr([(X + (R + .012) * math.cos(a), .0, Z + (R + .012) * math.sin(a)) for a in np.linspace(-math.pi / 2, math.pi / 2 - .5, 40)], .005, ME, 16); kasten(X - .062, X + .062, -.007, .007, Z + R - .004, Z + R + .006, ME, .002); kasten(X - .055, X + .055, -.0025, .0025, Z + R, Z + R + .0066, stoff("schlitz", "#050505", .9, relief=0), 0)
+    schein((X, 0, Z + R + .034), (90, 0, 0), (), .70, .003)
 
 
 def reihe(): M_ = muenze_(); [stapel(M_, round(v / 4), (i - 10) * .0272, 0, 0, i) for i, v in enumerate(KURS)]; return M_
 
 
-@szene(c=(0, -.83, .235, 90, 0), blende=.0022, fokus=(0, 0, .15), licht=.0, vorn=.88)
-def muenzen(): tisch(y1=.12, tex="dark_wood", hell=1.0); reihe(); r.himmel(hdri="lythwood_room", kraft=.38, dreh=90); r.lampe((-.5, -.8, .9), (0, 0, .1), .3, 16, "#FFE6C4"); r.lampe((.7, .3, .6), (.2, 0, .2), .3, 14, "#FFC98A"); r.lampe((0, -1.0, .2), (0, 0, .1), .5, 2, "#DCE8FF")
+@szene(c=(0, -.83, .235, 90, 0), blende=.0022, fokus=(0, 0, .15), vorn=.88)
+def muenzen(): buehne(.35); reihe()
 
 
-@szene(c=(-.205, -.27, .075, 88, 0), blende=.0026, fokus=(-.215, 0, .04), licht=-.2, vorn=.32)
+@szene(c=(-.205, -.27, .075, 88, 0), blende=.0026, fokus=(-.215, 0, .04), vorn=.32)
 def absturz():
-    tisch(y1=.12, tex="dark_wood", hell=.8); M_ = reihe(); q = np.random.default_rng(6); x = (2 - 10) * .0272
+    buehne(.20); M_ = reihe(); q = np.random.default_rng(6); x = (2 - 10) * .0272
     for i in range(11): a, R = q.uniform(math.pi, TAU), q.uniform(.028, .085); kop(M_, (x + R * math.cos(a) * 1.1, R * math.sin(a) * .9 - .005, .0002 + (i % 2) * .0023), q.uniform(0, TAU))
-    for i in range(8): o = kop(M_, (x + q.uniform(-.050, .050), q.uniform(-.055, .01), .045 + .009 * i + q.uniform(0, .02)), 0); o.rotation_euler = q.uniform(-1.4, 1.4, 3)
-    r.himmel(hdri="lythwood_room", kraft=.22, dreh=180); r.lampe((-.6, -.5, .5), (x, 0, .04), .2, 7, "#FFD9B0"); r.lampe((.1, .35, .3), (x, 0, .04), .2, 6, "#FF6A55"); r.lampe((-.1, -.6, .2), (x, 0, .03), .3, .8, "#C8DCFF")
+    for i in range(8): o = kop(M_, (x + .012 + (-1) ** i * q.uniform(.043, .072), q.uniform(-.055, .01), .045 + .009 * i + q.uniform(0, .02)), 0); o.rotation_euler = q.uniform(-1.4, 1.4, 3)
+    
 
 
-@szene(c=(.0, -.46, .20, 84, 0), blende=.0022, fokus=(-.05, 0, .12), licht=.1, vorn=.62, nebel=(.55, 1.7, "#A9B4C4"))
+@szene(c=(.0, -.46, .20, 84, 0), blende=.0022, fokus=(-.05, 0, .12), nebel=(.56, 1.75, "#F3F5F8"))
 def nebel():
-    tisch(y0=-.7, y1=6, tex="dark_wood", hell=.9, b=3); M_ = muenze_(); [stapel(M_, round(v / 6), -.135 + i * .030, .02 - i * .008, 0, i) for i, v in enumerate((361.7, 457.9, 489, 567))]
-    for i, (n, x, y) in enumerate((("j2027", .035, .10), ("j2036", .085, .42), ("j2046", -.03, .95))): k = 1 + i * .55; zyl(x, y, 0, .004, .020 * k, stoff("messing", "#B98A45", .3, 1.0, relief=.05)); faehnchen(n, x, y, .0, .085 * k, .054 * k, .075 * k, 6)
-    r.himmel(hdri="snowy_field", kraft=.8, dreh=200); r.lampe((-.6, -.7, .8), (-.1, 0, .15), .3, 12, "#FFE6C4"); r.lampe((.8, 2.4, 1.6), (0, .5, .1), .8, 60, "#D5E1F5")
+    buehne(.35); M_ = muenze_(); [stapel(M_, round(v / 6), -.135 + i * .030, .02 - i * .008, 0, i) for i, v in enumerate((361.7, 457.9, 489, 567))]
+    for i, (n, x, y) in enumerate((("j2027", .035, .10), ("j2036", .085, .42), ("j2046", -.03, .95))): k = 1 + i * .55; zyl(x, y, 0, .004, .020 * k, stoff("messing", "#E2B566", .3, 1.0, relief=.05)); faehnchen(n, x, y, .0, .085 * k, .054 * k, .075 * k, 6)
+    
 
 
-@szene(c=(0, -.72, .29, 80, 0), blende=.0030, fokus=(0, -.12, .06), licht=.0, vorn=.86)
+@szene(c=(0, -.72, .29, 80, 0), blende=.0030, fokus=(0, -.12, .06), vorn=.86)
 def frage():
-    tisch(y1=.12); modell("croissant", (-.150, -.16, 0), 20, 1.0); faehnchen("frage", -.165, -.16, .045, .066, .042, .045, 6); e = r.verschmelz(burger(0, 1.2, 230), k=1.05); e.location = (.0, -.23, 0); faehnchen("fahne250", .002, -.24, .066, .062, .040, .036, 4); modell("carrot_cake", (.140, -.13, 0), -20, .62); faehnchen("frage", .125, -.14, .062, .066, .042, .045, -6); modell("food_apple_01", (-.075, -.03, 0), 0, 1.0); kruemel(-.18, .18, -.30, -.14, 0, 60, 9); lokal(1.5, .62); cafe(.35, 160); r.lampe((-.5, -.6, .8), (0, -.1, .03), .3, 13, "#FFE2BC"); r.lampe((.6, .4, .5), (0, 0, .04), .3, 12, "#FFD0A0")
+    buehne(pult=.12); modell("croissant", (-.150, -.16, 0), 20, 1.0); faehnchen("frage", -.165, -.16, .045, .066, .042, .045, 6); e = r.verschmelz(burger(0, 1.2, 230), k=1.05); e.location = (.0, -.23, 0); faehnchen("fahne250", .002, -.24, .066, .062, .040, .036, 4); modell("carrot_cake", (.140, -.13, 0), -20, .62); faehnchen("frage", .125, -.14, .062, .066, .042, .045, -6); modell("food_apple_01", (-.075, -.03, 0), 0, 1.0); kruemel(-.18, .18, -.30, -.14, 0, 60, 9)
 
 
-@szene(c=(-.10, -2.55, .85, 106, 0), blende=.004, fokus=(0, 0, 1.5), licht=.0)
-def turm(): kueche(4.5); regal(.16, .45, 23, 226, saat=3); r.lampe((-1.6, -2.4, 3.0), (0, 0, 1.6), 1.4, 95, "#FFEBD2"); r.lampe((1.8, -1.2, 1.2), (0, 0, 1.4), .8, 26, "#FFD2A0"); cafe(.30, 100)
+@szene(c=(0, -3.7, .60, 100, 0), blende=.004, fokus=(.3, 0, 1.3))
+def turm(): buehne(); regal(.28, .12, 23, 226, saat=3)
 
 
-@szene(c=(0, -3.95, 1.50, 90, 0), blende=.004, fokus=(0, 0, 1.4), licht=.0)
-def vergleich(): kueche(4.5); V = regal(-.72, .32, 4, 40); regal(.72, .32, 23, 226, saat=3, vorl=V); r.lampe((-2.2, -3.4, 3.4), (0, 0, 1.4), 1.6, 190, "#FFEBD2"); r.lampe((2.6, -1.6, 1.6), (.7, 0, 1.4), .9, 34, "#FFD2A0"); cafe(.30, 100)
+@szene(c=(0, -3.95, 1.32, 90, 0), blende=.004, fokus=(0, 0, 1.3))
+def vergleich(): buehne(); V = regal(-.72, .12, 4, 40); regal(.72, .12, 23, 226, saat=3, vorl=V)
 
 
 def lauf(S):
     a = sys.argv; opt = lambda n, d: type(d)(a[a.index(n) + 1]) if n in a else d; Z = Path(a[1]); Z.mkdir(parents=True, exist_ok=True)
     for n in (S if a[2] == "alle" else a[2].split(",")):
-        f, k = S[n]; r.neu(); f(); c = k["c"]; r.werte(opt("--proben", 48), k["licht"], faden=opt("--faden", 2)); fo = k["fokus"]; ka = r.kamera(c, 1.0, max(.02, (Vector(fo) - Vector(c[:3])).length), k["blende"], opt("--skala", .6)); ka.data.clip_start = .005; r.sichtbar(lambda e: (e != "vorlage",) * 2); r.rendern(Z / f"{n}.png")
-        if k.get("vorn"): r.tiefe(Z / f"{n}_t.exr")
+        f, k = S[n]; r.neu(); f(); c = k["c"]; r.werte(opt("--proben", 48), 0, faden=opt("--faden", 2)); weiss.werte(k.get("ev", 0)); fo = k["fokus"]; ka = r.kamera(c, 1.0, max(.02, (Vector(fo) - Vector(c[:3])).length), k["blende"], opt("--skala", .6)); ka.data.clip_start = .005; r.sichtbar(lambda e: (e != "vorlage",) * 2); r.rendern(Z / f"{n}.png")
+        if k.get("vorn") or k.get("nebel"):
+            for o in bpy.data.objects:
+                if o.get("ebene") == "boden" and not k.get("nebel"): o.hide_render = True  # der Boden verdeckt den Panda nie
+            r.tiefe(Z / f"{n}_t.exr")
         (Z / f"{n}.json").write_text(json.dumps({q: k[q] for q in ("vorn", "nebel") if q in k})); print("fertig", n, flush=True)
 
 
