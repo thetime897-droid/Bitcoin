@@ -182,3 +182,4 @@ macht): als eigenes Theme (`"theme": "neon"`) bauen – transparenter Hintergrun
 - `cx3.js` (Steuer/Recht): `cxStamp`, `cxJar`, `cxBalance`, `cxBarrier`, `cxCalc`, `cxCrack`, `cxLanes`, `cxHourglass`, `cxParliament`, `cxCage`, `cxCarry`
 - `cx4.js` (Inflation/Kaufkraft): `cxBurger`, `cxDiner`, `cxBurgerGrid`, `cxRegister`, `cxSafe`, `cxPillow`, `cxInflate`, `cxGlobe`, `cxStacks`, `cxAvalanche`, `cxTwoTowers`, `cxCoaster`, `cxThree` (3 Zahlenblöcke für „diese drei Dinge“), `cxEuroAsk`
 - Export: höchstens 3 Render-Prozesse gleichzeitig, je Prozess nur eine Szene, sonst reicht der Arbeitsspeicher nicht.
+- `cx5.js` (Serie „Hebelideen im Test“): `cxCatapult`, `cxClapper`, `cxCrane`, `cxPro` (Profi-Chart aus `engine/data-<aktie>.js`: Kerzen, 50-/200-Tage-Linie, RSI, Kamera, Zonen, Pfade), `cxGears`, `cxTen`, `cxValue`, `cxLaser`, `cxTicket`, `cxTubes`

@@ -1,0 +1,379 @@
+{
+ "name": "hebelideen-01-hochtief",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxCatapult",
+   "duration": 4.9,
+   "script": "0:00 · Dreistellige Rendite mit einer einzigen DAX-Aktie? Genau damit wirbt gerade ein Börsenportal. Und wir testen das!",
+   "params": {
+    "tag": "HEBELIDEE",
+    "right": "DAX-Aktie",
+    "title": "*Dreistellige* Rendite?",
+    "size": 84,
+    "tone": "green",
+    "at": 0.38,
+    "weight": "HEBEL",
+    "sub": "≈ 7×",
+    "max": 100,
+    "stamp": "WIR TESTEN DAS",
+    "stampAt": 3.5
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxClapper",
+   "duration": 2.9,
+   "script": "0:04 · Willkommen zu Folge eins: Wir testen Hebelideen von Börsenportalen.",
+   "params": {
+    "tag": "NEUE SERIE",
+    "right": "Folge 1",
+    "title": "*Hebelideen* im Test",
+    "size": 88,
+    "tone": "blue",
+    "at": 0.9,
+    "rows": [
+     [
+      "SERIE",
+      "Hebelideen im Test"
+     ],
+     [
+      "FOLGE",
+      "1"
+     ],
+     [
+      "AKTIE",
+      "Hochtief"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxCrane",
+   "duration": 4.1,
+   "script": "0:07 · Die Aktie: Hochtief. Der Baukonzern baut über seine US-Tochter Rechenzentren für den KI-Boom.",
+   "params": {
+    "tag": "DIE AKTIE",
+    "right": "DAX-Konzern",
+    "title": "*Hochtief* baut für die KI",
+    "size": 78,
+    "tone": "blue",
+    "name": "RECHENZENTRUM",
+    "drops": [
+     0.3,
+     1.3,
+     2.3
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxPro",
+   "duration": 7.2,
+   "script": "0:11 · Seit dem Hoch im Mai ging es rund 35 Prozent runter. Jetzt wittert das Portal die Wende und sieht Platz bis etwa 410 Euro.",
+   "params": {
+    "tag": "DER PLAN",
+    "right": "laut Börsenportal",
+    "title": "Kommt jetzt die *Wende?*",
+    "size": 76,
+    "tone": "green",
+    "cam": [
+     {
+      "a": 0,
+      "b": 292,
+      "lo": 300,
+      "hi": 580
+     }
+    ],
+    "reveal": {
+     "at": 0.1,
+     "dur": 2.0
+    },
+    "marks": [
+     {
+      "i": 85,
+      "v": 554,
+      "dy": -36,
+      "text": "Hoch: 554 €",
+      "tone": "dark",
+      "at": 1.0
+     },
+     {
+      "i": 205,
+      "v": 505,
+      "text": "−35 %",
+      "tone": "red",
+      "size": 64,
+      "at": 2.2
+     }
+    ],
+    "zones": [
+     {
+      "lo": 400,
+      "hi": 410,
+      "tone": "green",
+      "text": "400 – 410 €",
+      "at": 4.3,
+      "lx": 0.17
+     }
+    ],
+    "paths": [
+     {
+      "pts": [
+       [
+        252,
+        358.8
+       ],
+       [
+        262,
+        384
+       ],
+       [
+        270,
+        372
+       ],
+       [
+        284,
+        408
+       ]
+      ],
+      "tone": "green",
+      "at": 4.6,
+      "dur": 1.2
+     }
+    ],
+    "now": true,
+    "source": "Kursdaten: Xetra · Stand: 29.12.2026"
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxGears",
+   "duration": 6.0,
+   "script": "0:19 · Der Hebel: ein Knock-out-Zertifikat. Steigt die Aktie um ein Prozent, steigt das Zertifikat um rund sieben. Runter geht’s genauso schnell.",
+   "params": {
+    "tag": "DER HEBEL",
+    "right": "Knock-out-Zertifikat",
+    "title": "Aus 1 % werden *rund 7 %*",
+    "size": 78,
+    "tone": "gold",
+    "at": 1.6,
+    "flipAt": 4.5
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxTen",
+   "duration": 6.6,
+   "script": "0:25 · Ganz wichtig: Das ist keine Anlageberatung, sondern ein Experiment auf dem Papier. Im Schnitt verlieren sieben von zehn Kleinanlegern mit solchen Papieren.",
+   "params": {
+    "tag": "WICHTIG",
+    "right": "Turbo-Zertifikate",
+    "title": "*7 von 10* verlieren Geld",
+    "size": 80,
+    "tone": "red",
+    "at": 3.5,
+    "note1": "Keine Anlageberatung",
+    "note2": "Nur ein Experiment, kein echtes Geld"
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxValue",
+   "duration": 6.9,
+   "script": "0:31 · Jetzt unser Check. Die Bewertung: Kurs-Gewinn-Verhältnis von rund 19, leicht über dem Zehn-Jahres-Schnitt. Fair, aber kein Schnäppchen. Elf Analysten sagen im Mittel: Halten.",
+   "params": {
+    "tag": "CHECK 1: BEWERTUNG",
+    "right": "KGV für 2027",
+    "title": "Fair, aber *nicht billig*",
+    "size": 84,
+    "tone": "gold",
+    "value": 19.2,
+    "mean": 18.1,
+    "at": 1.2,
+    "votesAt": 5.4
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxPro",
+   "duration": 6.6,
+   "script": "0:38 · Der Chart: Die Aktie ist über die 50-Tage-Linie gesprungen. Aber nicht mal um 20 Cent! Und die 200-Tage-Linie liegt noch weit darüber.",
+   "params": {
+    "tag": "CHECK 2: CHART",
+    "right": "Tageschart",
+    "title": "Kaufsignal? *Hauchdünn!*",
+    "size": 80,
+    "tone": "gold",
+    "rsi": true,
+    "cam": [
+     {
+      "a": 205,
+      "b": 258,
+      "lo": 318,
+      "hi": 392
+     },
+     {
+      "at": 2.6,
+      "dur": 0.7,
+      "a": 240,
+      "b": 255,
+      "lo": 343,
+      "hi": 366
+     },
+     {
+      "at": 4.6,
+      "dur": 0.9,
+      "a": 100,
+      "b": 268,
+      "lo": 305,
+      "hi": 540
+     }
+    ],
+    "s50": 0.3,
+    "s200": 4.7,
+    "marks": [
+     {
+      "i": 236,
+      "v": 385,
+      "text": "50-Tage-Linie",
+      "tone": "gold",
+      "at": 0.9,
+      "until": 2.6,
+      "size": 34
+     },
+     {
+      "i": 250.2,
+      "v": 363.4,
+      "text": "nur 17 Cent darüber",
+      "tone": "red",
+      "at": 3.1,
+      "until": 4.6,
+      "size": 44
+     },
+     {
+      "i": 222,
+      "v": 472,
+      "text": "200-Tage-Linie: 426 €",
+      "tone": "blue",
+      "at": 5.3,
+      "size": 38
+     }
+    ],
+    "ring": {
+     "i": 252,
+     "v": 358.8,
+     "at": 2.9,
+     "until": 4.6
+    },
+    "now": true,
+    "source": "Kursdaten: Xetra · Stand: 29.12.2026"
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxLaser",
+   "duration": 6.9,
+   "script": "0:45 · Und hier wird’s brenzlig: Berührt die Aktie 321 Euro, ist das Zertifikat ausgeknockt. Im November fehlten bis zu dieser Marke nur zwei Euro!",
+   "params": {
+    "tag": "DIE GEFAHR",
+    "right": "Knock-out-Schwelle",
+    "title": "Ab *321 €* ist Schluss",
+    "size": 88,
+    "tone": "red",
+    "at": 1.5,
+    "fallAt": 3.8
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxTicket",
+   "duration": 2.9,
+   "script": "0:52 · Unser Testdepot: 1.000 Euro Spielgeld, Einstieg bei 5,20 Euro.",
+   "params": {
+    "tag": "UNSER TEST",
+    "right": "Start: 29.12.2026",
+    "title": "*1.000 €* Spielgeld",
+    "size": 88,
+    "tone": "blue",
+    "rows": [
+     [
+      "Einsatz",
+      "1.000 €"
+     ],
+     [
+      "Kaufkurs",
+      "5,20 €"
+     ],
+     [
+      "Stückzahl",
+      "192"
+     ],
+     [
+      "Aktie beim Start",
+      "358,80 €"
+     ]
+    ],
+    "stamp": "NUR AUF DEM PAPIER",
+    "at": 1.8
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxTubes",
+   "duration": 5.2,
+   "script": "0:55 · Steht die Aktie bei 410, wären daraus fast 2.000 Euro geworden. Beim Knock-out bleiben nur rund 290.",
+   "params": {
+    "tag": "DIE RECHNUNG",
+    "right": "aus 1.000 €, vereinfacht",
+    "title": "*Verdoppeln* oder fast weg",
+    "size": 78,
+    "tone": "green",
+    "a": {
+     "text": "Aktie bei 410 €",
+     "to": 1990,
+     "at": 0.5
+    },
+    "b": {
+     "text": "Knock-out",
+     "to": 290,
+     "at": 2.9
+    }
+   }
+  },
+  {
+   "id": "12",
+   "type": "cxPoll",
+   "duration": 5.2,
+   "script": "1:00 · Was kommt zuerst: Ziel oder Knock-out? Schreib deinen Tipp in die Kommentare! Im Update-Video rechnen wir ab.",
+   "params": {
+    "tag": "DEIN TIPP",
+    "right": "Update folgt",
+    "title": "Was kommt *zuerst?*",
+    "size": 92,
+    "tone": "gold",
+    "a": {
+     "text": "ZIEL",
+     "sub": "Aktie bei 410 €",
+     "tone": "green",
+     "size": 78
+    },
+    "b": {
+     "text": "K.O.",
+     "sub": "Aktie bei 321 €",
+     "tone": "red",
+     "size": 78
+    },
+    "cta": "Tipp in die Kommentare 👇",
+    "note": "Keine Anlageberatung · Experiment ohne echtes Geld · Stand: 29.12.2026"
+   }
+  }
+ ]
+}
