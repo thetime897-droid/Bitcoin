@@ -5,6 +5,7 @@ Das Bild spiegelt ein Fotostudio, die Kamera sieht immer nur Weiß. Keine Straß
 import math
 import bpy
 import real as r
+PULT = [None]  # Hinterkante des Pults im aktuellen Bild
 WEISS = (1.02, 1.03, 1.045)
 
 
@@ -27,6 +28,7 @@ def boden(z, mass, kachel):
 
 
 def buehne(mass=1., pult=None, vorne=-1.2, breit=1.6, z=0., kachel=None, sonne=2.0, hell=.62, richtung=-38, hoehe=52):
+    PULT[0] = pult
     if pult is None: boden(z, mass, kachel or .55 * mass)
     else: boden(-.95, 1., .55); r.kasten(-breit, breit, vorne, pult, -.035, 0, r.stoff("pultweiss", "#F1F3F6", .30, relief=0, fleck=0, lack=.25), .006); r.kasten(-breit, breit, pult - .006, pult + .008, -.036, .0045, r.stoff("pultkante", "#232833", .35, .3, relief=0, fleck=0, lack=.4), .0015)
     w = bpy.context.scene.world; t = w.node_tree; bg = next(n for n in t.nodes if n.type == "BACKGROUND"); aus = next(n for n in t.nodes if n.type == "OUTPUT_WORLD"); r.himmel(hdri="brown_photostudio_02", kraft=1.0, dreh=150); q = bg.inputs[0].links[0].from_socket

@@ -207,7 +207,7 @@ def hook(): auftakt()
 
 @szene(c=(0, -.62, .31, 77, 0), blende=.0028, fokus=(0, -.12, .03), vorn=.80)
 def biss():
-    buehne(pult=.16); e = r.verschmelz(burger(0, 1.2, 230), k=1.12); e.location = (.115, -.09, 0); e.rotation_euler[2] = .3; faehnchen("fahne1", .125, -.10, .070, .062, .041, .042, 6); schein((-.035, -.215, .0005), 9, [(1.0, .80, .021), (.93, .42, .019), (1.03, .10, .017)], 1.35); kruemel(.0, .15, -.27, -.15, 0, 70, 2)
+    buehne(pult=.16); e = r.verschmelz(burger(0, 1.2, 230), k=1.12); e.location = (.115, -.09, 0); e.rotation_euler[2] = .3; faehnchen("fahne1", .125, -.10, .070, .062, .041, .042, 6); schein((-.075, -.135, .0005), 7, [(1.0, .80, .021), (.93, .42, .019), (1.03, .10, .017)], 1.35); kruemel(.0, .15, -.20, -.10, 0, 70, 2)
 
 
 @szene(c=(0, -3.0, 1.25, 90, 0), blende=.006, fokus=(0, .1, 1.3))
@@ -236,7 +236,7 @@ def kissen_zu(): buehne(.35); kissen((.03, -.08, .075), (0, 0, -3), .33, .22); s
 
 
 @szene(c=(0, -.92, .47, 64, 0), blende=.005, fokus=(0, -.20, .03))
-def kissen_auf(): buehne(.35); kissen((.03, .13, .23), (58, 0, -5), .33, .21, 5.0, 4); schein((-.01, -.24, .004), (0, 0, 7), [(1.0, .82, .020), (.90, .45, .022), (1.02, .05, .020), (.72, 1.02, .017), (.60, -.02, .013)], 1.95, .006); kruemel(.06, .19, -.34, -.14, .001, 40, 7)
+def kissen_auf(): buehne(.35); kissen((.03, .10, .165), (54, 0, -5), .33, .21, 5.0, 4); schein((-.01, -.24, .004), (0, 0, 7), [(1.0, .82, .020), (.90, .45, .022), (1.02, .05, .020), (.72, 1.02, .017), (.60, -.02, .013)], 1.95, .006); kruemel(.06, .19, -.34, -.14, .001, 40, 7)
 
 
 @szene(c=(0, -.78, .30, 84, 0), blende=.0035, fokus=(0, -.05, .1), vorn=1.02)
@@ -307,6 +307,7 @@ def lauf(S):
     a = sys.argv; opt = lambda n, d: type(d)(a[a.index(n) + 1]) if n in a else d; Z = Path(a[1]); Z.mkdir(parents=True, exist_ok=True)
     for n in (S if a[2] == "alle" else a[2].split(",")):
         f, k = S[n]; r.neu(); f(); c = k["c"]; r.werte(opt("--proben", 48), 0, faden=opt("--faden", 2)); weiss.werte(k.get("ev", 0)); fo = k["fokus"]; ka = r.kamera(c, 1.0, max(.02, (Vector(fo) - Vector(c[:3])).length), k["blende"], opt("--skala", .6)); ka.data.clip_start = .005; r.sichtbar(lambda e: (e != "vorlage",) * 2); r.rendern(Z / f"{n}.png")
+        if weiss.PULT[0] is not None and k.get("vorn"): w = math.radians(c[3]); k["vorn"] = round((weiss.PULT[0] + .010 - c[1]) * math.sin(w) + c[2] * math.cos(w) + .004, 4)  # alles bis zur Pultkante liegt vor dem Panda
         if k.get("vorn") or k.get("nebel"):
             for o in bpy.data.objects:
                 if o.get("ebene") == "boden" and not k.get("nebel"): o.hide_render = True  # der Boden verdeckt den Panda nie

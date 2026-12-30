@@ -35,7 +35,7 @@ return () => {
     {b.vorn && <><Img src={staticFile(`${ordner}/${b.bild}_vorn.png`)} style={{ position: "absolute", width: 1080, height: 1920 }} /><svg width={1080} height={1920} style={{ position: "absolute", inset: 0 }}>{b.extra}</svg></>}
     <div style={{ ...zeile, left: 0, width: 1080, top: 236, height: 220, gap: (b.s ?? 100) * 0.2, fontSize: b.s, letterSpacing: "-0.025em", color: hell ? "#12151B" : "#fff", textShadow: hell ? "none" : SH }}>{b.titel}</div>
     {b.quelle && <div style={{ ...zeile, left: 0, width: 1080, top: 420, height: 80 }}><span style={{ fontSize: 31, color: "#12151B", background: "rgba(255,255,255,.93)", padding: "10px 22px 11px", borderRadius: 10, boxShadow: hell ? "0 4px 18px rgba(20,28,44,.14)" : "none" }}>{b.quelle}</span></div>}
-    <div style={{ ...zeile, left: 0, width: 960, top: 1550, height: 130, gap: 18, fontSize: 74, letterSpacing: "-0.02em", color: "#fff", WebkitTextStroke: hell ? "17px #12151B" : "9px rgba(12,16,24,.88)", paintOrder: "stroke fill", textShadow: hell ? "none" : "0 5px 20px rgba(8,14,26,.5)" } as any}>{b.cap.filter(Boolean).map((w, i) => <span key={i} style={{ color: i === 1 ? "#FFD91F" : "#fff" }}>{w}</span>)}</div>
+    <div style={{ ...zeile, left: 0, width: 960, top: 1550, height: 130, gap: 18, fontSize: hell ? 71 : 74, letterSpacing: hell ? "0.005em" : "-0.02em", color: "#fff", WebkitTextStroke: hell ? "17px #12151B" : "9px rgba(12,16,24,.88)", paintOrder: "stroke fill", textShadow: hell ? "none" : "0 5px 20px rgba(8,14,26,.5)" } as any}>{b.cap.filter(Boolean).map((w, i) => <span key={i} style={{ color: i === 1 ? "#FFD91F" : "#fff" }}>{w}</span>)}</div>
   </AbsoluteFill>;
 };
 };
