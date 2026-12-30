@@ -9,6 +9,9 @@ import storycam as sc  # noqa: E402
 cv2.setNumThreads(1); W, H, FPS = 1080, 1920, 30
 
 
+DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+
+
 def main():
     a = sys.argv; opt = lambda n, d: a[a.index(n) + 1] if n in a else d; name = a[1]; pub = ROOT / f"remotion/public/{name}"; plan = json.loads((pub / "plan.json").read_text()); G = json.loads((ROOT / f"remotion/src/generated/{name}.json").read_text()); Q = Path(opt("--quelle", f"/tmp/claude-0/film/{name}")); Z = Path(opt("--ziel", str(pub / "bg"))); Z.mkdir(parents=True, exist_ok=True); st = plan["stations"]; bw = plan.get("mischung", .16); cache = {}
     da = {s["room"]: sorted(int(p.stem[2:]) for p in (Q / s["room"]).glob("f_*.jpg")) for s in st}; meta = {s["room"]: json.loads((Q / s["room"] / "meta.json").read_text()) for s in st if (Q / s["room"] / "meta.json").exists()}
@@ -22,7 +25,11 @@ def main():
         """wohin wandert jeder Bildpunkt von Kamera a zu Kamera b (in Pixeln des kleinen Bildes)"""
         h, w = d.shape; F = sc.F * h / H; y, x = np.mgrid[0:h, 0:w].astype("f4"); vx, vy = (x + .5 - w / 2) / F, -(y + .5 - h / 2) / F; Ra, Rb = sc.basis(*ca[3:5]), sc.basis(*cb[3:5]); M = Rb.T @ Ra; o = Rb.T @ (np.array(ca[:3]) - np.array(cb[:3])); P = [M[i, 0] * vx * d + M[i, 1] * vy * d - M[i, 2] * d + o[i] for i in range(3)]; z = np.maximum(-P[2], 1e-3); return (F * P[0] / z + w / 2 - .5 - x).astype("f4"), (-F * P[1] / z + h / 2 - .5 - y).astype("f4")
     def szene(i, f):
-        """Bild und Tiefe der Szene i zum Bild f"""
+        """Bild und Tiefe der Szene i zum Bild f; nebel = (Anfang, Ende): in der Ferne verschwindet alles im Weiß"""
+        b, d = szene_(i, f); q = st[i].get("nebel")
+        if q: k = np.clip((d - q[0]) / (q[1] - q[0]), 0, 1); k = cv2.GaussianBlur((k * k * (3 - 2 * k)).astype("f4"), (0, 0), .8)[..., None]; b = np.clip(b * (1 - k) + np.array((253, 252, 251), "f4") * k, 0, 255).astype("u1")
+        return b, d
+    def szene_(i, f):
         n = st[i]["room"]; L = da[n]; f = min(max(f, L[0]), L[-1])
         if f in L: return lade(n, f)
         v = max(q for q in L if q < f); z = min(q for q in L if q > f); c = sc.camera(plan, f / FPS, i)[:5]; R = []
@@ -30,7 +37,10 @@ def main():
             b, d = lade(n, g); dx, dy = versatz(d, sc.camera(plan, g / FPS, i)[:5], c); h, w = d.shape; y, x = np.mgrid[0:h, 0:w].astype("f4"); u, q = x - dx, y - dy
             for _ in range(3): u, q = x - cv2.remap(dx, u, q, 1, borderMode=1), y - cv2.remap(dy, u, q, 1, borderMode=1)
             R.append((cv2.remap(b, u, q, cv2.INTER_CUBIC, borderMode=1), cv2.remap(d, u, q, 0, borderMode=1)))
-        k = (f - v) / (z - v); return cv2.addWeighted(R[0][0], 1 - k, R[1][0], k, 0), R[0][1] if k < .5 else R[1][1]
+        k = (f - v) / (z - v); A, B_ = R[0][0], R[1][0]
+        if cv2.blur(cv2.absdiff(A, B_).max(2), (5, 5)).max() > 9:                       # bewegte Teile: Bildfluss zwischen beiden Nachbarn, damit nichts doppelt steht
+            ga, gb = (cv2.cvtColor(q, cv2.COLOR_BGR2GRAY) for q in (A, B_)); h, w = ga.shape; y, x = np.mgrid[0:h, 0:w].astype("f4"); vor, rueck = DIS.calc(ga, gb, None), DIS.calc(gb, ga, None); u = -k * (1 - k) * vor + k * k * rueck; q = -((1 - k) * k) * rueck + (1 - k) ** 2 * vor; A = cv2.remap(A, x + u[..., 0], y + u[..., 1], cv2.INTER_CUBIC, borderMode=1); B_ = cv2.remap(B_, x + q[..., 0], y + q[..., 1], cv2.INTER_CUBIC, borderMode=1); d0 = cv2.remap(R[0][1], x + u[..., 0], y + u[..., 1], 0, borderMode=1); d1 = cv2.remap(R[1][1], x + q[..., 0], y + q[..., 1], 0, borderMode=1); return cv2.addWeighted(A, 1 - k, B_, k, 0), d0 if k < .5 else d1
+        return cv2.addWeighted(R[0][0], 1 - k, R[1][0], k, 0), R[0][1] if k < .5 else R[1][1]
     def ganz(b): b = cv2.resize(b, (W, H), interpolation=cv2.INTER_CUBIC); return np.clip(b.astype("f4") * 1.45 - cv2.GaussianBlur(b, (0, 0), 1.5).astype("f4") * .45, 0, 255)
     if "--liste" in a: (Z / "vorn.json").write_text(json.dumps(sorted(int(p.stem[2:]) for p in Z.glob("v_*.png")))); return
     F = range(plan["frames"]) if "--at" not in a else [int(float(x) * FPS) for x in opt("--at", "").split(",")]

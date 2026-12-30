@@ -127,6 +127,13 @@ def spur(o, pfad, X, f0, konst=None):
         c.keyframe_points.foreach_set("interpolation", art); c.update()
 
 
+def _weg(o, L, R, S, C):
+    """größter Weg der Ecken von o (samt Kindern) je Bild, in Pixeln (Bild 1920 hoch)"""
+    K = [o, *o.children_recursive]; P = [(k.matrix_world.translation if k.type != "MESH" and k.type != "FONT" and k.type != "CURVE" else k.matrix_world @ Vector(c)) for k in K for c in (k.bound_box if k.type in ("MESH", "FONT", "CURVE") else [(0, 0, 0)])]; P = np.array(P); lo, hi = P.min(0), P.max(0); E_ = np.array([[(lo, hi)[a >> b & 1][b] for b in range(3)] for a in range(8)]); M = np.array(o.matrix_world.inverted()); E_ = E_ @ M[:3, :3].T + M[:3, 3]; W_ = np.empty((len(L), 8, 3))
+    for j in range(len(L)): q = Quaternion(R[j]) if R.shape[1] == 4 else Euler(R[j]).to_quaternion(); W_[j] = (E_ * S[j]) @ np.array(q.to_matrix()).T + L[j]
+    d = np.linalg.norm(np.diff(W_, axis=0), axis=-1).max(1); a = np.linalg.norm(W_.mean(1) - C[:, :3], axis=1)[:-1]; return d / np.maximum(a, .05) * sc.F
+
+
 def ton(a):
     """Szenenlicht → Bild wie „Khronos PBR Neutral“, Weiß wird ganz weiß"""
     a = np.maximum(a, 0); x = a.min(-1, keepdims=True); o = np.where(x < .08, x - 6.25 * x * x, .04); a = a - o; p = a.max(-1, keepdims=True); s = .8 - .04; d = 1 - s; q = 1 - d * d / (np.maximum(p, 1e-6) + d - s); h = np.where(p < s, 1, q / np.maximum(p, 1e-6)); b = a * h; g = 1 - 1 / (.15 * (p - q) + 1); b = np.where(p < s, a, b * (1 - g) + q * g)
@@ -140,19 +147,19 @@ def hauptteil():
         i = next(k for k, s in enumerate(st) if s["room"] == n); s_ = st[i]; O = Z / n; O.mkdir(parents=True, exist_ok=True); t_ = time.time(); r.neu(); F = Film(plan, i); getattr(mod, n)(F); s = bpy.context.scene
         f0 = 0 if i == 0 else int(math.floor((s_["t0"] - bw) * FPS)); f1 = plan["frames"] if i == len(st) - 1 else int(math.ceil((s_["t1"] + bw) * FPS)) + 1; N = f1 - f0 + 2; tt = [(f0 + k) / FPS for k in range(N)]
         # Bewegungen in Schlüsselbilder
-        neu_ = np.zeros(N, bool)
+        neu_ = np.zeros(N, bool); C = np.array([sc.camera(plan, t, i)[:5] for t in tt]); PX = np.zeros(N); bpy.context.view_layer.update()   # PX: schnellster Weg eines Teils von Bild j zu j + 1 in Pixeln
         for T in F.T:
             if not (T.f or T.v or T.b): continue
-            w = [T.wert(t) for t in tt]; vis = np.array([q[0] for q in w]); L = np.array([q[1] for q in w], "f8"); R = np.array([q[2] for q in w], "f8"); S = np.array([q[3] for q in w], "f8"); X = np.concatenate([L, R, S], 1); X[~vis] = 0; neu_[1:] |= (np.abs(np.diff(X, axis=0)).max(1) > 2e-5) | (vis[1:] != vis[:-1]); L[~vis] = (0, 0, -30); ko = vis[1:] != vis[:-1]
+            w = [T.wert(t) for t in tt]; vis = np.array([q[0] for q in w]); L = np.array([q[1] for q in w], "f8"); R = np.array([q[2] for q in w], "f8"); S = np.array([q[3] for q in w], "f8"); X = np.concatenate([L, R, S], 1); X[~vis] = 0; neu_[1:] |= (np.abs(np.diff(X, axis=0)).max(1) > 2e-5) | (vis[1:] != vis[:-1]); ko = vis[1:] != vis[:-1]; PX[:-1] = np.maximum(PX[:-1], np.where(ko, 1e3, _weg(T.o, L, R, S, C) * (vis[1:] & vis[:-1]))); L[~vis] = (0, 0, -30)
             spur(T.o, "location", L, f0, ko); spur(T.o, "rotation_quaternion" if R.shape[1] == 4 else "rotation_euler", R, f0, ko); spur(T.o, "scale", S, f0, ko)
-        C = np.array([sc.camera(plan, t, i)[:5] for t in tt]); r.werte(opt("--proben", 8), 0, faden=opt("--faden", 1), stufen=4); weiss.werte(0); fo = np.array(s_.get("fokus_welt", (0, 0, .15)), float); q = opt("--skala", .667); k = r.kamera(C[0], 1.0, 1.0, s_.get("blende", .002), q); k.data.clip_start = .005; D = np.linalg.norm(C[:, :3] - fo, axis=1); D = np.maximum(D, .02)
+        r.werte(opt("--proben", 8), 0, faden=opt("--faden", 1), stufen=4); weiss.werte(0); fo = np.array(s_.get("fokus_welt", (0, 0, .15)), float); q = opt("--skala", .667); k = r.kamera(C[0], 1.0, 1.0, s_.get("blende", .002), q); k.data.clip_start = .005; D = np.linalg.norm(C[:, :3] - fo, axis=1); D = np.maximum(D, .02)
         spur(k, "location", C[:, :3], f0); spur(k, "rotation_euler", np.stack([np.radians(C[:, 3]), np.zeros(N), np.radians(C[:, 4])], 1), f0); spur(k.data, "dof.focus_distance", D, f0)
         cy = s.cycles; cy.denoising_quality = "FAST"; cy.denoising_prefilter = "FAST"; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = s_.get("glas", 4); cy.max_bounces = max(4, s_.get("glas", 4)); cy.seed = 3; cy.use_animated_seed = False; s.render.use_motion_blur = True; s.render.motion_blur_shutter = .5; s.render.motion_blur_position = "START"; s.view_layers[0].use_pass_z = True; r.sichtbar(lambda e: (e != "vorlage",) * 2)
         im = s.render.image_settings; im.media_type = "MULTI_LAYER_IMAGE"; im.file_format = "OPEN_EXR_MULTILAYER"; im.color_depth = "32"; im.exr_codec = "NONE"; s.render.filepath = str(tmp)
-        # Auswahl: jedes bewegte Bild, sonst erst nach einem kleinen Kameraweg
-        ma = s_.get("mass", 1.); weg = lambda x, y: sc.F * math.radians(abs(x[3] - y[3]) + abs(x[4] - y[4])) + sc.F * math.dist(x[:3], y[:3]) / (s_.get("nah", 2.2) * ma); B, letzt = [], None
+        # Auswahl: schnelle Bewegung jedes Bild, langsame und reine Kamerafahrten mit Lücken (film_komp.py rechnet die Bilder dazwischen)
+        gr_ = opt("--sprung", 15.); ma = s_.get("mass", 1.); weg = lambda x, y: sc.F * math.radians(abs(x[3] - y[3]) + abs(x[4] - y[4])) + sc.F * math.dist(x[:3], y[:3]) / (s_.get("nah", 2.2) * ma); B, letzt = [], None
         for j in range(N - 2):
-            if letzt is None or neu_[j] or neu_[j + 1] or j - letzt >= 8 or weg(C[j], C[letzt]) > 34 or weg(C[j + 1], C[j]) > 13 or j == N - 3: B.append(f0 + j); letzt = j
+            if letzt is None or PX[letzt:j + 1].sum() > gr_ or j - letzt >= 8 or weg(C[j], C[letzt]) > 34 or weg(C[j + 1], C[j]) > 13 or j == N - 3: B.append(f0 + j); letzt = j
         if "--at" in a: B = [int(float(x) * FPS) for x in opt("--at", "").split(",")]; B = [f for f in B if f0 <= f < f1]
         if "--bereich" in a: x, y = map(int, opt("--bereich", "").split(":")); B = [f for f in B if x <= f < y]
         if "--teil" in a: x, y = map(int, opt("--teil", "").split("/")); B = B[x::y]

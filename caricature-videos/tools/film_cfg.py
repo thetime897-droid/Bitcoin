@@ -28,6 +28,7 @@ def baue(name, titel, W, stationen, **k):
     for w in W:
         q = nk(w["w"]) or "zeichen"; q = ("n" + q) if q[0].isdigit() else q; z[q] = z.get(q, 0) + 1; w["n"] = n; E[q + (str(z[q]) if z[q] > 1 else "")] = w["s"]; n += bool(re.search(r"[.!?]$", w["w"]))
     for a, b in k.pop("extra", {}).items(): E[a] = b(E) if callable(b) else b
+    if "--zeiten" in sys.argv: print(" ".join(f"{a}@{b:.2f}" for a, b in sorted(E.items(), key=lambda q: q[1])))
     T = lambda x: x if not isinstance(x, str) else E[re.match(r"[^\W\d]\w*", x)[0]] + float(re.search(r"[+-][\d.]+$", x)[0] if re.search(r"[+-][\d.]+$", x) else 0); st = []
     for s in stationen:
         t0 = 0. if not st else round(T(s["ab"]), 3); q = {a: b for a, b in s.items() if a not in ("ab", "brett", "ref", "auf")}; q["cam"] = [[round(t0 + c[0] if not isinstance(c[0], str) else T(c[0]), 3), *c[1:]] for c in s["cam"]]; q["t0"] = t0; q["at"] = None if not st else 1; q.setdefault("enter", ""); q.setdefault("cap", [476, 1640, 800]); q["veil"] = 0; q["panda"] = None

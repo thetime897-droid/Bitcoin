@@ -32,7 +32,9 @@ def wand():
 
 
 def kalender():
-    im = Image.new("RGB", (1200, 1500), "#FAF8F3"); d = ImageDraw.Draw(im); d.rectangle((0, 0, 1200, 330), fill="#B51E28"); d.text((600, 175), "Dezember", font=F(190), fill="#FFFFFF", anchor="mm"); d.text((600, 800), "31", font=F(760), fill="#17191E", anchor="mm"); d.text((600, 1310), "2027", font=F(260), fill="#B51E28", anchor="mm"); im.save(B + "kalender.png")
+    """je Monatsende ein Blatt: kal00 = 31. Dezember 2026 … kal12 = 31. Dezember 2027 (= kalender)"""
+    N = ["Dezember", "Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"]; T = [31, 31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31]
+    for i, (n, t) in enumerate(zip(N, T)): im = Image.new("RGB", (1200, 1500), "#FAF8F3"); d = ImageDraw.Draw(im); d.rectangle((0, 0, 1200, 330), fill="#B51E28"); d.text((600, 175), n, font=F(190), fill="#FFFFFF", anchor="mm"); d.text((600, 800), str(t), font=F(760), fill="#17191E", anchor="mm"); d.text((600, 1310), "2026" if i == 0 else "2027", font=F(260), fill="#B51E28", anchor="mm"); im.save(B + f"kal{i:02d}.png"); i == 12 and im.save(B + "kalender.png")
 
 
 abrechnung(); buch(); bon(); wand(); kalender()
