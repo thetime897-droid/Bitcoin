@@ -22,7 +22,7 @@ S = [
     dict(room="kalender", ab="und4-0.05", enter="tief", mass=.15, dist=1.0, blende=.004, fokus_welt=(.06, 0, 1.5), brett=(185, 1790, .60), ref="gilt", cam=[f(0, (-.02, -1.12, 1.55, 90, 0)), f("gilt", (0, -1.05, 1.57, 90, 0)), f("ende", (.02, -.98, 1.58, 90, 0)), f("n2027+0.9", (.03, -.93, 1.585, 90, 0))]),
     dict(room="frei", ab="bis2-0.05", enter="schwenk-", vorn=1, **T, brett=(390, 1440, 1.10), ref="besten", auf=.23, cam=[f(0, HK, -.03, .02), f("gesetz", HK), f("fällt", HK, .03, -.02), f("weg", HK, .01, -.005)]),
     dict(room="etf", ab="im2-0.05", enter="hoch", vorn=1, **G, brett=(540, 1815, .52), ref="fall2", cam=[f(0, NL, -.02), f("bald", NL), f("etfs+0.3", NL, .06, -.01, .03)]),
-    dict(room="vortrag", ab="ja-0.05", enter="tief", vorn=1, **G, brett=(212, 1815, .50), ref="nicht2", cam=[f(0, NL, .06, -.02, -.05), f("sind", NL, .02, 0, -.02), f("weiter2", NL), f("aktiengewinnen", NL), f("kannst+0.3", NL, .02, 0, .01)]),
+    dict(room="vortrag", ab="ja-0.05", enter="tief", vorn=1, **G, brett=(214, 1826, .49), ref="nicht2", cam=[f(0, NL, .06, -.02, -.05), f("sind", NL, .02, 0, -.02), f("weiter2", NL), f("aktiengewinnen", NL), f("kannst+0.3", NL, .02, 0, .01)]),
     dict(room="meinung", ab="ich-0.05", enter="schwenk+", vorn=1, **T, brett=(540, 1440, 1.10), ref="meinung", auf=.23, cam=[f(0, HK, -.03, .02), f("meinung", HK), f("abzocke", HK, .045, -.03), f("abzocke+0.7", HK, .06, -.04)]),
 ]
 KLANG = [

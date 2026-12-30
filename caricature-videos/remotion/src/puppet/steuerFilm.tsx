@@ -98,7 +98,7 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     <Titel t={t} a={fr.a} b={E.besten - 0.2} s={100}>Neues <W t={t} a={E.gesetz - 0.05} c={BLAU}>Gesetz</W> nötig</Titel><Titel t={t} a={E.besten} b={fr.b} s={104}>Bester Fall: <W t={t} a={E.fällt} c={GRUEN}>0 €</W></Titel>
     <Titel t={t} {...et} s={96}>Schlecht: <W t={t} a={E.auch}>auch ETFs</W></Titel><Quelle t={t} a={et.a + 0.2} b={et.b}>nur eine Möglichkeit, noch nicht entschieden</Quelle>
     <Titel t={t} {...vo} s={118}>Verlust <W t={t} a={E.weg2 - 0.05} c={BLAU}>bleibt</W></Titel><Quelle t={t} a={E.sie2} b={vo.b}>Beispiel: Aktiengewinne in 2027 und 2028</Quelle>
-    <An t={t} a={E.deine + 0.2} b={vo.b} k={K.j26} dy={58}><Zahl t="2026" u="−3.000 €" c="#12151B" /></An><An t={t} a={E.weiter2} b={vo.b} k={K.j27} dy={58}><Zahl t="2027" u="Rest −2.000 €" c="#12151B" /></An><An t={t} a={E.aktiengewinnen} b={vo.b} k={K.j28} dy={58}><Zahl t="2028" u="Rest 0 €" c="#12151B" /></An>
+    <An t={t} a={E.deine + 0.2} b={vo.b} k={K.j26} dy={26}><Zahl t="2026" u="−3.000 €" c="#12151B" /></An><An t={t} a={E.weiter2} b={vo.b} k={K.j27} dy={26}><Zahl t="2027" u="Rest −2.000 €" c="#12151B" /></An><An t={t} a={E.aktiengewinnen} b={vo.b} k={K.j28} dy={26}><Zahl t="2028" u="Rest 0 €" c="#12151B" /></An>
     <An t={t} a={E.weiter2 + 0.5} b={vo.b} k={K.g27} dy={-22}><Zahl t="+1.000 €" c={KURSGRUEN} s={46} /></An><An t={t} a={E.aktiengewinnen + 0.3} b={vo.b} k={K.g28} dy={-22}><Zahl t="+2.000 €" c={KURSGRUEN} s={46} /></An>
     <Titel t={t} a={E.eine - 0.1} s={116}>Deine <W t={t} a={E.meinung - 0.05}>Meinung?</W></Titel>
   </>;
