@@ -6,7 +6,7 @@ import { An, BLAU, GOLD, GRUEN, Kurs, Quelle, ROT, Schild, Titel, W, Zahl, zaehl
 
 const B = buch(data), { E, ST, neu, g, roh, wob, hop, H, L } = B;
 // 1 Wettschein: träumt vom Geld, der Schein knallt hin, Schreck, dann redet er mit dir
-neu(0, { r: ["kinn", "faust"], l: H, f: "froh", gx: 0.2, gy: 0.8, tilt: 4, y: -170 });
+neu(0, { r: ["kinn", "faust"], l: H, f: "froh", gx: 0.2, gy: 0.8, tilt: 4, y: -100 });
 roh(0.17, { r: ["wange", "offen"], l: ["wange", "offen"], f: "panik", gx: 0.1, gy: 0.7, tilt: -6, y: 34, nod: -2 }); hop(0.20, 60, 0.30);
 roh(0.62, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "staun", gx: -0.4, gy: -0.3, tilt: -3 });
 neu(E.kennen - 0.05, { r: ["stopp", "eins"], l: H, f: "ernst", lean: 3, tilt: 3 }); wob(E.kennen, E.kennen + 0.55, "ra2", 9, 3);
@@ -91,7 +91,7 @@ g(E.etf - 0.05, { r: ["praesHoch", "offen"], l: ["praesHoch", "offen"], f: "sche
 const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   const z = (n: string) => ({ a: ST[n].t0 + 0.12, b: ST[n].t1 - 0.22 }), w = z("wall"), e = z("einfach"), gi = z("gilt"), f = z("fuenf"), r1 = z("runde1"), q = z("kurse"), ge = z("geld"), gb = z("gebuehr"), v = z("vorsicht"), k = z("zukunft"), tk = E.kracht + 0.06;
   return <>
-    <Titel t={t} a={E.wette - 0.02} b={ST.hook.t1 - 0.24} s={104}>Die <W t={t} a={E.wette}>Millionen-Wette</W></Titel>
+    <Titel t={t} a={E.du} b={ST.hook.t1 - 0.24} s={104}>Die <W t={t} a={E.du + 0.06}>Millionen-Wette</W></Titel>
     <Titel t={t} {...w} s={84} platte>Einer gegen <W t={t} a={E.wall - 0.1}>Wall Street</W></Titel>
     <Titel t={t} {...e} s={96} platte>Einfach gegen <W t={t} a={E.teuren - 0.05}>teuer</W></Titel><Quelle t={t} a={E.n10} b={e.b} y={492}>10 Jahre lang, nach allen Kosten</Quelle>
     <An t={t} a={E.stinknormaler} b={e.b} k={K.sockelL} dx={-14} dy={-84} s={0.8}><Zahl t="Indexfonds" u="500 Firmen" c={BLAU} s={42} /></An><An t={t} a={E.teuren} b={e.b} k={K.sockelR} dx={14} dy={-84} s={0.8}><Zahl t="Hedgefonds" u="teure Profis" c={GOLD} s={42} /></An>
@@ -103,7 +103,7 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     <An t={t} a={r1.a + 0.25} b={r1.b} k={K.unten1} dy={-46}><Zahl t="−37 %" c="#fff" s={42} /></An><An t={t} a={r1.a + 0.25} b={r1.b} k={K.oben1} dx={-6} dy={-26}><Zahl t="Indexfonds" c={BLAU} s={32} /></An><An t={t} a={E.sind + 0.2} b={r1.b} k={K.oben5} dx={24} dy={-26}><Zahl t="5 Profi-Fonds im Schnitt" c={GOLD} s={32} /></An><An t={t} a={E.sind + 0.2} b={r1.b} k={K.unten5} dy={58}><Zahl t="−24 %" c={GOLD} s={52} /></An>
     <Titel t={t} a={q.a} b={E.buffetts - 0.1} s={118}>Profis: <W t={t} a={E.n36 - 0.05} c={GOLD}>+36 %</W></Titel><Quelle t={t} a={q.a + 0.2} b={E.buffetts - 0.1}>Schnitt der 5 Fonds nach 10 Jahren</Quelle>
     <Titel t={t} a={E.buffetts + 0.1} b={q.b} s={94}>Indexfonds: <W t={t} a={E.n126 - 0.05} c={BLAU}>+126 %</W></Titel><Quelle t={t} a={E.buffetts + 0.3} b={q.b}>S&P 500 in Dollar, je Balken ein Jahr</Quelle>
-    <An t={t} a={q.a + 0.1} b={q.b} k={K.j08} dy={46} s={0.9}><Schild t="2008" /></An><An t={t} a={q.a + 0.2} b={q.b} k={K.j17} dy={46} s={0.9}><Schild t="2017" /></An>
+    <An t={t} a={q.a + 0.6} b={q.b} k={K.j08} dx={-84} dy={50} s={0.9}><Schild t="2008" /></An><An t={t} a={q.a + 0.65} b={q.b} k={K.j17} dx={40} dy={50} s={0.9}><Schild t="2017" /></An>
     <An t={t} a={E.n36 - 0.02} b={q.b} k={K.gold} dx={-20} dy={48} s={0.7}><Kurs t="+36 %" c={GOLD} /></An><An t={t} a={E.n126 + 0.3} b={q.b} k={K.blau} dx={-120} dy={-6} s={0.85}><Kurs t="+126 %" c={BLAU} /></An>
     <Titel t={t} a={ge.a} b={E.wurden + 0.1} s={108}>Aus <W t={t} a={E.n10000 - 0.05} c={BLAU}>10.000 $</W></Titel><Titel t={t} a={E.wurden + 0.32} b={E.beim - 0.12} s={108}>Profis: <W t={t} a={E.n13600 - 0.05} c={GOLD}>13.600 $</W></Titel><Titel t={t} a={E.beim + 0.1} b={ge.b} s={88}>Indexfonds: <W t={t} a={E.n22600 - 0.05} c={BLAU}>22.600 $</W></Titel>
     <Quelle t={t} a={E.wurden + 0.4} b={ge.b}>nach 10 Jahren, gerundet</Quelle>

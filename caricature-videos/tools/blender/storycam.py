@@ -81,6 +81,11 @@ def view(plan, t):
         st = plan["stations"]; i = index(plan, t); L = [_bild(q) for q in st]; k, cx, cy = L[i]
         for j, u in ((i - 1, .5 + (t - st[i]["t0"]) / .32), (i + 1, .5 + (st[i]["t1"] - t) / .32)):
             if 0 <= j < len(st) and u < 1: g = sm(u); k, cx, cy = (a * g + b * (1 - g) for a, b in zip((k, cx, cy), L[j]))
+        V = [_bild({"bild": [1.0, *q["bild"][1:3]]}) if q.get("bild") and q["bild"][0] < 1 else L[n] for n, q in enumerate(st)]   # Schwenk bei verkleinertem Motiv: kurz bildfüllend, damit nichts am Rand des gerechneten Bildes abgeschnitten wirkt, dann zieht es sich an seinen Platz zurück
+        for j, d in ((i, t - st[i]["t0"]), (i + 1, t - st[i]["t1"])):
+            if 0 < j < len(st) and st[j]["enter"][:7] == "schwenk":
+                w = (1 - sm((d - .30) / .36) if d >= 0 else 1 - sm((-d - .06) / .26)) if L[i][0] < 1 else float(abs(d) < .16)
+                if w > 0: h = sm(.5 + d / .32); k, cx, cy = ((a * h + b * (1 - h)) * w + c * (1 - w) for a, b, c in zip(V[j], V[j - 1], (k, cx, cy)))
     if not plan.get("zoom"): return k, cx, cy
     x, y, Z = plan["zoom"]
     for a, q, d in Z:
