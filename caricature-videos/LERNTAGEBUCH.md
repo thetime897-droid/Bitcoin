@@ -52,3 +52,8 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
 - Nutzer: „richtig geile Animationen für einer gegen die gesamte Wall Street und als die Börse zusammenbricht … geiler und realistischer“. Lösung: keine bewegten Standbilder mehr, sondern jede Szene als echte 3D-Animation mit Physik und Bewegungsunschärfe.
 - „Über 200 Hedgefonds“ ist belegt (Buffetts Brief, u. a. Fortune 25.02.2017), 2008 lagen alle fünf Profi-Fonds vor dem Indexfonds.
 - Gelernt: vier Lichtproben reichen mit Entrauschen; langsame Bewegungen nur jedes zweite bis achte Bild rechnen, den Rest liefert der Bildfluss (`film_komp.py`).
+
+## 31.12.2026: Burger und Wette neu im Fluss von „finanzlehre“
+- Nutzer: Burger verdeckte den Panda im Einstieg; Untertitel lagen auf dem Panda; er stand zu tief und am Rand; „den Flow von ihm“.
+- Messung am Referenzvideo: Figur immer genau in der Mitte und nie weg, Kopf immer auf gleicher Höhe, Untertitel ein Wort über dem Kopf, Info nur in der oberen Hälfte. Wechsel dauern 0,5 bis 1,2 s, dazwischen steht das Bild (mittlere Bildänderung 1,3 gegen 3,6 im alten Burger-Video).
+- Gelernt: Motive waren nicht zu groß, sie standen nur zu tief. Die weiße Bühne lässt sich nachträglich verschieben und auffüllen, deshalb mussten nur wenige Szenen neu gerechnet werden.

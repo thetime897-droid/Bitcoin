@@ -23,17 +23,17 @@ def trennen(L):
 
 # ---------------------------------------------------------------- Einstieg: das Preisschild schlägt ins Brötchen
 def hook(F):
-    buehne(pult=.08); tk = .17; L = b.burger(0, 1.6, 230)
+    buehne(pult=.34); tb, tk = .12, .34; L = b.burger(0, 1.6, 230)
     for o in L: o.rotation_mode = "XYZ"
     G = r.verschmelz(L); G.location = (.002, 0, 0); G.rotation_euler[2] = .3; bpy.context.view_layer.update(); unten, oben = trennen(L); f = b.faehnchen("fahne1", .012, -.012, .062, .056, .037, .040, 6)
-    B = F.teil([G]); st = lambda t: 1 - .16 * math.exp(-9 * (t - tk)) * math.cos(TAU * 3.6 * (t - tk)) * klemm((t - tk) / .02) if t > tk else 1.           # der Burger federt unter dem Einschlag
-    B.bewegt(lambda t: ((0, 0, 0), (0, 0, 0), (1 + (1 - st(t)) * .55, 1 + (1 - st(t)) * .55, st(t)))); FA = F.obj(f)
-    FA.bewegt(lambda t: ((-.004 * (1 - klemm(t / tk)), 0, .034 * (1 - ein3(t / tk)) + (.0664 * (st(t) - 1) if t > tk else 0)), (0, -9 * (1 - klemm(t / tk)) + 11 * wackel(t - tk, 1, 4.2, 4.5), 3 * wackel(t - tk, 1, 3, 3)), (1, 1, 1)))
+    B = F.teil([G]); sto = lambda t, a, k: k * math.exp(-9 * (t - a)) * math.cos(TAU * 3.6 * (t - a)) * klemm((t - a) / .02) if t > a else 0.; st = lambda t: 1 - sto(t, tb, .20) - sto(t, tk, .12); fa_ = lambda t: .062 * (1 - klemm(t / tb) ** 2)           # der Burger fällt auf den Tisch und federt, dann schlägt das Schild ein
+    B.bewegt(lambda t: ((0, 0, fa_(t)), (-7 * (1 - klemm(t / tb)), 5 * (1 - klemm(t / tb)), 0), (1 + (1 - st(t)) * .55, 1 + (1 - st(t)) * .55, st(t)))); FA = F.obj(f)
+    FA.bewegt(lambda t: ((.075 * (1 - klemm(t / tk)), 0, .11 * (1 - ein3(t / tk)) + (.0664 * (st(t) - 1) if t > tk else 0)), (0, 16 * (1 - klemm(t / tk)) + 11 * wackel(t - tk, 1, 4.2, 4.5), 3 * wackel(t - tk, 1, 3, 3)), (1, 1, 1)))
     q = np.random.default_rng(5); SE = stoff("sesamflug", "#EBD9AE", .5, relief=.05); KR = b.essen("broetchen", .42, 700, .22, .10, .10)
     for i in range(110):                                                              # Sesam und Krümel fliegen auf Wurfbahnen, das Gesicht des Pandas bleibt frei
         w = q.uniform(0, TAU); d = q.uniform(.004, .022); se = i % 5 < 3; o = kugel(0, 0, 0, .0017 if se else q.uniform(.0007, .0017), SE if se else KR, .7, 10)
         if not se: b.farben(o, lambda *_: b.mi(b.C["hell"], b.C["gold"], q.random()))
-        o.scale = (1.5, 1, .6) if se else (1, .8, .7); p0 = np.array((.012 + d * math.cos(w), -.012 + d * math.sin(w), .067)); v = np.array((math.cos(w) * q.uniform(.08, .42), math.sin(w) * q.uniform(.05, .28) - .04, q.uniform(.25, .95))); w_ = q.uniform(-18, 18, 3); t0 = tk + q.uniform(0, .03); S = np.array(o.scale); z = lambda u: p0[2] + v[2] * u - 4.9 * u * u; te = (v[2] + math.sqrt(v[2] ** 2 + 19.6 * (p0[2] - .001))) / 9.81
+        o.scale = (1.5, 1, .6) if se else (1, .8, .7); p0 = np.array((.012 + d * math.cos(w), -.012 + d * math.sin(w), .067)); v = np.array((math.cos(w) * q.uniform(.08, .42), math.sin(w) * q.uniform(.05, .28) - .04, q.uniform(.25, .95))); w_ = q.uniform(-18, 18, 3); t0 = (tb if i % 2 else tk) + q.uniform(0, .03); S = np.array(o.scale); z = lambda u: p0[2] + v[2] * u - 4.9 * u * u; te = (v[2] + math.sqrt(v[2] ** 2 + 19.6 * (p0[2] - .001))) / 9.81
         def bb(t, p0=p0, v=v, w_=w_, t0=t0, te=te, S=S):
             u = t - t0
             if u < 0: return None
@@ -41,7 +41,7 @@ def hook(F):
             if u > te: k = min(u - te, .12); p = p + (v[0] * .4 * k, v[1] * .4 * k, 0); p[2] = .001 + max(0, .35 * k - 4.9 * k * k)
             return p, w_ * m, S
         F.obj(o).b = bb
-    b.kruemel(-.09, .09, -.10, -.03, 0, 40)
+    b.kruemel(-.10, .10, -.11, -.03, 0, 34)
 
 
 # ---------------------------------------------------------------- der Burger frisst den Hunderter

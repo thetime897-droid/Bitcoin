@@ -68,9 +68,19 @@ def project(cam, P):
     k, cx, cy = SAFE; return None if d < NAH else (cx + k * F * v[0] / d, cy - k * F * v[1] / d, k * F / d)
 
 
+sm_ = lambda u: u * u * (3 - 2 * u)               # für Felder
+
+
+def _bild(s): q = [*(s.get("bild") or [1.0, 0, 0]), W / 2, W / 2][:5] if len(s.get("bild") or []) < 5 else s["bild"]; return q[0], q[4] + q[0] * (W / 2 - q[3]), q[2] + q[0] * (H / 2 - q[1])
+
+
 def view(plan, t):
     """Safezone-Ausschnitt mit kleinen Zooms: plan["zoom"] = [Bildpunkt x, y, [[Beginn, Zielwert, Dauer], …]] → Maßstab, Bildmitte"""
     k, cx, cy = plan.get("safe") or (1.0, W / 2, H / 2); z = 1.0
+    if any(s.get("bild") for s in plan.get("stations", [])):                                                     # Bildlage je Station: bild = [Maßstab, y alt, y neu, x alt, x neu] rückt die Welt nach oben, unten bleibt Platz für den Panda
+        st = plan["stations"]; i = index(plan, t); L = [_bild(q) for q in st]; k, cx, cy = L[i]
+        for j, u in ((i - 1, .5 + (t - st[i]["t0"]) / .32), (i + 1, .5 + (st[i]["t1"] - t) / .32)):
+            if 0 <= j < len(st) and u < 1: g = sm(u); k, cx, cy = (a * g + b * (1 - g) for a, b in zip((k, cx, cy), L[j]))
     if not plan.get("zoom"): return k, cx, cy
     x, y, Z = plan["zoom"]
     for a, q, d in Z:

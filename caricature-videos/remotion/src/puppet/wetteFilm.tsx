@@ -28,6 +28,10 @@ g(E.schlägt - 0.02, { r: H, l: ["hoch", "daumen"], f: "stolz", tilt: -4, gx: 0 
 g(E.euren + 0.10, { r: ["zeig", "flach", -20], l: H, f: "staun", turn: 3, gx: 0.8, gy: -0.7 }); hop(E.teuren + 0.16, 26, 0.24);
 g(E.n10 - 0.04, { r: ["zaehl", "offen"], l: ["zaehl", "offen"], f: "ernst", lean: 3 }); wob(E.n10, E.lang + 0.3, "ra2", 5, 2.4); wob(E.n10, E.lang + 0.3, "la2", 5, 2.4);
 g(E.nach + 0.10, { r: ["kopf", "offen"], l: H, f: "sorge", turn: 3, gx: 0.7, gy: -0.9 });
+// 4 die Unterschrift: gespannt, dann Handschlag-Freude
+neu(ST.gilt.t0, { r: ["kinn", "faust"], l: H, f: "denk", gx: 0.4, gy: -0.9, tilt: 3 });
+g(E.ein2 - 0.05, { r: ["wange", "offen"], l: H, f: "staun", gx: 0.5, gy: -0.9, tilt: -4 });
+g(E.nimmt, { r: ["jubel", "faust"], l: H, f: "begeistert", gx: 0.2, gy: -0.5 }); hop(E.nimmt + 0.05, 46, 0.32);
 // 5 fünf Fonds
 neu(ST.fuenf.t0, { r: ["zaehl", "eins"], l: H, f: "neutral", gx: 0.2, gy: -0.8 });
 g(E.n5 - 0.05, { r: ["zaehl", "offen"], l: H, f: "froh", tilt: 3 });
@@ -90,25 +94,25 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     <Titel t={t} a={E.wette - 0.02} b={ST.hook.t1 - 0.24} s={104}>Die <W t={t} a={E.wette}>Millionen-Wette</W></Titel>
     <Titel t={t} {...w} s={84} platte>Einer gegen <W t={t} a={E.wall - 0.1}>Wall Street</W></Titel>
     <Titel t={t} {...e} s={96} platte>Einfach gegen <W t={t} a={E.teuren - 0.05}>teuer</W></Titel><Quelle t={t} a={E.n10} b={e.b} y={492}>10 Jahre lang, nach allen Kosten</Quelle>
-    <An t={t} a={E.stinknormaler} b={e.b} k={K.sockelL} dx={-30} dy={62}><Zahl t="Indexfonds" u="500 Firmen" c={BLAU} s={46} /></An><An t={t} a={E.teuren} b={e.b} k={K.sockelR} dx={30} dy={62}><Zahl t="Hedgefonds" u="teure Profis" c={GOLD} s={46} /></An>
-    <Titel t={t} {...gi} s={98}>Wette <W t={t} a={E.nimmt} c={GRUEN}>angenommen</W></Titel>
+    <An t={t} a={E.stinknormaler} b={e.b} k={K.sockelL} dx={-14} dy={-84} s={0.8}><Zahl t="Indexfonds" u="500 Firmen" c={BLAU} s={42} /></An><An t={t} a={E.teuren} b={e.b} k={K.sockelR} dx={14} dy={-84} s={0.8}><Zahl t="Hedgefonds" u="teure Profis" c={GOLD} s={42} /></An>
+    <Titel t={t} {...gi} s={98} platte>Wette <W t={t} a={E.nimmt} c={GRUEN}>angenommen</W></Titel>
     <Titel t={t} {...f} s={96}>Über 200 <W t={t} a={E.stecken}>Hedgefonds</W></Titel><Quelle t={t} a={E.wählte} b={f.b}>in 5 Profi-Fonds, die gegen ihn antreten</Quelle>
     <Titel t={t} a={ST.crash.t0 + 0.1} b={tk - 0.22} s={112}>Runde 1: <W t={t} a={E.n2008} c={BLAU}>2008</W></Titel><Quelle t={t} a={ST.crash.t0 + 0.3} b={tk - 0.22}>Beispielkurs</Quelle>
     <Titel t={t} a={tk} b={ST.crash.t1 - 0.22} s={124}>2008: <W t={t} a={tk}>−37 %</W></Titel><Quelle t={t} a={tk + 0.25} b={ST.crash.t1 - 0.22}>Indexfonds auf den S&P 500</Quelle>
     <Titel t={t} {...r1} s={112}>Runde 1: <W t={t} a={r1.a + 0.1}>hinten</W></Titel><Quelle t={t} a={r1.a + 0.2} b={r1.b}>Jahr 2008, nach allen Kosten</Quelle>
-    <An t={t} a={r1.a + 0.25} b={r1.b} k={K.unten1} dy={62}><Zahl t="−37 %" u="Indexfonds" c={BLAU} /></An><An t={t} a={E.sind + 0.2} b={r1.b} k={K.unten5} dy={64}><Zahl t="−24 %" u="5 Profi-Fonds im Schnitt" c={GOLD} /></An>
+    <An t={t} a={r1.a + 0.25} b={r1.b} k={K.unten1} dy={-46}><Zahl t="−37 %" c="#fff" s={42} /></An><An t={t} a={r1.a + 0.25} b={r1.b} k={K.oben1} dx={-6} dy={-26}><Zahl t="Indexfonds" c={BLAU} s={32} /></An><An t={t} a={E.sind + 0.2} b={r1.b} k={K.oben5} dx={24} dy={-26}><Zahl t="5 Profi-Fonds im Schnitt" c={GOLD} s={32} /></An><An t={t} a={E.sind + 0.2} b={r1.b} k={K.unten5} dy={58}><Zahl t="−24 %" c={GOLD} s={52} /></An>
     <Titel t={t} a={q.a} b={E.buffetts - 0.1} s={118}>Profis: <W t={t} a={E.n36 - 0.05} c={GOLD}>+36 %</W></Titel><Quelle t={t} a={q.a + 0.2} b={E.buffetts - 0.1}>Schnitt der 5 Fonds nach 10 Jahren</Quelle>
     <Titel t={t} a={E.buffetts + 0.1} b={q.b} s={94}>Indexfonds: <W t={t} a={E.n126 - 0.05} c={BLAU}>+126 %</W></Titel><Quelle t={t} a={E.buffetts + 0.3} b={q.b}>S&P 500 in Dollar, je Balken ein Jahr</Quelle>
-    <An t={t} a={q.a + 0.1} b={q.b} k={K.j08} dy={20}><Schild t="2008" /></An><An t={t} a={q.a + 0.2} b={q.b} k={K.j17} dy={20}><Schild t="2017" /></An>
-    <An t={t} a={E.n36 - 0.02} b={q.b} k={K.gold} dx={-60} dy={58} s={0.85}><Kurs t="+36 %" c={GOLD} /></An><An t={t} a={E.n126 + 0.3} b={q.b} k={K.blau} dx={-130} dy={-10}><Kurs t="+126 %" c={BLAU} /></An>
+    <An t={t} a={q.a + 0.1} b={q.b} k={K.j08} dy={46} s={0.9}><Schild t="2008" /></An><An t={t} a={q.a + 0.2} b={q.b} k={K.j17} dy={46} s={0.9}><Schild t="2017" /></An>
+    <An t={t} a={E.n36 - 0.02} b={q.b} k={K.gold} dx={-20} dy={48} s={0.7}><Kurs t="+36 %" c={GOLD} /></An><An t={t} a={E.n126 + 0.3} b={q.b} k={K.blau} dx={-120} dy={-6} s={0.85}><Kurs t="+126 %" c={BLAU} /></An>
     <Titel t={t} a={ge.a} b={E.wurden + 0.1} s={108}>Aus <W t={t} a={E.n10000 - 0.05} c={BLAU}>10.000 $</W></Titel><Titel t={t} a={E.wurden + 0.32} b={E.beim - 0.12} s={108}>Profis: <W t={t} a={E.n13600 - 0.05} c={GOLD}>13.600 $</W></Titel><Titel t={t} a={E.beim + 0.1} b={ge.b} s={88}>Indexfonds: <W t={t} a={E.n22600 - 0.05} c={BLAU}>22.600 $</W></Titel>
     <Quelle t={t} a={E.wurden + 0.4} b={ge.b}>nach 10 Jahren, gerundet</Quelle>
-    <An t={t} a={E.n13600} b={ge.b} k={K.stL} dy={-46}><Zahl t={`${zaehl(t, E.n13600, 0.7, 10000, 13600)} $`} c={GOLD} s={56} /></An><An t={t} a={E.n22600} b={ge.b} k={K.stR} dy={-46}><Zahl t={`${zaehl(t, E.n22600, 1.0, 10000, 22600)} $`} c={BLAU} s={56} /></An>
+    <An t={t} a={E.n13600} b={ge.b} k={K.stL} dy={-30} s={0.85}><Zahl t={`${zaehl(t, E.n13600, 0.7, 10000, 13600)} $`} c={GOLD} s={56} /></An><An t={t} a={E.n22600} b={ge.b} k={K.stR} dy={-30} s={0.85}><Zahl t={`${zaehl(t, E.n22600, 1.0, 10000, 22600)} $`} c={BLAU} s={56} /></An>
     <Titel t={t} {...gb} s={94}>Gebühren: <W t={t} a={E.jedes - 0.05}>jedes Jahr</W></Titel><Quelle t={t} a={E.wenn - 0.1} b={gb.b}>auch in schlechten Jahren</Quelle>
     <Titel t={t} {...v} s={92}>Auch <W t={t} a={E.indexfonds4 - 0.05}>Indexfonds</W> fallen</Titel><Quelle t={t} a={v.a + 0.3} b={v.b}>S&P 500, je Balken ein Jahr</Quelle>
-    <An t={t} a={E.abstürzen + 0.12} b={v.b} k={K.v37}><Zahl t="−37 %" c="#fff" s={52} /></An><An t={t} a={E.hat} b={v.b} k={K.v08} dy={44}><Schild t="2008" /></An>
+    <An t={t} a={E.abstürzen + 0.12} b={v.b} k={K.v37}><Zahl t="−37 %" c="#fff" s={34} /></An><An t={t} a={E.hat} b={v.b} k={K.v08} dy={18} s={0.75}><Schild t="2008" /></An>
     <Titel t={t} {...k} s={106}>Kein <W t={t} a={E.versprechen - 0.05}>Versprechen</W></Titel><Quelle t={t} a={E.sind2} b={k.b}>durchsichtig: niemand weiß, wie es weitergeht</Quelle>
-    <An t={t} a={k.a + 0.1} b={k.b} k={K.z08} dy={20}><Schild t="2008" /></An><An t={t} a={k.a + 0.3} b={k.b} k={K.z17} dy={20}><Schild t="2017" /></An><An t={t} a={E.versprechen} b={k.b} k={K.frage} dy={50}><text textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={140} fill="#12151B">?</text></An>
+    <An t={t} a={k.a + 0.1} b={k.b} k={K.z08} dy={-52} s={0.8}><Schild t="2008" /></An><An t={t} a={k.a + 0.3} b={k.b} k={K.z17} dy={-52} s={0.8}><Schild t="2017" /></An><An t={t} a={E.versprechen} b={k.b} k={K.frage} dy={50}><text textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={140} fill="#12151B">?</text></An>
     <Titel t={t} a={ST.wem.t0 + 0.12} s={104}>Wem <W t={t} a={E.vertraust - 0.05}>vertraust</W> du?</Titel>
   </>;
 };

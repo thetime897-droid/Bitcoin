@@ -72,9 +72,21 @@ def main():
         if not isinstance(P, dict): return P
         if "modul" in P: g = getattr(__import__(P["modul"]), P["weg"]); return g(t - T(P["ab"])) if "ab" in P else g(t, E)                                       # bewegter Gegenstand mit eigener Bahn (z. B. tank_blatt.griff)
         w = math.radians(P["winkel"] - sum(g * sc.sm((t - T(a)) / d) for g, a, d in P["dreh"])); x, y, z = P["um"]; return (x + P["laenge"] * math.sin(w), y, z + P["laenge"] * math.cos(w))
+    FL = [[T(a), *r] for a, *r in cfg.get("fluss") or []]
+    def fluss(t, s, q):
+        """Panda bleibt durchgehend im Bild stehen, nur die Welt wechselt: fluss = [[ab, x, Oberkante Kopf, Größe, Dauer], …]; Stationen mit "tisch" nehmen ihren Platz im Raum (hinter dem Pult)"""
+        P = np.array(FL[0][1:4], float)
+        for a, x, k, g, d in FL[1:]: P += (np.array((x, k, g)) - P) * sc.sm((t - a) / d)
+        F = np.array((P[0], P[1] + sc.UNITS * P[2], P[2])); i = st.index(s)
+        for j in (i - 1, i, i + 1):                                                              # Tisch-Szene: weich hinein und heraus
+            if 0 <= j < len(st) and st[j].get("tisch"):
+                S = st[j]; e = (sc.sm((t - S["t0"] + .12) / .62) if j else 1) * (sc.sm((S["t1"] + .22 - t) / .52) if j < len(st) - 1 else 1)
+                if e > 0: tt = min(max(t, S["t0"] + (.9 if j else 0)), S["t1"] - (.62 if j < len(st) - 1 else 0)); sc.SAFE = sc.view(plan, tt); L = lage(sc.camera(plan, tt, j), S, tt); sc.SAFE = sc.view(plan, t); F = F + (np.array(L[:3]) - F) * e
+        return [round(float(F[0]), 1), round(float(F[1]), 1), round(float(F[2]), 4)]
     panda, anker = [], {k: [] for k in cfg.get("anker", {})}
     for f in range(nfr):
         t = f / FPS; sc.SAFE = sc.view(plan, t); c = sc.camera(plan, t); s = st[c[5]]; q = lage(c, s, t) if s["panda"] else None
+        if cfg.get("fluss"): q = fluss(t, s, q)
         for i in range(1, len(st)):                                                             # "mit": Panda bleibt beim Ortswechsel vorn stehen, nur die Welt hinter ihm wechselt
             if st[i].get("mit") and st[i]["t0"] - 0.7 < t < st[i]["t0"] + 1.2:
                 A, B = (lage(sc.camera(ruhe, t, k), st[k], t) for k in (i - 1, i)); u = sc.sm((t - st[i]["t0"] + 0.35) / 1.1); q = [round(a + (b - a) * u, 4) for a, b in zip(A, B)]
@@ -96,11 +108,11 @@ def main():
         mouth[i + 1] = mouth[i]
         if i >= 2 and mouth[i - 1] == 0 and mouth[i] == 3: mouth[i] = mouth[i + 1] = 2
     sm = np.convolve(np.clip((lev - 0.45) / 0.55, 0, 1), np.hanning(9) / np.hanning(9).sum(), mode="same")
-    caps = [dict(s=c[0]["s"], e=c[-1]["e"], w=" ".join(re.sub(r"[.,!?:;]+$", "", x["w"]) for x in c).upper()) for c in chunks(words, maxc=20, maxn=3)]
+    caps = [dict(s=c[0]["s"], e=c[-1]["e"], w=" ".join(re.sub(r"[.,!?:;]+$", "", x["w"]) for x in c).upper()) for c in chunks(words, maxc=cfg.get("cap_zeichen", 20), maxn=cfg.get("cap_worte", 3))]
     for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45), 3)
     blinks, t = [], 1.7
     while t < total - 0.4: blinks.append(round(t, 2)); t += 2.3 + 1.5 * ((len(blinks) * 7919) % 10) / 10
-    out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), hell=cfg.get("hell"), licht=cfg.get("licht"), boden=cfg.get("boden"), kopf=cfg.get("kopf"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), vorn=bool(s.get("vorn")), panda=bool(s["panda"])) for s in st],
+    out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), hell=cfg.get("hell"), licht=cfg.get("licht"), boden=cfg.get("boden"), fluss=[[round(a, 3), *r] for a, *r in FL] or None, kopf=cfg.get("kopf"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), vorn=bool(s.get("vorn")), tisch=bool(s.get("tisch")), panda=bool(s["panda"] or cfg.get("fluss"))) for s in st],
                panda=panda, anker=anker, mouth=mouth, lev=[round(float(x), 3) for x in sm], blinks=blinks, caps=caps)
     (gen / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"{total:.2f} s, {nfr} Bilder", [(s["room"], s["t0"]) for s in st])

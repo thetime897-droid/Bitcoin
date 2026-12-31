@@ -49,8 +49,15 @@ def main():
         t = f / FPS; i = sc.index(plan, t); b, d = szene(i, f); im = ganz(b); s = st[i]
         for j, u in ((i - 1, .5 + (t - s["t0"]) / (2 * bw)), (i + 1, .5 + (s["t1"] - t) / (2 * bw))):
             if 0 <= j < len(st) and u < 1 and da[st[j]["room"]]: im = im * sc.sm(u) + ganz(szene(j, f)[0]) * (1 - sc.sm(u))
-        k, cx, cy = sc.view(plan, t); M = np.float32([[k, 0, cx - k * W / 2], [0, k, cy - k * H / 2]]); zoom = abs(k - 1) > 1e-4 or abs(cx - W / 2) > .1
-        if zoom: im = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        k, cx, cy = sc.view(plan, t); M = np.float32([[k, 0, cx - k * W / 2], [0, k, cy - k * H / 2]]); zoom = abs(k - 1) > 1e-4 or abs(cx - W / 2) > .1 or abs(cy - H / 2) > .1
+        if zoom:
+            y1 = int(np.ceil(k * H + M[1, 2])) - 2; u_ = max(0, int(-M[1, 2] / k)); im = cv2.warpAffine(im, M, (W, H), flags=cv2.INTER_AREA if k < 1 else cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT if s.get("rand") else cv2.BORDER_REPLICATE)
+            if k < .8: im = np.clip(im * 1.25 - cv2.GaussianBlur(im, (0, 0), 1.2) * .25, 0, 255)
+            x0, x1, y0 = M[0, 2], M[0, 2] + k * W, M[1, 2]; X, Y_ = np.arange(W, dtype="f4"), np.arange(H, dtype="f4")    # außerhalb des gerechneten Bildes: leere Bühne (Farbe je Zeile aus den hellen Bildteilen), nie gezogene Streifen
+            a0, a1, b0, b1 = int(max(0, x0 + 4)), int(min(W, x1 - 4)), int(max(0, y0 + 4)), int(min(H, y1 - 2)); pr = cv2.dilate(np.percentile(im[b0:b1, a0:a1:6], 94, axis=1).astype("f4"), np.ones((241, 1), "u1")); pr = np.concatenate([np.repeat(pr[:1], b0, 0), pr, np.repeat(pr[-30:].max(0, keepdims=True), H - b1, 0)])[:, None]; pr = cv2.GaussianBlur(pr, (1, 401), 90, borderType=cv2.BORDER_REPLICATE).reshape(H, 1, 3)
+            aus = np.maximum((np.maximum(x0 + 18 - X, X - x1 + 18)[None] if k < 1 and not s.get("rand") else np.full((1, W), -1e3)) / 18, np.maximum((y0 + 18 - Y_) / 18 if y0 > 0 else -1., (Y_ - y1 + 170) / 170 if y1 < H else -1.)[:, None] if y0 > 0 or y1 < H else np.full((H, 1), -1.)); g = sc.sm_(np.clip(aus, 0, 1))[..., None].astype("f4"); r_ = im - pr; w_ = np.exp(-(np.abs(r_).max(2, keepdims=True) / 11) ** 2)              # leerer Boden geht breit in die Bühne über, Gegenstände bleiben bis kurz vor den Rand stehen
+            if k < 1 and not s.get("rand"): br = sc.sm_(np.clip(np.maximum(x0 + 230 - X, X - x1 + 230) / 230, 0, 1))[None, :, None]; g = np.maximum(g, br * w_).astype("f4")
+            im = im * (1 - g) + pr * g
         cv2.imwrite(str(Z / f"f_{f:04d}.jpg"), np.clip(im, 0, 255).astype("u1"), [cv2.IMWRITE_JPEG_QUALITY, 93]); p = G["panda"][f]; v = Z / f"v_{f:04d}.png"; v.unlink(missing_ok=True)
         if s.get("vorn") and p:
             h, w = d.shape; c = sc.camera(plan, t, i)[:5]; R = sc.basis(*c[3:5]); y, x = np.mgrid[0:h, 0:w].astype("f4"); FF = sc.F * h / H; vx, vy = (x + .5 - w / 2) / FF, -(y + .5 - h / 2) / FF; Y = c[1] + d * (R[1, 0] * vx + R[1, 1] * vy - R[1, 2]); Zz = c[2] + d * (R[2, 0] * vx + R[2, 1] * vy - R[2, 2]); g = s["panda"][1] - .012 * s.get("mass", .1) / .1; m = (Y < g) & (d < 50)
