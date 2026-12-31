@@ -978,6 +978,7 @@
    "tisch": true,
    "enter": "tief",
    "vorn": 0.8,
+   "vorn_ab": 1.04,
    "mass": 0.06,
    "dist": 0.55,
    "blende": 0.0026,

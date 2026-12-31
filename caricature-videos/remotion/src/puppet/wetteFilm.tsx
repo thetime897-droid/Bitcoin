@@ -110,9 +110,9 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     <An t={t} a={E.n13600} b={ge.b} k={K.stL} dy={-30} s={0.85}><Zahl t={`${zaehl(t, E.n13600, 0.7, 10000, 13600)} $`} c={GOLD} s={56} /></An><An t={t} a={E.n22600} b={ge.b} k={K.stR} dy={-30} s={0.85}><Zahl t={`${zaehl(t, E.n22600, 1.0, 10000, 22600)} $`} c={BLAU} s={56} /></An>
     <Titel t={t} {...gb} s={94}>Gebühren: <W t={t} a={E.jedes - 0.05}>jedes Jahr</W></Titel><Quelle t={t} a={E.wenn - 0.1} b={gb.b}>auch in schlechten Jahren</Quelle>
     <Titel t={t} {...v} s={92}>Auch <W t={t} a={E.indexfonds4 - 0.05}>Indexfonds</W> fallen</Titel><Quelle t={t} a={v.a + 0.3} b={v.b}>S&P 500, je Balken ein Jahr</Quelle>
-    <An t={t} a={E.abstürzen + 0.12} b={v.b} k={K.v37}><Zahl t="−37 %" c="#fff" s={34} /></An><An t={t} a={E.hat} b={v.b} k={K.v08} dy={18} s={0.75}><Schild t="2008" /></An>
+    <An t={t} a={E.abstürzen + 0.12} b={v.b} k={K.v37}><Zahl t="−37 %" c="#fff" s={34} /></An><An t={t} a={E.hat} b={v.b - 0.4} k={K.v08} dy={18} s={0.75}><Schild t="2008" /></An>
     <Titel t={t} {...k} s={106}>Kein <W t={t} a={E.versprechen - 0.05}>Versprechen</W></Titel><Quelle t={t} a={E.sind2} b={k.b}>durchsichtig: niemand weiß, wie es weitergeht</Quelle>
-    <An t={t} a={k.a + 0.1} b={k.b} k={K.z08} dy={-52} s={0.8}><Schild t="2008" /></An><An t={t} a={k.a + 0.3} b={k.b} k={K.z17} dy={-52} s={0.8}><Schild t="2017" /></An><An t={t} a={E.versprechen} b={k.b} k={K.frage} dy={50}><text textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={140} fill="#12151B">?</text></An>
+    <An t={t} a={k.a + 0.6} b={k.b} k={K.z08} dy={-52} s={0.8}><Schild t="2008" /></An><An t={t} a={k.a + 0.65} b={k.b} k={K.z17} dy={-52} s={0.8}><Schild t="2017" /></An><An t={t} a={E.versprechen} b={k.b} k={K.frage} dy={50}><text textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={140} fill="#12151B">?</text></An>
     <Titel t={t} a={ST.wem.t0 + 0.12} s={104}>Wem <W t={t} a={E.vertraust - 0.05}>vertraust</W> du?</Titel>
   </>;
 };

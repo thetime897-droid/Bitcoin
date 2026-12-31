@@ -57,3 +57,4 @@ Vor jedem neuen Video lesen, nach jeder Rückmeldung ergänzen. Zahlen und Zusch
 - Nutzer: Burger verdeckte den Panda im Einstieg; Untertitel lagen auf dem Panda; er stand zu tief und am Rand; „den Flow von ihm“.
 - Messung am Referenzvideo: Figur immer genau in der Mitte und nie weg, Kopf immer auf gleicher Höhe, Untertitel ein Wort über dem Kopf, Info nur in der oberen Hälfte. Wechsel dauern 0,5 bis 1,2 s, dazwischen steht das Bild (mittlere Bildänderung 1,3 gegen 3,6 im alten Burger-Video).
 - Gelernt: Motive waren nicht zu groß, sie standen nur zu tief. Die weiße Bühne lässt sich nachträglich verschieben und auffüllen, deshalb mussten nur wenige Szenen neu gerechnet werden.
+- Gelernt: verkleinerte Motive wirkten beim Hereinschwenken mitten im Bild abgeschnitten. Jetzt sind sie am Schnitt kurz bildfüllend und ziehen sich dann an ihren Platz zurück.

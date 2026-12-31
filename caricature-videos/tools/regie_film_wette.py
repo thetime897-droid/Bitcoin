@@ -21,7 +21,7 @@ S = [
     dict(room="gebuehr", bild=[.52, 680, 555], ab="ein3-0.04", enter="schwenk-", **G, cam=[f(0, NL, -.03, 0, -.015), f("zahlst", NL), f("läuft", NL, .015, .004, .010)]),
     dict(room="vorsicht", bild=[.6, 690, 520], ab="aber2-0.02", enter="hoch", **G, cam=[f(0, NL, .10, .02, -.05), f("kann", NL, .02, 0, -.01), f("abstürzen+0.4", NL, .07, -.03, -.035), f("gezeigt+0.3", NL)]),
     dict(room="zukunft", bild=[.57, 540, 520], ab="und3-0.04", enter="schwenk+", **G, cam=[f(0, NL, .03, 0, -.03), f("sind2", NL), f("also", NL, -.03, .01, .008)]),
-    dict(room="wem", bild=[1, 1010, 1110], tisch=True, ab="also-0.04", enter="tief", vorn=.8, mass=.06, dist=.55, blende=.0026, fokus_welt=(0, -.12, .05), brett=(500, 1325, .98), ref="geld2", auf=.24, cam=[f(0, (0, -.68, .38, 67, 0)), f("dein2", (0, -.62, .36, 68, 0)), f("etf+0.5", (0, -.565, .335, 68, 0))]),
+    dict(room="wem", bild=[1, 1010, 1110], tisch=True, ab="also-0.04", enter="tief", vorn=.8, vorn_ab=1.04, mass=.06, dist=.55, blende=.0026, fokus_welt=(0, -.12, .05), brett=(500, 1325, .98), ref="geld2", auf=.24, cam=[f(0, (0, -.68, .38, 67, 0)), f("dein2", (0, -.62, .36, 68, 0)), f("etf+0.5", (0, -.565, .335, 68, 0))]),
 ]
 M, NAH = (500, 1085, .70), (500, 1085, .88)                                # Panda: Grundplatz in der Mitte, bei Sätzen an den Zuschauer groß nach vorn (Kopf bleibt auf derselben Höhe)
 FLUSS = [["diese", *M, .1], ["seine", *NAH, .5], ["ein+0.1", *M, .5], ["aber-0.05", *NAH, .5], ["nach2-0.1", *M, .5], ["heißt-0.05", *NAH, .5], ["aus-0.05", *M, .5], ["ein3-0.05", *NAH, .5], ["die6-0.1", *M, .5], ["aber2-0.05", *NAH, .5], ["auch2-0.1", *M, .5], ["kein-0.1", *NAH, .5], ["also", *M, .5]]
