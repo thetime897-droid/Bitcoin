@@ -44,4 +44,4 @@ if __name__ == "__main__":
     E = baue("tipps", "5 Geldtipps für 2027: Aufnahme des Nutzers ungeschnitten, eine weiße Welt, Kamera fährt von Ort zu Ort (film_tipps.py)", W, S, voice="/tmp/claude-0/story/tipps/stimme.wav", date="1. Januar 2027", boden={"x": 0},
              anker={"b15": [X["t5"] - .135, -.0275, .197], "b02": [X["t5"] + .135, -.0275, .258], "rot": [X["t5"] - .135, -.0275, .2595], **{f"p{i}": [X["t3"] - .233 + i * .138, 0, p * .0022] for i, p in enumerate((100, 67, 50, 40))}, **{f"a{i}": [X["t3"] - .180 + i * .138, 0, n * .049] for i, n in enumerate((2, 3, 4, 5))},
                     "e2": [X["t2"] - .02, -.05, .10], "z2": [X["t2"] - .02, -.05, .24], "u1": [X["t1"] - .17, 0, 0], "w1": [X["t1"] + .17, 0, 0], "w2": [X["t1"] + .17, 0, .142]},
-             fluss=FLUSS, cap_worte=2, cap_zeichen=15, cap_bis={"FÜR 2027": 2.3}, klang=KLANG, bild_dauer=.9, stoss=[["diese+0.16", .5], ["n42-0.02", .4]])
+             fluss=FLUSS, cap_worte=2, cap_zeichen=15, cap_bis={"FÜR 2027": 2.3}, cap_ab={"UND MACH’S": 63.24}, klang=KLANG, bild_dauer=.9, stoss=[["diese+0.16", .5], ["n42-0.02", .4]])

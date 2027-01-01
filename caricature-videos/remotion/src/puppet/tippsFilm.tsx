@@ -56,7 +56,7 @@ const Klein: React.FC<{ t: string; c: string; s?: number }> = ({ t, c, s = 36 })
 const Im: React.FC<{ t: string; u: string }> = ({ t, u }) => <><g transform="translate(0,-22)"><Klein t={u} c="#fff" s={27} /></g><g transform="translate(0,16)"><Klein t={t} c="#fff" s={t.length > 7 ? 30 : 34} /></g></>;      // Beschriftung im Balken, damit sie nie am Untertitel klebt
 const RO = "#C4161C";
 const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
-  const b = (n: string) => ST[n].t1 - 0.36, mon = (i: number, a: number, c: number, e: number) => <React.Fragment key={i}><An t={t} a={a + 0.2} b={e} k={K[`p${i}`]} dy={-14}><Klein t={["100 €", "67 €", "50 €", "40 €"][i]} c={RO} /></An><An t={t} a={c + 0.3} b={e} k={K[`a${i}`]} dy={-14}><Klein t={["2", "3", "4", "5"][i]} c={KURSGRUEN} s={54} /></An></React.Fragment>;
+  const b = (n: string) => ST[n].t1 - 0.36, mon = (i: number, a: number, c: number, e: number) => <React.Fragment key={i}><An t={t} a={a + 0.2} b={e} k={K[`p${i}`]} dx={-5} dy={-14}><Klein t={["100 €", "67 €", "50 €", "40 €"][i]} c={RO} s={i ? 29 : 34} /></An><An t={t} a={c + 0.3} b={e} k={K[`a${i}`]} dy={-14}><Klein t={["2", "3", "4", "5"][i]} c={KURSGRUEN} s={54} /></An></React.Fragment>;
   return <>
     <Titel t={t} a={E.n5 - 0.1} b={E.n2027 + 0.48} s={118}>5 <W t={t} a={E.geldtipps} c={BLAU}>Geldtipps</W></Titel>
     <Titel t={t} a={E.kosten} b={E.nach - 0.2} s={112}>Kosten <W t={t} a={E.killen}>killen</W></Titel><Quelle t={t} a={E.kosten + 0.3} b={E.nach - 0.15}>zwei Beispiel-ETFs, gleicher Kurs</Quelle>
