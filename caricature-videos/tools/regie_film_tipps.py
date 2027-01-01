@@ -24,7 +24,7 @@ halt = lambda n, a, *m, e: [k(a, ort(n, -.02)), *[k(t, ort(n, d)) for t, d in m]
 WEGE = [("steuern+0.56", "kosten+0.22"), ("euro2+0.08", "n4+0.25"), ("nichtstun+0.3", "n3+0.25"), ("anteile+0.06", "n2+0.28"), ("n65+0.5", "wichtigste"), ("euro10+0.05", "app+0.05")]
 CAM = [k("diese", TI, .05), k("geldtipps", TI), k("n2027+0.42", TI), k("und+0.15", LI), k("n264", LI, .03), k("steuern+0.56", LI, .05), ["n52+0.22", X["liste"] + .50, -.86, .175, 90, -9],
        *halt("t5", WEGE[0][1], ("gebühren", .0), ("n48000", .10), e=WEGE[1][0]), *halt("t4", WEGE[1][1], ("aktivieren", .08), ("bekommst", .0), ("n250", .10), e=WEGE[2][0]), *halt("t3", WEGE[2][1], ("keine", .0), ("automatisch", .10), e=WEGE[3][0]),
-       *halt("t2", WEGE[3][1], ("n150", .0), ("n540", .10), ("haken", .0), e=WEGE[4][0]), *halt("t1", WEGE[4][1], ("freistellungsauftrag", .08), ("ohne2", .0), ("steuerfrei", .08), e=WEGE[5][0]), *halt("app", WEGE[5][1], ("freistellungsauftrag2", .10), e="fertig+0.26"), k("direkt+0.24", TE), k("am", TE), k("etfs2+1.0", TE, .025)]
+       *halt("t2", WEGE[3][1], ("n150", .0), ("n540", .10), ("haken", .0), e=WEGE[4][0]), *halt("t1", WEGE[4][1], ("freistellungsauftrag", .08), ("ohne2", .0), ("steuerfrei", .08), e=WEGE[5][0]), *halt("app", WEGE[5][1], ("freistellungsauftrag2", .10), e="fertig+0.26"), ["machs+0.05", X["app"] + .55, -.90, .172, 90, 0], k("direkt+0.24", TE), k("am", TE), k("etfs2+1.0", TE, .025)]
 G = dict(mass=.11, dist=.75, blende=.0022, cam=CAM); ob = lambda n, **q: dict(room=n, bild=[1, 960, 710], fokus_welt=(X[n], 0, .15), enter="", **G, **q)
 S = [dict(room="start", bild=[1, 960, 960], tisch=True, vorn=1, fokus_welt=(0, 0, TH + .05), enter="", **G, brett=(500, 1480, 1.06), ref="du", auf=.215),
      dict(room="flug", bild=[1, 960, 710], ab="und-0.13", fokus_welt=(X["liste"], .3, .2), enter="", **G),
@@ -43,5 +43,5 @@ KLANG = [*[muenze(f"diese+{.10 + .045 * i:.3f}", i, .034 - .002 * i, .5 - .11 * 
 if __name__ == "__main__":
     E = baue("tipps", "5 Geldtipps für 2027: Aufnahme des Nutzers ungeschnitten, eine weiße Welt, Kamera fährt von Ort zu Ort (film_tipps.py)", W, S, voice="/tmp/claude-0/story/tipps/stimme.wav", date="1. Januar 2027", boden={"x": 0},
              anker={"b15": [X["t5"] - .135, -.0275, .197], "b02": [X["t5"] + .135, -.0275, .258], "rot": [X["t5"] - .135, -.0275, .2595], **{f"p{i}": [X["t3"] - .233 + i * .138, 0, p * .0022] for i, p in enumerate((100, 67, 50, 40))}, **{f"a{i}": [X["t3"] - .180 + i * .138, 0, n * .049] for i, n in enumerate((2, 3, 4, 5))},
-                    "e2": [X["t2"] - .02, -.05, .10], "z2": [X["t2"] - .02, -.05, .24], "u1": [X["t1"] - .17, 0, 0], "w1": [X["t1"] + .17, 0, 0]},
-             fluss=FLUSS, cap_worte=2, cap_zeichen=15, klang=KLANG, bild_dauer=.9, stoss=[["diese+0.16", .5], ["n42-0.02", .4]])
+                    "e2": [X["t2"] - .02, -.05, .10], "z2": [X["t2"] - .02, -.05, .24], "u1": [X["t1"] - .17, 0, 0], "w1": [X["t1"] + .17, 0, 0], "w2": [X["t1"] + .17, 0, .142]},
+             fluss=FLUSS, cap_worte=2, cap_zeichen=15, cap_bis={"FÜR 2027": 2.3}, klang=KLANG, bild_dauer=.9, stoss=[["diese+0.16", .5], ["n42-0.02", .4]])

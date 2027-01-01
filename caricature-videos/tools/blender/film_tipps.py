@@ -31,13 +31,13 @@ def rauf(T, t, d=.5, h=.55): return T.an(t).bewegt(lambda q: ((0, 0, -h * (1 - a
 def runter(T, t, d=.4, h=.55): return T.aus(t + d).bewegt(lambda q: ((0, 0, -h * ein3((q - t) / d)), (0, 0, 0), (1, 1, 1)))
 
 
-def tisch(x): kasten(x - .42, x + .42, -.24, .17, .0, TH - .022, klar("#F3F5F8"), .012); kasten(x - .44, x + .44, -.26, .185, TH - .022, TH, klar("#FAFBFC"), .006); kasten(x - .44, x + .44, -.2605, .1855, TH - .026, TH - .021, klar("#232833"), .001); kasten(x - .44, x + .44, .176, .187, TH - .030, TH + .0045, klar("#232833"), .0015)
+def tisch(x, v=-.26): kasten(x - .42, x + .42, v + .02, .17, .0, TH - .022, klar("#F3F5F8"), .012); kasten(x - .44, x + .44, v, .185, TH - .022, TH, klar("#FAFBFC"), .006); kasten(x - .44, x + .44, v - .0005, .1855, TH - .026, TH - .021, klar("#232833"), .001); kasten(x - .44, x + .44, .176, .187, TH - .030, TH + .0045, klar("#232833"), .0015)
 TUERME = [(-.132, 9), (-.100, 15), (.050, 22), (.082, 29)]; SCHLUSS = [(-.060, 9), (-.024, 15), (.050, 22), (.082, 29)]; HOCH = (.118, 46); YT = -.055
 
 
 def tuerme(F, x0, kippt, weg):
     """fünf Münztürme = fünf Tipps; der höchste (Tipp 1) kippt im ersten Moment um"""
-    M = b.muenze_(); T0 = F.teil(lambda: (tisch(x0), [b.stapel(M, n, x0 + x, YT, TH, i, .0003) for i, (x, n) in enumerate(TUERME if kippt else SCHLUSS)]), um=(x0, 0, 0)).bewegt(lambda t: ((0, 0, -.62 * weg(t)), (0, 0, 0), (1, 1, 1)))
+    M = b.muenze_(); T0 = F.teil(lambda: (tisch(x0, -.26 if kippt else -.36), [b.stapel(M, n, x0 + x, YT, TH, i, .0003) for i, (x, n) in enumerate(TUERME if kippt else SCHLUSS)]), um=(x0, 0, 0)).bewegt(lambda t: ((0, 0, -.62 * weg(t)), (0, 0, 0), (1, 1, 1)))
     alt = set(bpy.data.objects); b.stapel(M, HOCH[1], x0 + HOCH[0], YT, TH, 7, .0003); los = [o for o in bpy.data.objects if o not in alt]
     if not kippt: [F.obj(o).bewegt(lambda t: ((0, 0, -.62 * weg(t)), (0, 0, 0), (1, 1, 1))) for o in los]; return
     start = [None if i < 7 else ((-.018 * (i - 6) / 1.6, -.004 * (i - 6) / 1.6, .002 * i), (0, -1.1 * (i / 46), 0)) for i in range(len(los))]
@@ -90,7 +90,7 @@ def sparplan(F, e):
     x = X["t3"]; strich(-.002, x - .28, x + .28); ta = (e["tipp3"] + .2, e["fällt"], e["der3"] + .1, e["kurs"] + .1); tg = (e["sparplan"] + .1, e["kaufst"], e["automatisch"], e["automatisch"] + .38)
     for i, (p, n) in enumerate(zip(PREIS, ANT)):
         px = x - .207 + i * .138; waechst(F.teil([bk(px - .026, 0, p * .00221, .046, RO)], um=(px - .026, 0, 0)), ta[i] - .1, .5)
-        for j in range(n): F.teil([kasten(px + .004, px + .050, -.023, .023, j * .049, j * .049 + .046, klar(GR), .004)], um=(px + .027, 0, j * .049)).fall(tg[i] + j * .07, .22, .2, .0)
+        for j in range(n): waechst(F.teil([kasten(px + .004, px + .050, -.023, .023, j * .049, j * .049 + .046, klar(GR), .004)], um=(px + .027, 0, j * .049)), tg[i] + .06 + j * .07, .26)      # ein Anteil wächst aus dem anderen, nichts fällt durch den Titel
 
 
 def depot(F, e):
@@ -123,7 +123,7 @@ def b_app(F, e):
 
 
 def b_ende(F, e):
-    x = X["ende"]; tuerme(F, x, False, lambda q: 1 - sm((q - e["direkt"] + .12) / .48)); T = F.teil(lambda: platte("kal4", x - .152, .04, TH, .100, .118), um=(x - .152, .04, TH)); t = e["am"] - .25; T.an(t).bewegt(lambda q: ((0, 0, .3 * (1 - aus3((q - t) / .35))), (0, 0, 0), (1, 1, 1)))
+    x = X["ende"]; tuerme(F, x, False, lambda q: 1 - sm((q - e["direkt"] + .12) / .48)); T = F.teil(lambda: platte("kal4", x - .152, .04, TH, .100, .118), um=(x - .152, .04, TH)); t = e["am"] - .25; T.an(t).bewegt(lambda q: ((0, 0, 0), (-86 * (1 - aus3((q - t) / .40)), 0, 0), (1, 1, 1)))                                                    # klappt vom Tisch auf
 
 
 def welt(F, *nur):

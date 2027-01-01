@@ -109,7 +109,7 @@ def main():
         if i >= 2 and mouth[i - 1] == 0 and mouth[i] == 3: mouth[i] = mouth[i + 1] = 2
     sm = np.convolve(np.clip((lev - 0.45) / 0.55, 0, 1), np.hanning(9) / np.hanning(9).sum(), mode="same")
     caps = [dict(s=c[0]["s"], e=c[-1]["e"], w=" ".join(re.sub(r"[.,!?:;]+$", "", x["w"]) for x in c).upper()) for c in chunks(words, maxc=cfg.get("cap_zeichen", 20), maxn=cfg.get("cap_worte", 3))]
-    for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45), 3)
+    for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45, (cfg.get("cap_bis") or {}).get(a["w"], 1e9)), 3)
     blinks, t = [], 1.7
     while t < total - 0.4: blinks.append(round(t, 2)); t += 2.3 + 1.5 * ((len(blinks) * 7919) % 10) / 10
     out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), hell=cfg.get("hell"), licht=cfg.get("licht"), boden=cfg.get("boden"), fluss=[[round(a, 3), *r] for a, *r in FL] or None, kopf=cfg.get("kopf"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), vorn=bool(s.get("vorn")), tisch=bool(s.get("tisch")), panda=bool(s["panda"] or cfg.get("fluss"))) for s in st],
