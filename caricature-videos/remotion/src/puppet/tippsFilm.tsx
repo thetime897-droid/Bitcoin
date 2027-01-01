@@ -14,7 +14,7 @@ g(E.letzte, { r: ["zeig", "eins", -34], l: H, f: "froh", turn: 3, gx: 0.8, gy: -
 g(E.n264, { r: ["jubel", "faust"], l: H, f: "begeistert", gx: 0.1, gy: -0.3 }); hop(E.n264 + 0.1, 44, 0.34);
 // 5 Kosten
 neu(ST.t5.t0 + 0.1, { r: ["zaehl", "offen"], l: H, f: "ernst", lean: 2 });
-g(E.teure, { r: ["zeig", "eins", -34], l: H, f: "skeptisch", turn: 3, gx: -0.5, gy: -0.9 });
+g(E.teure, { r: H, l: ["zeig", "eins", -34], f: "skeptisch", turn: -3, gx: -0.6, gy: -0.9 });
 g(E.n02, { r: ["zeig", "eins", -34], l: H, f: "froh", turn: 3, gx: 0.6, gy: -0.9 });
 g(E.nach, { r: ["kinn", "faust"], l: H, f: "denk", gx: 0.4, gy: -0.9 });
 roh(E.n48000, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", gx: 0.5, gy: -0.9, y: 20 }); hop(E.n48000, 60, 0.36);
@@ -59,11 +59,10 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   return <>
     <Titel t={t} a={E.n5 - 0.1} b={ST.start.t1} s={118}>5 <W t={t} a={E.geldtipps} c={BLAU}>Geldtipps</W></Titel>
     <Titel t={t} a={E.letzte - 0.1} b={ST.flug.t1 - 0.2} s={112}>Bis zu <W t={t} a={E.n264} c={GRUEN}>264 €</W></Titel>
-    <Titel t={t} a={E.kosten} b={E.nach - 0.15} s={112}>Kosten <W t={t} a={E.killen}>killen</W></Titel><Quelle t={t} a={E.n15} b={E.nach - 0.15}>Gebühr pro Jahr je 1.000 €</Quelle>
-    <An t={t} a={E.kosten + 0.4} b={E.nach - 0.2} k={K.c15} dy={-62}><Wert t={t > E.n15 - 0.05 ? "1,5 %" : "Gebühr"} u={t > E.n15 - 0.05 ? "15 €" : "teurer ETF"} c={RO} /></An><An t={t} a={E.n02 + 0.1} b={E.nach - 0.2} k={K.c02} dy={-62}><Wert t="0,2 %" u="2 €" c={KURSGRUEN} /></An>
-    <Titel t={t} a={E.nach} b={b("t5")} s={108}>{t < E.n48000 - 0.1 ? "30 Jahre" : <W t={t} a={E.n48000 - 0.1}>{`−${zaehl(t, E.n48000 - 0.05, 0.7, 0, 48000)} €`}</W>}</Titel><Quelle t={t} a={E.nach + 0.2} b={b("t5")}>Beispiel: 200 € im Monat, 7 % vor Kosten</Quelle>
-    {[0, 2, 5].map((i) => <An key={i} t={t} a={E.nach + 0.2 + i * 0.1} b={b("t5")} k={K[`j${i}`]} dy={48}><Wert t={`${[5, 0, 15, 0, 0, 30][i]} J.`} /></An>)}
-    <Titel t={t} a={E.zinsen} b={E.n250 - 0.2} s={104}>Zinsen <W t={t} a={E.einschalten} c={GRUEN}>einschalten</W></Titel><Titel t={t} a={E.n250 - 0.05} b={b("t4")} s={112}><W t={t} a={E.n250} c={GRUEN}>{`+${zaehl(t, E.n250, 0.6, 0, 250)} €`}</W> im Jahr</Titel><Quelle t={t} a={E.n10000} b={b("t4")}>Beispiel: 10.000 € zu 2,5 %, vor Steuern</Quelle>
+    <Titel t={t} a={E.kosten} b={E.nach - 0.15} s={112}>Kosten <W t={t} a={E.killen}>killen</W></Titel><Quelle t={t} a={E.kosten + 0.3} b={E.nach - 0.15}>zwei Beispiel-ETFs, gleicher Kurs</Quelle>
+    <Titel t={t} a={E.nach} b={b("t5")} s={108}>{t < E.n48000 - 0.1 ? `${zaehl(t, E.nach, 0.95, 0, 30)} Jahre` : <W t={t} a={E.n48000 - 0.1}>{`−${zaehl(t, E.n48000 - 0.05, 0.6, 0, 48000)} €`}</W>}</Titel><Quelle t={t} a={E.nach + 0.1} b={b("t5")}>Beispiel: 200 € im Monat, 7 % vor Kosten</Quelle>
+    <An t={t} a={E.fast} b={b("t5")} k={K.b15} dy={12}><Klein t="179.000 €" c="#fff" s={36} /></An><An t={t} a={E.fast} b={b("t5")} k={K.b02} dy={12}><Klein t="227.000 €" c="#fff" s={36} /></An><An t={t} a={E.n48000 + 0.25} b={b("t5")} k={K.rot} dy={13}><Klein t="−48.000 €" c="#fff" s={36} /></An>
+    <Titel t={t} a={E.zinsen} b={E.n10000 - 0.2} s={104}>Zinsen <W t={t} a={E.einschalten} c={GRUEN}>einschalten</W></Titel><Titel t={t} a={E.n10000} b={E.n250 - 0.2} s={104}>10.000 € zu <W t={t} a={E.n25} c={BLAU}>2,5 %</W></Titel><Titel t={t} a={E.n250 - 0.05} b={b("t4")} s={112}><W t={t} a={E.n250} c={GRUEN}>{`+${zaehl(t, E.n250, 0.6, 0, 250)} €`}</W> im Jahr</Titel><Quelle t={t} a={E.n10000} b={b("t4")}>Beispielzins, vor Steuern</Quelle>
     <Titel t={t} a={E.das2} b={E.sparplan - 0.15} s={92}>Keine <W t={t} a={E.anlageberatung}>Anlageberatung</W></Titel><Titel t={t} a={E.sparplan} b={E.fällt - 0.12} s={96}>Sparplan an, <W t={t} a={E.kopf} c={BLAU}>Kopf aus</W></Titel><Titel t={t} a={E.fällt} b={b("t3")} s={96}>Kurs fällt, <W t={t} a={E.mehr} c={GRUEN}>mehr Anteile</W></Titel><Quelle t={t} a={E.sparplan} b={b("t3")}>Beispielkurs, 200 € im Monat</Quelle>
     {mon(0, E.keine, E.sparplan, b("t3") + 0.1)}{mon(1, E.fällt, E.kaufst, b("t3") + 0.1)}{mon(2, E.der3 + 0.1, E.automatisch, b("t3") + 0.1)}{mon(3, E.kurs + 0.1, E.automatisch + 0.38, b("t3") + 0.1)}
     <Titel t={t} a={E.altersvorsorge - 0.1} b={E.n150 - 0.15} s={84}><W t={t} a={E.altersvorsorge} c={BLAU}>Altersvorsorgedepot</W></Titel><Titel t={t} a={E.n150} b={E.der4 - 0.15} s={108}>150 € <W t={t} a={E.maximale} c={GRUEN}>im Monat</W></Titel><Quelle t={t} a={E.maximale} b={E.haken - 0.15}>so viel wird höchstens gefördert</Quelle>
@@ -76,4 +75,4 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     <Titel t={t} a={E.direkt} s={112}>Bis <W t={t} a={E.n42 - 0.1}>4. Januar</W></Titel><Quelle t={t} a={E.steuern4} y={448}>dann wird die Vorabpauschale abgebucht</Quelle>
   </>;
 };
-export const Tipps = film("tipps", data, B, Grafik, { walks: ([[E.euro + 0.05, E.n52 + 0.1], [E.euro2 + 0.15, E.n4 + 0.2], [E.nichtstun + 0.35, E.n3 + 0.2], [E.anteile + 0.1, E.n2 + 0.2], [E.n65 + 0.5, E.wichtigste + 0.05], [E.euro10 + 0.1, E.app + 0.1]] as const).map(([a, b]) => ({ a, b, from: 0, to: 640, band: true })) });
+export const Tipps = film("tipps", data, B, Grafik, { walks: ([[E.euro + 0.05, E.n52 + 0.1], [E.euro2 + 0.08, E.n4 + 0.3], [E.nichtstun + 0.3, E.n3 + 0.3], [E.anteile + 0.06, E.n2 + 0.33], [E.n65 + 0.5, E.wichtigste + 0.05], [E.euro10 + 0.1, E.app + 0.1], [E.fertig + 0.15, E.direkt]] as const).map(([a, b]) => ({ a, b, from: 0, to: 640, band: true })) });

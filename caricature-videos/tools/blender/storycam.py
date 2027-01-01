@@ -79,7 +79,8 @@ def view(plan, t):
     k, cx, cy = plan.get("safe") or (1.0, W / 2, H / 2); z = 1.0
     if any(s.get("bild") for s in plan.get("stations", [])):                                                     # Bildlage je Station: bild = [Maßstab, y alt, y neu, x alt, x neu] rückt die Welt nach oben, unten bleibt Platz für den Panda
         st = plan["stations"]; i = index(plan, t); L = [_bild(q) for q in st]; k, cx, cy = L[i]
-        for j, u in ((i - 1, .5 + (t - st[i]["t0"]) / .32), (i + 1, .5 + (st[i]["t1"] - t) / .32)):
+        D_ = plan.get("bild_dauer") or .32                                                                       # große Welt: Bildlage wandert so lange wie die Kamerafahrt
+        for j, u in ((i - 1, .5 + (t - st[i]["t0"]) / D_), (i + 1, .5 + (st[i]["t1"] - t) / D_)):
             if 0 <= j < len(st) and u < 1: g = sm(u); k, cx, cy = (a * g + b * (1 - g) for a, b in zip((k, cx, cy), L[j]))
         V = [_bild({"bild": [1.0, *q["bild"][1:3]]}) if q.get("bild") and q["bild"][0] < 1 else L[n] for n, q in enumerate(st)]   # Schwenk bei verkleinertem Motiv: kurz bildfüllend, damit nichts am Rand des gerechneten Bildes abgeschnitten wirkt, dann zieht es sich an seinen Platz zurück
         for j, d in ((i, t - st[i]["t0"]), (i + 1, t - st[i]["t1"])):
