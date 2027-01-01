@@ -185,3 +185,8 @@ macht): als eigenes Theme (`"theme": "neon"`) bauen – transparenter Hintergrun
 - `cx5.js` (Serie „Hebelideen im Test“): `cxCatapult`, `cxClapper`, `cxCrane`, `cxPro` (Profi-Chart aus `engine/data-<aktie>.js`: Kerzen, 50-/200-Tage-Linie, RSI, Kamera, Zonen, Pfade), `cxGears`, `cxTen`, `cxValue`, `cxLaser`, `cxTicket`, `cxTubes`
 - `cx6.js` (Buffett-Wette): `cxCase`, `cxRing`, `cxRace`, `cxSign`, `cxFive`, `cxCrash`, `cxHang`, `cxCalendar`, `cxLift`, `cxDuel`, `cxPallets`, `cxTap`, `cxBridge`, `cxButtons`
 - `cx7.js` (Chipindustrie): `cxLithoX`, `cxTransfer`, `cxPattern`, `cxShipment`, `cxServerUp`, `cxThrone`, `cxFountain`, `cxRug`, `cxShutter`, `cxSaw`, `cxFlood`, `cxMagnify`, `cxPuzzle`, `cxSwipe`
+
+### Szenen aus `cx8.js` und `cx9.js`
+
+- `cx8` (Kredit, Rivalen, Geldkreislauf): `cxVaultOut`, `cxChess`, `cxRedact`, `cxPepper`, `cxWeld`, `cxSlot`, `cxCastle`, `cxBait`, `cxLoop`, `cxCards`, `cxSlip`, `cxCrownBubble`. Beispiel: `storyboards/broadcom-oracle.json`
+- `cx9` (ETF-Duell): `cxDethrone`, `cxFrames`, `cxZoomOut`, `cxCan`, `cxChairs`, `cxSink`, `cxCurtain`, `cxPassport`, `cxPizza`, `cxWrecking`, `cxClimb`, `cxXray`, `cxTug`. Beispiel: `storyboards/msci-world-bye.json`
