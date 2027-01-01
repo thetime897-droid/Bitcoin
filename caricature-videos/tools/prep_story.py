@@ -72,7 +72,7 @@ def main():
         if not isinstance(P, dict): return P
         if "modul" in P: g = getattr(__import__(P["modul"]), P["weg"]); return g(t - T(P["ab"])) if "ab" in P else g(t, E)                                       # bewegter Gegenstand mit eigener Bahn (z. B. tank_blatt.griff)
         w = math.radians(P["winkel"] - sum(g * sc.sm((t - T(a)) / d) for g, a, d in P["dreh"])); x, y, z = P["um"]; return (x + P["laenge"] * math.sin(w), y, z + P["laenge"] * math.cos(w))
-    FL = [[T(a), *r] for a, *r in cfg.get("fluss") or []]
+    FL = sorted([T(a), *r] for a, *r in cfg.get("fluss") or [])
     def fluss(t, s, q):
         """Panda bleibt durchgehend im Bild stehen, nur die Welt wechselt: fluss = [[ab, x, Oberkante Kopf, Größe, Dauer], …]; Stationen mit "tisch" nehmen ihren Platz im Raum (hinter dem Pult)"""
         P = np.array(FL[0][1:4], float)

@@ -1,5 +1,5 @@
-"""„5 Geldtipps für 2027“: EINE große weiße Welt. Alle fünf Orte stehen auf demselben Boden nebeneinander, die Kamera fährt von Ort zu Ort (Erzählweise finanzlehre).
-Jede Station baut dieselbe Welt; nur die Kamera und die Zeiten unterscheiden sich. Im Überflug steht schon alles fertig da."""
+"""„5 Geldtipps für 2027“: EINE große weiße Welt. Tisch, Übersichtstafel und alle Orte stehen auf demselben Boden, so dicht, dass beim Fahren nie ein leeres Bild entsteht.
+Die Kamera fährt zur Tafel mit den fünf Tipps und schwenkt von dort in Tipp 5. Keine Nummern an den Orten: die Nummer sagt der Sprecher. Jede Station baut dieselbe Welt."""
 import math
 import numpy as np
 import bpy
@@ -13,7 +13,7 @@ from film import sm, klemm, aus3, ein3
 from film_burger import neue
 from film_steuer import klar, bk, strich, glas, waechst, zieht
 from real import kasten, schrift
-B = Path("/tmp/claude-0/real/bild_tipps"); X = dict(start=0, t5=1.55, t4=2.85, t3=4.15, t2=5.45, t1=6.75, app=7.85, ende=9.05); TH = .40
+B = Path("/tmp/claude-0/real/bild_tipps"); X = dict(start=0, liste=.85, t5=1.70, t4=2.55, t3=3.40, t2=4.25, t1=5.10, app=5.85, ende=6.75); TH = .40
 GR, RO, BL, TI, GO = "#0C8A4C", "#C4161C", "#1F5FD0", "#1E2430", "#E0A526"
 wert = lambda j, q, m=200: m * ((1 + q) ** j - 1) / ((1 + q) ** (1 / 12) - 1) * (1 + q) ** (1 / 12)
 bild = lambda n: r.bildstoff("t_" + n, B / f"{n}.png", .5, 0)
@@ -48,13 +48,25 @@ def tuerme(F, x0, kippt, weg):
 
 
 def steht(o): bpy.context.view_layer.update(); o.location.z -= min((o.matrix_world @ Vector(c)).z for c in o.bound_box); return o
-def zahl(n, x): steht(schrift(str(n), x - .60, .55, .0, .50, klar(BL), (90, 0, 0), tief=.05))
+
+
+def liste(F, e):
+    """Übersichtstafel: fünf drehbare Zeilen zwischen zwei schmalen Pfosten. Zeilen klappen nacheinander auf, „264“ dreht Zeile 1 auf Grün, vor Tipp 5 dreht Zeile 5 auf Blau"""
+    x = X["liste"]; w, h, D, Y = .62, .078, .007, .30; DU = klar("#232833")
+    for s in (-1, 1): kasten(x + s * (w / 2 + .010) - .005, x + s * (w / 2 + .010) + .005, Y - .006, Y + .006, 0, .447, DU, .002); kasten(x + s * (w / 2 + .010) - .016, x + s * (w / 2 + .010) + .016, Y - .06, Y + .06, 0, .008, DU, .003)
+    for i, n in enumerate((5, 4, 3, 2, 1)):
+        z = .018 + .039 + (4 - i) * .086; t = e["n2027"] + .86 + i * .10; d = {5: e["steuern"] + .16, 1: e["n264"] - .22}.get(n)
+        def bau(n=n, z=z, d=d):
+            kasten(x - w / 2, x + w / 2, Y - D + .0008, Y + D - .0008, z - h / 2, z + h / 2, klar("#E9EDF2"), .002); V = [(-w / 2, -h / 2), (w / 2, -h / 2), (w / 2, h / 2), (-w / 2, h / 2)]; r.flaeche([(x + a, Y - D, z + b) for a, b in V], bild(f"r{n}"))
+            if d: r.flaeche([(x + a, Y + D, z - b) for a, b in V], bild(f"r{n}b"))
+        def weg(q, t=t, d=d, n=n): v = sm((q - d) / .42) if d else 0; l = sm((q - e["letzte"] + .1) / .3) * .035 if n == 1 else 0; return (0, -l - .03 * math.sin(math.pi * v), 0), (-88 * (1 - aus3((q - t) / .45)) - 180 * v, 0, 0), (1, 1, 1)
+        F.teil(bau, um=(x, Y, z)).bewegt(weg)
 
 
 def kosten(F, e):
     """teurer und günstiger ETF als Steckbrief, dann wächst aus jedem 30 Jahre lang ein Balken (200 € im Monat, 7 % vor Kosten); das rote Stück fehlt dem teuren"""
     x = X["t5"]; k = .29 / wert(30, .068); g = e["nach"] - .05; jahr = lambda q: 30 * (1 - (1 - klemm((q - e["nach"]) / .95)) ** 2.2); T = F.teil([strich(-.002, x - .27, x + .27)], um=(x, 0, 0)); T.an(e["sind"])
-    for px, q_, B_, ta, tz in ((x - .135, .055, ("teuer0", "teuer"), e["kosten"] - .12, e["n15"] - .03), (x + .135, .068, ("billig",), e["statt"] + .02, None)):
+    for px, q_, B_, ta, tz in ((x - .135, .055, ("teuer0", "teuer"), -9., e["n15"] - .03), (x + .135, .068, ("billig",), e["statt"] + .02, None)):
         for n in B_:
             P = F.teil(lambda: platte(n, px, -.012, 0, .205, .259), um=(px, 0, 0)); P.an(ta)
             if len(B_) > 1: P.aus(tz) if n == "teuer0" else P.an(tz)
@@ -75,7 +87,7 @@ PREIS, ANT = (100, 67, 50, 40), (2, 3, 4, 5)                                    
 
 
 def sparplan(F, e):
-    x = X["t3"]; strich(-.002, x - .28, x + .28); ta = (e["keine"], e["fällt"], e["der3"] + .1, e["kurs"] + .1); tg = (e["sparplan"] + .1, e["kaufst"], e["automatisch"], e["automatisch"] + .38)
+    x = X["t3"]; strich(-.002, x - .28, x + .28); ta = (e["tipp3"] + .2, e["fällt"], e["der3"] + .1, e["kurs"] + .1); tg = (e["sparplan"] + .1, e["kaufst"], e["automatisch"], e["automatisch"] + .38)
     for i, (p, n) in enumerate(zip(PREIS, ANT)):
         px = x - .207 + i * .138; waechst(F.teil([bk(px - .026, 0, p * .00221, .046, RO)], um=(px - .026, 0, 0)), ta[i] - .1, .5)
         for j in range(n): F.teil([kasten(px + .004, px + .050, -.023, .023, j * .049, j * .049 + .046, klar(GR), .004)], um=(px + .027, 0, j * .049)).fall(tg[i] + j * .07, .22, .2, .0)
@@ -98,7 +110,7 @@ def freistellung(F, e):
     x = X["t1"]; k = .000142; a, c, bb = x - .17, x + .17, .105; strich(-.002, x - .27, x + .27)
     P = F.teil(lambda: platte("auftrag", x, .05, .0, .155, .210), um=(x, .05, 0)); t = e["freistellungsauftrag"] - .15; z = e["ohne2"] - .1
     P.an(t).bewegt(lambda q: ((0, -.16 * (1 - sm((q - z) / .5)), -.4 * (1 - aus3((q - t) / .5))), (0, 0, 0), (1.25 - .25 * sm((q - z) / .5),) * 3))
-    an = e["wichtigste"]; w = e["n2642"] - .1; waechst(F.teil([bk(a, 0, 1000 * k, bb, GR)], um=(a, 0, 0)), an, .6).aus(w); F.teil([bk(a, 0, 736 * k, bb, GR)], um=(a, 0, 0)).an(w)
+    an = e["und5"]; w = e["n2642"] - .1; waechst(F.teil([bk(a, 0, 1000 * k, bb, GR)], um=(a, 0, 0)), an, .6).aus(w); F.teil([bk(a, 0, 736 * k, bb, GR)], um=(a, 0, 0)).an(w)
     R = F.teil([bk(a, 736 * k + .0005, 1000 * k, bb, RO)], um=(a, 0, 736 * k)).an(w); R.bewegt(lambda q: ((0, 0, .055 * sm((q - w) / .5)), (0, 0, 0), (1, 1, 1)))
     waechst(F.teil([bk(c, 0, 1000 * k, bb, GR)], um=(c, 0, 0)), e["ihm"], .5); waechst(F.teil([bk(c, 1000 * k + .001, 2000 * k, bb, GR)], um=(c, 0, 1000 * k)), e["insgesamt"], .6)
 
@@ -111,27 +123,22 @@ def b_app(F, e):
 
 
 def b_ende(F, e):
-    x = X["ende"]; tuerme(F, x, False, lambda q: 1 - sm((q - e["direkt"] + .16) / .58)); T = F.teil(lambda: platte("kal4", x - .152, .04, TH, .100, .118), um=(x - .152, .04, TH)); t = e["am"] - .25; T.an(t).bewegt(lambda q: ((0, 0, .3 * (1 - aus3((q - t) / .35))), (0, 0, 0), (1, 1, 1)))
+    x = X["ende"]; tuerme(F, x, False, lambda q: 1 - sm((q - e["direkt"] + .12) / .48)); T = F.teil(lambda: platte("kal4", x - .152, .04, TH, .100, .118), um=(x - .152, .04, TH)); t = e["am"] - .25; T.an(t).bewegt(lambda q: ((0, 0, .3 * (1 - aus3((q - t) / .35))), (0, 0, 0), (1, 1, 1)))
 
 
-def welt(F, nur, fertig=False):
-    buehne(.35, kachel=0, sonne=1.05, hoehe=70, hell=.92); e = {k: -9. for k in F.E} if fertig else dict(F.E)
-    for n in range(1, 6):
-        x = X[f"t{n}"]; v = F.teil(lambda: zahl(n, x), um=(x, 0, 0))                           # im Überflug steht jede Zahl direkt vor ihrem Ort, beim Anflug gleitet sie nach hinten an ihren Platz
-        if fertig: v.bahn(lambda q: (.20 * (1 - sm((q - F.E["euro"]) / .36)), -.55 * (1 - sm((q - F.E["euro"]) / .36)), 0))
-    if "start" in nur: tuerme(F, 0, True, lambda q: sm((q - F.E["n2027"] - .40) / .66))
-    for n, f in (("t5", kosten), ("t4", zinsen), ("t3", sparplan), ("t2", depot), ("t1", freistellung), ("app", b_app), ("ende", b_ende)):
-        if n not in nur: continue
-        v = len(F.T); f(F, e)
-        if fertig: [runter(T, F.E["euro"] - .15, .4, .42) for T in F.T[v:]]      # beim Anflug sinkt das fertige Bild in den Boden, der Ort beginnt leer
+def welt(F, *nur):
+    buehne(.35, kachel=0, sonne=1.05, hoehe=70, hell=.92); e = F.E
+    if "start" in nur: tuerme(F, 0, True, lambda q: sm((q - e["n2027"] - .40) / .60))
+    for n, f in (("liste", liste), ("t5", kosten), ("t4", zinsen), ("t3", sparplan), ("t2", depot), ("t1", freistellung), ("app", b_app), ("ende", b_ende)):
+        if n in nur: f(F, e)
 
 
-def start(F): welt(F, ("start", "t5", "t4", "t3", "t2", "t1"), True)
-def flug(F): welt(F, ("t5", "t4", "t3", "t2", "t1"), True)
-def t5(F): welt(F, ("t5", "t4"))
-def t4(F): welt(F, ("t5", "t4", "t3"))
-def t3(F): welt(F, ("t4", "t3", "t2"))
-def t2(F): welt(F, ("t3", "t2", "t1"))
-def t1(F): welt(F, ("t2", "t1", "app"))
-def app(F): welt(F, ("t1", "app"))
-def ende(F): welt(F, ("t1", "app", "ende"))
+def start(F): welt(F, "start", "liste")
+def flug(F): welt(F, "liste", "t5")
+def t5(F): welt(F, "liste", "t5", "t4")
+def t4(F): welt(F, "t5", "t4", "t3")
+def t3(F): welt(F, "t4", "t3", "t2")
+def t2(F): welt(F, "t3", "t2", "t1")
+def t1(F): welt(F, "t2", "t1", "app")
+def app(F): welt(F, "t1", "app", "ende")
+def ende(F): welt(F, "app", "ende")

@@ -10,7 +10,7 @@ neu(0, { r: ["praesHoch", "offen"], l: H, f: "begeistert", gx: 0.7, gy: 0.6 });
 roh(0.13, { r: ["wange", "offen"], l: ["wange", "offen"], f: "panik", gx: 0.5, gy: 0.9, tilt: -6, y: 30 }); hop(0.16, 60, 0.3);
 roh(0.6, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "staun", gx: -0.2, gy: 0.9, tilt: -3 });
 g(E.brauchst, { r: ["zaehl", "offen"], l: H, f: "ernst", lean: 3 });
-g(E.letzte, { r: ["zeig", "eins", -34], l: H, f: "froh", turn: 3, gx: 0.8, gy: -0.6 });
+g(E.letzte, { r: ["zeig", "eins", -30], l: H, f: "froh", turn: 3, gx: 0.8, gy: -0.6 });
 g(E.n264, { r: ["jubel", "faust"], l: H, f: "begeistert", gx: 0.1, gy: -0.3 }); hop(E.n264 + 0.1, 44, 0.34);
 // 5 Kosten
 neu(ST.t5.t0 + 0.1, { r: ["zaehl", "offen"], l: H, f: "ernst", lean: 2 });
@@ -57,8 +57,7 @@ const RO = "#C4161C";
 const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   const b = (n: string) => ST[n].t1 - 0.36, mon = (i: number, a: number, c: number, e: number) => <React.Fragment key={i}><An t={t} a={a + 0.2} b={e} k={K[`p${i}`]} dy={-14}><Klein t={["100 €", "67 €", "50 €", "40 €"][i]} c={RO} /></An><An t={t} a={c + 0.3} b={e} k={K[`a${i}`]} dy={-14}><Klein t={["2", "3", "4", "5"][i]} c={KURSGRUEN} s={54} /></An></React.Fragment>;
   return <>
-    <Titel t={t} a={E.n5 - 0.1} b={ST.start.t1} s={118}>5 <W t={t} a={E.geldtipps} c={BLAU}>Geldtipps</W></Titel>
-    <Titel t={t} a={E.letzte - 0.1} b={ST.flug.t1 - 0.2} s={112}>Bis zu <W t={t} a={E.n264} c={GRUEN}>264 €</W></Titel>
+    <Titel t={t} a={E.n5 - 0.1} b={E.n2027 + 0.48} s={118}>5 <W t={t} a={E.geldtipps} c={BLAU}>Geldtipps</W></Titel>
     <Titel t={t} a={E.kosten} b={E.nach - 0.2} s={112}>Kosten <W t={t} a={E.killen}>killen</W></Titel><Quelle t={t} a={E.kosten + 0.3} b={E.nach - 0.15}>zwei Beispiel-ETFs, gleicher Kurs</Quelle>
     <Titel t={t} a={E.nach} b={b("t5")} s={108}>{t < E.n48000 - 0.1 ? `${zaehl(t, E.nach, 0.95, 0, 30)} Jahre` : <W t={t} a={E.n48000 - 0.1}>{`−${zaehl(t, E.n48000 - 0.2, 0.75, 0, 48000)} €`}</W>}</Titel><Quelle t={t} a={E.nach + 0.1} b={b("t5")}>Beispiel: 200 € im Monat, 7 % vor Kosten</Quelle>
     <An t={t} a={E.fast} b={b("t5")} k={K.b15} dy={12}><Klein t="179.000 €" c="#fff" s={36} /></An><An t={t} a={E.fast} b={b("t5")} k={K.b02} dy={12}><Klein t="227.000 €" c="#fff" s={36} /></An><An t={t} a={E.n48000 + 0.25} b={b("t5")} k={K.rot} dy={13}><Klein t="−48.000 €" c="#fff" s={36} /></An>
@@ -72,7 +71,7 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     <Titel t={t} a={E.ohne2} b={E.mit2 - 0.2} s={112}>Ohne: <W t={t} a={E.n2642}>−264 €</W></Titel><Titel t={t} a={E.mit2} b={E.bei3 - 0.2} s={112}>Mit: <W t={t} a={E.bleiben} c={GRUEN}>0 € Steuer</W></Titel><Titel t={t} a={E.bei3} b={b("t1")} s={112}>Paare: <W t={t} a={E.n2000} c={GRUEN}>2.000 €</W></Titel><Quelle t={t} a={E.ohne2} b={b("t1")}>1.000 € Gewinn, ohne Kirchensteuer</Quelle>
     <An t={t} a={E.von + 0.2} b={E.euro10 - 0.05} k={K.u1} dy={48}><Klein s={38} t={`ohne: ${t > E.n2642 ? "736 €" : "1.000 €"}`} c={RO} /></An><An t={t} a={E.ihm + 0.2} b={E.euro10 - 0.05} k={K.w1} dy={48}><Klein s={38} t={`mit: ${t > E.insgesamt + 0.35 ? "2.000 €" : "1.000 €"}`} c={KURSGRUEN} /></An>
     {([["app", "App öffnen"], ["steuern3", "Steuern"], ["freistellungsauftrag2", "Freistellungsauftrag"], ["betrag", "Betrag rein"], ["fertig", "Fertig"]] as const).map(([k, s], i, L) => <Titel key={k} t={t} a={E[k] - 0.05} b={i < 4 ? E[L[i + 1][0]] - 0.22 : b("app")} s={i === 2 ? 84 : 116}><W t={t} a={E[k]} c={i === 4 ? GRUEN : BLAU}>{s}</W></Titel>)}
-    <Titel t={t} a={E.direkt} s={112}>Bis <W t={t} a={E.n42 - 0.1}>4. Januar</W></Titel><Quelle t={t} a={E.steuern4} y={448}>dann wird die Vorabpauschale abgebucht</Quelle>
+    <Titel t={t} a={E.machs} s={112}>Bis <W t={t} a={E.n42 - 0.1}>4. Januar</W></Titel><Quelle t={t} a={E.steuern4} y={448}>dann wird die Vorabpauschale abgebucht</Quelle>
   </>;
 };
-export const Tipps = film("tipps", data, B, Grafik, { walks: ([[E.euro + 0.05, E.n52 + 0.1], [E.euro2 + 0.08, E.n4 + 0.3], [E.nichtstun + 0.3, E.n3 + 0.3], [E.anteile + 0.06, E.n2 + 0.33], [E.n65 + 0.5, E.wichtigste + 0.05], [E.euro10 + 0.1, E.app + 0.1], [E.fertig + 0.15, E.direkt]] as const).map(([a, b]) => ({ a, b, from: 0, to: 640, band: true })) });
+export const Tipps = film("tipps", data, B, Grafik, { walks: ([[E.n2027 + 0.95, E.letzte - 0.1], [E.steuern + 0.56, E.kosten + 0.3], [E.euro2 + 0.08, E.n4 + 0.3], [E.nichtstun + 0.3, E.n3 + 0.3], [E.anteile + 0.06, E.n2 + 0.33], [E.n65 + 0.5, E.wichtigste + 0.05], [E.euro10 + 0.05, E.app + 0.1], [E.fertig + 0.26, E.direkt]] as const).map(([a, b]) => ({ a, b, from: 0, to: 800, c: 360, band: true })) });
