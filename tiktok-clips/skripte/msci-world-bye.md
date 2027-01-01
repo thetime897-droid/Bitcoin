@@ -1,6 +1,6 @@
 # FACELESS SHORT: BYE-BYE MSCI WORLD: DER LIEBLINGS-ETF IST GESTÜRZT
 
-*166 Wörter, Clips zusammen 66.8 s inklusive Pausen. Gezeichnete Filmszenen (`cx`), Intro-Pop und Soundeffekte. Stand: 01.01.2027.*
+*194 Wörter, Clips zusammen 77.7 s inklusive Pausen. Gezeichnete Filmszenen (`cx`), Intro-Pop und Soundeffekte. Stand: 01.01.2027.*
 
 **Hook-Text (On-Screen):** **BYE-BYE MSCI WORLD 😱 DER NEUE KÖNIG IST DA**
 
@@ -47,6 +47,9 @@ Musst du also wechseln? ⏸️ Nicht automatisch. · Aber du solltest wissen, ·
 **1:02** `13` *(direkt in die Kamera)*
 Und **du?** · MSCI World · oder All-World? ⏸️ Keine Anlageberatung.
 
+**1:06** `14` *(vertraulich, letzter Tipp)*
+Und achte auf die **TER!** ⏸️ Also die **laufenden** Kosten. · MSCI World: · **0,20 Prozent** im Jahr. · All-World: · nur **0,14!** ⏸️ Bei 10.000 Euro · zahlst du also **14** statt **20 Euro.**
+
 ## Reiner Text (ohne Zeichen)
 
 Bye-bye, MSCI World! Der Lieblings-ETF der Deutschen ist gestürzt!
@@ -75,6 +78,8 @@ Musst du also wechseln? Nicht automatisch. Aber du solltest wissen, was wirklich
 
 Und du? MSCI World oder All-World? Keine Anlageberatung.
 
+Und achte auf die TER! Also die laufenden Kosten. MSCI World: 0,20 Prozent im Jahr. All-World: nur 0,14! Bei 10.000 Euro zahlst du also 14 statt 20 Euro.
+
 ## Clips & Visuals
 
 | Clip | Was passiert |
@@ -92,6 +97,7 @@ Und du? MSCI World oder All-World? Keine Anlageberatung.
 | 11 `cxClimb` | Wettklettern: 286 % gegen 265 % |
 | 12 `cxXray` | Scanner zeigt, was im ETF steckt |
 | 13 `cxTug` | Tauziehen: Team Alt gegen Team Neu |
+| 14 `cxTer` | Geld tropft aus „TER“, dann Münzstapel: 20 € gegen 14 € im Jahr |
 
 ## Faktencheck
 
@@ -104,6 +110,8 @@ Und du? MSCI World oder All-World? Keine Anlageberatung.
 - **4.200 Firmen, 49 Länder** ✔ Laut Artikel.
 - **Rund 60 % USA im FTSE All-World** ⚠ Quellen nennen etwa 62 %, schwankt monatlich.
 - **286 % gegen 265 %** ⚠ Juni 2015 bis Juni 2026, aus einem Vergleichsportal. Kein Hinweis auf die Zukunft. In den 12 Monaten bis August 2026 lag der FTSE All-World vorn.
+- **TER 0,20 % gegen 0,14 %** ✔ Gilt für die beiden ETFs aus dem Ranking: iShares Core MSCI World (Acc) und Vanguard FTSE All-World (Acc), laut finanzen.net am 01.01.2027. Vanguard hat laut einer weiteren Quelle im Juli 2026 gesenkt, ältere Artikel nennen noch 0,22 %. ⚠ Andere ETFs auf dieselben Indizes haben andere Kosten.
+- **14 € statt 20 €** ✔ Gerechnet: 10.000 € mal 0,14 % und 0,20 %, pro Jahr, ohne Kursänderung, Ordergebühren und Spread.
 - Die Meinung des Autors zu einem dritten ETF ist bewusst nicht im Video.
 
 ## Quellen
@@ -111,6 +119,7 @@ Und du? MSCI World oder All-World? Keine Anlageberatung.
 - BÖRSE ONLINE: https://www.boerse-online.de/nachrichten/fonds/bye-bye-msci-world-deutsche-etf-sparer-haben-einen-neuen-liebling-20480600.html
 - extraETF: https://extraetf.com/de/news/beliebteste-etf-sparplaene-2026-ftse-all-world-ueberholt-msci-world
 - US-Anteil: https://vwrp.co.uk/what-is-the-msci-world-index/ und https://admiralmarkets.com/analytics/traders-blog/msci-world-index-changes-november-2026
+- TER: https://www.finanzen.net/etf/ishares-core-msci-world-etf-ie00b4l5y983 und https://www.finanzen.net/etf/vanguard-ftse-all-world-etf-ie00bk5bqt80
 - Renditevergleich: https://renditerezept.de/blog/msci-world-vs-ftse-all-world/
 
-*Alle Quellen außer BÖRSE ONLINE habe ich nur über die Suche gelesen. Keine Anlageberatung.*
+*Alle Quellen außer BÖRSE ONLINE und finanzen.net habe ich nur über die Suche gelesen. Keine Anlageberatung.*

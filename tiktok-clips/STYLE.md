@@ -189,4 +189,4 @@ macht): als eigenes Theme (`"theme": "neon"`) bauen – transparenter Hintergrun
 ### Szenen aus `cx8.js` und `cx9.js`
 
 - `cx8` (Kredit, Rivalen, Geldkreislauf): `cxVaultOut`, `cxChess`, `cxRedact`, `cxPepper`, `cxWeld`, `cxSlot`, `cxCastle`, `cxBait`, `cxLoop`, `cxCards`, `cxSlip`, `cxCrownBubble`. Beispiel: `storyboards/broadcom-oracle.json`
-- `cx9` (ETF-Duell): `cxDethrone`, `cxFrames`, `cxZoomOut`, `cxCan`, `cxChairs`, `cxSink`, `cxCurtain`, `cxPassport`, `cxPizza`, `cxWrecking`, `cxClimb`, `cxXray`, `cxTug`. Beispiel: `storyboards/msci-world-bye.json`
+- `cx9` (ETF-Duell): `cxDethrone`, `cxFrames`, `cxZoomOut`, `cxCan`, `cxChairs`, `cxSink`, `cxCurtain`, `cxPassport`, `cxPizza`, `cxWrecking`, `cxClimb`, `cxXray`, `cxTug`, `cxTer`. Beispiel: `storyboards/msci-world-bye.json`
