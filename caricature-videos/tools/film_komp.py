@@ -64,6 +64,9 @@ def main():
             if meta[s["room"]].get("pult") is None:                                    # Boden zählt nie als „davor“; bei schneller Kamera ist die Tiefe über die Belichtung gemittelt, also mehr Spielraum
                 ZZ = [(lambda q, S: q[2] + d * (S[2, 0] * vx + S[2, 1] * vy - S[2, 2]))(q, sc.basis(*q[3:5])) for q in (sc.camera(plan, t + e_, i)[:5] for e_ in (-.5 / FPS, .5 / FPS))]; m &= Zz > .0025 + .6 * np.abs(ZZ[1] - ZZ[0])
             elif t < s["t0"] + s.get("vorn_ab", 0): ky = sc.project(c, (0, meta[s["room"]]["pult"], 0)); m &= (y + .5) * H / h > (ky[1] - 4 if ky else 0)          # solange noch etwas auf den Tisch fällt, bleibt der Panda davor zu sehen
+            if meta[s["room"]].get("pult") is not None and sc.speed(plan, t) > 5:       # schnelle Kamera: Tiefe an der Tischkante ist verwischt → Kante als gerade Linie nehmen, sonst franst der Panda dort aus
+                K = [sc.project(c, (u, meta[s["room"]]["pult"], 0)) for u in (-.25, .25)]
+                if all(K): li = (K[0][1] + (K[1][1] - K[0][1]) * ((x + .5) * W / w - K[0][0]) / (K[1][0] - K[0][0])) * h / H; un = y + .5 - li; m = np.where(np.abs(un) < 11, un > -1, m)
             m = cv2.GaussianBlur(cv2.medianBlur(m.astype("u1") * 255, 7).astype("f4") / 255, (0, 0), 1.0); al = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR); al = np.clip((al - .22) / .6, 0, 1)
             if zoom: al = cv2.warpAffine(al, M, (W, H))
             r = p[2]; x0, x1, y0, y1 = (int(np.clip(q, 0, g_)) for q, g_ in ((p[0] - 520 * r, W), (p[0] + 520 * r, W), (p[1] - 1000 * r, H), (p[1] + 90 * r, H))); e = np.zeros_like(al); e[y0:y1, x0:x1] = al[y0:y1, x0:x1]

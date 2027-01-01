@@ -394,8 +394,8 @@
    "room": "null",
    "bild": [
     1,
-    1012,
-    725
+    960,
+    710
    ],
    "enter": "hoch",
    "mass": 0.11,
@@ -452,8 +452,8 @@
    "room": "sperre",
    "bild": [
     1,
-    1012,
-    725
+    960,
+    710
    ],
    "enter": "schwenk-",
    "mass": 0.11,
@@ -778,7 +778,7 @@
     1190
    ],
    "tisch": true,
-   "enter": "schwenk-",
+   "enter": "tief",
    "vorn": 1,
    "mass": 0.05,
    "dist": 0.42,
@@ -901,7 +901,7 @@
    "bild": [
     1,
     960,
-    673
+    682
    ],
    "enter": "tief",
    "mass": 0.11,
