@@ -97,7 +97,7 @@ Welcher Tipp fehlt dir noch? Keine Anlage- oder Steuerberatung.
 | 06 `cxFlap` | Börsentafel klappert, bis ALTERSVORSORGEDEPOT dasteht |
 | 07 `cxStateTop` | Kran setzt 540 € vom Staat auf deine Einzahlung |
 | 08 `cxLockAge` | Kurve läuft bis 65 gegen die Schranke, Schloss zu |
-| 09 `cxBreakout` | Kerzenchart drückt gegen den Widerstand und bricht aus: Tipp 1 |
+| 09 `cxPlug` | Vier Tipps sind abgehakt, Kamera fährt auf den Glasbehälter voller Münzen: Die „1“ ist der Stöpsel, ohne sie läuft das Geld aus |
 | 10 `cxTaxFall` | Wasserfall-Chart: 1.000 € Gewinn, 264 € weg, 736 € bleiben |
 | 11 `cxFreeZone` | Steuerfreie Zone wächst: 1.000 € pro Person, 2.000 € Ehepaar |
 | 12 `cxPhoneTax` | App-Anleitung in vier Schritten bis „Fertig“ |

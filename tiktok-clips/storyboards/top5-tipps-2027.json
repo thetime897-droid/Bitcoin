@@ -145,7 +145,7 @@
   },
   {
    "id": "09",
-   "type": "cxBreakout",
+   "type": "cxPlug",
    "duration": 4.4,
    "script": "0:39 · Und jetzt der wichtigste Tipp. Ohne ihn verschenkst du bares Geld!",
    "params": {
@@ -154,7 +154,7 @@
     "title": "Der *wichtigste* Tipp",
     "size": 88,
     "tone": "gold",
-    "at": 2.1
+    "at": 2.35
    }
   },
   {
