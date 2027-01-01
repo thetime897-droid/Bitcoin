@@ -774,6 +774,8 @@ Wunsch wörtlich: „diesen realistischen Style behalten, aber … diese weiße,
 - **Farbwandlung:** `weiss.werte()` (Khronos PBR Neutral), sonst wird das Weiß grau.
 - Der Abschnitt darunter gilt weiter für Material, Licht auf den Dingen und Technik, aber nicht mehr für die Orte.
 
+- **Große Welt statt Szenenwechsel (Nutzer, 01.01.2027: „als wäre man in einer großen Welt, wo man hin und her schiebt und mit Zooms arbeitet“):** Ein Film = EINE weiße Welt auf einem Boden (Vorbild `film_tipps.py`, `welt(F, nur=…)`): alle Orte stehen im Abstand von 1,3 m nebeneinander, alle Stationen bauen dieselbe Welt und teilen sich EINEN Kameraweg `CAM` (`enter=""`, gleiche `mass`). Ablauf: Tisch → herauszoomen, die ganze Reihe zeigen → hineintauchen → je Thema 0,6 bis 0,9 s seitliche Fahrt. Große Zahlen stehen zwischen den Orten und ziehen genau beim Wort vorbei, am Rand schaut immer der Nachbar hervor. Nichts verschwindet durch Überblenden: Altes sinkt in den Boden oder gleitet aus dem Bild. Der Panda läuft auf der Stelle mit (`walks: [{a, b, from: 0, to: 640, band: true}]`), Marken enden vor der Abfahrt. Am Ende steht wieder der Tisch vom Anfang.
+
 ### Erzählfluss wie „finanzlehre“ (Nutzer, 31.12.2026: „den Flow von ihm … deutlich besser“) – Standard ab jetzt für jeden Film
 Gemessen an einem hochgeladenen finanzlehre-Video (85 s). Nur die Machart übernehmen, nie Figur, Logos oder Bilder.
 - **Drei feste Zonen, nichts liegt übereinander:** oben Titel (y 346) und Motiv (y 510 bis 945), darunter der Untertitel **immer direkt über dem Kopf** (y ≈ 1000), darunter der Panda **in der Mitte** (x 500, Kopf-Oberkante y 1085, Füße y ≤ 1665). **Untertitel nie auf dem Panda** (ausdrücklicher Wunsch), höchstens zwei Wörter zugleich.

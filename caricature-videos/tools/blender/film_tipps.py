@@ -1,0 +1,132 @@
+"""„5 Geldtipps für 2027“: EINE große weiße Welt. Alle fünf Orte stehen auf demselben Boden nebeneinander, die Kamera fährt von Ort zu Ort (Erzählweise finanzlehre).
+Jede Station baut dieselbe Welt; nur die Kamera und die Zeiten unterscheiden sich. Im Überflug steht schon alles fertig da."""
+import math
+import numpy as np
+import bpy
+import real as r
+import real_burger as b
+import real_steuer as st
+from mathutils import Vector
+from pathlib import Path
+from weiss import buehne
+from film import sm, klemm, aus3, ein3
+from film_burger import neue
+from film_steuer import klar, bk, strich, glas, waechst, zieht
+from real import kasten, schrift
+B = Path("/tmp/claude-0/real/bild_tipps"); X = dict(start=0, t5=1.55, t4=2.85, t3=4.15, t2=5.45, t1=6.75, app=7.85, ende=9.05); TH = .40
+GR, RO, BL, TI, GO = "#0C8A4C", "#C4161C", "#1F5FD0", "#1E2430", "#E0A526"
+K48 = [(5, 200), (10, 200), (15, 200), (20, 200), (25, 200), (30, 200)]                      # Jahre, Euro im Monat: 7 % vor Kosten
+wert = lambda j, q, m=200: m * ((1 + q) ** j - 1) / ((1 + q) ** (1 / 12) - 1) * (1 + q) ** (1 / 12)
+bild = lambda n: r.bildstoff("t_" + n, B / f"{n}.png", .5, 0)
+
+
+def handy(n, x, d, k=.0365, y=0.):
+    def f():
+        with r.gruppe() as g: r.telefon(B / f"{n}.png"); m = r.M.pop("schirm"); next(q for q in m.node_tree.nodes if q.type == "BSDF_PRINCIPLED").inputs["Emission Strength"].default_value = .74
+        g.setz((x, y, .002), (0, 0, d), k)
+    return neue(f)
+
+
+def platte(n, x, y, z, w, h): kasten(x - w / 2 - .004, x + w / 2 + .004, y, y + .010, z - .004, z + h + .004, klar("#DDE2EA"), .002); q = r.flaeche([(x - w / 2, y - .0012, z), (x + w / 2, y - .0012, z), (x + w / 2, y - .0012, z + h), (x - w / 2, y - .0012, z + h)], bild(n)); return q
+def rauf(T, t, d=.5, h=.55): return T.an(t).bewegt(lambda q: ((0, 0, -h * (1 - aus3((q - t) / d))), (0, 0, 0), (1, 1, 1)))     # steigt aus dem Boden
+def runter(T, t, d=.4, h=.55): return T.aus(t + d).bewegt(lambda q: ((0, 0, -h * ein3((q - t) / d)), (0, 0, 0), (1, 1, 1)))
+
+
+def tisch(x): kasten(x - .42, x + .42, -.24, .17, .0, TH - .022, klar("#F3F5F8"), .012); kasten(x - .44, x + .44, -.26, .185, TH - .022, TH, klar("#FAFBFC"), .006); kasten(x - .44, x + .44, -.2605, .1855, TH - .026, TH - .021, klar("#232833"), .001); kasten(x - .44, x + .44, .176, .187, TH - .030, TH + .0045, klar("#232833"), .0015)
+TUERME = [(-.132, 9), (-.100, 15), (.050, 22), (.082, 29)]; SCHLUSS = [(-.060, 9), (-.024, 15), (.050, 22), (.082, 29)]; HOCH = (.118, 46); YT = -.055
+
+
+def tuerme(F, x0, kippt):
+    """fünf Münztürme = fünf Tipps; der höchste (Tipp 1) kippt im ersten Moment um"""
+    M = b.muenze_()
+    for i, (x, n) in enumerate(TUERME if kippt else SCHLUSS): b.stapel(M, n, x0 + x, YT, TH, i, .0003)
+    alt = set(bpy.data.objects); b.stapel(M, HOCH[1], x0 + HOCH[0], YT, TH, 7, .0003); los = [o for o in bpy.data.objects if o not in alt]
+    if not kippt: return
+    start = [None if i < 7 else ((-.018 * (i - 6) / 1.6, -.004 * (i - 6) / 1.6, .002 * i), (0, -1.1 * (i / 46), 0)) for i in range(len(los))]
+    F.physik(los, start=start, tempo=lambda t: max(0, t) * 1.25 + .02, dauer=2.2, boden=TH, reib=.5, prall=.2, form="CONVEX_HULL", schlaf=False)
+
+
+def steht(o): bpy.context.view_layer.update(); o.location.z -= min((o.matrix_world @ Vector(c)).z for c in o.bound_box); return o
+def zahl(n, x): steht(schrift(str(n), x - .60, .55, .0, .50, klar(BL), (90, 0, 0), tief=.05))
+
+
+def kosten(F, e):
+    x = X["t5"]; M = b.muenze_(); S = 3.2
+    for px, n, t in ((-.12, 15, e["kosten"]), (.12, 2, e["n02"])):                                # je 1.000 €: 15 € gegen 2 € im Jahr
+        for i in range(n): o = b.kop(M, (x + px, 0, i * .00232 * S), i * 1.7, S); T = F.obj(o); a = t - .1 + i * .03; T.fall(a, .25, .2, .0); runter(T, e["sind"] - .05, .35, .3)
+    k = .30 / wert(30, .068); g = e["nach"]; F.teil([strich(-.002, x - .27, x + .27)], um=(x, 0, 0)).an(g - .1)
+    for i, (j, m) in enumerate(K48):
+        px = x - .215 + i * .086; u, o = wert(j, .055) * k, wert(j, .068) * k; t = g + i * .11; T = F.teil([bk(px, 0, u, .062, GR)], um=(px, 0, 0)); waechst(T, t, .5); R = F.teil([bk(px, u, o, .062, RO)], um=(px, 0, u)); waechst(R, e["fast"] - .1 + i * .05, .45)
+
+
+def zinsen(F, e):
+    x = X["t4"]; A = F.teil(handy("z_aus", x - .13, 8), um=(x - .13, 0, 0)); N = F.teil(handy("z_an", x - .13, 8), um=(x - .13, 0, 0)); t = e["einschalten"] + .25; A.aus(t); N.an(t); w = lambda q: ((0, 0, 0), (0, 0, 0), (1 + .05 * math.exp(-9 * max(0, q - t)) * math.sin(22 * max(0, q - t)),) * 3); N.bewegt(w); M = b.muenze_(); S = 1.72
+    for i in range(5):                                                                     # 5 Türme mit je 50 Münzen = 250 €
+        px = x + .075 + i * .0455; F.teil([kasten(px - .019, px + .019, -.05, -.012, 0, .002, klar("#DDE2EA"), .001)], um=(px, 0, 0))
+        for j in range(50): o = b.kop(M, (px + .0004 * math.sin(j * 2.1), -.031, .002 + j * .00232 * S), j * 1.3, S); F.obj(o).fall(e["n250"] - .15 + i * .07 + j * .009, .10, .12, .0)
+
+
+PREIS, ANT = (100, 67, 50, 40), (2, 3, 4, 5)                                                 # 200 € je Monat, Beispielkurs
+
+
+def sparplan(F, e):
+    x = X["t3"]; strich(-.002, x - .28, x + .28); ta = (e["keine"], e["fällt"], e["der3"] + .1, e["kurs"] + .1); tg = (e["sparplan"] + .1, e["kaufst"], e["automatisch"], e["automatisch"] + .38)
+    for i, (p, n) in enumerate(zip(PREIS, ANT)):
+        px = x - .207 + i * .138; waechst(F.teil([bk(px - .026, 0, p * .00221, .046, RO)], um=(px - .026, 0, 0)), ta[i] - .1, .5)
+        for j in range(n): F.teil([kasten(px + .004, px + .050, -.023, .023, j * .049, j * .049 + .046, klar(GR), .004)], um=(px + .027, 0, j * .049)).fall(tg[i] + j * .07, .22, .2, .0)
+
+
+def depot(F, e):
+    x = X["t2"]; k = .27 / 2340; h = 150 * k; px = x - .02; strich(-.002, x - .2, x + .16)
+    for i in range(12): t = e["n150"] - .1 + i * .07; F.teil([bk(px, i * h + .0008, (i + 1) * h - .0008, .15, GR, tief=.10)], um=(px, 0, i * h)).an(t).bewegt(lambda q, t=t, i=i: ((0, 0, (.34 - i * h) * (1 - aus3((q - t) / .4))), (0, 0, 0), (1, 1, 1)))        # 12 Monate × 150 €, gleiten von oben hinein
+    F.teil([bk(px, 12 * h + .001, 12 * h + 540 * k, .15, BL, tief=.10)], um=(px, 0, 12 * h)).an(e["n540"] - .3).bewegt(lambda q: ((0, 0, .32 * (1 - aus3((q - e["n540"] + .3) / .55))), (0, 0, 0), (1, 1, 1)))
+    a, o, y_ = .096, .290, .064; R = klar("#6C7686")                                         # das Depot: gläserner Kasten, oben offen; beim Haken gleitet der Deckel darauf
+    g = bpy.data.materials.new("scheibe"); K = r.K(g); tr, gl, mi = K.n("BsdfTransparent"), K.n("BsdfGlossy"), K.n("MixShader"); tr.inputs[0].default_value = (.95, .975, .99, 1); gl.inputs["Roughness"].default_value = .03; mi.inputs[0].default_value = .07; K.v(tr.outputs[0], mi.inputs[1]); K.v(gl.outputs[0], mi.inputs[2]); K.v(mi.outputs[0], K.o.inputs[0])
+    for p in ([(-a, -y_), (a, -y_)], [(a, -y_), (a, y_)], [(-a, y_), (-a, -y_)]): q = r.flaeche([(px + p[0][0], p[0][1], 0), (px + p[1][0], p[1][1], 0), (px + p[1][0], p[1][1], o), (px + p[0][0], p[0][1], o)], g); q.visible_shadow = False
+    for sx in (-1, 1): [kasten(px + sx * a - .002, px + sx * a + .002, sy * y_ - .002, sy * y_ + .002, 0, o, R, .0008) for sy in (-1, 1)]; kasten(px + sx * a - .002, px + sx * a + .002, -y_, y_, o - .002, o + .002, R, .0008)
+    [kasten(px - a, px + a, sy * y_ - .002, sy * y_ + .002, o - .002, o + .002, R, .0008) for sy in (-1, 1)]; kasten(px - a - .004, px + a + .004, -y_ - .004, y_ + .004, 0, .006, klar(TI), .002)
+    t = e["haken"] - .1; F.teil([kasten(px - a - .006, px + a + .006, -y_ - .006, y_ + .006, o + .002, o + .020, klar(TI), .004)], um=(px, 0, o)).an(t).bewegt(lambda q: ((.30 * (1 - aus3((q - t) / .55)), 0, .04 * (1 - aus3((q - t - .15) / .5))), (0, 0, 0), (1, 1, 1)))
+    rauf(F.teil([steht(schrift("65", x + .195, -.02, 0, .15, klar(TI), (90, 0, 0), tief=.02))], um=(x + .2, 0, 0)), e["oder"], .4, .2)
+
+
+def freistellung(F, e):
+    x = X["t1"]; k = .000142; a, c, bb = x - .17, x + .17, .105; strich(-.002, x - .27, x + .27)
+    P = F.teil(lambda: platte("auftrag", x, .05, .0, .155, .210), um=(x, .05, 0)); t = e["freistellungsauftrag"] - .15; z = e["ohne2"] - .1
+    P.an(t).bewegt(lambda q: ((0, -.16 * (1 - sm((q - z) / .5)), -.4 * (1 - aus3((q - t) / .5))), (0, 0, 0), (1.25 - .25 * sm((q - z) / .5),) * 3))
+    an = e["wichtigste"]; w = e["n2642"] - .1; waechst(F.teil([bk(a, 0, 1000 * k, bb, GR)], um=(a, 0, 0)), an, .6).aus(w); F.teil([bk(a, 0, 736 * k, bb, GR)], um=(a, 0, 0)).an(w)
+    R = F.teil([bk(a, 736 * k + .0005, 1000 * k, bb, RO)], um=(a, 0, 736 * k)).an(w); R.bewegt(lambda q: ((0, 0, .055 * sm((q - w) / .5)), (0, 0, 0), (1, 1, 1)))
+    waechst(F.teil([bk(c, 0, 1000 * k, bb, GR)], um=(c, 0, 0)), e["ihm"], .5); waechst(F.teil([bk(c, 1000 * k + .001, 2000 * k, bb, GR)], um=(c, 0, 1000 * k)), e["insgesamt"], .6)
+
+
+def b_app(F, e):
+    x = X["app"]; z = [e["app"] - .1, e["steuern3"] - .1, e["freistellungsauftrag2"] - .1, e["betrag"] - .1, 1e9]
+    for i in range(4):
+        T = F.teil(handy(f"s{i + 1}", x, 0), um=(x, 0, 0)); T.an(z[i] if i else -9).aus(z[i + 1]); t = z[i]
+        if i: T.dreh(lambda q, t=t: (0, 0, 9 * math.exp(-7 * max(0, q - t)) * math.sin(16 * max(0, q - t))))
+
+
+def b_ende(F, e):
+    x = X["ende"]; tisch(x); tuerme(F, x, False); T = F.teil(lambda: platte("kal4", x - .152, .04, TH, .100, .118), um=(x - .152, .04, TH)); t = e["am"] - .25; T.an(t).bewegt(lambda q: ((0, 0, .3 * (1 - aus3((q - t) / .35))), (0, 0, 0), (1, 1, 1)))
+
+
+def welt(F, nur, kippt=False, fertig=False):
+    buehne(.35, kachel=0, sonne=1.05, hoehe=70, hell=.92); e = {k: -9. for k in F.E} if fertig else dict(F.E)
+    for n in range(1, 6):
+        x = X[f"t{n}"]; v = F.teil(lambda: zahl(n, x), um=(x, 0, 0))                           # im Überflug steht jede Zahl direkt vor ihrem Ort, beim Anflug gleitet sie nach hinten an ihren Platz
+        if fertig: v.bahn(lambda q: (.20 * (1 - sm((q - F.E["euro"]) / .36)), -.55 * (1 - sm((q - F.E["euro"]) / .36)), 0))
+    if "start" in nur: tisch(0); tuerme(F, 0, kippt)
+    for n, f in (("t5", kosten), ("t4", zinsen), ("t3", sparplan), ("t2", depot), ("t1", freistellung), ("app", b_app), ("ende", b_ende)):
+        if n not in nur: continue
+        v = len(F.T); f(F, e)
+        if fertig and n == "t5": [runter(T, F.E["euro"] - .15, .4, .42) for T in F.T[v:]]      # beim Anflug sinkt das fertige Bild in den Boden, der Ort beginnt leer
+
+
+def start(F): welt(F, ("start",), True)
+def flug(F): welt(F, ("start", "t5", "t4", "t3", "t2", "t1"), True, True)
+def t5(F): welt(F, ("start", "t5", "t4"), True)
+def t4(F): welt(F, ("t5", "t4", "t3"))
+def t3(F): welt(F, ("t4", "t3", "t2"))
+def t2(F): welt(F, ("t3", "t2", "t1"))
+def t1(F): welt(F, ("t2", "t1", "app"))
+def app(F): welt(F, ("t1", "app", "ende"))
+def ende(F): welt(F, ("t1", "app", "ende"))

@@ -1,0 +1,236 @@
+{
+ "titel": "5 Geldtipps 2027",
+ "unter": "Storyboard, 1. Januar 2027, Panda investiert Talks",
+ "fuss": "67 Sekunden, eine einzige große Welt ohne Schnitte. Die Zeiten kommen aus deiner Aufnahme, deine Stimme bleibt unbearbeitet.",
+ "szenen": [
+  {
+   "name": "Der Turm kippt",
+   "zeit": "0,0 bis 2,7 s",
+   "bilder": [
+    0,
+    6,
+    18
+   ],
+   "text": "Diese 5 Geldtipps brauchst du für 2027",
+   "bewegung": "Fünf Münztürme stehen für die fünf Tipps. Der höchste kippt schon im ersten Bild und rollt quer über den Tisch. Die drei Bilder zeigen die ersten 0,6 Sekunden.",
+   "panda": "Groß und mittig, von Anfang an. Er will den Turm gerade präsentieren, da rutscht er ihm weg. Panda erschrickt und reißt die Hände hoch.",
+   "ton": "Helles Münzklimpern, kein Whoosh über deiner Stimme"
+  },
+  {
+   "name": "Die große Welt",
+   "zeit": "2,7 bis 5,8 s",
+   "bilder": [
+    105,
+    159
+   ],
+   "text": "und der letzte spart dir bis zu 264 Euro Steuern.",
+   "bewegung": "Die Kamera zieht vom Tisch weg. Erst jetzt sieht man: Alle fünf Tipps stehen hintereinander auf demselben Boden. Sie schwenkt die Reihe entlang, von der 5 bis zur 1.",
+   "panda": "Kommt hinter dem Tisch hervor, zeigt auf die Reihe und freut sich über die 264 €.",
+   "ton": "Weicher, heller Whoosh und ein Ton"
+  },
+  {
+   "name": "So läuft jeder Übergang",
+   "zeit": "5,8 bis 6,7 s",
+   "bilder": [
+    181,
+    192,
+    198
+   ],
+   "text": "Tipp 5:",
+   "bewegung": "Kein Schnitt, sondern eine Fahrt: Die Kamera taucht in die Welt ein und gleitet zum ersten Ort. Die große Zahl zieht vorbei, genau wenn du sie sagst. Danach bleibt sie am Rand stehen, rechts schaut schon die nächste hervor.",
+   "panda": "Läuft mit echten Schritten mit und bleibt dabei immer in der Mitte.",
+   "ton": "Sanfter Whoosh, endet vor dem nächsten Satz"
+  },
+  {
+   "name": "Tipp 5: Kosten killen",
+   "zeit": "6,7 bis 11,8 s",
+   "bilder": [
+    249,
+    328
+   ],
+   "text": "Kosten killen, für zum Beispiel teure ETFs 1,5 statt nur 0,2 % Gebühren",
+   "bewegung": "Ein Münzturm zeigt die Gebühr: 15 € im Jahr je 1.000 €. Daneben landen nur 2 €. Der Unterschied ist sofort klar.",
+   "panda": "Zeigt erst auf den teuren, dann auf den günstigen Turm.",
+   "ton": "Leises Münzklicken"
+  },
+  {
+   "name": "30 Jahre später",
+   "zeit": "11,8 bis 14,4 s",
+   "bilder": [
+    381,
+    424
+   ],
+   "text": "sind nach 30 Jahren fast 48.000 Euro.",
+   "bewegung": "Die Münzen sinken in den Boden, am selben Platz wachsen sechs grüne Balken. Dann färbt sich oben rot, was die Gebühren kosten. Die Zahl zählt bis −48.000 € mit.",
+   "panda": "Denkt erst nach und greift sich bei der Summe an den Kopf.",
+   "ton": "Sechs leise, steigende Klicks, ein Ton"
+  },
+  {
+   "name": "Fahrt zu Tipp 4",
+   "zeit": "14,4 bis 15,1 s",
+   "bilder": [
+    439,
+    445
+   ],
+   "text": "Tipp 4, und der ist sehr wichtig:",
+   "bewegung": "Die Welt schiebt sich nach links. Die 4 läuft durchs Bild, dahinter kommt das Handy an.",
+   "panda": "Läuft mit und hebt am Ziel den Finger.",
+   "ton": "Sanfter Whoosh"
+  },
+  {
+   "name": "Tipp 4: Zinsen einschalten",
+   "zeit": "15,1 bis 25,5 s",
+   "bilder": [
+    491,
+    588,
+    738
+   ],
+   "text": "Zinsen aktivieren, bei manchen Brokern musst du sie erst einschalten, sonst bekommst du gar nichts. Bei 10.000 Euro und 2,5 % sind das 250 Euro im Jahr fürs Nichtstun.",
+   "bewegung": "Der Schalter steht auf AUS, rechts sind nur leere Plätze. Bei „einschalten“ springt er auf AN. Bei „250 Euro“ wachsen fünf Türme mit je 50 Münzen, also genau 250 €.",
+   "panda": "Kommt bei „sonst bekommst du gar nichts“ nach vorn, zuckt mit den Schultern und schaut dich an. Danach Jubel.",
+   "ton": "Schalter-Klick, Münzen, ein Ton"
+  },
+  {
+   "name": "Tipp 3: Sparplan an",
+   "zeit": "25,5 bis 31,6 s",
+   "bilder": [
+    780,
+    858,
+    946
+   ],
+   "text": "Tipp 3, und das ist keine Anlageberatung: Sparplan an, Kopf aus. Fällt der Kurs, kaufst du automatisch mehr Anteile.",
+   "bewegung": "Die Münzen gleiten links hinaus, die 3 kommt herein. Die roten Balken zeigen den Kurs und werden kleiner. Daneben stapeln sich die Anteile für dieselben 200 €: erst 2, dann 3, 4 und 5.",
+   "panda": "Läuft mit, kommt kurz nach vorn und ballt am Ende die Faust.",
+   "ton": "Sanfter Whoosh, Bausteine klicken leise"
+  },
+  {
+   "name": "Tipp 2: Altersvorsorgedepot",
+   "zeit": "31,6 bis 35,6 s",
+   "bilder": [
+    958,
+    1017
+   ],
+   "text": "Tipp 2 ist, falls du das brandneue Altersvorsorgedepot nutzen möchtest:",
+   "bewegung": "Die 2 läuft vorbei, dann steht dort ein leerer Glaskasten. Das ist das Depot.",
+   "panda": "Läuft mit und zeigt zwei Finger.",
+   "ton": "Sanfter Whoosh, heller Glaston"
+  },
+  {
+   "name": "150 € plus Staat",
+   "zeit": "35,7 bis 41,0 s",
+   "bilder": [
+    1122,
+    1206
+   ],
+   "text": "150 Euro maximale Einzahlung, dann legt der Staat bis zu 540 Euro im Jahr drauf.",
+   "bewegung": "Zwölf grüne Platten gleiten in den Kasten, eine pro Monat: 1.800 €. Obendrauf kommt die blaue Platte vom Staat: 540 €.",
+   "panda": "Zeigt darauf und staunt beim Geld vom Staat.",
+   "ton": "Zwölf leise Klicks, ein Ton"
+  },
+  {
+   "name": "Der Haken",
+   "zeit": "41,1 bis 44,7 s",
+   "bilder": [
+    1278,
+    1336
+   ],
+   "text": "Der Haken: an das Geld kommst du nur unter besonderen Bedingungen oder mit 65.",
+   "bewegung": "Ein Deckel gleitet auf den Kasten, das Geld liegt fest. Daneben steigt eine große 65 aus dem Boden.",
+   "panda": "Kommt nach vorn, hebt den Finger und zuckt dann mit den Schultern.",
+   "ton": "Deckel schließt leise"
+  },
+  {
+   "name": "Der wichtigste Tipp",
+   "zeit": "44,7 bis 49,4 s",
+   "bilder": [
+    1353,
+    1407,
+    1467
+   ],
+   "text": "Und jetzt der wichtigste Tipp, ohne ihn verschenkst du bares Geld: dein Freistellungsauftrag.",
+   "bewegung": "Die 1 zieht vorbei. Ein grüner Balken mit 1.000 € Gewinn wächst. Dann steigt groß der Freistellungsauftrag aus dem Boden.",
+   "panda": "Kommt ganz nah und redet direkt mit dir.",
+   "ton": "Sanfter Whoosh, ein Ton"
+  },
+  {
+   "name": "Ohne und mit",
+   "zeit": "49,5 bis 58,7 s",
+   "bilder": [
+    1590,
+    1749
+   ],
+   "text": "Ohne ihn gehen von 1.000 Euro Gewinn rund 264 Euro Steuern weg. Mit ihm bleiben 1.000 Euro im Jahr steuerfrei, bei Ehepaaren dann insgesamt 2.000 Euro.",
+   "bewegung": "Links löst sich das rote Stück mit 264 € vom Balken. Rechts bleibt alles grün und verdoppelt sich bei Ehepaaren.",
+   "panda": "Zeigt erst nach links, dann nach rechts und jubelt.",
+   "ton": "Abwärtston, danach heller Ton"
+  },
+  {
+   "name": "Und so geht’s",
+   "zeit": "58,7 bis 62,9 s",
+   "bilder": [
+    1770,
+    1836,
+    1888
+   ],
+   "text": "Und so geht’s: App öffnen, Steuern, Freistellungsauftrag, Betrag rein und fertig,",
+   "bewegung": "Letzte Fahrt zum Handy. Der Bildschirm springt mit jedem Wort einen Schritt weiter, oben läuft der Fortschritt mit. Am Ende erscheint ein grüner Haken.",
+   "panda": "Zeigt auf das Handy, am Ende beide Daumen hoch.",
+   "ton": "Vier leise Tipp-Klicks"
+  },
+  {
+   "name": "Jetzt machen",
+   "zeit": "62,9 bis 67,0 s",
+   "bilder": [
+    1909,
+    1947,
+    1997
+   ],
+   "text": "und mach’s direkt jetzt, denn am 4. Januar kommen die Steuern auf viele ETFs.",
+   "bewegung": "Am Ende der Reihe steht wieder der Tisch vom Anfang. Jetzt stehen alle fünf Türme, daneben landet das Kalenderblatt mit der 4. Das Video endet mit deinem letzten Wort.",
+   "panda": "Groß hinter dem Tisch, schaut dich an und zeigt auf dich.",
+   "ton": "Papier auf Tisch, ein Ton"
+  }
+ ],
+ "besser": [
+  "Eine Welt statt 13 Szenen: fahren, schieben, zoomen.",
+  "Panda läuft mit, Zahlen ziehen vorbei."
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Ohne Freistellungsauftrag gehen von 1.000 Euro Gewinn 26,375 Prozent ab, also 263,75 Euro (ohne Kirchensteuer). Der Freibetrag: 1.000 Euro, für Ehepaare 2.000 Euro."
+  ],
+  [
+   "Stimmt",
+   "Das Altersvorsorgedepot ist am 1. Januar 2027 gestartet. Der Staat gibt bis zu 540 Euro Grundzulage im Jahr."
+  ],
+  [
+   "Stimmt",
+   "10.000 Euro zu 2,5 Prozent ergeben 250 Euro im Jahr, vor Steuern."
+  ],
+  [
+   "Stimmt",
+   "Die Vorabpauschale für 2026 wird am Montag, 4. Januar 2027 fällig. Sie trifft vor allem ETFs, die Gewinne wieder anlegen."
+  ],
+  [
+   "Bitte beachten",
+   "150 Euro im Monat sind nicht die höchste Einzahlung. Erlaubt sind bis zu 6.840 Euro im Jahr, aber nur bis 1.800 Euro gibt es die Zulage. Im Bild steht deshalb: „so viel wird höchstens gefördert“."
+  ],
+  [
+   "Bitte beachten",
+   "Die 48.000 Euro passen zu diesem Beispiel: 200 Euro im Monat, 30 Jahre, 7 Prozent Rendite vor Kosten. Genau sind es 47.702 Euro. Die Annahme steht klein im Bild."
+  ],
+  [
+   "Bitte beachten",
+   "Auf der Karte in deinem Video stand −33.717 Euro statt 48.000. Ich nehme die Zahl, die du sagst."
+  ],
+  [
+   "Bitte beachten",
+   "Die Auszahlung beginnt frühestens mit 65. Wer vorher kündigt, zahlt die Zulagen zurück."
+  ],
+  [
+   "Bitte beachten",
+   "Der 4. Januar ist schon am Montag, das Video sollte vorher online sein."
+  ]
+ ]
+}
