@@ -17,13 +17,13 @@ neu(ST.t5.t0 + 0.1, { r: ["zaehl", "offen"], l: H, f: "ernst", lean: 2 });
 g(E.teure, { r: H, l: ["zeig", "eins", -34], f: "skeptisch", turn: -3, gx: -0.6, gy: -0.9 });
 g(E.n02, { r: ["zeig", "eins", -34], l: H, f: "froh", turn: 3, gx: 0.6, gy: -0.9 });
 g(E.nach, { r: ["kinn", "faust"], l: H, f: "denk", gx: 0.4, gy: -0.9 });
-roh(E.n48000, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", gx: 0.5, gy: -0.9, y: 20 }); hop(E.n48000, 60, 0.36);
+roh(E.n48000, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", gx: 0.5, gy: -0.9, y: 20 }); hop(E.n48000, 30, 0.36);
 // 4 Zinsen
 neu(ST.t4.t0 + 0.1, { r: ["stopp", "eins"], l: H, f: "ernst", lean: 3 });
 g(E.zinsen, { r: H, l: ["zeig", "eins", -34], f: "neutral", turn: -3, gx: -0.7, gy: -0.9 });
 g(E.einschalten, { r: H, l: ["zeig", "eins", -50], f: "froh", turn: -3, gx: -0.7, gy: -0.9, y: 10 });
 g(E.sonst, { r: ["schulter", "offen", -14], l: ["schulter", "offen", -14], f: "sorge", tilt: 4 });
-g(E.n250, { r: ["jubel", "faust"], l: ["jubel", "faust"], f: "begeistert", gx: 0.3, gy: -0.7 }); hop(E.n250 + 0.1, 56, 0.36);
+g(E.n250, { r: ["jubel", "faust"], l: ["jubel", "faust"], f: "begeistert", gx: 0.3, gy: -0.7 }); hop(E.n250 + 0.1, 30, 0.36);
 // 3 Sparplan
 neu(ST.t3.t0 + 0.1, { r: ["zaehl", "drei"], l: H, f: "neutral" });
 g(E.keine, { r: ["stopp", "offen"], l: H, f: "ernst", lean: 2 });
@@ -33,7 +33,7 @@ g(E.automatisch, { r: ["hoch", "daumen"], l: H, f: "froh", gx: 0.4, gy: -0.9 });
 // 2 Altersvorsorgedepot
 neu(ST.t2.t0 + 0.1, { r: ["zaehl", "zwei"], l: H, f: "neutral" });
 g(E.n150, { r: ["zeig", "eins", -40], l: H, f: "neutral", turn: 3, gx: 0.4, gy: -0.9 });
-g(E.n540, { r: ["jubel", "offen"], l: ["jubel", "offen"], f: "begeistert", gx: 0.1, gy: -0.8 }); hop(E.n540 + 0.1, 50, 0.36);
+g(E.n540, { r: ["jubel", "offen"], l: ["jubel", "offen"], f: "begeistert", gx: 0.1, gy: -0.8 }); hop(E.n540 + 0.1, 22, 0.36);
 g(E.haken, { r: ["vorn", "eins"], l: H, f: "ernst", lean: 3, tilt: 3 });
 g(E.bedingungen, { r: ["schulter", "offen", -14], l: ["schulter", "offen", -14], f: "skeptisch", tilt: 5 });
 // 1 Freistellungsauftrag
@@ -41,7 +41,7 @@ neu(ST.t1.t0 + 0.1, { r: ["vorn", "eins"], l: H, f: "ernst", lean: 3 });
 g(E.freistellungsauftrag, { r: ["zeig", "eins", -40], l: H, f: "froh", turn: 2, gx: 0.3, gy: -0.9 });
 g(E.ohne2, { r: H, l: ["zeig", "eins", -34], f: "sorge", turn: -3, gx: -0.7, gy: -0.9 });
 roh(E.weg, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", gx: -0.6, gy: -0.9, y: 14 }); g(E.ihm, { r: ["zeig", "eins", -34], l: H, f: "froh", turn: 3, gx: 0.7, gy: -0.9 });
-g(E.n2000, { r: ["jubel", "faust"], l: ["jubel", "faust"], f: "begeistert", gx: 0.5, gy: -0.8 }); hop(E.n2000 + 0.1, 54, 0.36);
+g(E.n2000, { r: ["jubel", "faust"], l: ["jubel", "faust"], f: "begeistert", gx: 0.5, gy: -0.8 }); hop(E.n2000 + 0.1, 30, 0.36);
 // Schritte
 neu(ST.app.t0 + 0.1, { r: ["zaehl", "eins"], l: H, f: "froh" });
 g(E.app, { r: ["zeig", "eins", -40], l: H, f: "neutral", turn: 2, gx: 0.3, gy: -0.9 });
@@ -59,18 +59,18 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   return <>
     <Titel t={t} a={E.n5 - 0.1} b={ST.start.t1} s={118}>5 <W t={t} a={E.geldtipps} c={BLAU}>Geldtipps</W></Titel>
     <Titel t={t} a={E.letzte - 0.1} b={ST.flug.t1 - 0.2} s={112}>Bis zu <W t={t} a={E.n264} c={GRUEN}>264 €</W></Titel>
-    <Titel t={t} a={E.kosten} b={E.nach - 0.15} s={112}>Kosten <W t={t} a={E.killen}>killen</W></Titel><Quelle t={t} a={E.kosten + 0.3} b={E.nach - 0.15}>zwei Beispiel-ETFs, gleicher Kurs</Quelle>
+    <Titel t={t} a={E.kosten} b={E.nach - 0.2} s={112}>Kosten <W t={t} a={E.killen}>killen</W></Titel><Quelle t={t} a={E.kosten + 0.3} b={E.nach - 0.15}>zwei Beispiel-ETFs, gleicher Kurs</Quelle>
     <Titel t={t} a={E.nach} b={b("t5")} s={108}>{t < E.n48000 - 0.1 ? `${zaehl(t, E.nach, 0.95, 0, 30)} Jahre` : <W t={t} a={E.n48000 - 0.1}>{`−${zaehl(t, E.n48000 - 0.05, 0.6, 0, 48000)} €`}</W>}</Titel><Quelle t={t} a={E.nach + 0.1} b={b("t5")}>Beispiel: 200 € im Monat, 7 % vor Kosten</Quelle>
     <An t={t} a={E.fast} b={b("t5")} k={K.b15} dy={12}><Klein t="179.000 €" c="#fff" s={36} /></An><An t={t} a={E.fast} b={b("t5")} k={K.b02} dy={12}><Klein t="227.000 €" c="#fff" s={36} /></An><An t={t} a={E.n48000 + 0.25} b={b("t5")} k={K.rot} dy={13}><Klein t="−48.000 €" c="#fff" s={36} /></An>
-    <Titel t={t} a={E.zinsen} b={E.n10000 - 0.2} s={104}>Zinsen <W t={t} a={E.einschalten} c={GRUEN}>einschalten</W></Titel><Titel t={t} a={E.n10000} b={E.n250 - 0.2} s={104}>10.000 € zu <W t={t} a={E.n25} c={BLAU}>2,5 %</W></Titel><Titel t={t} a={E.n250 - 0.05} b={b("t4")} s={112}><W t={t} a={E.n250} c={GRUEN}>{`+${zaehl(t, E.n250, 0.6, 0, 250)} €`}</W> im Jahr</Titel><Quelle t={t} a={E.n10000} b={b("t4")}>Beispielzins, vor Steuern</Quelle>
-    <Titel t={t} a={E.das2} b={E.sparplan - 0.15} s={92}>Keine <W t={t} a={E.anlageberatung}>Anlageberatung</W></Titel><Titel t={t} a={E.sparplan} b={E.fällt - 0.12} s={96}>Sparplan an, <W t={t} a={E.kopf} c={BLAU}>Kopf aus</W></Titel><Titel t={t} a={E.fällt} b={b("t3")} s={96}>Kurs fällt, <W t={t} a={E.mehr} c={GRUEN}>mehr Anteile</W></Titel><Quelle t={t} a={E.sparplan} b={b("t3")}>Beispielkurs, 200 € im Monat</Quelle>
+    <Titel t={t} a={E.zinsen} b={E.n10000 - 0.2} s={104}>Zinsen <W t={t} a={E.einschalten} c={GRUEN}>einschalten</W></Titel><Titel t={t} a={E.n10000} b={E.n250 - 0.25} s={104}>10.000 € zu <W t={t} a={E.n25} c={BLAU}>2,5 %</W></Titel><Titel t={t} a={E.n250 - 0.05} b={b("t4")} s={112}><W t={t} a={E.n250} c={GRUEN}>{`+${zaehl(t, E.n250, 0.6, 0, 250)} €`}</W> im Jahr</Titel><Quelle t={t} a={E.n10000} b={b("t4")}>Beispielzins, vor Steuern</Quelle>
+    <Titel t={t} a={E.das2} b={E.sparplan - 0.2} s={92}>Keine <W t={t} a={E.anlageberatung}>Anlageberatung</W></Titel><Titel t={t} a={E.sparplan} b={E.fällt - 0.2} s={96}>Sparplan an, <W t={t} a={E.kopf} c={BLAU}>Kopf aus</W></Titel><Titel t={t} a={E.fällt} b={b("t3")} s={96}>Kurs fällt, <W t={t} a={E.mehr} c={GRUEN}>mehr Anteile</W></Titel><Quelle t={t} a={E.sparplan} b={b("t3")}>Beispielkurs, 200 € im Monat</Quelle>
     {mon(0, E.keine, E.sparplan, b("t3") + 0.1)}{mon(1, E.fällt, E.kaufst, b("t3") + 0.1)}{mon(2, E.der3 + 0.1, E.automatisch, b("t3") + 0.1)}{mon(3, E.kurs + 0.1, E.automatisch + 0.38, b("t3") + 0.1)}
-    <Titel t={t} a={E.altersvorsorge - 0.1} b={E.n150 - 0.15} s={84}><W t={t} a={E.altersvorsorge} c={BLAU}>Altersvorsorgedepot</W></Titel><Titel t={t} a={E.n150} b={E.der4 - 0.15} s={108}>150 € <W t={t} a={E.maximale} c={GRUEN}>im Monat</W></Titel><Quelle t={t} a={E.maximale} b={E.haken - 0.15}>so viel wird höchstens gefördert</Quelle>
+    <Titel t={t} a={E.altersvorsorge - 0.1} b={E.n150 - 0.2} s={84}><W t={t} a={E.altersvorsorge} c={BLAU}>Altersvorsorgedepot</W></Titel><Titel t={t} a={E.n150} b={E.der4 - 0.2} s={108}>150 € <W t={t} a={E.maximale} c={GRUEN}>im Monat</W></Titel><Quelle t={t} a={E.maximale} b={E.haken - 0.15}>so viel wird höchstens gefördert</Quelle>
     <Titel t={t} a={E.der4} b={E.haken - 0.15} s={108}>Staat: <W t={t} a={E.n540 - 0.05} c={BLAU}>+540 €</W></Titel><Titel t={t} a={E.haken} b={b("t2")} s={108}>Gebunden <W t={t} a={E.n65 - 0.1}>bis 65</W></Titel>
     <An t={t} a={E.n150 + 0.9} b={E.haken - 0.1} k={K.e2} dx={238}><Wert t="1.800 €" u="du" c={KURSGRUEN} /></An><An t={t} a={E.n540} b={E.haken - 0.1} k={K.z2} dx={232} dy={10}><Wert t="540 €" u="Staat" c={BLAU} /></An>
     <Titel t={t} a={E.wichtigste} b={E.dein - 0.1} s={112}>Der <W t={t} a={E.wichtigste + 0.1}>wichtigste</W></Titel><Titel t={t} a={E.freistellungsauftrag - 0.1} b={E.ohne2 - 0.1} s={84}><W t={t} a={E.freistellungsauftrag} c={GRUEN}>Freistellungsauftrag</W></Titel>
-    <Titel t={t} a={E.ohne2} b={E.mit2 - 0.12} s={112}>Ohne: <W t={t} a={E.n2642}>−264 €</W></Titel><Titel t={t} a={E.mit2} b={E.bei3 - 0.12} s={112}>Mit: <W t={t} a={E.bleiben} c={GRUEN}>0 € Steuer</W></Titel><Titel t={t} a={E.bei3} b={b("t1")} s={112}>Paare: <W t={t} a={E.n2000} c={GRUEN}>2.000 €</W></Titel><Quelle t={t} a={E.ohne2} b={b("t1")}>1.000 € Gewinn, ohne Kirchensteuer</Quelle>
-    <An t={t} a={E.von + 0.2} b={E.euro10 - 0.05} k={K.u1} dy={48}><Klein s={38} t={`ohne: ${t > E.n2642 ? "736 €" : "1.000 €"}`} c={RO} /></An><An t={t} a={E.ihm + 0.2} b={E.euro10 - 0.05} k={K.w1} dy={48}><Klein s={38} t={`mit: ${t > E.n2000 ? "2.000 €" : "1.000 €"}`} c={KURSGRUEN} /></An>
+    <Titel t={t} a={E.ohne2} b={E.mit2 - 0.2} s={112}>Ohne: <W t={t} a={E.n2642}>−264 €</W></Titel><Titel t={t} a={E.mit2} b={E.bei3 - 0.2} s={112}>Mit: <W t={t} a={E.bleiben} c={GRUEN}>0 € Steuer</W></Titel><Titel t={t} a={E.bei3} b={b("t1")} s={112}>Paare: <W t={t} a={E.n2000} c={GRUEN}>2.000 €</W></Titel><Quelle t={t} a={E.ohne2} b={b("t1")}>1.000 € Gewinn, ohne Kirchensteuer</Quelle>
+    <An t={t} a={E.von + 0.2} b={E.euro10 - 0.05} k={K.u1} dy={48}><Klein s={38} t={`ohne: ${t > E.n2642 ? "736 €" : "1.000 €"}`} c={RO} /></An><An t={t} a={E.ihm + 0.2} b={E.euro10 - 0.05} k={K.w1} dy={48}><Klein s={38} t={`mit: ${t > E.insgesamt + 0.35 ? "2.000 €" : "1.000 €"}`} c={KURSGRUEN} /></An>
     {([["app", "App öffnen"], ["steuern3", "Steuern"], ["freistellungsauftrag2", "Freistellungsauftrag"], ["betrag", "Betrag rein"], ["fertig", "Fertig"]] as const).map(([k, s], i, L) => <Titel key={k} t={t} a={E[k] - 0.05} b={i < 4 ? E[L[i + 1][0]] - 0.22 : b("app")} s={i === 2 ? 84 : 116}><W t={t} a={E[k]} c={i === 4 ? GRUEN : BLAU}>{s}</W></Titel>)}
     <Titel t={t} a={E.direkt} s={112}>Bis <W t={t} a={E.n42 - 0.1}>4. Januar</W></Titel><Quelle t={t} a={E.steuern4} y={448}>dann wird die Vorabpauschale abgebucht</Quelle>
   </>;
