@@ -78,6 +78,7 @@ g(E.klare, { r: ["vorn", "eins"], l: H, f: "ernst", lean: 3, tilt: 3 });
 g(E.gerecht, { r: H, l: ["praesHoch", "offen"], f: "froh", turn: -2, gx: -0.7, gy: -0.3 });
 g(E.abzocke - 0.03, { r: ["praesHoch", "offen"], l: ["praesHoch", "offen"], f: "schelm", tilt: 5 });
 
+const Depot: React.FC<{ n: string; t: string; c: string }> = ({ n, t, c }) => <g fontFamily="Inter" fontWeight={800} textAnchor="middle"><rect x={-108} y={-62} width={216} height={124} rx={18} fill={c} /><text y={-18} fontSize={33} fill="#fff">{n}</text><text y={42} fontSize={58} fill="#fff">{t}</text></g>;
 const Posten: React.FC<{ t: string; u: string[]; c: string }> = ({ t, u, c }) => <g fontFamily="Inter" fontWeight={800} textAnchor="middle"><text fontSize={42} fill={c}>{t}</text>{u.map((z, i) => <text key={i} y={42 + i * 34} fontSize={29} fill="#3C424E">{z}</text>)}</g>;
 const RO = "#C4161C", GRAU = "#5B6472";
 const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
@@ -85,20 +86,22 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   return <>
     <Titel t={t} a={E.gewinn - 0.02} b={ST.hook.t1 - 0.40} s={90} platte>0 € Gewinn, <W t={t} a={E.n500 - 0.05}>527 € Steuer</W></Titel>
     <Titel t={t} a={ge.a} b={ge.b} s={128}>3 <W t={t} a={E.n3 - 0.05}>Dinge</W></Titel>
-    <Titel t={t} {...v} s={104}>Aktien: <W t={t} a={E.verlierst}>{t < E.verlierst + 0.08 ? "0 €" : `−${zaehl(t, E.verlierst, E.n3000 + 0.34 - E.verlierst, 0, 3000)} €`}</W></Titel><Quelle t={t} a={v.a + 0.2} b={v.b}>Beispielkurs</Quelle><An t={t} a={E.n3000 + 0.36} b={v.b} k={K.marke} dx={-60} dy={74}><Kurs t="−3.000 €" c={RO} /></An>
+    <Titel t={t} {...v} s={104}>Aktien: <W t={t} a={E.verlierst}>{t < E.verlierst + 0.08 ? "0 €" : `−${zaehl(t, E.verlierst, E.n3000 + 0.34 - E.verlierst, 0, 3000)} €`}</W></Titel><Quelle t={t} a={v.a + 0.2} b={v.b}>Beispielkurs</Quelle><An t={t} a={E.n3000 + 0.36} b={v.b} k={K.marke} dx={-60} dy={46}><Kurs t="−3.000 €" c={RO} /></An>
     <Titel t={t} a={nu.a} b={nu.b} s={124}>Gewinn: <W t={t} a={E.nichts - 0.05}>0 €</W></Titel>
     <An t={t} a={E.gleichzeitig + 0.35} b={nu.b} k={K.minus} dy={-96}><Zahl t="−3.000 €" u="Aktien" c={RO} /></An><An t={t} a={E.n30002 + 0.25} b={nu.b} k={K.plus} dy={94}><Zahl t="+3.000 €" u="Zinsen, Dividenden" c={KURSGRUEN} /></An>
     <Titel t={t} a={s.a} b={s.b} s={98}>Verlust <W t={t} a={E.zählen}>zählt nicht</W></Titel><Quelle t={t} a={E.nur} b={s.b}>Aktienverluste nur gegen Aktiengewinne</Quelle>
-    <An t={t} a={s.a + 0.1} b={s.b} k={K.minus} dy={-96}><Zahl t="−3.000 €" u="Aktien" c={t < tz ? RO : "#9A5A60"} weg={(t - tz) / 0.25} /></An><An t={t} a={s.a + 0.1} b={s.b} k={K.plus} dy={112}><Zahl t="+3.000 €" u="Zinsen, Dividenden" c={KURSGRUEN} /></An>
+    <An t={t} a={s.a + 0.1} b={s.b} k={K.minus} dy={-96}><Zahl t="−3.000 €" u="Aktien" c={t < tz ? RO : "#9A5A60"} weg={(t - tz) / 0.25} /></An><An t={t} a={s.a + 0.1} b={s.b} k={K.plus} dx={-40} dy={82}><Zahl t="+3.000 €" c={KURSGRUEN} /></An>
     <Titel t={t} a={bo.a} b={bo.b} s={108}>Trotzdem <W t={t} a={E.n527 - 0.05}>527 €</W></Titel><Quelle t={t} a={bo.a + 0.3} b={bo.b}>Beispiel: ledig, ohne Kirchensteuer. Der Aktienverlust zählt nicht</Quelle>
-    <An t={t} a={E.zahlst2 + 0.3} b={bo.b} k={K.b1} dy={72}><Posten t="3.000 €" u={["Zinsen,", "Dividenden"]} c={KURSGRUEN} /></An><An t={t} a={E.freibetrag + 0.1} b={bo.b} k={K.b2} dy={72}><Posten t="−1.000 €" u={["Freibetrag"]} c={GRAU} /></An><An t={t} a={E.rund} b={bo.b} k={K.b3} dy={72}><Posten t="2.000 €" u={["zu", "versteuern"]} c={BLAU} /></An><An t={t} a={E.n527} b={bo.b} k={K.b4} dy={72}><Posten t="527,50 €" u={["Steuer"]} c={RO} /></An>
+    <An t={t} a={E.zahlst2 + 0.3} b={bo.b} k={K.b1} dy={52} s={0.92}><Posten t="3.000 €" u={["Erträge"]} c={KURSGRUEN} /></An><An t={t} a={E.freibetrag + 0.1} b={bo.b} k={K.b2} dy={52} s={0.92}><Posten t="−1.000 €" u={["Freibetrag"]} c={GRAU} /></An><An t={t} a={E.rund} b={bo.b} k={K.b3} dy={52} s={0.92}><Posten t="2.000 €" u={["steuerpflichtig"]} c={BLAU} /></An><An t={t} a={E.n527} b={bo.b} k={K.b4} dy={52} s={0.92}><Posten t="527,50 €" u={["Steuer"]} c={RO} /></An>
     <Titel t={t} a={E.das2 - 0.05} b={gr.b} s={92}>{t < E.verfassungswidrig - 0.05 ? "" : ""}<W t={t} a={E.verfassungswidrig - 0.05}>Verfassungswidrig</W></Titel><Quelle t={t} a={E.das2} b={gr.b}>Bundesverfassungsgericht, 17. November 2026</Quelle>
     <Titel t={t} {...f} s={96}>Fonds: <W t={t} a={E.diese3 - 0.05} c={GRUEN}>0 € Steuer</W></Titel><Quelle t={t} a={E.diese3} b={f.b}>gleicher Verlust, andere Steuer</Quelle>
+    <An t={t} a={f.a + 0.5} b={f.b} k={K.h1}><Depot n="Aktien" t="527 €" c={RO} /></An><An t={t} a={E.aktienfonds + 0.4} b={f.b} k={K.h2}><Depot n="Aktienfonds" t="0 €" c={KURSGRUEN} /></An>
     <Titel t={t} a={k.a} b={E.gilt - 0.2} s={116}>Der <W t={t} a={E.haken - 0.05}>Haken</W></Titel><Titel t={t} a={E.gilt} b={k.b} s={124} platte>Gilt <W t={t} a={E.weiter - 0.05}>weiter</W></Titel><Quelle t={t} a={E.längstens} b={k.b} y={492}>längstens bis 31. Dezember 2027</Quelle>
     <Titel t={t} a={fr.a} b={E.besten - 0.2} s={100}>Neues <W t={t} a={E.gesetz - 0.05} c={BLAU}>Gesetz</W> nötig</Titel><Titel t={t} a={E.besten} b={fr.b} s={104}>Bester Fall: <W t={t} a={E.fällt} c={GRUEN}>0 €</W></Titel>
     <Titel t={t} {...et} s={96}>Schlecht: <W t={t} a={E.auch}>auch ETFs</W></Titel><Quelle t={t} a={et.a + 0.2} b={et.b}>nur eine Möglichkeit, noch nicht entschieden</Quelle>
+    <An t={t} a={et.a + 0.1} b={et.b} k={K.h1}><Depot n="Aktien" t="527 €" c={RO} /></An><An t={t} a={et.a + 0.1} b={E.auch} k={K.h2}><Depot n="Aktienfonds" t="0 €" c={KURSGRUEN} /></An><An t={t} a={E.auch + 0.34} b={et.b} k={K.h2}><Depot n="ETF" t="527 €" c={RO} /></An>
     <Titel t={t} {...vo} s={118}>Verlust <W t={t} a={E.weg2 - 0.05} c={BLAU}>bleibt</W></Titel><Quelle t={t} a={E.sie2} b={vo.b}>Beispiel: Aktiengewinne in 2027 und 2028</Quelle>
-    <An t={t} a={E.deine + 0.2} b={vo.b} k={K.j26} dy={26}><Zahl t="2026" u="−3.000 €" c="#12151B" /></An><An t={t} a={E.weiter2} b={vo.b} k={K.j27} dy={26}><Zahl t="2027" u="Rest −2.000 €" c="#12151B" /></An><An t={t} a={E.aktiengewinnen} b={vo.b} k={K.j28} dy={26}><Zahl t="2028" u="Rest 0 €" c="#12151B" /></An>
+    <An t={t} a={E.deine + 0.2} b={vo.b} k={K.j26} dy={34} s={0.86}><Zahl t="2026" u="−3.000 €" c="#12151B" /></An><An t={t} a={E.weiter2} b={vo.b} k={K.j27} dy={34} s={0.86}><Zahl t="2027" u="Rest −2.000 €" c="#12151B" /></An><An t={t} a={E.aktiengewinnen} b={vo.b} k={K.j28} dy={34} s={0.86}><Zahl t="2028" u="Rest 0 €" c="#12151B" /></An>
     <An t={t} a={E.weiter2 + 0.5} b={vo.b} k={K.g27} dy={-22}><Zahl t="+1.000 €" c={KURSGRUEN} s={46} /></An><An t={t} a={E.aktiengewinnen + 0.3} b={vo.b} k={K.g28} dy={-22}><Zahl t="+2.000 €" c={KURSGRUEN} s={46} /></An>
     <Titel t={t} a={E.eine - 0.1} s={116}>Deine <W t={t} a={E.meinung - 0.05}>Meinung?</W></Titel>
   </>;

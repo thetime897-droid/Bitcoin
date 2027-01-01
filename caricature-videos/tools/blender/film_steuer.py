@@ -28,7 +28,7 @@ def muenzen(F, orte, t, saat=1, hoch=(.45, 1.0), weg=None):
         F.obj(o).b = bb
 
 
-def stempeln(F, t, gummi="#8E0F16", frei=(.112, .010, .108), ende=(.110, .035, .085)):
+def stempeln(F, t, gummi="#8E0F16", frei=(.165, .010, .108), ende=(.180, .020, .060)):
     """Stempel holt aus, knallt zur Zeit t aufs Blatt und hebt wieder ab"""
     s = st.stempel(0, 0, 0, (0, 0, 0), gummi); s.rotation_mode = "XYZ"; T = F.obj(s); a0, a1, a2 = (np.array(x) for x in (frei, (0., -.090, .0045), ende)); w0, w1, w2 = (np.radians(x) for x in ((-12, 16, -18), (0, 0, 4), (-16, 20, -24))); S = np.ones(3)
     def bb(z):
@@ -89,11 +89,11 @@ def sperre(F):
 
 # ---------------------------------------------------------------- die Steuerrechnung als Balken
 def bon(F):
-    E = F.E; buehne(.35); k = .0001; L = stoff("linie", "#8A93A1", .5, relief=0, fleck=0)
-    for x, a, e, f, t, oben in ((.130, 0, 527.5, chart.ROT, F.t0 - .15, 0), (-.215, 0, 3000, chart.GRUEN, E["zahlst2"] + .12, 0), (-.100, 2000, 3000, chart.GRAU, E["freibetrag"] - .03, 1), (.015, 0, 2000, chart.BLAU, E["rund"] - .12, 0)):
-        T = F.teil(lambda: chart.balken(x, a * k, e * k, .082, f, tief=.07, fase=.003), um=(x, 0, (e if oben else a) * k)); T.an(t).hoehe(lambda q, t=t: feder((q - t) / .45, 1., 5.))
+    E = F.E; buehne(.35); k = .00009; L = stoff("linie", "#8A93A1", .5, relief=0, fleck=0)
+    for x, a, e, f, t, oben in ((.24, 0, 527.5, chart.ROT, F.t0 - .15, 0), (-.24, 0, 3000, chart.GRUEN, E["zahlst2"] + .12, 0), (-.08, 2000, 3000, chart.GRAU, E["freibetrag"] - .03, 1), (.08, 0, 2000, chart.BLAU, E["rund"] - .12, 0)):
+        T = F.teil(lambda: chart.balken(x, a * k, e * k, .115, f, tief=.07, fase=.003), um=(x, 0, (e if oben else a) * k)); T.an(t).hoehe(lambda q, t=t: feder((q - t) / .45, 1., 5.))
         if f == chart.ROT: T.bewegt(lambda q: ((0, 0, 0), (0, 0, 0), (1 + .05 * wackel(q - E["n527"], 1, 3, 5), 1, 1)))
-    for x, z, t in ((-.174, 3000, E["freibetrag"] - .12), (-.059, 2000, E["rund"] - .2)): F.teil([rohr([(x, -.036, z * k), (x + .033, -.036, z * k)], .0008, L, 8, False)], um=(x, -.036, z * k)).an(t).bewegt(lambda q, t=t: ((0, 0, 0), (0, 0, 0), (max(.01, aus3((q - t) / .2)), 1, 1)))
+    for x, z, t in ((-.1825, 3000, E["freibetrag"] - .12), (-.0225, 2000, E["rund"] - .2)): F.teil([rohr([(x, -.036, z * k), (x + .045, -.036, z * k)], .0008, L, 8, False)], um=(x, -.036, z * k)).an(t).bewegt(lambda q, t=t: ((0, 0, 0), (0, 0, 0), (max(.01, aus3((q - t) / .2)), 1, 1)))
 
 
 # ---------------------------------------------------------------- Karlsruhe: die Steintafel schlägt auf der Bühne ein
@@ -138,7 +138,7 @@ def kalender(F):
 # ---------------------------------------------------------------- bester Fall: neues Blatt, grüner Stempel
 def frei(F):
     E = F.E; st.unterlage(); tw, tk = E["neues"], E["fällt"]
-    F.obj(st.blatt("abrechnung", 0, -.055, .0036, .328, .246, -2)).raus(tw, .34, (-.75, .05, .04), (0, 0, 30)); A = F.obj(st.blatt("abrechnung_leer", 0, -.055, .0036, .328, .246, -2)); A.rein(tw + .18, .5, (.75, .06, .03), (0, 0, -30), schwung=False).aus(tk + .10); zittern(F.obj(st.blatt("abrechnung_frei", 0, -.055, .0036, .328, .246, -2)).an(tk + .10), tk); stempeln(F, tk, "#0E5A2E", ende=(.130, .035, .085)); muenzen(F, RAND, tk, 5, (.6, 1.3))
+    F.obj(st.blatt("abrechnung", 0, -.055, .0036, .328, .246, -2)).raus(tw, .34, (-.75, .05, .04), (0, 0, 30)); A = F.obj(st.blatt("abrechnung_leer", 0, -.055, .0036, .328, .246, -2)); A.rein(tw + .18, .5, (.75, .06, .03), (0, 0, -30), schwung=False).aus(tk + .10); zittern(F.obj(st.blatt("abrechnung_frei", 0, -.055, .0036, .328, .246, -2)).an(tk + .10), tk); stempeln(F, tk, "#0E5A2E", ende=(.180, .020, .060)); muenzen(F, RAND, tk, 5, (.6, 1.3))
 
 
 # ---------------------------------------------------------------- der Verlust wandert mit

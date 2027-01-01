@@ -1,0 +1,201 @@
+{
+ "titel": "0 € Gewinn, 527 € Steuer",
+ "unter": "Storyboard Version 2, 1. Januar 2027, Panda investiert Talks",
+ "fuss": "62 Sekunden, 13 Szenen. Die Zeiten kommen aus deiner Aufnahme, deine Stimme bleibt unbearbeitet.",
+ "szenen": [
+  {
+   "name": "Der Stempel",
+   "zeit": "0,0 bis 3,6 s",
+   "bilder": [
+    0,
+    4,
+    9
+   ],
+   "text": "Du machst 0 Euro Gewinn und zahlst über 500 Euro Steuer.",
+   "bewegung": "Die drei Bilder zeigen die ersten 0,3 Sekunden: Auf dem Blatt steht „Gewinn 0 €“, der Stempel saust herunter und hinterlässt „Steuer 527 €“. Das Blatt zittert, die Münzen springen hoch. Bei „zahlst“ rutschen sie ihm davon.",
+   "panda": "Groß und mittig hinter dem Tisch, von Anfang an. Jubelt noch, zuckt beim Stempel zusammen und reißt die Hände hoch.",
+   "ton": "Heller, trockener Stempelschlag, Papier flattert"
+  },
+  {
+   "name": "Das Gesetzbuch",
+   "zeit": "3,8 bis 7,7 s",
+   "bilder": [
+    216
+   ],
+   "text": "Klingt verrückt, ist aber geltendes Recht, diese 3 Dinge musst du jetzt wissen.",
+   "bewegung": "Das Einkommensteuergesetz fällt auf die weiße Bühne, darauf ein Paragraf aus Messing. Davor landen nacheinander 1, 2 und 3.",
+   "panda": "Kommt bei „diese 3 Dinge“ nach vorn, zeigt drei Finger und schaut dich an.",
+   "ton": "Weicher Whoosh, ein Ton"
+  },
+  {
+   "name": "3.000 € Verlust",
+   "zeit": "7,9 bis 11,0 s",
+   "bilder": [
+    318
+   ],
+   "text": "Stell dir vor, du verlierst 3.000 Euro mit Aktien.",
+   "bewegung": "Ein Beispielkurs fällt Balken für Balken. Beim letzten Balken springt die Marke auf −3.000 €.",
+   "panda": "Steht mittig davor, schaut hinauf und greift sich an den Kopf.",
+   "ton": "Leise Klicks, die tiefer werden"
+  },
+  {
+   "name": "Unterm Strich null",
+   "zeit": "11,2 bis 17,0 s",
+   "bilder": [
+    480
+   ],
+   "text": "Gleichzeitig bekommst du 3.000 Euro Zinsen und Dividenden, unterm Strich hast du also nichts verdient.",
+   "bewegung": "Der rote Balken zieht die Linie nach unten, dann wächst der grüne dagegen und alles steht wieder gerade: Gewinn 0 €.",
+   "panda": "Zeigt auf die Balken, dann fragende Hände: Es bleibt nichts übrig.",
+   "ton": "Zwei leise Klicks, ein ruhiger Ton"
+  },
+  {
+   "name": "Der Verlust zählt nicht",
+   "zeit": "17,1 bis 22,1 s",
+   "bilder": [
+    648
+   ],
+   "text": "Doch das Finanzamt sagt: Moment, Aktienverluste zählen nur gegen Aktiengewinne.",
+   "bewegung": "Dieselben Balken. Bei „zählen“ zerbricht der rote in echte Brocken und −3.000 € wird durchgestrichen. Die Linie kippt zum grünen Balken.",
+   "panda": "Hebt bei „Moment“ die Hand, springt beim Bruch erschrocken zurück.",
+   "ton": "Heller Bruch wie Keramik, kein dumpfer Schlag"
+  },
+  {
+   "name": "Die Rechnung",
+   "zeit": "22,1 bis 26,6 s",
+   "bilder": [
+    774
+   ],
+   "text": "Also zahlst du, selbst mit vollem Freibetrag rund 527 Euro.",
+   "bewegung": "Die Steuer als Balken: 3.000 € Erträge, minus 1.000 € Freibetrag, bleiben 2.000 €. Zum Schluss blinkt der rote Balken mit 527,50 € auf.",
+   "panda": "Steht jetzt mittig davor statt auf dem Balken. Greift sich bei „527“ an den Kopf.",
+   "ton": "Vier leise Klicks, ein Ton bei der Summe"
+  },
+  {
+   "name": "Karlsruhe",
+   "zeit": "26,6 bis 31,0 s",
+   "bilder": [
+    912
+   ],
+   "text": "Aber Achtung, das Bundesverfassungsgericht sagt, diese Regel ist verfassungswidrig.",
+   "bewegung": "Eine Steintafel mit Artikel 3 des Grundgesetzes landet auf der Bühne. Licht wandert über die Schrift, dann steht oben „Verfassungswidrig“.",
+   "panda": "Kommt bei „Aber Achtung“ nach vorn, zeigt dann hinauf und ballt die Faust.",
+   "ton": "Ruhiger, warmer Ton"
+  },
+  {
+   "name": "Gleicher Verlust, andere Steuer",
+   "zeit": "31,1 bis 36,4 s",
+   "bilder": [
+    1065
+   ],
+   "text": "Denn bei Aktienfonds gibt es diese Sperre nicht und dafür fehlt laut Gericht ein guter Grund.",
+   "bewegung": "Zwei Handys mit Beispieldepots: links Aktien, rechts Aktienfonds, beide 3.000 € im Minus. Neu sind die großen Schilder: 527 € und 0 €.",
+   "panda": "Zeigt erst links, dann rechts, und erklärt dir den Unterschied.",
+   "ton": "Zwei leise Tipp-Töne"
+  },
+  {
+   "name": "Gilt bis Ende 2027",
+   "zeit": "36,6 bis 42,4 s",
+   "bilder": [
+    1254
+   ],
+   "text": "Und jetzt kommt der Haken, die Regel gilt weiter, längstens bis Ende 2027.",
+   "bewegung": "Ein Kalender steht auf dem Gesetzbuch. Bei „weiter“ fliegen die Monatsblätter davon, bis der 31. Dezember 2027 stehen bleibt.",
+   "panda": "Kommt bei „Und jetzt“ nach vorn, zeigt dann auf das Datum.",
+   "ton": "Blättern, ein Klick"
+  },
+  {
+   "name": "Der beste Fall",
+   "zeit": "42,7 bis 47,9 s",
+   "bilder": [
+    1296,
+    1416
+   ],
+   "text": "Bis dahin muss die Politik ein neues Gesetz liefern, im besten Fall fällt die Sperre komplett weg.",
+   "bewegung": "Zurück am Tisch vom Anfang: Der alte Bescheid rutscht weg, ein neuer kommt, und der Stempel ist diesmal grün: „Steuer 0 €“.",
+   "panda": "Steht groß hinter dem Tisch und jubelt beim grünen Stempel.",
+   "ton": "Heller Stempelschlag, Schimmer"
+  },
+  {
+   "name": "Der schlechteste Fall",
+   "zeit": "48,0 bis 50,8 s",
+   "bilder": [
+    1507
+   ],
+   "text": "Im schlechtesten Fall trifft sie bald auch die ETFs.",
+   "bewegung": "Wieder die zwei Handys. Das rechte dreht sich einmal um sich selbst und wird zum ETF: Aus grüner 0 € wird rote 527 €.",
+   "panda": "Schaut zum rechten Handy und erschrickt.",
+   "ton": "Ein Klick beim Umspringen"
+  },
+  {
+   "name": "Der Verlust bleibt",
+   "zeit": "50,8 bis 58,5 s",
+   "bilder": [
+    1665,
+    1737
+   ],
+   "text": "Ja, richtig gehört, und deine alten Verluste sind aber nicht weg, sie werden weiter vorgetragen, bis du sie mit Aktiengewinnen verrechnen kannst.",
+   "bewegung": "Der rote Verlustbalken wandert von 2026 nach 2027 und 2028. Jeder Aktiengewinn löscht ein Stück davon, am Ende bleiben 0 €.",
+   "panda": "Kommt bei „Ja, richtig gehört“ nach vorn, zeigt danach auf die Balken und freut sich.",
+   "ton": "Drei leise Klicks, die heller werden"
+  },
+  {
+   "name": "Deine Meinung",
+   "zeit": "58,6 bis 62,0 s",
+   "bilder": [
+    1845
+   ],
+   "text": "Ich hab dazu eine klare Meinung, ist das gerecht oder Abzocke?",
+   "bewegung": "Wieder der Tisch mit dem Bescheid vom Anfang. Zwei Fähnchen springen auf: „Gerecht?“ und „Abzocke?“",
+   "panda": "Groß hinter dem Tisch. Hält die Hände links und rechts hin und lässt dich entscheiden.",
+   "ton": "Ein Pop, Ende genau mit deinem letzten Wort"
+  }
+ ],
+ "besser": [
+  "Panda immer mittig und vor dem Bild.",
+  "Kleine Untertitel über seinem Kopf.",
+  "Größere Zahlen, stärkerer Einstieg."
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Das Bundesverfassungsgericht hat die Regel für verfassungswidrig erklärt. Der Beschluss ist vom 17. November 2026, veröffentlicht am 8. Dezember."
+  ],
+  [
+   "Stimmt",
+   "Der Grund: Aktien und Aktienfonds werden ungleich behandelt, ohne ausreichende Rechtfertigung."
+  ],
+  [
+   "Stimmt",
+   "Die Regel gilt weiter, bis ein neues Gesetz kommt, längstens bis 31. Dezember 2027."
+  ],
+  [
+   "Stimmt",
+   "3.000 Euro minus 1.000 Euro Freibetrag, davon 26,375 Prozent, sind 527,50 Euro."
+  ],
+  [
+   "Stimmt",
+   "Nicht verrechnete Aktienverluste werden in die nächsten Jahre mitgenommen."
+  ],
+  [
+   "Stimmt",
+   "Beim gleichen Verlust mit einem Aktienfonds wären es 0 Euro: 70 Prozent zählen, also 2.100 Euro. Die restlichen 900 Euro deckt der Freibetrag."
+  ],
+  [
+   "Bitte beachten",
+   "Die 527,50 Euro gelten für Ledige ohne Kirchensteuer. Das steht klein im Bild."
+  ],
+  [
+   "Bitte beachten",
+   "Dass es auch ETFs trifft, ist nur eine Möglichkeit. Beschlossen ist nichts, das steht so im Bild."
+  ],
+  [
+   "Bitte beachten",
+   "Stand 1. Januar 2027 habe ich keinen Gesetzentwurf für die neue Regel gefunden. Kommt einer, muss das Video angepasst werden."
+  ],
+  [
+   "Bitte beachten",
+   "Das Video erklärt die Regel. Es ist keine Steuerberatung."
+  ]
+ ]
+}
