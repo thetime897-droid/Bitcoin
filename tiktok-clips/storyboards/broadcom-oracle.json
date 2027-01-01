@@ -1,0 +1,263 @@
+{
+ "name": "broadcom-oracle",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxVaultOut",
+   "duration": 6.0,
+   "script": "0:00 · Broadcom verleiht bis zu 15,7 Milliarden Dollar! An einen Kunden, der damit Broadcoms eigene Chips kauft!",
+   "params": {
+    "tag": "KI-KRIMI",
+    "right": "30.12.2026",
+    "title": "*15,7 Milliarden* verliehen!",
+    "size": 74,
+    "tone": "red",
+    "stamp": "AN DEN EIGENEN KUNDEN",
+    "stampAt": 3.1
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxChess",
+   "duration": 3.0,
+   "script": "0:06 · Und der große Verlierer? Könnte Nvidia sein.",
+   "params": {
+    "tag": "DER VERLIERER?",
+    "right": "KI-Chips",
+    "title": "*Nvidia* in Gefahr?",
+    "size": 92,
+    "tone": "red",
+    "at": 1.9
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxRedact",
+   "duration": 8.1,
+   "script": "0:09 · Der Name des Kunden? Geheim! Aber laut einem Insiderbericht ist es: Oracle. Und Oracle kaufte bisher vor allem bei Nvidia ein.",
+   "params": {
+    "tag": "DER KUNDE",
+    "right": "laut Insiderbericht",
+    "title": "Wer ist der *Kunde?*",
+    "size": 88,
+    "tone": "red",
+    "at": 4.3,
+    "head": "VERTRAG",
+    "name": "ORACLE",
+    "rows": [
+     [
+      "Summe",
+      "bis 15,7 Mrd. $"
+     ],
+     [
+      "Bisher",
+      "vor allem Nvidia"
+     ]
+    ]
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxPepper",
+   "duration": 5.2,
+   "script": "0:17 · Das Geld soll in einen neuen KI-Chip fließen. Sein Name? Jalapeño! Kein Witz.",
+   "params": {
+    "tag": "DIE WAFFE",
+    "right": "neuer KI-Chip",
+    "title": "Dieser Chip ist *scharf*",
+    "size": 84,
+    "tone": "red",
+    "at": 3.6,
+    "name": "JALAPEÑO"
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxWeld",
+   "duration": 5.2,
+   "script": "0:22 · Und wer steckt dahinter? Broadcom und OpenAI! Also die Firma, die ChatGPT gebaut hat.",
+   "params": {
+    "tag": "DIE MACHER",
+    "right": "gemeinsam entwickelt",
+    "title": "Broadcom + *OpenAI*",
+    "size": 88,
+    "tone": "blue",
+    "at": 1.7,
+    "a": {
+     "text": "BROADCOM",
+     "color": "#d3122f",
+     "fs": 29
+    },
+    "b": {
+     "text": "OpenAI",
+     "color": "#1d2430",
+     "fs": 44
+    },
+    "bubble": "ChatGPT-Macher"
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxSlot",
+   "duration": 5.8,
+   "script": "0:27 · Und Broadcom? Kassiert gleich zweimal! Erst für die Chips. Und dann noch fünfeinhalb Prozent Zinsen!",
+   "params": {
+    "tag": "DER TRICK",
+    "right": "doppelt kassieren",
+    "title": "Broadcom kassiert *2-mal*",
+    "size": 70,
+    "tone": "green",
+    "at1": 3.3,
+    "at2": 4.9
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxCastle",
+   "duration": 7.6,
+   "script": "0:33 · Für Nvidia ist das ein Schlag ins Gesicht! Denn solche Spezialchips greifen das an, was Nvidia so reich macht: die fetten Margen.",
+   "params": {
+    "tag": "DER ANGRIFF",
+    "right": "Spezialchips",
+    "title": "Die *Festung* wackelt",
+    "size": 88,
+    "tone": "red",
+    "hits": [
+     1.3,
+     2.9,
+     4.4,
+     5.8
+    ],
+    "result": "MARGEN IN GEFAHR",
+    "resultAt": 6.2
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxBait",
+   "duration": 2.7,
+   "script": "0:40 · Aber Moment. Siehst du den Haken?",
+   "params": {
+    "tag": "MOMENT",
+    "right": "genau hinschauen",
+    "title": "Wo ist der *Haken?*",
+    "size": 96,
+    "tone": "red",
+    "at": 1.5,
+    "result": "ES GIBT EINEN!"
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxLoop",
+   "duration": 8.2,
+   "script": "0:43 · Broadcom gibt Oracle das Geld. Oracle kauft damit Broadcoms Chips. Und am Ende hängt alles an OpenAI. Das Geld dreht sich im Kreis!",
+   "params": {
+    "tag": "DER HAKEN",
+    "right": "Kreislauf",
+    "title": "Das *Geld-Karussell*",
+    "size": 92,
+    "tone": "red",
+    "turnAt": 6.6,
+    "a": {
+     "text": "Broadcom",
+     "sub": "gibt Kredit",
+     "color": "#d3122f",
+     "at": 0.15,
+     "fs": 38
+    },
+    "b": {
+     "text": "Oracle",
+     "sub": "kauft Chips",
+     "color": "#e0562f",
+     "at": 1.9,
+     "fs": 46
+    },
+    "c": {
+     "text": "OpenAI",
+     "sub": "soll zahlen",
+     "color": "#1d2430",
+     "at": 4.3,
+     "fs": 46
+    }
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxCards",
+   "duration": 3.8,
+   "script": "0:51 · Und wenn einer ausfällt? Dann wackelt die ganze Kette.",
+   "params": {
+    "tag": "DIE GEFAHR",
+    "right": "Dominoeffekt",
+    "title": "Wenn *einer* fällt …",
+    "size": 92,
+    "tone": "red",
+    "at": 2.3,
+    "result": "ALLES WACKELT"
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxSlip",
+   "duration": 7.7,
+   "script": "0:55 · Was kaum einer sagt: Bis Ende November war davon kein einziger Dollar abgerufen. Und die Namen? Haben beide Firmen nicht bestätigt.",
+   "params": {
+    "tag": "DAS KLEINGEDRUCKTE",
+    "right": "Pflichtmitteilungen",
+    "title": "Abgerufen: *0 Dollar*",
+    "size": 92,
+    "tone": "gold",
+    "head": "DER KREDIT",
+    "rows": [
+     [
+      "Zugesagt",
+      "15,7 Mrd. $",
+      "green",
+      1.0,
+      82
+     ],
+     [
+      "Abgerufen bis 30.11.",
+      "0 $",
+      "red",
+      3.0,
+      92
+     ],
+     [
+      "Namen offiziell bestätigt?",
+      "NEIN",
+      "red",
+      5.7,
+      82
+     ]
+    ]
+   }
+  },
+  {
+   "id": "12",
+   "type": "cxCrownBubble",
+   "duration": 6.5,
+   "script": "1:03 · Also: Fällt jetzt die Nvidia-Krone? Oder ist das die nächste KI-Blase? Schreib’s mir! Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare",
+    "title": "*Krone* weg oder Blase?",
+    "size": 82,
+    "tone": "gold",
+    "a": "KRONE WEG",
+    "b": "KI-BLASE",
+    "at1": 1.5,
+    "at2": 3.6,
+    "ctaAt": 4.9,
+    "note": "Keine Anlageberatung · Stand: 01.01.2027"
+   }
+  }
+ ]
+}
