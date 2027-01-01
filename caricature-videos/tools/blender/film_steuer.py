@@ -53,47 +53,47 @@ def gesetz(F):
     for i in range(3): x = -.045 + i * .105; t = E["diese"] - .16 + .14 * i; F.teil([r.schrift(str(i + 1), x, -.245, .034, .072, st.ME(), (90, 0, 0), tief=.010)], um=(x, -.245, .008)).fall(t, .34, .24, .06).dreh(lambda z, t=t: (0, 12 * wackel(z - t - .24, 1, 3, 5), 0))
 
 
-# ---------------------------------------------------------------- der Kurs fällt
+# ---------------------------------------------------------------- saubere Balken (Nutzer, 01.01.2027: „Balkenanimation cleaner“): matte Flächen, ruhiger Boden ohne Linien, kein Nachfedern, keine Trümmer
+def klar(f): return stoff("klar" + f[1:], f, .46, relief=0, fleck=0, lack=.18)
+def bk(x, z0, z1, b_, f, y=0., tief=.055): return kasten(x - b_ / 2, x + b_ / 2, y - tief / 2, y + tief / 2, z0, z1, klar(f), min(.0035, (z1 - z0) * .3))
+def strich(z, x0=-.29, x1=.29): return kasten(x0, x1, -.036, .036, z - .0028, z + .0028, klar("#1E2430"), .001)
+def grund(): buehne(.35, kachel=0, sonne=1.05, hoehe=70, hell=.92)
+
+
+def glas(x, z0, z1, b_, f="#F4D3D7", tief=.050):
+    """was einmal da war: zarte, blasse Fläche ohne Kanten"""
+    return kasten(x - b_ / 2 + .0015, x + b_ / 2 - .0015, -tief / 2, tief / 2, z0 + .0015, z1 - .0015, klar(f), .0025)
+
+
+def waechst(T, t, d=.6): return T.an(t).hoehe(lambda q: max(.003, aus3((q - t) / d)))
+def zieht(T, t, d=.35): return T.bewegt(lambda q: ((0, 0, 0), (0, 0, 0), (max(.002, aus3((q - t) / d)), 1, 1)))
+
+
 def verlust(F):
-    E = F.E; buehne(.35); k, z0 = .0031, .035; D = chart.beispielkurs(12, 100, 10, 5, .085); chart.linien((0, 25, 50, 75, 100), -.29, .27, z0, k); ta, tb = F.t0 + .05, E["n3000"] - .10; n = len(D)
+    E = F.E; grund(); k, z0 = .0031, .035; D = chart.beispielkurs(12, 100, 10, 5, .085); chart.linien((0, 25, 50, 75, 100), -.28, .28, z0, k); ta, tb = F.t0 + .05, E["n3000"] - .10; n = len(D)
     for i, (a, h, l, c) in enumerate(D):
-        x = -.235 + i * .0385; f = chart.GRUEN if c >= a else chart.ROT; t = ta + (tb - ta) * i / (n - 2) if i < n - 1 else E["n3000"] + .14
-        F.teil(lambda: (chart.balken(x, z0 + a * k, z0 + c * k, .70 * .0385, f), chart.docht(x, z0 + l * k, z0 + h * k, f)), um=(x, 0, z0 + a * k)).an(t).hoehe(lambda q, t=t, i=i: feder((q - t) / .32, 1., 5.) if i < n - 1 else (klemm((q - t) / .20) ** 2 if q < t + .20 else 1 + .06 * wackel(q - t - .20, 1, 5, 8)))
-    V = bruch.brocken(chart.ST(chart.ROT), .0050, 5); x = -.235 + (n - 1) * .0385; bruch.spritzer(F, V, E["n3000"] + .34, [(x, 0, .014)], 34, (.12, .7), (.4, 1.4), saat=5, langsam=.8, gr=(.4, 1.4))
+        x = -.245 + i * .0425; f = chart.GRUEN if c >= a else chart.ROT; t = ta + (tb - ta) * i / (n - 2) if i < n - 1 else E["n3000"] + .10; u, o = sorted((z0 + a * k, z0 + c * k)); o = max(o, u + .0025)
+        F.teil(lambda: (bk(x, u, o, .030, f, tief=.030), zyl(x, 0, z0 + l * k, z0 + h * k, .0013, klar(f), n=16)), um=(x, 0, z0 + a * k)).an(t).hoehe(lambda q, t=t: max(.003, aus3((q - t) / .30)))
 
 
-# ---------------------------------------------------------------- Waage aus Balken: Plus steht, Minus hängt
-Z = .19
-def waage(F, kipp):
-    """alles hängt am Drehpunkt der Nulllinie; kipp(t) in Grad (+ = rechts unten)"""
-    W = F.obj(bpy.data.objects.new("waage", None)); bpy.context.scene.collection.objects.link(W.o); W.o.location = (0, 0, Z); W.L = np.array((0, 0, Z)); W.dreh(lambda t: (0, kipp(t), 0)); return W
-
-
-def an(W, T): T.o.parent = W.o; T.o.location = [a - c for a, c in zip(T.o.location, (0, 0, Z))]; T.L = np.array(T.o.location); return T
-
-
+# ---------------------------------------------------------------- Plus und Minus an einer ruhigen Nulllinie
+Z, BX, BB = .19, .135, .135
 def null(F):
-    E = F.E; buehne(.35); tr, tg = E["gleichzeitig"] + .10, E["n30002"] - .02; k = lambda t: 5.0 * feder((t - tr - .12) / 1.0, 1.1, 4.) - 5.0 * feder((t - tg - .12) / 1.3, 1.2, 3.4) + .5 * wackel(t - E["nichts"], 1, 1.4, 2); W = waage(F, k)
-    an(W, F.teil(lambda: chart.nulllinie(Z), um=(0, 0, Z))).bewegt(lambda t: ((0, 0, 0), (0, 0, 0), (max(.002, aus3((t - F.t0 + .12) / .35)), 1, 1)))
-    an(W, F.teil(lambda: chart.balken(.115, .037, .187, .115, chart.ROT, tief=.08, fase=.003), um=(.115, 0, .187))).an(tr).hoehe(lambda t: feder((t - tr) / .5, 1., 5.)); an(W, F.teil(lambda: chart.balken(-.115, .193, .343, .115, chart.GRUEN, tief=.08, fase=.003), um=(-.115, 0, .193))).an(tg).hoehe(lambda t: feder((t - tg) / .55, 1., 5.))
+    E = F.E; grund(); tr, tg = E["gleichzeitig"] + .10, E["n30002"] - .06; zieht(F.teil(lambda: strich(Z), um=(0, 0, Z)), F.t0 - .12)
+    waechst(F.teil(lambda: bk(BX, Z - .153, Z - .003, BB, chart.ROT), um=(BX, 0, Z - .003)), tr, .65); waechst(F.teil(lambda: bk(-BX, Z + .003, Z + .153, BB, chart.GRUEN), um=(-BX, 0, Z + .003)), tg, .65)
 
 
 def sperre(F):
-    E = F.E; buehne(.35); tb = E["zählen"] - .02; k = lambda t: 0 if t < tb else -6.0 * feder((t - tb - .05) / 1.2, 1.2, 3.4); los = bruch.zerlege(chart.balken(.115, .037, .187, .115, chart.ROT, tief=.08, fase=.003), 46, stoff("rotbruch", "#C22A36", .4, relief=.15, koernung=300, fleck=.1, lack=.3), 5, .36); q = np.random.default_rng(4)
-    start = [((float(q.normal((o.location.x - .115) * 7, .16)), float(q.normal(-.22, .20)), float(q.normal(.15, .22))), tuple(q.normal(0, 5, 3)), float(max(0, (.187 - o.location.z)) * .35)) for o in los]; P = [(tb - .001, 0.), (tb + .06, .05), (tb + .7, .26), (tb + 1.5, 1.2), (tb + 2.2, 1.75)]
-    A = F.physik(los, tempo=lambda t: float(np.interp(t, *zip(*P))), dauer=1.8, reib=.62, prall=.2, form="CONVEX_HULL", start=start)
-    for i, T in enumerate([T for T in F.T if T.b]): T.an(tb)
-    W = waage(F, k); an(W, F.teil(lambda: chart.nulllinie(Z), um=(0, 0, Z))); an(W, F.teil(lambda: chart.balken(.115, .037, .187, .115, chart.ROT, tief=.08, fase=.003), um=(.115, 0, .187))).aus(tb); an(W, F.teil(lambda: chart.balken(-.115, .193, .343, .115, chart.GRUEN, tief=.08, fase=.003), um=(-.115, 0, .193))); an(W, F.teil(lambda: chart.geist(.115, .037, .187, .115, chart.ROT, tief=.08), um=(.115, 0, .187))).an(tb)
-    V = bruch.brocken(chart.ST(chart.ROT), .0045, 5); bruch.spritzer(F, V, tb, [(.115, -.04, .04)], 40, (.1, .7), (.2, 1.1), saat=6, langsam=.45, gr=(.3, 1.2))
+    """der rote Balken läuft leer: zurück bleibt Glas, der grüne steht allein da"""
+    E = F.E; grund(); tb = E["zählen"] - .04; strich(Z); bk(-BX, Z + .003, Z + .153, BB, chart.GRUEN); F.teil(lambda: glas(BX, Z - .153, Z - .003, BB), um=(BX, 0, Z - .003)).an(tb)
+    F.teil(lambda: bk(BX, Z - .153, Z - .003, BB, chart.ROT), um=(BX, 0, Z - .003)).aus(tb + .62).hoehe(lambda q: max(.003, 1 - sm((q - tb) / .62)))
 
 
-# ---------------------------------------------------------------- die Steuerrechnung als Balken
+# ---------------------------------------------------------------- die Steuerrechnung: jeder Balken löst sich aus dem vorigen
 def bon(F):
-    E = F.E; buehne(.35); k = .00009; L = stoff("linie", "#8A93A1", .5, relief=0, fleck=0)
-    for x, a, e, f, t, oben in ((.24, 0, 527.5, chart.ROT, F.t0 - .15, 0), (-.24, 0, 3000, chart.GRUEN, E["zahlst2"] + .12, 0), (-.08, 2000, 3000, chart.GRAU, E["freibetrag"] - .03, 1), (.08, 0, 2000, chart.BLAU, E["rund"] - .12, 0)):
-        T = F.teil(lambda: chart.balken(x, a * k, e * k, .115, f, tief=.07, fase=.003), um=(x, 0, (e if oben else a) * k)); T.an(t).hoehe(lambda q, t=t: feder((q - t) / .45, 1., 5.))
-        if f == chart.ROT: T.bewegt(lambda q: ((0, 0, 0), (0, 0, 0), (1 + .05 * wackel(q - E["n527"], 1, 3, 5), 1, 1)))
-    for x, z, t in ((-.1825, 3000, E["freibetrag"] - .12), (-.0225, 2000, E["rund"] - .2)): F.teil([rohr([(x, -.036, z * k), (x + .045, -.036, z * k)], .0008, L, 8, False)], um=(x, -.036, z * k)).an(t).bewegt(lambda q, t=t: ((0, 0, 0), (0, 0, 0), (max(.01, aus3((q - t) / .2)), 1, 1)))
+    E = F.E; grund(); k = .0001; X = (-.255, -.085, .085, .255); waechst(F.teil(lambda: bk(X[0], 0, 3000 * k, .125, chart.GRUEN), um=(X[0], 0, 0)), E["zahlst2"] + .02, .7)
+    for n, a, e, f, von, t, d in ((1, 2000, 3000, "#A3ACB9", 0, E["freibetrag"] - .06, .50), (2, 0, 2000, chart.BLAU, 0, E["rund"] - .30, .55), (3, 0, 527.5, chart.ROT, 2, E["n527"] - .04, .50)):
+        F.teil(lambda: bk(X[n], a * k, e * k, .1255, f, -.0012 * n), um=(X[n], 0, a * k)).an(t).bahn(lambda q, t=t, d=d, w=X[von] - X[n]: (w * (1 - sm((q - t) / d)), 0, 0))
 
 
 # ---------------------------------------------------------------- Karlsruhe: die Steintafel schlägt auf der Bühne ein
@@ -143,11 +143,12 @@ def frei(F):
 
 # ---------------------------------------------------------------- der Verlust wandert mit
 def vortrag(F):
-    E = F.E; buehne(.35); Z0, k, b_, t_ = .235, .00005, .098, .07; u, o = Z0 - .003, Z0 + .003; X = (-.172, 0., .172); F.teil(lambda: chart.nulllinie(Z0), um=(0, 0, Z0)).bewegt(lambda t: ((0, 0, 0), (0, 0, 0), (max(.002, aus3((t - F.t0 + .12) / .35)), 1, 1)))
-    ro = lambda x, w: F.teil(lambda: chart.balken(x, u - w * k, u, b_, chart.ROT, tief=t_, fase=.003), um=(x, 0, u)); t0, t1, g1, t2, g2 = E["deine"] - .05, E["sie2"], E["weiter2"] + .30, E["bis3"] + .02, E["aktiengewinnen"] + .08; bogen = lambda q, t, d: (-.172 * (1 - sm((q - t) / d)), -.075 * math.sin(math.pi * klemm((q - t) / d)), 0)
-    ro(X[0], 3000).an(t0).hoehe(lambda q: feder((q - t0) / .5, 1., 5.))
-    ro(X[1], 3000).an(t1).bahn(lambda q: bogen(q, t1, .55)).hoehe(lambda q: 1 - (1 / 3) * aus3((q - g1 - .05) / .35)); F.teil(lambda: chart.geist(X[1], u - 3000 * k, u - 2000 * k - .001, b_, tief=t_), um=(X[1], 0, u)).an(g1 + .05); F.teil(lambda: chart.balken(X[1], o, o + 1000 * k, b_, chart.GRUEN, tief=t_, fase=.003), um=(X[1], 0, o)).an(g1).hoehe(lambda q: feder((q - g1) / .45, 1., 5.))
-    ro(X[2], 2000).an(t2).aus(g2 + .52).bahn(lambda q: bogen(q, t2, .5)).hoehe(lambda q: 1 - aus3((q - g2 - .05) / .48)); F.teil(lambda: chart.geist(X[2], u - 2000 * k, u, b_, tief=t_), um=(X[2], 0, u)).an(g2 + .05); F.teil(lambda: chart.balken(X[2], o, o + 2000 * k, b_, chart.GRUEN, tief=t_, fase=.003), um=(X[2], 0, o)).an(g2).hoehe(lambda q: feder((q - g2) / .5, 1., 5.))
+    """ein einziger roter Balken zieht von Jahr zu Jahr, jeder Aktiengewinn nimmt ihm ein Stück"""
+    E = F.E; grund(); Z0, k, b_ = .235, .00005, .125; u, o = Z0 - .003, Z0 + .003; X = (-.195, 0., .195); zieht(F.teil(lambda: strich(Z0), um=(0, 0, Z0)), F.t0 - .12)
+    t0, t1, g1, t2, g2 = E["deine"] - .05, E["sie2"], E["weiter2"] + .30, E["bis3"] + .02, E["aktiengewinnen"] + .08; aus = lambda q: sm((q - g1) / .55) / 3 + sm((q - g2) / .55) * 2 / 3
+    F.teil(lambda: bk(X[0], u - 3000 * k, u, b_, chart.ROT), um=(X[0], 0, u)).an(t0).aus(g2 + .55).bahn(lambda q: (.195 * (sm((q - t1) / .6) + sm((q - t2) / .6)), 0, 0)).hoehe(lambda q: max(.003, aus3((q - t0) / .6) if q < t0 + .6 else 1 - aus(q)))
+    for x, w, t in ((X[0], 3000, t1), (X[1], 3000, g1), (X[2], 2000, g2)): F.teil(lambda: glas(x, u - w * k, u, b_), um=(x, 0, u)).an(t)
+    for x, w, t in ((X[1], 1000, g1), (X[2], 2000, g2)): waechst(F.teil(lambda: bk(x, o, o + w * k, b_, chart.GRUEN), um=(x, 0, o)), t, .55)
 
 
 # ---------------------------------------------------------------- deine Meinung
