@@ -22,7 +22,7 @@ g(E.schwerste, { r: ["kinn", "faust"], l: H, f: "sorge", mouth: "leid", gx: 0.1,
 g(E.es, { r: H, l: H, f: "sorge", mouth: "leid", gx: 0, gy: 0.5, tilt: 3 });
 // Hormus
 neu(ST.hormus.t0 + 0.15, { r: H, l: ["zeig", "eins", -36], f: "ernst", turn: -3, gx: -0.6, gy: -0.9 });
-g(E.fünftel, { r: ["zeig", "eins", -34], l: H, f: "staun", turn: 3, gx: 0.7, gy: -0.9 });
+g(E.fünftel, { r: ["zeig", "eins", -34], l: H, f: "staun", mouth: "leid", turn: 3, gx: 0.7, gy: -0.9 });
 // Kurse
 neu(ST.markt.t0 + 0.15, { r: ["kinn", "faust"], l: H, f: "sorge", mouth: "leid", gx: -0.3, gy: -0.9 });
 g(E.nasdaq, { r: H, l: ["zeig", "eins", -36], f: "sorge", mouth: "leid", turn: -3, gx: -0.7, gy: -0.9 });
@@ -30,7 +30,7 @@ g(E.nvidia, { r: ["stopp", "offen"], l: ["stopp", "offen"], f: "panik", gx: 0, g
 roh(E.bitcoin, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", mouth: "leid", gx: 0.6, gy: -0.9, y: 18 }); hop(E.n5, 26, 0.36);
 // Stopp
 neu(ST.stopp.t0 + 0.15, { r: ["zeig", "eins", -40], l: H, f: "panik", turn: 2, gx: 0.2, gy: -0.9 });
-roh(E.stopp - 0.06, { r: ["stopp", "offen"], l: H, f: "ernst", lean: 4 });
+roh(E.stopp - 0.06, { r: ["stopp", "offen"], l: H, f: "ernst", mouth: "leid", lean: 4 });
 g(E.schau, { r: ["vorn", "eins"], l: H, f: "schelm", lean: 3, tilt: 3 });
 // DAX 2026
 neu(ST.dax.t0 + 0.15, { r: H, l: ["zeig", "eins", -36], f: "neutral", turn: -3, gx: -0.6, gy: -0.9 });

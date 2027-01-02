@@ -195,7 +195,7 @@ def b_start(F, e):
     werte(0, -.065, lambda q: bb.balken(q, e), "DAX", [(-1., "26.585"), (.10, "−0,4 %"), (.19, "−0,6 %"), (.28, "−0,8 %"), (b2 + .06, "−1,0 %"), (b2 + .16, "−1,2 %")], 1.22, bis=bb.t_oel(e) + .08)
     for x, h, t, d in ((.315, .46, b2 + .02, .52),):                          # vorn kippt ein Balken auf den Zuschauer zu
         saeulen(x, -.20, .105, .09, (lambda q, h=h: h + .004 * math.exp(-4 * q) * math.sin(70 * q), .16 if x < 0 else .24), kipp=lambda q, t=t, d=d: (90 * bb.faellt(q, t, d, .045), 0, 0), bis=e["n10"])
-    S = F.teil([kasten(-.075, .075, -.085, .065, -1, 0, klar(RO), .0)], um=(0, 0, 0)); T = F.teil(lambda: fass(0, -.01, 0, bb.FASS, OEL, "ÖL", .42), um=(0, 0, 0))
+    S = F.teil([kasten(-.075, .075, -.085, .065, -1, 0, klar(GR), .0)], um=(0, 0, 0)); T = F.teil(lambda: fass(0, -.01, 0, bb.FASS, OEL, "ÖL", .42), um=(0, 0, 0))
     for q, o in ((S, bb.FASS), (T, bb.FASS)): q.an(bb.t_oel(e) - .03).aus(bb.t_ab(e) + .37).bewegt(lambda t, o=o: ((0, 0, bb.fass(t, e) - o), (0, 0, 0), (1, 1, 1)))
 
 
