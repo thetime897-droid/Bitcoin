@@ -104,7 +104,7 @@ Schlusskurs vom 27.02.2026 (letzter Handelstag vor dem ersten Angriff) gegen Jah
 - **Frachtpreise explodieren bei Gefahr** ✔ 2026 wurden für Großtanker zeitweise über 600.000 Dollar am Tag gemeldet. ⚠ Frontline lag bis Juni trotzdem im Minus, das Plus kam erst danach.
 - **Katar fällt aus, USA liefern** ✔ Nach Angriffen auf Ras Laffan im März 2026 stiegen US-Gasexporteure wie Cheniere. Die USA können den Ausfall nur zum Teil ersetzen.
 - **Rheinmetall fast halbiert** ✔ Von 1.663,50 auf 863,00 Euro. ⚠ Nicht die ganze Branche: Hensoldt stieg um 33 %.
-- **Aufträge verschoben, Prognose gesenkt** ✔ Umsatzprognose 2026 von 13,7 bis 14,2 auf rund 13,2 Milliarden Euro. ⚠ Die Aktie fiel schon vorher, das ist also nur ein Teil der Erklärung.
+- **Aufträge verschoben, Prognose gesenkt** ✔ Betroffen sind der Boxer-Großauftrag und Munitionsabnahmen. Umsatzprognose 2026 von 13,7 bis 14,2 auf rund 13,2 Milliarden Euro. ⚠ Die Aktie fiel schon vorher, das ist also nur ein Teil der Erklärung.
 - **Wochenende: Exxon +3,3 %, Chevron +1,9 %, Valero +2,9 %** ⚠ Brokerkurse von IG, keine offiziellen Börsenkurse.
 - **Exxons Plus war im Juni weg** ✔ Ende März +14 %, Ende Juni −7 %. In der Zeit drückte die Hoffnung auf ein Abkommen den Ölpreis.
 - **Wichtig:** Frühere Gewinner müssen nicht wieder gewinnen. Das Video sagt deshalb „könnten“ und keine Kaufempfehlung.
