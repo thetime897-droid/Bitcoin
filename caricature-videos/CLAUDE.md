@@ -832,3 +832,5 @@ Vorlagen waren drei fremde Videos: zehn Blender-Prompts für Realismus sowie New
 - **Einstieg (Wunsch 02.01.2027):** Das Thema passiert dem Panda selbst (er steht auf dem Kurs, der wegbricht), und bei Börsenthemen stehen sofort echte Namen und Werte auf den Balken (`werte()` in `film_boerse.py`), die beim Fallen mitlaufen; darüber klein der Grund. Ein Gegenstand, der nur neben ihm hochgeht, ist zu langweilig.
 - Panda fährt auf einem bewegten Gegenstand mit: `traegt=dict(modul, weg)` + gemeinsame Bahn (`tools/blender/beben.py`); Kamera folgt dem Sturz träge, dem Aufstieg sofort. Beim Fallen Mund `oh`, nie `gross` (sieht nach Lachen aus).
 - Einstieg vorab als Clip zeigen: `tools/film.sh NAME clip ZIEL.mp4 BILDER`.
+- **Plus ist immer grün, Minus immer rot**, auch beim Öl (Wunsch 02.01.2027: „+10 % muss ein grüner Balken sein“). Ein Balken wechselt die Farbe im selben Bild, in dem sein Wert ins Minus springt.
+- Stehen Titel und leere Bühne länger als 2 s, gehört ein echter Wert ins Bild (DAX 25.284 bei „Februar 2026“).

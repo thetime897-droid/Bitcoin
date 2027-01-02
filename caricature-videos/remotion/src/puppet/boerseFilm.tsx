@@ -2,7 +2,7 @@
 import React from "react";
 import data from "../generated/boerse.json";
 import { film, buch } from "./FilmShort";
-import { An, BLAU, GRUEN, Quelle, Titel, W } from "./filmText";
+import { An, BLAU, GRUEN, Quelle, Titel, W, zaehl } from "./filmText";
 
 const B = buch(data), { E, ST, neu, g, roh, wob, hop, H } = B;
 // Einstieg: die Börse bricht unter seinen Füßen weg, dann schießt ihn das Ölfass hoch
@@ -66,7 +66,7 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
     {(["Nasdaq", "Nvidia", "Bitcoin"] as const).map((n, i) => <React.Fragment key={n}><An t={t} a={[E.nasdaq, E.nvidia, E.bitcoin][i] + 0.1} b={b("markt") + 0.1} k={K[`n${i}`]} dy={-16}><Wort t={n} c="#12151B" s={36} /></An><An t={t} a={[E.n2, E.n3, E.n5][i] - 0.05} b={b("markt") + 0.1} k={K[`m${i}`]} dy={46}><Wort t={["−2 %", "−3 %", "−5 %"][i]} c={RO} s={48} /></An></React.Fragment>)}
     <Titel t={t} a={E.also} b={E.stopp - 0.16} s={100}>Alles verkaufen?</Titel><Titel t={t} a={E.stopp} b={b("stopp")} s={130}><W t={t} a={E.stopp + 0.02}>Stopp</W></Titel>
     <Titel t={t} a={E.ende} b={E.verliert - 0.2} s={108}>Februar <W t={t} a={E.n2026} c={BLAU}>2026</W></Titel><Titel t={t} a={E.verliert} b={E.und3} s={108}>DAX: <W t={t} a={E.fast}>−11,8 %</W></Titel><Titel t={t} a={E.und3 + 0.2} b={b("dax")} s={100}>Alles <W t={t} a={E.alles2} c={GRUEN}>wieder drin</W></Titel><Quelle t={t} a={E.verliert} b={b("dax")}>Stand je Woche, Februar bis Mai 2026</Quelle>
-    <An t={t} a={E.ende + 0.1} b={E.verliert - 0.1} k={K.d0} dx={235} dy={62}><Wort t="Stand vor dem Angriff" c="#12151B" s={36} /></An><An t={t} a={E.n12 - 0.1} b={b("dax")} k={K.tief} dx={0} dy={48}><Wort t="−11,8 %" c={RO} s={42} /></An>
+    <An t={t} a={E.ende + 0.1} b={E.verliert - 0.1} k={K.d0} dx={367} dy={128}><Wort t={zaehl(t, E.februar, 0.9, 24000, 25284)} c="#0C8A4C" s={92} /><g transform="translate(0,58)"><Wort t="DAX vor dem Angriff" c="#12151B" s={36} /></g></An><An t={t} a={E.n12 - 0.1} b={b("dax")} k={K.tief} dx={0} dy={48}><Wort t="−11,8 %" c={RO} s={42} /></An>
     <Titel t={t} a={E.juni} b={E.spuk - 0.2} s={112}>Juni <W t={t} a={E.n2025} c={BLAU}>2025</W></Titel><Titel t={t} a={E.spuk} b={b("juni")} s={100}>Nach <W t={t} a={E.n22} c={GRUEN}>2 Tagen</W> vorbei</Titel><Quelle t={t} a={E.juni + 0.2} b={b("juni")}>Ölpreis Brent vor und nach dem US-Angriff</Quelle>
     {(["77 $", "71 $", "67 $"] as const).map((n, i) => <An key={n} t={t} a={[E.juni, E.spuk, E.n22][i] + 0.2} b={b("juni") + 0.1} k={K[`k${i}`]} dy={-96}><Wort t={n} s={44} u={["Fr", "Mo", "Di"][i]} /></An>)}
     <Titel t={t} a={E.aber} b={E.diesmal - 0.2} s={100}>Wichtiges <W t={t} a={E.detail}>Detail</W></Titel><Titel t={t} a={E.diesmal} b={E.experten - 0.2} s={100}>Öl war <W t={t} a={E.teuer}>schon teuer</W></Titel><Titel t={t} a={E.experten} b={b("preis")} s={112}><W t={t} a={E.n100}>100 $</W> möglich</Titel><Quelle t={t} a={E.diesmal + 0.2} b={E.experten - 0.1}>Brent je Fass, letzter Kurs vor dem Angriff</Quelle><Quelle t={t} a={E.experten + 0.1} b={b("preis")}>Prognose, kein aktueller Kurs</Quelle>
