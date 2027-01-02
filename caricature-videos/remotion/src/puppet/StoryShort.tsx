@@ -30,7 +30,8 @@ const Boden: React.FC<{ s: ActorState; nass: number; schmal?: boolean }> = ({ s,
 
 export const story = ({ name, data: D, program, show, base, props, maske, kopf, Signs, Graphics, Caption = Cap }: Story): React.FC => {
   let cache: ActorState[] | null = null;
-  const actor = () => (cache ??= simulate(program, D.frames, D.fps, D.lev, D.mouth.map((m: number) => MOUTHS[m]), D.blinks, () => 0));
+  const actor = () => (cache ??= simulate(program, D.frames, D.fps, D.lev, D.mouth.map((m: number) => MOUTHS[m]), D.blinks, () => 0).map((s, f, A) => { if (!D.mund) return s;                       // Mund folgt der Aufnahme (tools/mundsync.py); Lächeln ↔ ernst geht weich über
+    const n = Math.round(D.fps * 0.1); let a = 0, b = 0; for (let k = -n; k <= n; k++) { const w = n + 1 - Math.abs(k); a += w * ((A[Math.max(0, Math.min(A.length - 1, f + k))] as any).mf ?? 0); b += w; } return { ...s, mo: D.mund[f][0], mr: D.mund[f][1], mf2: a / b } as any; }).map((s: any) => (s.mf2 === undefined ? s : { ...s, mf: s.mf2 })));
   return () => {
     const [h] = useState(() => delayRender("Schriften")), [VORN, setVorn] = useState<Set<number> | null>(null);
     useEffect(() => { if (!D.hell) return; const w = delayRender("Vordergrund"); fetch(staticFile(`${name}/bg/vorn.json`)).then((r) => r.json()).then((q) => { setVorn(new Set(q)); continueRender(w); }); }, []);

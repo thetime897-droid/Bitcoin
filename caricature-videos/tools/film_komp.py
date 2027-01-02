@@ -13,7 +13,7 @@ DIS = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
 
 
 def main():
-    a = sys.argv; opt = lambda n, d: a[a.index(n) + 1] if n in a else d; name = a[1]; pub = ROOT / f"remotion/public/{name}"; plan = json.loads((pub / "plan.json").read_text()); G = json.loads((ROOT / f"remotion/src/generated/{name}.json").read_text()); Q = Path(opt("--quelle", f"/tmp/claude-0/film/{name}")); Z = Path(opt("--ziel", str(pub / "bg"))); Z.mkdir(parents=True, exist_ok=True); st = plan["stations"]; bw = plan.get("mischung", .16); cache = {}
+    global FPS; a = sys.argv; opt = lambda n, d: a[a.index(n) + 1] if n in a else d; name = a[1]; pub = ROOT / f"remotion/public/{name}"; plan = json.loads((pub / "plan.json").read_text()); FPS = plan["fps"]; G = json.loads((ROOT / f"remotion/src/generated/{name}.json").read_text()); Q = Path(opt("--quelle", f"/tmp/claude-0/film/{name}")); Z = Path(opt("--ziel", str(pub / "bg"))); Z.mkdir(parents=True, exist_ok=True); st = plan["stations"]; bw = plan.get("mischung", .16); cache = {}
     da = {s["room"]: sorted(int(p.stem[2:]) for p in (Q / s["room"]).glob("f_*.jpg")) for s in st}; meta = {s["room"]: json.loads((Q / s["room"] / "meta.json").read_text()) for s in st if (Q / s["room"] / "meta.json").exists()}
     def lade(n, f):
         k = (n, f)
@@ -62,7 +62,7 @@ def main():
         if s.get("vorn") and p:
             h, w = d.shape; c = sc.camera(plan, t, i)[:5]; R = sc.basis(*c[3:5]); y, x = np.mgrid[0:h, 0:w].astype("f4"); FF = sc.F * h / H; vx, vy = (x + .5 - w / 2) / FF, -(y + .5 - h / 2) / FF; Y = c[1] + d * (R[1, 0] * vx + R[1, 1] * vy - R[1, 2]); Zz = c[2] + d * (R[2, 0] * vx + R[2, 1] * vy - R[2, 2]); g = s["panda"][1] - .012 * s.get("mass", .1) / .1; m = (Y < g) & (d < 50)
             if meta[s["room"]].get("pult") is None:                                    # Boden zählt nie als „davor“; bei schneller Kamera ist die Tiefe über die Belichtung gemittelt, also mehr Spielraum
-                ZZ = [(lambda q, S: q[2] + d * (S[2, 0] * vx + S[2, 1] * vy - S[2, 2]))(q, sc.basis(*q[3:5])) for q in (sc.camera(plan, t + e_, i)[:5] for e_ in (-.5 / FPS, .5 / FPS))]; m &= Zz > .0025 + .6 * np.abs(ZZ[1] - ZZ[0])
+                ZZ = [(lambda q, S: q[2] + d * (S[2, 0] * vx + S[2, 1] * vy - S[2, 2]))(q, sc.basis(*q[3:5])) for q in (sc.camera(plan, t + e_, i)[:5] for e_ in (-.5 / 30, .5 / 30))]; m &= Zz > .0025 + .6 * np.abs(ZZ[1] - ZZ[0])
             elif t < s["t0"] + s.get("vorn_ab", 0): ky = sc.project(c, (0, meta[s["room"]]["pult"], 0)); m &= (y + .5) * H / h > (ky[1] - 4 if ky else 0)          # solange noch etwas auf den Tisch fällt, bleibt der Panda davor zu sehen
             if meta[s["room"]].get("pult") is not None and sc.speed(plan, t) > 5:       # schnelle Kamera: Tiefe an der Tischkante ist verwischt → Kante als gerade Linie nehmen, sonst franst der Panda dort aus
                 K = [sc.project(c, (u, meta[s["room"]]["pult"], 0)) for u in (-.25, .25)]

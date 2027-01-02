@@ -26,7 +26,7 @@ FPS = 30
 
 
 def main():
-    cfg = json.loads(Path(sys.argv[1]).read_text()); name = cfg["name"]; pub = ROOT / "remotion/public" / name; gen = ROOT / "remotion/src/generated"
+    cfg = json.loads(Path(sys.argv[1]).read_text()); name = cfg["name"]; FPS = cfg.get("fps", 30); pub = ROOT / "remotion/public" / name; gen = ROOT / "remotion/src/generated"
     pub.mkdir(parents=True, exist_ok=True); gen.mkdir(parents=True, exist_ok=True)
     for a, b in (("fox", "fox"), ("actor", "actor"), ("quant", "quant")): shutil.copytree(ROOT / "assets" / a, ROOT / "remotion/public" / b, dirs_exist_ok=True)
     shutil.copy(ROOT / "toonfin/fonts/InterDisplay-ExtraBold.otf", ROOT / "remotion/public/fox/inter.otf"); shutil.copy(ROOT / "assets/puppet/rig.json", gen / "puppet.json"); shutil.copy(ROOT / "assets/actor/rig.json", gen / "actor.json")
@@ -55,7 +55,7 @@ def main():
         t0 = 0.0 if s["at"] is None else s["t0"] if "t0" in s else round(at(s["at"]) - s.get("lead", 0.1), 3)
         if st: st[-1]["t1"] = t0
         st.append({**s, "t0": t0, "cam": [[round(T(c[0], 0 if "t0" in s else t0), 3), *c[1:]] for c in s["cam"]], **({"fokus": [[round(T(c[0], t0), 3), *c[1:]] for c in s["fokus"]]} if "fokus" in s else {})})
-    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0), schatten=cfg.get("schatten"), licht=cfg.get("licht"), ruhig=cfg.get("ruhig", False), safe=cfg.get("safe"), bild_dauer=cfg.get("bild_dauer"), stoss=[[round(T(a), 3), b] for a, b in cfg.get("stoss", [])], schwung=cfg.get("schwung"), schlieren=cfg.get("schlieren"), staub=cfg.get("staub"), klang=cfg.get("klang"), zoom=cfg.get("zoom") and [*cfg["zoom"][:2], [[round(T(a), 3), q, d] for a, q, d in cfg["zoom"][2]]]); sc.SAFE = cfg.get("safe") or sc.SAFE; sc.NAH = .03 if cfg.get("hell") else sc.NAH; (pub / "plan.json").write_text(json.dumps(plan))
+    st[-1]["t1"] = round(total, 3); plan = dict(fps=FPS, frames=nfr, E=E, stations=st, weich=cfg.get("weich", False), versatz=cfg.get("versatz", 0), schatten=cfg.get("schatten"), licht=cfg.get("licht"), ruhig=cfg.get("ruhig", False), safe=cfg.get("safe"), bild_dauer=cfg.get("bild_dauer"), stoss=[[round(T(a), 3), b] for a, b in cfg.get("stoss", [])], schwung=cfg.get("schwung"), schlieren=cfg.get("schlieren"), staub=cfg.get("staub"), fahrt=[[round(T(a), 3), round(T(b), 3)] for a, b in cfg.get("fahrt", [])], klang=cfg.get("klang"), zoom=cfg.get("zoom") and [*cfg["zoom"][:2], [[round(T(a), 3), q, d] for a, q, d in cfg["zoom"][2]]]); sc.SAFE = cfg.get("safe") or sc.SAFE; sc.NAH = .03 if cfg.get("hell") else sc.NAH; (pub / "plan.json").write_text(json.dumps(plan))
     # Bild-Lage des Pandas (Fußpunkt, Maßstab, Tischkante) und der Zahlen-Anker je Bild
     ruhe = {**plan, "stations": [{**s, "enter": ""} for s in st]}
     def lage(c, s, t):
@@ -98,8 +98,8 @@ def main():
                 continue
             a = sc.project(c, punkt(P, f / FPS)); anker[k].append([round(z, 1) for z in a] if a else None)
 
-    hop = SR / FPS; db = np.array([10 * math.log10(np.mean(v[int(i * hop):int((i + 1) * hop)] ** 2) + 1e-12) if int((i + 1) * hop) < len(v) else -90 for i in range(nfr)])
-    lev = np.convolve(np.clip((db - (np.percentile(db, 97) - 30)) / 24, 0, 1), np.ones(3) / 3, mode="same")
+    hop = SR / FPS; hw = max(hop, SR / 30); db = np.array([10 * math.log10(np.mean(v[int(i * hop):int(i * hop + hw)] ** 2) + 1e-12) if int((i + 1) * hop) < len(v) else -90 for i in range(nfr)])
+    lev = np.convolve(np.clip((db - (np.percentile(db, 97) - 30)) / 24, 0, 1), np.ones(round(FPS / 10)) / round(FPS / 10), mode="same")
     say = lambda s: s.replace("13,4", "dreizehnkommavier").replace("2008", "zweitausendacht").replace("AAA", "Tripl Ä").replace("USA", "UESA").replace("US-", "UES").replace("KI", "Kai").replace("MSCI", "Emessi Ai") if s != "9" else "neun"
     vis, opn = rig.lipsync([dict(w=w.get("say") or say(w["w"]), s=w["s"], e=w["e"]) for w in words], lev, FPS); base = {"X": 0, "MBP": 0, "FV": 1, "A": 3, "E": 2, "I": 1, "O": 4, "U": 4}; mouth = []
     for a, o in zip(vis, opn):
@@ -107,13 +107,15 @@ def main():
     for i in range(0, nfr - 1, 2):
         mouth[i + 1] = mouth[i]
         if i >= 2 and mouth[i - 1] == 0 and mouth[i] == 3: mouth[i] = mouth[i + 1] = 2
-    sm = np.convolve(np.clip((lev - 0.45) / 0.55, 0, 1), np.hanning(9) / np.hanning(9).sum(), mode="same")
+    sm = np.convolve(np.clip((lev - 0.45) / 0.55, 0, 1), np.hanning(round(.3 * FPS)) / np.hanning(round(.3 * FPS)).sum(), mode="same")
+    mund = None
+    if cfg.get("mund"): import mundsync; mund = [[round(float(a), 3), round(float(b), 3)] for a, b in mundsync.kurve(cfg["voice"], words, FPS, nfr)[0]]                      # Lippen folgen der echten Aufnahme, Laut für Laut
     caps = [dict(s=c[0]["s"], e=c[-1]["e"], w=" ".join(re.sub(r"[.,!?:;]+$", "", x["w"]) for x in c).upper()) for c in chunks(words, maxc=cfg.get("cap_zeichen", 20), maxn=cfg.get("cap_worte", 3))]
     for a, b in zip(caps, caps[1:] + [dict(s=1e9)]): a["x"] = round(min(b["s"] - 0.04, a["e"] + 0.45, (cfg.get("cap_bis") or {}).get(a["w"], 1e9)), 3); a["s"] = max(a["s"], (cfg.get("cap_ab") or {}).get(a["w"], 0))
     blinks, t = [], 1.7
     while t < total - 0.4: blinks.append(round(t, 2)); t += 2.3 + 1.5 * ((len(blinks) * 7919) % 10) / 10
     out = dict(fps=FPS, frames=nfr, date=cfg["date"], hinweis=cfg.get("hinweis"), safe=cfg.get("safe"), hell=cfg.get("hell"), licht=cfg.get("licht"), boden=cfg.get("boden"), fluss=[[round(a, 3), *r] for a, *r in FL] or None, kopf=cfg.get("kopf"), E=E, words=[[w["n"], w["w"], round(w["s"], 3), round(w["e"], 3)] for w in words], st=[dict(room=s["room"], t0=s["t0"], t1=s["t1"], enter=s["enter"], cap=s["cap"], capx=s.get("capx"), caps=[[round(T(q[0]), 3), 99 if q[1] == 99 else round(T(q[1]), 3), *q[2:]] for q in s.get("caps", [])], veil=s.get("veil", 1), vorn=bool(s.get("vorn")), tisch=bool(s.get("tisch")), panda=bool(s["panda"] or cfg.get("fluss"))) for s in st],
-               panda=panda, anker=anker, mouth=mouth, lev=[round(float(x), 3) for x in sm], blinks=blinks, caps=caps)
+               panda=panda, anker=anker, mouth=mouth, mund=mund, lev=[round(float(x), 3) for x in sm], blinks=blinks, caps=caps)
     (gen / f"{name}.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     print(f"{total:.2f} s, {nfr} Bilder", [(s["room"], s["t0"]) for s in st])
     if "--ohne-ton" in sys.argv: return

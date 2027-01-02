@@ -174,7 +174,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
     for (const k of ["rT", "rI", "rM", "rR", "rP", "lT", "lI", "lM", "lR", "lP"]) st[k] = clamp(st[k], 0, 1.3);
     if (band) st.x -= bX;
     out.push({
-      ...st, mouth: m, air: air + L2f.up, dangle: hang, sway: L2f.sway, mouthK: 1 + 0.05 * L,
+      ...st, mouth: m, mf: dd.mouth === "leid" || dd.mouth === "oh" || dd.mouth === "traurig" || (!dd.mouth && (dd.mood === "traurig" || dd.mood === "ernst")) ? 1 : 0, air: air + L2f.up, dangle: hang, sway: L2f.sway, mouthK: 1 + 0.05 * L,
       flx: foot.l.p - bX + Math.sin(L2f.sway * 0.4 + T * 7) * 9 * hang, frx: foot.r.p - bX + Math.sin(L2f.sway * 0.4 + T * 7 + 1.7) * 9 * hang,
       fls: 1 + 0.09 * vz, frs: 1 - 0.09 * vz, fly: 50 * sl - 15 * vz + lf(foot.l) + Math.max(0, Math.sin(ph)) * 44 * RK, fry: 50 * sr + 15 * vz + lf(foot.r) + Math.max(0, -Math.sin(ph)) * 44 * RK,
       flr: -Math.max(0, Math.sin(ph)) * 10 * RK + hang * (12 + 8 * Math.sin(T * 7)) - air * 0.12 - ((foot.l as any).sw ?? 0) * 13 * Math.sign(d.x || 1), frr: Math.max(0, -Math.sin(ph)) * 10 * RK - hang * (12 + 8 * Math.sin(T * 7 + 1.2)) + air * 0.12 - ((foot.r as any).sw ?? 0) * 13 * Math.sign(d.x || 1),

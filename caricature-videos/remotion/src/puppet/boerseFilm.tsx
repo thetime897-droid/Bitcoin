@@ -18,18 +18,18 @@ g(E.hoch - 0.24, { r: ["breit", "offen", -10], l: ["breit", "offen", -10], f: "s
 // Karte
 neu(ST.karte.t0 + 0.15, { r: ["zeig", "eins", -40], l: H, f: "ernst", mouth: "leid", turn: 2, gx: 0.3, gy: -0.9 });
 g(E.iran, { r: ["zeig", "flach", -44], l: H, f: "sorge", mouth: "leid", turn: 3, gx: 0.4, gy: -0.9 });
-g(E.schwerste, { r: ["kinn", "faust"], l: H, f: "sorge", mouth: "leid", gx: 0.1, gy: -0.9 });
+g(E.schwerste, { r: ["schulter", "offen", -14], l: H, f: "sorge", mouth: "leid", gx: 0.1, gy: -0.9 });
 g(E.es, { r: H, l: H, f: "sorge", mouth: "leid", gx: 0, gy: 0.5, tilt: 3 });
 // Hormus
 neu(ST.hormus.t0 + 0.15, { r: H, l: ["zeig", "eins", -36], f: "ernst", turn: -3, gx: -0.6, gy: -0.9 });
 g(E.fünftel, { r: ["zeig", "eins", -34], l: H, f: "staun", mouth: "leid", turn: 3, gx: 0.7, gy: -0.9 });
 // Kurse
-neu(ST.markt.t0 + 0.15, { r: ["kinn", "faust"], l: H, f: "sorge", mouth: "leid", gx: -0.3, gy: -0.9 });
+neu(ST.markt.t0 + 0.15, { r: ["schulter", "offen", -14], l: ["schulter", "offen", -14], f: "sorge", mouth: "leid", gx: -0.3, gy: -0.9 });
 g(E.nasdaq, { r: H, l: ["zeig", "eins", -36], f: "sorge", mouth: "leid", turn: -3, gx: -0.7, gy: -0.9 });
-g(E.nvidia, { r: ["stopp", "offen"], l: ["stopp", "offen"], f: "panik", gx: 0, gy: -0.9 });
+g(E.nvidia, { r: ["stopp", "offen"], l: ["stopp", "offen"], f: "panik", mouth: "leid", gx: 0, gy: -0.9 });
 roh(E.bitcoin, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", mouth: "leid", gx: 0.6, gy: -0.9, y: 18 }); hop(E.n5, 26, 0.36);
 // Stopp
-neu(ST.stopp.t0 + 0.15, { r: ["zeig", "eins", -40], l: H, f: "panik", turn: 2, gx: 0.2, gy: -0.9 });
+neu(ST.stopp.t0 + 0.15, { r: ["zeig", "eins", -40], l: H, f: "panik", mouth: "leid", turn: 2, gx: 0.2, gy: -0.9 });
 roh(E.stopp - 0.06, { r: ["stopp", "offen"], l: H, f: "ernst", mouth: "leid", lean: 4 });
 g(E.schau, { r: ["vorn", "eins"], l: H, f: "schelm", lean: 3, tilt: 3 });
 // DAX 2026
@@ -45,7 +45,7 @@ g(E.n22 - 0.1, { r: ["zaehl", "zwei"], l: H, f: "froh", lean: 2 });
 neu(ST.preis.t0 + 0.15, { r: ["hoch", "eins"], l: H, f: "ernst", lean: 3 });
 g(E.diesmal, { r: ["zeig", "eins", -36], l: H, f: "sorge", mouth: "leid", turn: 3, gx: 0.5, gy: -0.9 });
 g(E.statt, { r: H, l: ["zeig", "eins", -36], f: "sorge", mouth: "leid", turn: -3, gx: -0.6, gy: -0.9 });
-g(E.experten, { r: ["kinn", "faust"], l: H, f: "denk", gx: 0.5, gy: -0.9 });
+g(E.experten, { r: ["zeig", "eins", -36], l: H, f: "denk", gx: 0.5, gy: -0.9 });
 roh(E.n100, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "panik", mouth: "leid", gx: 0.5, gy: -0.9, y: 14 });
 // Schluss
 neu(ST.ende.t0 + 0.2, { r: H, l: H, f: "sorge", mouth: "leid", turn: -2, gx: -0.7, gy: 0.3 });
@@ -54,11 +54,11 @@ g(E.richtig, { r: H, l: ["kopf", "offen"], f: "sorge", mouth: "leid", tilt: 4, g
 const RO = "#C4161C";
 const Wort: React.FC<{ t: string; c?: string; s?: number; u?: string; uc?: string }> = ({ t, c = "#fff", s = 44, u, uc }) => <g fontFamily="Inter" fontWeight={800} textAnchor="middle"><text fontSize={s} fill={c}>{t}</text>{u && <text y={36} fontSize={28} fill={uc ?? c}>{u}</text>}</g>;
 const Schild: React.FC<{ t: string }> = ({ t }) => <g><rect x={-t.length * 12 - 16} y={-25} width={t.length * 24 + 32} height={50} rx={10} fill={BLAU} /><text y={12} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#fff">{t}</text></g>;
-const ruck = (t: number, a: number, h: number) => (t > a ? h * Math.exp(-6 * (t - a)) * Math.sin(58 * (t - a)) : 0);
+const ruck = (t: number, a: number, h: number) => (t > a ? h * Math.exp(-6 * (t - a)) * Math.sin(40 * (t - a)) : 0);
 const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   const b = (n: string) => ST[n].t1 - 0.3;
   return <>
-    <g transform={`translate(${ruck(t, 0.03, 16) + ruck(t, E.börsenbeben + 0.02, 24)},${ruck(t, 0.05, 11) + ruck(t, E.börsenbeben + 0.04, 15)})`}><Titel t={t} a={-0.4} b={E.hoch - 0.2} s={124}><W t={t} a={E.börsenbeben - 0.1}>Börsenbeben?</W></Titel></g>{t < E.hoch - 0.2 && <text x={540} y={246} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={32} fill="#12151B">Nach dem Angriff auf den Iran · Kurse vom Wochenende</text>}
+    <g transform={`translate(${ruck(t, 0.03, 7) + ruck(t, E.börsenbeben + 0.02, 10)},${ruck(t, 0.05, 5) + ruck(t, E.börsenbeben + 0.04, 7)})`}><Titel t={t} a={-0.4} b={E.hoch - 0.2} s={124}><W t={t} a={E.börsenbeben - 0.1}>Börsenbeben?</W></Titel></g>{t < E.hoch - 0.2 && <text x={540} y={246} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={32} fill="#12151B">Nach dem Angriff auf den Iran · Kurse vom Wochenende</text>}
     <An t={t} a={E.n10 - 0.1} b={E.hoch - 0.2} k={K.oel} dy={18}><Wort t="+10 %" s={58} u="Wochenende" /></An>
     <Titel t={t} a={E.usa} b={E.es - 0.2} s={104}>Angriff auf <W t={t} a={E.iran}>Iran</W></Titel><Quelle t={t} a={E.usa + 0.2} b={b("karte")}>Nacht zum Samstag, Karte schematisch</Quelle><An t={t} a={E.israel - 0.1} b={E.es - 0.1} k={K.isr}><Schild t="Israel" /></An><An t={t} a={E.usa} b={E.es - 0.1} k={K.usa}><Schild t="USA" /></An><Titel t={t} a={E.es} b={b("karte")} s={104}>Es gibt Tote</Titel>
     <Titel t={t} a={E.genau} b={E.ein - 0.2} s={92}>Straße von Hormus</Titel><Titel t={t} a={E.ein} b={b("hormus")} s={100}><W t={t} a={E.fünftel}>1/5</W> des Öls der Welt</Titel><Quelle t={t} a={E.floss} b={b("hormus")}>Transport vor dem Krieg</Quelle>
@@ -75,4 +75,4 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   </>;
 };
 const weg = (a: number, b: number) => ({ a, b, from: 0, to: 800, c: 360, band: true });
-export const Boerse = film("boerse", data, B, Grafik, { walks: [weg(E.hoch + 0.08, E.usa + 0.15), weg(E.tote + 0.36, E.genau + 0.18), weg(E.welt + 0.34, E.börse + 0.26), weg(E.n5 + 0.95, E.jetzt2 + 0.12), weg(E.an2 + 0.22, E.ende + 0.45), weg(E.drin + 0.26, E.juni + 0.14), weg(E.vorbei + 0.34, E.jetzt3 + 0.1), weg(E.möglich + 0.38, E.an3 + 0.1)] });
+export const Boerse = film("boerse", data, B, Grafik, { walks: [weg(E.hoch + 0.16, E.usa + 0.3), weg(E.tote + 0.26, E.genau + 0.26), weg(E.welt + 0.24, E.börse + 0.34), weg(E.n5 + 0.85, E.jetzt2 + 0.2), weg(E.an2 + 0.12, E.ende + 0.53), weg(E.drin + 0.16, E.juni + 0.22), weg(E.vorbei + 0.24, E.jetzt3 + 0.18), weg(E.möglich + 0.3, E.an3 + 0.16)] });

@@ -188,15 +188,15 @@ def b_start(F, e):
     zz = lambda z: f"−{z:.1f} %".replace(".", ",") if z % 1 else f"−{z:.0f} %"
     lauf = lambda t, S: [(-1., "0 %"), *[(t + .07 + .085 * k, zz(z)) for k, z in enumerate(S[:3])], *[(b2 + .06 + .085 * k, zz(z)) for k, z in enumerate(S[3:])]]
     for i, (x, b, h, h1, h2, n, S) in enumerate(((-.305, .135, .31, .17, .130, "NASDAQ", (.4, .8, 1.1, 1.6, 2)), (-.163, .135, .37, .19, .118, "NVIDIA", (.5, 1.1, 1.6, 2.4, 3)), (.185, .145, .52, .24, .107, "BITCOIN", (.9, 1.9, 2.9, 4.1, 5)), (.335, .135, .66, .29, .06, None, None))):
-        t = .01 + .045 * i; top = lambda q, h=h, h1=h1, h2=h2, t=t, i=i: max(.004, h - (h - h1) * bb.faellt(q, t, .26) - (h1 - h2) * bb.faellt(q, b2 - .02 + .03 * i, .24) + .005 * math.exp(-4 * q) * math.sin(70 * q + i))
+        t = .01 + .045 * i; top = lambda q, h=h, h1=h1, h2=h2, t=t, i=i: max(.004, h - (h - h1) * bb.faellt(q, t, .26) - (h1 - h2) * bb.faellt(q, b2 - .02 + .03 * i, .24) + .002 * math.exp(-4 * q) * math.sin(50 * q + i))
         saeulen(x, .12, b, .09, (top, t + .07))
         if n: werte(x, .075, top, n, lauf(t, S))
     saeulen(0, -.01, .185, .11, (lambda q: max(.0016, bb.balken(q, e)), .10), bis=bb.t_oel(e) + .1)
     werte(0, -.065, lambda q: bb.balken(q, e), "DAX", [(-1., "26.585"), (.10, "−0,4 %"), (.19, "−0,6 %"), (.28, "−0,8 %"), (b2 + .06, "−1,0 %"), (b2 + .16, "−1,2 %")], 1.22, bis=bb.t_oel(e) + .08)
     for x, h, t, d in ((.315, .46, b2 + .02, .52),):                          # vorn kippt ein Balken auf den Zuschauer zu
-        saeulen(x, -.20, .105, .09, (lambda q, h=h: h + .004 * math.exp(-4 * q) * math.sin(70 * q), .16 if x < 0 else .24), kipp=lambda q, t=t, d=d: (90 * bb.faellt(q, t, d, .045), 0, 0), bis=e["n10"])
+        saeulen(x, -.20, .105, .09, (lambda q, h=h: h + .002 * math.exp(-4 * q) * math.sin(50 * q), .16 if x < 0 else .24), kipp=lambda q, t=t, d=d: (90 * bb.faellt(q, t, d, .045), 0, 0), bis=e["n10"])
     S = F.teil([kasten(-.075, .075, -.085, .065, -1, 0, klar(GR), .0)], um=(0, 0, 0)); T = F.teil(lambda: fass(0, -.01, 0, bb.FASS, OEL, "ÖL", .42), um=(0, 0, 0))
-    for q, o in ((S, bb.FASS), (T, bb.FASS)): q.an(bb.t_oel(e) - .03).aus(bb.t_ab(e) + .37).bewegt(lambda t, o=o: ((0, 0, bb.fass(t, e) - o), (0, 0, 0), (1, 1, 1)))
+    for q, o in ((S, bb.FASS), (T, bb.FASS)): q.an(bb.t_oel(e) - .03).aus(bb.t_ab(e) + bb.AB).bewegt(lambda t, o=o: ((0, 0, bb.fass(t, e) - o), (0, 0, 0), (1, 1, 1)))
 
 
 def b_ende(F, e):

@@ -141,7 +141,7 @@ def ton(a):
 
 
 def hauptteil():
-    a = sys.argv; opt = lambda n, d: type(d)(a[a.index(n) + 1]) if n in a else d; name = a[1]; plan = json.loads((ROOT / f"remotion/public/{name}/plan.json").read_text()); mod = importlib.import_module(f"film_{name}"); Z = Path(opt("--ziel", f"/tmp/claude-0/film/{name}")); os.environ.setdefault("REAL", "/tmp/claude-0/real"); import cv2_ersatz as cv  # noqa: F401
+    global FPS; a = sys.argv; opt = lambda n, d: type(d)(a[a.index(n) + 1]) if n in a else d; name = a[1]; plan = json.loads((ROOT / f"remotion/public/{name}/plan.json").read_text()); FPS = plan["fps"]; k30 = FPS / 30; mod = importlib.import_module(f"film_{name}"); Z = Path(opt("--ziel", f"/tmp/claude-0/film/{name}")); os.environ.setdefault("REAL", "/tmp/claude-0/real"); import cv2_ersatz as cv  # noqa: F401
     st = plan["stations"]; bw = plan.get("mischung", .16); welche = [s["room"] for s in st] if a[2] == "alle" else a[2].split(","); tmp = Z / f"_{os.getpid()}.exr"
     for n in welche:
         i = next(k for k, s in enumerate(st) if s["room"] == n); s_ = st[i]; O = Z / n; O.mkdir(parents=True, exist_ok=True); t_ = time.time(); r.neu(); F = Film(plan, i); getattr(mod, n)(F); s = bpy.context.scene
@@ -154,16 +154,17 @@ def hauptteil():
             spur(T.o, "location", L, f0, ko); spur(T.o, "rotation_quaternion" if R.shape[1] == 4 else "rotation_euler", R, f0, ko); spur(T.o, "scale", S, f0, ko)
         r.werte(opt("--proben", 8), 0, faden=opt("--faden", 1), stufen=4); weiss.werte(0); fo = np.array(s_.get("fokus_welt", (0, 0, .15)), float); q = opt("--skala", .667); k = r.kamera(C[0], 1.0, 1.0, s_.get("blende", .002), q); k.data.clip_start = .005; D = np.linalg.norm(C[:, :3] - fo, axis=1); D = np.maximum(D, .02)
         spur(k, "location", C[:, :3], f0); spur(k, "rotation_euler", np.stack([np.radians(C[:, 3]), np.zeros(N), np.radians(C[:, 4])], 1), f0); spur(k.data, "dof.focus_distance", D, f0)
-        cy = s.cycles; cy.denoising_quality = "FAST"; cy.denoising_prefilter = "FAST"; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = s_.get("glas", 4); cy.max_bounces = max(4, s_.get("glas", 4)); cy.seed = 3; cy.use_animated_seed = False; s.render.use_motion_blur = True; s.render.motion_blur_shutter = .5; s.render.motion_blur_position = "START"; s.view_layers[0].use_pass_z = True; r.sichtbar(lambda e: (e != "vorlage",) * 2)
+        cy = s.cycles; cy.denoising_quality = "FAST"; cy.denoising_prefilter = "FAST"; cy.diffuse_bounces = 2; cy.glossy_bounces = 3; cy.transmission_bounces = s_.get("glas", 4); cy.max_bounces = max(4, s_.get("glas", 4)); cy.seed = 3; cy.use_animated_seed = False; s.render.use_motion_blur = True; s.render.motion_blur_shutter = .5 * k30; s.render.motion_blur_position = "START"; s.view_layers[0].use_pass_z = True; r.sichtbar(lambda e: (e != "vorlage",) * 2)
         im = s.render.image_settings; im.media_type = "MULTI_LAYER_IMAGE"; im.file_format = "OPEN_EXR_MULTILAYER"; im.color_depth = "32"; im.exr_codec = "NONE"; s.render.filepath = str(tmp)
         # Auswahl: schnelle Bewegung jedes Bild, langsame und reine Kamerafahrten mit Lücken (film_komp.py rechnet die Bilder dazwischen)
         gr_ = opt("--sprung", 15.); ma = s_.get("mass", 1.); weg = lambda x, y: sc.F * math.radians(abs(x[3] - y[3]) + abs(x[4] - y[4])) + sc.F * math.dist(x[:3], y[:3]) / (s_.get("nah", 2.2) * ma); B, letzt = [], None
         for j in range(N - 2):
-            if letzt is None or PX[letzt:j + 1].sum() > gr_ or j - letzt >= 8 or weg(C[j], C[letzt]) > 34 or weg(C[j + 1], C[j]) > 13 or j == N - 3: B.append(f0 + j); letzt = j
+            if letzt is None or PX[letzt:j + 1].sum() > gr_ or j - letzt >= 8 * k30 or weg(C[j], C[letzt]) > 34 or weg(C[j + 1], C[j]) > 13 / k30 or j == N - 3: B.append(f0 + j); letzt = j
+        vh = O / "vorher.json"; da = set(json.loads(vh.read_text())) if vh.exists() else {int(z.stem[2:]) for z in O.glob("f_*.jpg")}; B = [f for f in B if f in da or not ({f - 1, f + 1} & da and PX[f - f0] < 3 and weg(C[f - f0 + 1], C[f - f0]) < 4)] if k30 > 1 else B
         if "--at" in a: B = [int(float(x) * FPS) for x in opt("--at", "").split(",")]; B = [f for f in B if f0 <= f < f1]
         if "--bereich" in a: x, y = map(int, opt("--bereich", "").split(":")); B = [f for f in B if x <= f < y]
         if "--teil" in a: x, y = map(int, opt("--teil", "").split("/")); B = B[x::y]
-        if "--zaehl" in a: print(n, len(B), "von", N - 2, "Bildern", round(time.time() - t_, 1), "s Aufbau", flush=True); continue
+        if "--zaehl" in a: print(n, len(B), "von", N - 2, "Bildern, neu", sum(not (O / f"f_{f:04d}.jpg").exists() for f in B), round(time.time() - t_, 1), "s Aufbau", flush=True); continue
         (O / "meta.json").write_text(json.dumps(dict(f0=f0, f1=f1, pult=weiss.PULT[0])))
         for f in B:
             z = O / f"f_{f:04d}.jpg"

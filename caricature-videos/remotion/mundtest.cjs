@@ -1,0 +1,11 @@
+// Prüfbogen der Mundformen: node mundtest.cjs ZIEL.png
+const { buildSync } = require("esbuild"), fs = require("fs"), path = require("path"), { chromium } = require("playwright");
+const r = buildSync({ stdin: { contents: `import React from "react"; import { renderToStaticMarkup as m } from "react-dom/server"; import { Mund } from "./src/puppet/Mund"; export const z = (o,r,l,id) => m(<Mund o={o} r={r} leid={l} id={id} />);`, resolveDir: __dirname, loader: "tsx" }, bundle: true, write: false, platform: "node", format: "cjs" });
+const M = { exports: {} }; new Function("module", "exports", "require", r.outputFiles[0].text)(M, M.exports, require);
+const R = JSON.parse(fs.readFileSync(path.join(__dirname, "../assets/actor/rig.json"))), A = (f) => "data:image/webp;base64," + fs.readFileSync(path.join(__dirname, "../assets", f)).toString("base64"), b = R.base["0_0"]; let k = 0;
+const kopf = (x, y, in_, t) => `<g transform="translate(${x},${y})"><clipPath id="c${++k}"><rect width="250" height="215"/></clipPath><g clip-path="url(#c${k})"><g transform="scale(1.7) translate(-212,-245)"><image href="${A(b)}" width="${R.bw}" height="${R.bh}"/>${in_}</g></g><text x="6" y="208" font-size="16" font-family="sans-serif">${t}</text></g>`;
+const orig = (n) => { const q = R.mouths[n]; return `<image href="${A(q.src)}" x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}"/>`; }; let s = "";
+[["zu", 0, 0, 0], ["klein", .3, 0, 0], ["mittel", .62, 0, 0], ["gross", 1, 0, 0], ["oh", .9, 1, 1], ["traurig", 0, 0, 1]].forEach(([n, ...p], i) => { s += kopf(i * 255, 0, orig(n), "Original " + n) + kopf(i * 255, 220, M.exports.z(...p, "n" + i), "neu"); });
+[[0, 0, 0], [.15, 0, 0], [.45, 0, 0], [.8, 0, 0], [.45, 1, 0], [.25, .6, 0]].forEach((p, i) => (s += kopf(i * 255, 440, M.exports.z(...p, "a" + i), p.join(" / "))));
+[[.15, 0, 1], [.35, 0, 1], [.55, 0, 1], [1, 0, 1], [.45, 1, 1], [.7, .6, 1]].forEach((p, i) => (s += kopf(i * 255, 660, M.exports.z(...p, "b" + i), p.join(" / "))));
+(async () => { const B = await chromium.launch(), p = await B.newPage({ viewport: { width: 1530, height: 880 } }); await p.setContent(`<body style="margin:0;background:#fff"><svg width="1530" height="880">${s}</svg>`); await p.screenshot({ path: process.argv[2] }); await B.close(); })();
