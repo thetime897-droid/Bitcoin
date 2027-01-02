@@ -5,14 +5,18 @@ import { film, buch } from "./FilmShort";
 import { An, BLAU, GRUEN, Quelle, Titel, W } from "./filmText";
 
 const B = buch(data), { E, ST, neu, g, roh, wob, hop, H } = B;
-// Einstieg: das Fass schießt unter seiner Hand hoch
-neu(0, { r: ["praesHoch", "offen"], l: H, f: "froh", gx: 0.7, gy: 0.2 });
-roh(0.1, { r: ["wange", "offen"], l: ["wange", "offen"], f: "panik", gx: 0.8, gy: -0.5, tilt: -6, y: 26 }); hop(0.12, 56, 0.3);
-roh(0.62, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "staun", mouth: "leid", gx: 0.7, gy: -0.7, tilt: -3 });
-g(E.öl, { r: H, l: ["kopf", "offen"], f: "panik", mouth: "leid", turn: 3, gx: 0.8, gy: -0.8 });
-g(E.hoch, { r: ["vorn", "eins"], l: H, f: "ernst", lean: 3 });
+// Einstieg: die Börse bricht unter seinen Füßen weg, dann schießt ihn das Ölfass hoch
+neu(0, { r: ["jubel", "offen"], l: ["jubel", "offen"], f: "froh", gx: 0, gy: 0 });
+roh(0.03, { r: ["breit", "offen"], l: ["breit", "offen"], f: "panik", mouth: "oh", gx: 0, gy: 0.5, tilt: -9 }); hop(0.06, 34, 0.26); wob(0.1, 0.84, "ra2", 16, 5); wob(0.1, 0.84, "la2", 16, 5, 1.6);
+roh(0.34, { r: ["breit", "offen", -18], l: ["breit", "offen", 14], f: "panik", mouth: "oh", gx: -0.4, gy: 0.6, tilt: 8, y: 30 });
+roh(E.börsenbeben + 0.06, { r: ["ganzOben", "offen"], l: ["ganzOben", "offen"], f: "panik", mouth: "oh", gx: 0, gy: 0.4, tilt: -6 }); hop(E.börsenbeben + 0.03, 40, 0.26);
+roh(E.börsenbeben + 0.36, { r: ["kopf", "offen"], l: ["kopf", "offen"], f: "sorge", mouth: "leid", gx: 0.6, gy: 0.3, tilt: 5, y: 34 });
+roh(E.öl, { r: ["breit", "offen"], l: ["breit", "offen"], f: "staun", mouth: "oh", gx: 0, gy: 0.9, y: 40 });
+roh(E.schießt + 0.08, { r: ["ganzOben", "offen"], l: ["ganzOben", "offen"], f: "panik", mouth: "oh", gx: 0, gy: -0.7, tilt: 5, y: 22 }); wob(E.schießt, E.n10, "ra2", 12, 4); wob(E.schießt, E.n10, "la2", 12, 4, 1.6);
+g(E.n10 - 0.05, { r: ["breit", "offen", 10], l: ["breit", "offen", 10], f: "staun", mouth: "oh", gx: 0.2, gy: 0.9, tilt: 4 });
+g(E.hoch - 0.24, { r: ["breit", "offen", -10], l: ["breit", "offen", -10], f: "sorge", mouth: "leid", gx: 0, gy: 0.5, y: 14 });
 // Karte
-neu(ST.karte.t0 + 0.15, { r: ["zeig", "eins", -40], l: H, f: "ernst", turn: 2, gx: 0.3, gy: -0.9 });
+neu(ST.karte.t0 + 0.15, { r: ["zeig", "eins", -40], l: H, f: "ernst", mouth: "leid", turn: 2, gx: 0.3, gy: -0.9 });
 g(E.iran, { r: ["zeig", "flach", -44], l: H, f: "sorge", mouth: "leid", turn: 3, gx: 0.4, gy: -0.9 });
 g(E.schwerste, { r: ["kinn", "faust"], l: H, f: "sorge", mouth: "leid", gx: 0.1, gy: -0.9 });
 g(E.es, { r: H, l: H, f: "sorge", mouth: "leid", gx: 0, gy: 0.5, tilt: 3 });
@@ -50,11 +54,12 @@ g(E.richtig, { r: H, l: ["kopf", "offen"], f: "sorge", mouth: "leid", tilt: 4, g
 const RO = "#C4161C";
 const Wort: React.FC<{ t: string; c?: string; s?: number; u?: string; uc?: string }> = ({ t, c = "#fff", s = 44, u, uc }) => <g fontFamily="Inter" fontWeight={800} textAnchor="middle"><text fontSize={s} fill={c}>{t}</text>{u && <text y={36} fontSize={28} fill={uc ?? c}>{u}</text>}</g>;
 const Schild: React.FC<{ t: string }> = ({ t }) => <g><rect x={-t.length * 12 - 16} y={-25} width={t.length * 24 + 32} height={50} rx={10} fill={BLAU} /><text y={12} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={34} fill="#fff">{t}</text></g>;
+const ruck = (t: number, a: number, h: number) => (t > a ? h * Math.exp(-6 * (t - a)) * Math.sin(58 * (t - a)) : 0);
 const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   const b = (n: string) => ST[n].t1 - 0.3;
   return <>
-    <Titel t={t} a={-0.4} b={E.hoch - 0.05} s={124}><W t={t} a={E.börsenbeben - 0.1}>Börsenbeben?</W></Titel><Quelle t={t} a={E.öl} b={E.hoch}>Ölpreis im Wochenendhandel, 2. Januar</Quelle>
-    <An t={t} a={E.n10 - 0.1} b={E.hoch} k={K.oel} dy={8}><Wort t="+10 %" s={54} /></An>
+    <g transform={`translate(${ruck(t, 0.03, 16) + ruck(t, E.börsenbeben + 0.02, 24)},${ruck(t, 0.05, 11) + ruck(t, E.börsenbeben + 0.04, 15)})`}><Titel t={t} a={-0.4} b={E.hoch - 0.2} s={124}><W t={t} a={E.börsenbeben - 0.1}>Börsenbeben?</W></Titel></g>
+    <An t={t} a={E.n10 - 0.1} b={E.hoch - 0.2} k={K.oel} dy={18}><Wort t="+10 %" s={58} u="Wochenende" /></An>
     <Titel t={t} a={E.usa} b={E.es - 0.2} s={104}>Angriff auf <W t={t} a={E.iran}>Iran</W></Titel><Quelle t={t} a={E.usa + 0.2} b={b("karte")}>Nacht zum Samstag, Karte schematisch</Quelle><An t={t} a={E.israel - 0.1} b={E.es - 0.1} k={K.isr}><Schild t="Israel" /></An><An t={t} a={E.usa} b={E.es - 0.1} k={K.usa}><Schild t="USA" /></An><Titel t={t} a={E.es} b={b("karte")} s={104}>Es gibt Tote</Titel>
     <Titel t={t} a={E.genau} b={E.ein - 0.2} s={92}>Straße von Hormus</Titel><Titel t={t} a={E.ein} b={b("hormus")} s={100}><W t={t} a={E.fünftel}>1/5</W> des Öls der Welt</Titel><Quelle t={t} a={E.floss} b={b("hormus")}>Transport vor dem Krieg</Quelle>
     <Titel t={t} a={E.börse} b={b("markt")} s={104}>Die Börse <W t={t} a={E.zittert}>zittert</W></Titel><Quelle t={t} a={E.nasdaq} b={b("markt")}>Kurse im Wochenendhandel, 2. Januar</Quelle>
@@ -70,4 +75,4 @@ const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   </>;
 };
 const weg = (a: number, b: number) => ({ a, b, from: 0, to: 800, c: 360, band: true });
-export const Boerse = film("boerse", data, B, Grafik, { walks: [weg(E.hoch + 0.0, E.usa + 0.15), weg(E.tote + 0.36, E.genau + 0.18), weg(E.welt + 0.34, E.börse + 0.26), weg(E.n5 + 0.95, E.jetzt2 + 0.12), weg(E.an2 + 0.22, E.ende + 0.45), weg(E.drin + 0.26, E.juni + 0.14), weg(E.vorbei + 0.34, E.jetzt3 + 0.1), weg(E.möglich + 0.38, E.an3 + 0.1)] });
+export const Boerse = film("boerse", data, B, Grafik, { walks: [weg(E.hoch + 0.08, E.usa + 0.15), weg(E.tote + 0.36, E.genau + 0.18), weg(E.welt + 0.34, E.börse + 0.26), weg(E.n5 + 0.95, E.jetzt2 + 0.12), weg(E.an2 + 0.22, E.ende + 0.45), weg(E.drin + 0.26, E.juni + 0.14), weg(E.vorbei + 0.34, E.jetzt3 + 0.1), weg(E.möglich + 0.38, E.an3 + 0.1)] });

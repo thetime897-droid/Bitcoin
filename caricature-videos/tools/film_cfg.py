@@ -31,7 +31,7 @@ def baue(name, titel, W, stationen, **k):
     if "--zeiten" in sys.argv: print(" ".join(f"{a}@{b:.2f}" for a, b in sorted(E.items(), key=lambda q: q[1])))
     T = lambda x: x if not isinstance(x, str) else E[re.match(r"[^\W\d]\w*", x)[0]] + float(re.search(r"[+-][\d.]+$", x)[0] if re.search(r"[+-][\d.]+$", x) else 0); st = []
     for s in stationen:
-        t0 = 0. if not st else round(T(s["ab"]), 3); q = {a: b for a, b in s.items() if a not in ("ab", "brett", "ref", "auf")}; q["cam"] = [[round(t0 + c[0] if not isinstance(c[0], str) else T(c[0]), 3), *c[1:]] for c in s["cam"]]; q["t0"] = t0; q["at"] = None if not st else 1; q.setdefault("enter", ""); q.setdefault("cap", [476, 1640, 800]); q["veil"] = 0; q["panda"] = None
+        t0 = 0. if not st else round(T(s["ab"]), 3); q = {a: b for a, b in s.items() if a not in ("ab", "brett", "ref", "auf")}; q["cam"] = [[round(t0 + c[0] if not isinstance(c[0], str) else T(c[0]), 3), *c[1:]] for c in s["cam"]]; q["t0"] = t0; q["at"] = None if not st else 1; q.setdefault("enter", ""); q.setdefault("cap", [476, 1640, 800]); q["veil"] = 0; q["panda"] = s.get("panda")
         if s.get("brett"):
             px, py, gr = s["brett"]; c = sc.camera(dict(stations=[{**q, "enter": "", "t1": 1e9}], versatz=-1e3 * math.pi * 20), T(s["ref"]) if "ref" in s else q["cam"][-1][0]) if False else None
             tr = T(s["ref"]) if "ref" in s else q["cam"][-1][0]; a = np.array(q["cam"], float); c = [float(np.interp(tr, a[:, 0], a[:, j])) for j in range(1, 6)]; v = sc.basis(c[3], c[4]) @ np.array([(px - 540) / sc.F, -(py - 960) / sc.F, -1.0]); d = -c[2] / v[2] if s.get("auf") is None else (s["auf"] - c[1]) / v[1]; assert d > 0, s["room"]; P = np.array(c[:3]) + v * d; pm = gr * sc.UNITS * d / sc.F

@@ -5,6 +5,7 @@ from pathlib import Path
 import numpy as np
 import bpy
 import real as r
+import beben as bb
 import real_tank as rt
 from weiss import buehne
 from film import sm, klemm, aus3
@@ -75,11 +76,11 @@ def karte(F, e):
     for i, (a, b) in enumerate(((s, (46.3, 38.1)), (u, (56.3, 27.3)), (s, (51.4, 35.7)), (u, (51.7, 32.6)), (s, (48.3, 31.4)), (u, (59.6, 36.3)))): bogen(F, a, o(*b), e["greifen"] + .1 + i * .22)
 
 
-def fass(x, y, z, h=.070, farbe=OEL, wort=None):
+def fass(x, y, z, h=.070, farbe=OEL, wort=None, rr=.335):
     """Ölfass mit Sicken, auf Wunsch mit aufgelegter Schrift (folgt der Rundung)"""
-    R = h * .335; P = [(0, 0), (R * .94, 0), (R, .02 * h), (R, .06 * h), (R * .97, .08 * h)]
+    R = h * rr; P = [(0, 0), (R * .94, 0), (R, .02 * h), (R, .06 * h), (R * .97, .08 * h)]
     for s in (.35, .66): P += [(R * .97, (s - .03) * h), (R * 1.015, s * h), (R * .97, (s + .03) * h)]
-    P += [(R * .97, .92 * h), (R, .94 * h), (R, .985 * h), (R * .95, h), (R * .90, h), (R * .89, .965 * h), (0, .965 * h)]; r.dreh(P, x, y, z, r.stoff("fass" + farbe, farbe, .34, .15, relief=.02, fleck=.05, lack=.5), 72); zyl(x + R * .5, y - R * .2, z + .965 * h, z + .985 * h, R * .13, klar("#9AA3B2"))
+    P += [(R * .97, .92 * h), (R, .94 * h), (R, .985 * h), (R * .95, h), (R * .90, h), (R * .89, .965 * h), (0, .965 * h)]; r.dreh(P, x, y, z, r.stoff("fass" + farbe, farbe, .52, .05, relief=.02, fleck=.03, lack=.12), 72); zyl(x + R * .5, y - R * .2, z + .965 * h, z + .985 * h, R * .13, klar("#9AA3B2"))
     if wort:
         o = schrift(wort, 0, 0, 0, h * .25, klar("#FFFFFF"), (90, 0, 0), tief=.0004); bpy.context.view_layer.update(); dg = bpy.context.evaluated_depsgraph_get(); m = bpy.data.meshes.new_from_object(o.evaluated_get(dg)); M = o.matrix_world; c = [M @ v.co for v in m.vertices]; bpy.data.objects.remove(o); ym = min(v.y for v in c)
         for v, p in zip(m.vertices, c): a = p.x / R; q = R * 1.004 + (.0006 if p.y < ym + .0002 else 0); v.co = (x + q * math.sin(a), y - q * math.cos(a), z + .505 * h + p.z)
@@ -168,13 +169,20 @@ YT, SX = -.060, .084
 
 
 def b_start(F, e):
-    """der erste Moment: das Fass, auf dem seine Hand liegt, schießt auf einer roten Säule hoch, der Tisch bebt, die Kurse sacken weg"""
-    weg = lambda q: .62 * sm((q - e["hoch"] + .02) / .55); F.teil(lambda: tisch(0, -.36), um=(0, 0, 0)).bewegt(lambda q: ((ruck(q, .03), 0, -weg(q)), (0, 0, 0), (1, 1, 1)))
-    h = lambda q: .012 + .078 * aus3((q + .02) / .22) + .070 * aus3((q - e["schießt"]) / .45); S, T = saeule(F, SX, YT, TH, h, .056, RO, None, "ÖL", .068); [t.bewegt(lambda q: ((ruck(q, .03), 0, -weg(q)), (0, 0, 0), (1, 1, 1))) for t in (S, T)]
-    for i, (a, b) in enumerate(((.050, .034), (.066, .026), (.084, .016))):
-        px = -.128 + i * .029; t = .10 + i * .07
-        for f, an in ((GR, False), (RO, True)):
-            U = F.teil([bk(px, TH, TH + 1, .023, f, y=YT, tief=.023)], um=(px, YT, TH)); U.an(t) if an else U.aus(t); U.bewegt(lambda q, a=a, b=b, t=t: ((ruck(q, .03), 0, -weg(q)), (0, 0, 0), (1, 1, a + (b - a) * aus3((q - t) / .5))))
+    """der erste Moment: Panda steht oben auf der Börse, sie bricht unter ihm weg und wird rot, dann schießt ihn das Ölfass nach oben (Bahn: beben.py)"""
+    def saeulen(x, y, b, tief, hoch, kipp=None, bis=None):
+        for f, rot in ((GR, False), (RO, True)):
+            U = F.teil([kasten(x - b / 2, x + b / 2, y - tief / 2, y + tief / 2, 0, 1, klar(f), .0)], um=(x, y - (tief / 2 if kipp else 0), 0)); U.hoehe(hoch[0]); U.an(hoch[1]) if rot else U.aus(hoch[1])
+            if bis: U.aus(bis)
+            if kipp: U.dreh(kipp)
+    b2 = e["börsenbeben"]
+    for i, (x, h, h1, h2) in enumerate(((-.40, .18, .10, .045), (-.275, .25, .13, .03), (-.15, .31, .16, .055), (.15, .46, .22, .04), (.275, .57, .28, .06), (.40, .70, .33, .035))):
+        t = .03 + .035 * i; zi = lambda q, i=i, t=t: .006 * math.exp(-4 * q) * math.sin(70 * q + i) ; saeulen(x, .12, .112, .09, (lambda q, h=h, h1=h1, h2=h2, t=t, i=i, zi=zi: max(.004, h - (h - h1) * bb.faellt(q, t, .26) - (h1 - h2) * bb.faellt(q, b2 - .02 + .03 * i, .24) + zi(q)), t + .02))
+    saeulen(0, -.01, .185, .11, (lambda q: max(.0016, bb.balken(q, e)), .05), bis=bb.t_oel(e) + .1)
+    for x, h, t, d in ((-.245, .30, b2 - .02, .46), (.245, .42, b2 + .10, .52)):                          # vorn kippen zwei Balken auf den Zuschauer zu
+        saeulen(x, -.20, .105, .09, (lambda q, h=h: h + .004 * math.exp(-4 * q) * math.sin(70 * q), .16 if x < 0 else .24), kipp=lambda q, t=t, d=d: (90 * bb.faellt(q, t, d, .045), 0, 0), bis=e["n10"])
+    S = F.teil([kasten(-.075, .075, -.085, .065, -1, 0, klar(RO), .0)], um=(0, 0, 0)); T = F.teil(lambda: fass(0, -.01, 0, bb.FASS, OEL, "ÖL", .42), um=(0, 0, 0))
+    for q, o in ((S, bb.FASS), (T, bb.FASS)): q.an(bb.t_oel(e) - .03).aus(bb.t_ab(e) + .37).bewegt(lambda t, o=o: ((0, 0, bb.fass(t, e) - o), (0, 0, 0), (1, 1, 1)))
 
 
 def b_ende(F, e):

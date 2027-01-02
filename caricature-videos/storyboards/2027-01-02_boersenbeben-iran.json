@@ -4,28 +4,29 @@
  "fuss": "44,7 Sekunden, nur der Nachrichtenteil. Schluss ist nach „an der Tanke richtig bitter“. Eine einzige weiße Welt ohne Schnitte, deine Stimme bleibt unbearbeitet.",
  "szenen": [
   {
-   "name": "Das Ölfass schießt hoch",
+   "name": "Die Börse bricht unter ihm weg",
    "zeit": "0,0 bis 1,7 s",
    "bilder": [
     0,
-    4,
+    8,
     39
    ],
    "text": "Am Montag droht das Börsenbeben.",
-   "bewegung": "Das Fass steht neben Panda auf dem Tisch. Schon im ersten Bild schießt es auf einer roten Säule nach oben, der Tisch ruckt, links sacken die grünen Kurse weg und werden rot.",
-   "panda": "Groß und mittig, von Anfang an. Er will das Fass gerade zeigen, da geht es unter seiner Hand hoch. Er reißt beide Hände an den Kopf.",
-   "ton": "Weicher Ton beim Hochschießen, drei leise Tropfen für die Kurse"
+   "bewegung": "Panda steht oben auf den grünen Kursen. Sofort bricht alles unter ihm weg und wird rot, in zwei Stößen. Beim Wort „Börsenbeben“ kippen vorne zwei riesige Balken auf den Zuschauer zu.",
+   "panda": "Jubelt im ersten Bild, eine Zehntelsekunde später stürzt er mit dem Balken ab, rudert mit den Armen und greift sich an den Kopf.",
+   "ton": "Helle, fallende Töne, kein dumpfes Rumpeln"
   },
   {
-   "name": "Öl plus 10 Prozent",
-   "zeit": "1,7 bis 4,0 s",
+   "name": "Das Ölfass schießt ihn hoch",
+   "zeit": "1,7 bis 4,1 s",
    "bilder": [
+    58,
     96
    ],
    "text": "Öl schießt jetzt schon über 10 % hoch.",
-   "bewegung": "Zweiter Schub: Die Säule wächst weiter, +10 % steht groß darin. Danach sinkt der Tisch weg und die Kamera fährt zur Karte.",
-   "panda": "Schaut dem Fass hinterher und läuft dann voraus.",
-   "ton": "Ton und heller Glanz auf der Zahl"
+   "bewegung": "Genau unter seinen Füßen kommt ein Ölfass aus dem Boden und katapultiert ihn nach oben, die roten Kurse bleiben unten liegen. +10 % steht auf der Säule. Dann fährt er wieder herunter und läuft zur Karte.",
+   "panda": "Balanciert auf dem Fass und schaut erschrocken nach unten.",
+   "ton": "Heller Ton beim Hochschießen, feiner Glanz auf der Zahl"
   },
   {
    "name": "Die Karte",
@@ -119,15 +120,16 @@
     1332
    ],
    "text": "Dann wird’s an der Tanke richtig bitter.",
-   "bewegung": "Zurück am Tisch wie am Anfang: dieselbe Ölsäule, nur höher, daneben eine kleine Zapfsäule ohne Marke. Ton und Bild enden gleichzeitig.",
-   "panda": "Wieder hinter dem Tisch, Hand am Kopf, bewegt sich bis zum letzten Bild.",
+   "bewegung": "Ein Tisch hebt sich vor Panda: wieder das Ölfass vom Anfang auf seiner roten Säule, daneben eine kleine Zapfsäule ohne Marke. Ton und Bild enden gleichzeitig.",
+   "panda": "Steht hinter dem Tisch, Hand am Kopf, bewegt sich bis zum letzten Bild.",
    "ton": "Ein tieferer Ton, dann Schluss ohne Auslauf"
   }
  ],
  "besser": [
+  "Neuer Einstieg: Die Börse bricht unter Panda weg, dann schießt ihn das Öl nach oben.",
   "Alle Kurse hängen an derselben Linie, Öl ist immer dieselbe Säule mit Fass. So versteht man es auch ohne Ton.",
   "Panda lächelt bei ernsten Sätzen nicht mehr.",
-  "Anfang und Ende gehören zusammen: dasselbe Fass auf demselben Tisch."
+  "Am Ende kommt das Ölfass vom Anfang zurück."
  ],
  "check": [
   [

@@ -61,7 +61,7 @@ def main():
     def lage(c, s, t):
         x, y = s["panda"][:2]
         for a_, d_, x_, y_ in s.get("vor", []): u = sc.sm((t - T(a_)) / d_); x += (x_ - x) * u; y += (y_ - y) * u        # kommt nach vorn / geht zurück: echter Weg im Raum
-        z = s["panda"][2] if len(s["panda"]) > 2 else 0; a = sc.project(c, (x, y, z)); b = sc.project(c, (x, y, z + s.get("panda_m", sc.PANDA_M))); q = None
+        z = s["panda"][2] if len(s["panda"]) > 2 else 0; z += getattr(__import__(s["traegt"]["modul"]), s["traegt"]["weg"])(t, E) if s.get("traegt") else 0; a = sc.project(c, (x, y, z)); b = sc.project(c, (x, y, z + s.get("panda_m", sc.PANDA_M))); q = None
         if a and b: q = [round(a[0], 1), round(a[1], 1), round((a[1] - b[1]) / sc.UNITS, 4)]
         if q and s.get("vor"):                                                             # ganze Figur: Schuhe bleiben im Bild; ganz nah: Kinn bleibt über dem Untertitel
             g = 1850 + (1560 + 430 * q[2] - 1850) * sc.sm((q[2] - 0.88) / 0.25); h = -45 * math.log(math.exp(-(q[1] - g) / 45) + 1); u = sc.sm((s["t1"] - 0.1 - t) / 0.25) if s is not st[-1] and st[st.index(s) + 1]["enter"] in ("hoch", "tief") else 1
