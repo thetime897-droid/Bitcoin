@@ -1,0 +1,284 @@
+{
+ "name": "iran-profiteure",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxDoubler",
+   "duration": 5.8,
+   "script": "0:00 · Diese Aktie hat sich seit dem Iran-Krieg verdoppelt! Und nein: Es ist keine Rüstungsaktie!",
+   "params": {
+    "tag": "ÜBERRASCHUNG",
+    "right": "27.02. bis 31.12.2026",
+    "title": "Diese Aktie: *+106 %*",
+    "size": 88,
+    "at": 1.0,
+    "dur": 1.5,
+    "no": 4.5
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxHeatmap",
+   "duration": 4.1,
+   "script": "0:05 · Jetzt eskaliert es wieder. Welche Aktien könnten am Montag profitieren?",
+   "params": {
+    "tag": "MARKTKARTE",
+    "right": "schematisch",
+    "title": "Wer könnte *profitieren?*",
+    "size": 80,
+    "at": 0.4,
+    "pick": 2.2
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxPumpjack",
+   "duration": 6.4,
+   "script": "0:09 · Gruppe eins: Öl. Exxon: plus 20 Prozent seit Kriegsbeginn. Shell: plus 32. Equinor: plus 46!",
+   "params": {
+    "tag": "GRUPPE 1",
+    "right": "seit Kriegsbeginn",
+    "title": "*Ölkonzerne* kassieren",
+    "size": 82,
+    "bars": [
+     {
+      "n": "Exxon",
+      "v": 20,
+      "at": 2.1
+     },
+     {
+      "n": "Shell",
+      "v": 32,
+      "at": 4.0
+     },
+     {
+      "n": "Equinor",
+      "v": 46,
+      "at": 5.1
+     }
+    ],
+    "source": "Echte Schlusskurse in Euro, 27.02. bis Jahresende 2026"
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxRideLine",
+   "duration": 7.2,
+   "script": "0:16 · Gruppe zwei: Tanker. Frontline fährt Öl um die Welt. Wird das gefährlich, explodieren die Frachtpreise. Plus 61 Prozent!",
+   "params": {
+    "tag": "GRUPPE 2",
+    "right": "echter Kurs",
+    "title": "*Gefahr* macht Fracht teuer",
+    "size": 70,
+    "stock": "Frontline",
+    "name": "FRONTLINE",
+    "label": "GRUPPE 2: TANKER",
+    "at": 1.3,
+    "dur": 5.2,
+    "source": "Echte Schlusskurse in Euro, 27.02. bis 31.12.2026"
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxGasPipe",
+   "duration": 5.5,
+   "script": "0:23 · Gruppe drei: Gas. Fällt Katar aus, liefern die USA. Cheniere: plus 47!",
+   "params": {
+    "tag": "GRUPPE 3",
+    "right": "Flüssiggas",
+    "title": "Wer liefert, wenn’s *knallt?*",
+    "size": 72,
+    "at": 1.9,
+    "open": 2.8,
+    "result": 4.5,
+    "v": 47,
+    "name": "Cheniere seit Kriegsbeginn",
+    "source": "Echte Schlusskurse in Euro, 27.02. bis 31.12.2026"
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxWarLine",
+   "duration": 5.2,
+   "script": "0:28 · Und Rüstung? Jetzt wird's verrückt: Rheinmetall hat sich seit Kriegsbeginn fast halbiert!",
+   "params": {
+    "tag": "DER SCHOCK",
+    "tone": "red",
+    "right": "echter Kurs",
+    "title": "Rüstung? *Fast halbiert!*",
+    "size": 80,
+    "stock": "Rheinmetall",
+    "name": "RHEINMETALL",
+    "nameX": 270,
+    "dir": "down",
+    "at": 1.3,
+    "dur": 3.0,
+    "lo": -65,
+    "hi": 20,
+    "ticks": [
+     0,
+     -20,
+     -40,
+     -60
+    ],
+    "source": "Echte Schlusskurse in Euro, 27.02. bis 30.12.2026"
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxGantt",
+   "duration": 5.2,
+   "script": "0:34 · Warum? Große Aufträge rutschen ins nächste Jahr. Also runter mit der Prognose!",
+   "params": {
+    "tag": "DER GRUND",
+    "tone": "red",
+    "right": "Rheinmetall",
+    "title": "Aufträge *verschoben*",
+    "size": 84,
+    "at": 1.1,
+    "cut": 3.4,
+    "items": [
+     "Boxer-Auftrag",
+     "Munition"
+    ],
+    "source": "Unternehmensprognose vom November 2026"
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxWarLine",
+   "duration": 7.2,
+   "script": "0:39 · Und wer hat sich jetzt verdoppelt? Valero! Die machen aus Öl Benzin und Diesel. Und das ist knapp!",
+   "params": {
+    "tag": "DIE AUFLÖSUNG",
+    "right": "echter Kurs",
+    "title": "Wer hat sich *verdoppelt?*",
+    "size": 80,
+    "stock": "Valero",
+    "name": "VALERO",
+    "nameX": 220,
+    "nameTone": "green",
+    "nameAt": 2.6,
+    "secret": 2.55,
+    "dir": "up",
+    "at": 2.7,
+    "dur": 3.0,
+    "lo": -20,
+    "hi": 150,
+    "ticks": [
+     0,
+     50,
+     100
+    ],
+    "source": "Echte Schlusskurse in Euro, 27.02. bis 31.12.2026"
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxWatchlist",
+   "duration": 4.4,
+   "script": "0:46 · Und am Wochenende? Exxon steigt schon. Chevron steigt. Valero steigt.",
+   "params": {
+    "tag": "JETZT GERADE",
+    "right": "2. Januar 2027",
+    "title": "Es geht *schon los*",
+    "size": 92,
+    "items": [
+     {
+      "n": "Exxon",
+      "s": "Öl",
+      "v": 3.3,
+      "at": 1.7
+     },
+     {
+      "n": "Chevron",
+      "s": "Öl",
+      "v": 1.9,
+      "at": 2.7
+     },
+     {
+      "n": "Valero",
+      "s": "Raffinerie",
+      "v": 2.9,
+      "at": 3.6
+     }
+    ]
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxFlipBars",
+   "duration": 6.9,
+   "script": "0:51 · Aber Vorsicht! Im Juni roch es nach Frieden. Und bei Exxon war das ganze Plus wieder weg!",
+   "params": {
+    "tag": "DIE GEFAHR",
+    "tone": "red",
+    "right": "Exxon 2026",
+    "title": "Frieden? *Plus weg!*",
+    "size": 92,
+    "name": "EXXON SEIT KRIEGSBEGINN",
+    "bars": [
+     {
+      "n": "März",
+      "v": 14,
+      "at": 0.4
+     },
+     {
+      "n": "April",
+      "v": 2,
+      "at": 1.4
+     },
+     {
+      "n": "Mai",
+      "v": -3,
+      "at": 2.5
+     },
+     {
+      "n": "Juni",
+      "v": -7,
+      "at": 3.9
+     }
+    ],
+    "result": "KRIEGSPLUS WEG",
+    "source": "Echte Monatsschlusskurse in Euro gegenüber 27.02.2026"
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxVote3",
+   "duration": 6.2,
+   "script": "0:57 · Worauf schaust du am Montag? Öl, Tanker oder Raffinerie? Keine Anlageberatung, keine Kaufempfehlung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "right": "Kommentare",
+    "title": "Worauf schaust *du?*",
+    "size": 90,
+    "items": [
+     {
+      "n": "Öl",
+      "tone": "green",
+      "at": 0.15
+     },
+     {
+      "n": "Tanker",
+      "tone": "blue",
+      "at": 1.0
+     },
+     {
+      "n": "Raffinerie",
+      "tone": "gold",
+      "at": 1.8
+     }
+    ],
+    "ctaAt": 2.5,
+    "note": "Keine Anlageberatung, keine Kaufempfehlung · Stand: 02.01.2027"
+   }
+  }
+ ]
+}
