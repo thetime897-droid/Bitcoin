@@ -9,34 +9,36 @@
  "scenes": [
   {
    "id": "01",
-   "type": "cxTwins",
-   "duration": 5.8,
-   "script": "0:00 · Zwei Rüstungsaktien. Ein Jahr. Die eine: plus 35 Prozent! Die andere: minus 25!",
+   "type": "cxSecretBets",
+   "duration": 4.9,
+   "script": "0:00 · Auf diese zwei Rüstungsaktien setzen jetzt Top-Investoren! Und große Analysten sagen: Kaufen!",
    "params": {
-    "tag": "RÜSTUNG",
-    "tone": "red",
-    "right": "echte Kurse 2026",
-    "title": "Gleiche Branche. *Was?!*",
+    "tag": "GEHEIMTIPP?",
+    "tone": "gold",
+    "right": "Rüstungsaktien",
+    "title": "Jetzt *mega* interessant!",
     "size": 80,
-    "at": 0.15,
-    "dur": 3.6,
-    "up": 2.1,
-    "down": 3.6,
-    "source": "Echte Xetra-Schlusskurse, 30.12.2025 bis 30.12.2026"
+    "buy": 3.5,
+    "source": "BlackRock an beiden beteiligt · „Kaufen“ für beide u. a. von der DZ Bank"
    }
   },
   {
    "id": "02",
-   "type": "cxTwoGates",
-   "duration": 5.2,
-   "script": "0:05 · Und jetzt stehen beide vor der Entscheidung. Schon am Montag könnte sie fallen!",
+   "type": "cxTwins",
+   "duration": 6.6,
+   "script": "0:04 · Die eine: plus 35. Die andere: minus 25! Welche das sind? Schauen wir uns zusammen an!",
    "params": {
-    "tag": "SHOWDOWN",
-    "right": "Chartmarken",
-    "title": "*Zwei* Marken entscheiden",
-    "size": 76,
-    "at": 0.6,
-    "day": 2.6
+    "tag": "DAS RÄTSEL",
+    "tone": "red",
+    "right": "echte Kurse 2026",
+    "title": "Welche *zwei* sind das?",
+    "size": 82,
+    "at": 0.05,
+    "dur": 1.9,
+    "up": 0.7,
+    "down": 1.9,
+    "ask": 3.3,
+    "source": "Echte Xetra-Schlusskurse, 30.12.2025 bis 30.12.2026"
    }
   },
   {
@@ -58,7 +60,7 @@
    "id": "04",
    "type": "cxPro",
    "duration": 5.8,
-   "script": "0:16 · Monatelang steckt die Aktie fest: zwischen 75 und 97 Euro. Kurz vor Silvester: Ausbruch!",
+   "script": "0:17 · Monatelang steckt die Aktie fest: zwischen 75 und 97 Euro. Kurz vor Silvester: Ausbruch!",
    "params": {
     "tag": "CHARTANALYSE",
     "tone": "blue",
@@ -114,7 +116,7 @@
    "id": "05",
    "type": "cxGlassRoof",
    "duration": 7.8,
-   "script": "0:22 · Jetzt fehlt nur noch die 100! Fällt die, ist laut Chartanalyse das Rekordhoch drin: 117! Unter 90 wird's eng.",
+   "script": "0:23 · Jetzt fehlt nur noch die 100! Fällt die, ist laut Chartanalyse das Rekordhoch drin: 117! Unter 90 wird's eng.",
    "params": {
     "tag": "SZENARIO",
     "tone": "gold",
@@ -145,7 +147,7 @@
    "id": "07",
    "type": "cxFirmRing",
    "duration": 5.8,
-   "script": "0:37 · Dabei sind die Bücher voll: 7,6 Milliarden! Der Haken: Fest bestellt sind nur 2,9!",
+   "script": "0:38 · Dabei sind die Bücher voll: 7,6 Milliarden! Der Haken: Fest bestellt sind nur 2,9!",
    "params": {
     "tag": "DER HAKEN",
     "tone": "gold",
@@ -161,7 +163,7 @@
    "id": "08",
    "type": "cxPro",
    "duration": 9.5,
-   "script": "0:43 · Und trotzdem: plus 32 Prozent in sechs Wochen! Hält die 40, sind laut Chartanalyse 45 und 50 drin. Unter 38 kippt das Ganze.",
+   "script": "0:44 · Und trotzdem: plus 32 Prozent in sechs Wochen! Hält die 40, sind laut Chartanalyse 45 und 50 drin. Unter 38 kippt das Ganze.",
    "params": {
     "tag": "CHARTANALYSE",
     "tone": "green",
@@ -304,7 +306,7 @@
    "id": "10",
    "type": "cxRsiHeat",
    "duration": 5.2,
-   "script": "0:57 · Aber Achtung! Hensoldt ist heißgelaufen. Da kann es auch schnell runter gehen.",
+   "script": "0:58 · Aber Achtung! Hensoldt ist heißgelaufen. Da kann es auch schnell runter gehen.",
    "params": {
     "tag": "WARNUNG",
     "tone": "red",
@@ -320,7 +322,7 @@
    "id": "11",
    "type": "cxSplitVote",
    "duration": 7.0,
-   "script": "1:02 · Also: der Gewinner kurz vor der 100? Oder der Absteiger mit Comeback? Schreib's rein! Keine Anlageberatung.",
+   "script": "1:03 · Also: der Gewinner kurz vor der 100? Oder der Absteiger mit Comeback? Schreib's rein! Keine Anlageberatung.",
    "params": {
     "tag": "DEINE WAHL",
     "tone": "blue",

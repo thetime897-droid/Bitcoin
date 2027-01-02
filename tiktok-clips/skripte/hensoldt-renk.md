@@ -1,53 +1,63 @@
-# FACELESS SHORT: HENSOLDT ODER RENK? AM MONTAG KÖNNTE DIE ENTSCHEIDUNG FALLEN!
+# FACELESS SHORT: AUF DIESE ZWEI RÜSTUNGSAKTIEN SETZEN TOP-INVESTOREN!
 
-*165 Wörter, Clips zusammen 69.9 s inklusive Pausen. Gezeichnete Filmszenen (`cx`), Intro-Pop und Soundeffekte. Stand: 02.01.2027.*
+*167 Wörter, Clips zusammen 70.4 s inklusive Pausen. Gezeichnete Filmszenen (`cx`), Intro-Pop und Soundeffekte. Stand: 02.01.2027.*
 
-**Hook-Text (On-Screen):** **+35 % oder −25 %: gleiche Branche 😳**
+**Hook-Text (On-Screen):** **Diese 2 Rüstungsaktien sind jetzt MEGA interessant 👀**
 
 **⏰ Posten:** am besten Sonntag. Ab Montag können die Marken 100 und 40 Euro schon gefallen sein.
+
+**Wichtig:** In Beschreibung und Hashtags die Namen Hensoldt und Renk nicht nennen, sonst ist das Rätsel verraten.
+
+## Andere Einstiegssätze für Clip 01
+
+Passen alle zum selben Clip, sprich einfach den, der dir am besten liegt:
+
+1. „Auf diese **zwei** Rüstungsaktien setzen jetzt **Top-Investoren!** ⏸️ Und große Analysten sagen: **Kaufen!**“ (Standard)
+2. „Diese **zwei** Rüstungsaktien sind jetzt wieder **mega** interessant! ⏸️ Große Analysten sagen: **Kaufen!**“
+3. „Der **größte** Investor der Welt steckt in diesen **zwei** Rüstungsaktien! ⏸️ Und Analysten sagen: **Kaufen!**“
 
 ## Sprechfassung mit Pausen
 
 **So liest du es:** ⏸️ = richtig stoppen, etwa 0,7 Sekunden · „·“ = ganz kurz absetzen, etwa 0,3 Sekunden · **fett** = betonen · *(kursiv)* = so klingen
 
-**0:00** `01` *(hart, ungläubig)*
-Zwei Rüstungsaktien. · **Ein** Jahr. ⏸️ Die eine: · plus **35** Prozent! · Die andere: · minus **25!**
+**0:00** `01` *(geheimnisvoll, dann laut)*
+Auf diese **zwei** Rüstungsaktien · setzen jetzt **Top-Investoren!** ⏸️ Und große Analysten · sagen: **Kaufen!**
 
-**0:05** `02` *(dringlich, leiser werdend)*
-Und jetzt stehen **beide** · vor der **Entscheidung.** ⏸️ Schon am **Montag** · könnte sie fallen!
+**0:04** `02` *(staunend, dann einladend)*
+Die eine: · plus **35.** · Die andere: · minus **25!** ⏸️ Welche das sind? · Schauen wir uns **zusammen** an!
 
 **0:11** `03` *(erzählend, neugierig)*
 Nummer eins: · **Hensoldt.** ⏸️ Die bauen keine **Panzer.** · Die bauen deren **Augen:** · Radar und Sensoren!
 
-**0:16** `04` *(ruhig, dann Explosion)*
+**0:17** `04` *(ruhig, dann Explosion)*
 Monatelang · steckt die Aktie **fest:** · zwischen 75 und **97** Euro. ⏸️ Kurz vor Silvester: · **Ausbruch!**
 
-**0:22** `05` *(Spannung, dann laut)*
+**0:23** `05` *(Spannung, dann laut)*
 Jetzt fehlt nur noch · die **100!** ⏸️ Fällt die, · ist laut Chartanalyse · das Rekordhoch drin: **117!** ⏸️ Unter **90** wird's eng.
 
 **0:30** `06` *(erzählend, dann Schock)*
 Nummer zwei: · **Renk.** ⏸️ Deren Getriebe stecken · im Panzer **Leopard.** ⏸️ Aber die Aktie? · **55** Prozent · unter Rekordhoch!
 
-**0:37** `07` *(schnell, dann trocken)*
+**0:38** `07` *(schnell, dann trocken)*
 Dabei sind die Bücher **voll:** · 7,6 Milliarden! ⏸️ Der **Haken:** · Fest bestellt · sind nur **2,9!**
 
-**0:43** `08` *(Hoffnung, dann warnend)*
+**0:44** `08` *(Hoffnung, dann warnend)*
 Und trotzdem: · plus **32** Prozent · in sechs Wochen! ⏸️ Hält die **40,** · sind laut Chartanalyse · 45 und **50** drin. ⏸️ Unter **38** · kippt das Ganze.
 
 **0:53** `09` *(vergleichend)*
 Und der **Preis?** ⏸️ Hensoldt kostet · fast **40** Jahresgewinne. · Renk nur **20!**
 
-**0:57** `10` *(warnend, langsamer)*
+**0:58** `10` *(warnend, langsamer)*
 Aber **Achtung!** ⏸️ Hensoldt ist · **heißgelaufen.** · Da kann es auch schnell · **runter** gehen.
 
-**1:02** `11` *(direkt in die Kamera)*
+**1:03** `11` *(direkt in die Kamera)*
 Also: · der **Gewinner** kurz vor der 100? ⏸️ Oder der **Absteiger** · mit Comeback? ⏸️ Schreib's rein! · Keine Anlageberatung.
 
 ## Reiner Text (ohne Zeichen)
 
-Zwei Rüstungsaktien. Ein Jahr. Die eine: plus 35 Prozent! Die andere: minus 25!
+Auf diese zwei Rüstungsaktien setzen jetzt Top-Investoren! Und große Analysten sagen: Kaufen!
 
-Und jetzt stehen beide vor der Entscheidung. Schon am Montag könnte sie fallen!
+Die eine: plus 35. Die andere: minus 25! Welche das sind? Schauen wir uns zusammen an!
 
 Nummer eins: Hensoldt. Die bauen keine Panzer. Die bauen deren Augen: Radar und Sensoren!
 
@@ -71,8 +81,8 @@ Also: der Gewinner kurz vor der 100? Oder der Absteiger mit Comeback? Schreib's 
 
 | Clip | Was passiert |
 |---|---|
-| 01 `cxTwins` | Zwei echte Kurslinien starten gemeinsam und reißen auseinander: +35 % und −25 % |
-| 02 `cxTwoGates` | Zwei Charts kämpfen mit ihrer Marke: 100 Euro und 40 Euro, dazu das Kalenderblatt „Montag“ |
+| 01 `cxSecretBets` | Zwei geheime Rüstungsaktien: Investoren-Chips stapeln sich, dann knallt „KAUFEN“ auf beide |
+| 02 `cxTwins` | Zwei echte Kurslinien ohne Namen reißen auseinander: +35 % und −25 %, dazu Fragezeichen |
 | 03 `cxRadarEye` | Radarschirm sucht und erfasst Ziele |
 | 04 `cxPro` | Profi-Chart Hensoldt: Spanne 75 bis 97 Euro, dann Ausbruch |
 | 05 `cxGlassRoof` | Die Aktie schlägt gegen die Glasdecke bei 100, Szenarien bis 117 und unter 90 Euro |
@@ -103,6 +113,8 @@ Also: der Gewinner kurz vor der 100? Oder der Absteiger mit Comeback? Schreib's 
 
 ## Faktencheck
 
+- **Top-Investoren** ✔ BlackRock, der größte Vermögensverwalter der Welt, hält 5,01 % an Hensoldt (21.12.2026) und zuletzt gemeldet 4,05 % an Renk (21.10.2026). ⚠ Ein großer Teil davon dürfte in Fonds und ETFs liegen. Bei Renk sank der Anteil zuletzt leicht.
+- **Große Analysten sagen: Kaufen** ✔ Für beide Aktien zum Beispiel DZ Bank und Jefferies. Bei Renk raten 8 von 9 Häusern auf finanzen.net zum Kauf. ⚠ Bei Hensoldt ist das Bild gemischt: Deutsche Bank, Barclays und Goldman Sachs sind neutral. Deshalb nicht „alle Analysten“ sagen.
 - **+35 % und −25 %** ✔ Echte Schlusskurse vom 30.12.2025 bis 30.12.2026: +34,6 % und −24,7 %.
 - **Chartmarken 97, 100, 117, 90 sowie 40, 45, 50, 38** ✔ Aus dem verlinkten Artikel. Das Video nennt sie neutral „laut Chartanalyse“.
 - **Spanne 75 bis 97 Euro** ✔ Laut Artikel. ⚠ Im Juni lag die Aktie auch tiefer, bei rund 64 Euro. Die untere Grenze ist erst später auf 75 Euro gestiegen.
@@ -121,6 +133,8 @@ Also: der Gewinner kurz vor der 100? Oder der Absteiger mit Comeback? Schreib's 
 - Kurse: https://www.ariva.de/aktien/hensoldt-aktie und https://www.ariva.de/aktien/renk-group-ag-aktie
 - Hensoldt News: https://www.wallstreet-online.de/nachricht/21910572-news-ueberblick-hensoldt-schlagzeilen-uebersehen
 - Renk News: https://www.wallstreet-online.de/nachricht/21910569-news-ueberblick-renk-group-naechsten-order-wissen
+- BlackRock bei Renk: https://www.it-boltwise.de/renk-group-blackrock-meldet-rueckgang-der-stimmrechtsquote-um-008-prozentpunkte.html
+- Empfehlungen: https://www.finanzen.net/analysen/hensoldt-analysen und https://www.finanzen.net/analysen/renk-analysen
 - Feste Aufträge Renk: https://aktiencheck.de/artikel/renk-hensoldt-aktie-2027-preis-je-euro-auftragsbestand
 - Gewinnschätzung Hensoldt: https://aktiencheck.de/artikel/hensoldt-aktie-prognose-2027-24-12-2026
 - Kursziele: https://www.boerse-express.com/analyse/hensoldt-aktie-kaufen-oder-verkaufen und https://www.finanzen.net/kursziele/renk
