@@ -1,0 +1,170 @@
+{
+ "titel": "Börsenbeben: Angriff auf den Iran",
+ "unter": "Storyboard, 2. Januar 2027, Panda investiert Talks",
+ "fuss": "44,7 Sekunden, nur der Nachrichtenteil. Schluss ist nach „an der Tanke richtig bitter“. Eine einzige weiße Welt ohne Schnitte, deine Stimme bleibt unbearbeitet.",
+ "szenen": [
+  {
+   "name": "Das Ölfass schießt hoch",
+   "zeit": "0,0 bis 1,7 s",
+   "bilder": [
+    0,
+    4,
+    39
+   ],
+   "text": "Am Montag droht das Börsenbeben.",
+   "bewegung": "Das Fass steht neben Panda auf dem Tisch. Schon im ersten Bild schießt es auf einer roten Säule nach oben, der Tisch ruckt, links sacken die grünen Kurse weg und werden rot.",
+   "panda": "Groß und mittig, von Anfang an. Er will das Fass gerade zeigen, da geht es unter seiner Hand hoch. Er reißt beide Hände an den Kopf.",
+   "ton": "Weicher Ton beim Hochschießen, drei leise Tropfen für die Kurse"
+  },
+  {
+   "name": "Öl plus 10 Prozent",
+   "zeit": "1,7 bis 4,0 s",
+   "bilder": [
+    96
+   ],
+   "text": "Öl schießt jetzt schon über 10 % hoch.",
+   "bewegung": "Zweiter Schub: Die Säule wächst weiter, +10 % steht groß darin. Danach sinkt der Tisch weg und die Kamera fährt zur Karte.",
+   "panda": "Schaut dem Fass hinterher und läuft dann voraus.",
+   "ton": "Ton und heller Glanz auf der Zahl"
+  },
+  {
+   "name": "Die Karte",
+   "zeit": "4,1 bis 9,3 s",
+   "bilder": [
+    237,
+    276
+   ],
+   "text": "Die USA und Israel greifen zusammen den Iran an, der schwerste Schlag seit Monaten. Es gibt Tote.",
+   "bewegung": "Der Iran hebt sich rot aus der Karte, Linien wachsen von Israel und vom Meer aus dorthin. Bei „Es gibt Tote“ wird alles ruhig, keine Explosionen, keine Opferbilder.",
+   "panda": "Zeigt auf die Karte, wird ernst und lächelt hier nicht.",
+   "ton": "Nur leise Tropfen, bei „Tote“ kein Effekt"
+  },
+  {
+   "name": "Fahrt zur Meerenge",
+   "zeit": "9,3 bis 13,2 s",
+   "bilder": [
+    285,
+    381
+   ],
+   "text": "Und genau hier floss vor dem Krieg ein Fünftel des Öls der ganzen Welt.",
+   "bewegung": "Die Kamera schiebt zur Seite. Die Lupe zeigt die Straße von Hormus, Tanker fahren hindurch. Daneben stapeln sich fünf Fässer, eines wird gelb: ein Fünftel.",
+   "panda": "Läuft mit und zeigt erst auf die Lupe, dann auf die Fässer.",
+   "ton": "Heller Whoosh, fünf kleine Tropfen, ein Ton"
+  },
+  {
+   "name": "Die Börse zittert",
+   "zeit": "13,4 bis 18,0 s",
+   "bilder": [
+    460,
+    528
+   ],
+   "text": "Nasdaq −2, Nvidia −3, Bitcoin −5 %.",
+   "bewegung": "Die schwarze Linie ist der Stand vorher. Ein roter Balken nach dem anderen wächst nach unten, jeder tiefer als der letzte.",
+   "panda": "Zeigt, hebt die Hände, greift sich bei Bitcoin an den Kopf.",
+   "ton": "Drei Töne, jeder etwas tiefer"
+  },
+  {
+   "name": "Stopp",
+   "zeit": "18,1 bis 21,4 s",
+   "bilder": [
+    585,
+    615
+   ],
+   "text": "Also jetzt schnell alles verkaufen? Stopp, schau dir das erst mal an.",
+   "bewegung": "Ein Handy mit Beispiel-Depot zittert leicht. Bei „Stopp“ dreht es sich einmal um, der rote Knopf ist jetzt grau. Dein echtes Depot kommt nirgends vor.",
+   "panda": "Kommt nach vorne und spricht den Zuschauer direkt an.",
+   "ton": "Ein klarer Ton auf „Stopp“"
+  },
+  {
+   "name": "Der DAX nach dem Angriff",
+   "zeit": "21,4 bis 30,0 s",
+   "bilder": [
+    700,
+    807,
+    894
+   ],
+   "text": "Februar 2026: Der DAX verliert in vier Wochen fast 12 %, nach knapp drei Monaten war alles wieder drin.",
+   "bewegung": "Dieselbe Linie wie eben. Vier rote Wochen nach unten bis −11,8 %, dann wachsen die grünen Wochen zurück bis über die Linie.",
+   "panda": "Erst besorgt, dann jubelt er genau bei „alles wieder drin“.",
+   "ton": "Töne fallen mit Rot und steigen mit Grün"
+  },
+  {
+   "name": "Juni 2025",
+   "zeit": "30,1 bis 33,6 s",
+   "bilder": [
+    998
+   ],
+   "text": "Und im Juni 2025 war der Spuk nach zwei Tagen vorbei.",
+   "bewegung": "Drei Ölsäulen für Freitag, Montag und Dienstag: 77, 71, 67 Dollar. Die Farbe geht von Rot über Gelb nach Grün.",
+   "panda": "Zeigt zwei Finger.",
+   "ton": "Drei steigende Töne"
+  },
+  {
+   "name": "Das wichtige Detail",
+   "zeit": "33,8 bis 42,4 s",
+   "bilder": [
+    1059,
+    1179,
+    1257
+   ],
+   "text": "Diesmal war Öl schon vorher teuer: 90 statt 73 Dollar. Experten halten sogar 100 für möglich.",
+   "bewegung": "Die rote Säule wächst, daneben zum Vergleich die graue vom Februar. Dann schiebt sich Rot bis an die gestrichelte 100er-Linie. Im Bild steht klein „Prognose“.",
+   "panda": "Kommt bei „wichtiges Detail“ nach vorne, hebt den Finger, erschrickt bei 100 Dollar.",
+   "ton": "Ein Ton je Säule"
+  },
+  {
+   "name": "An der Tanke",
+   "zeit": "42,6 bis 44,7 s",
+   "bilder": [
+    1332
+   ],
+   "text": "Dann wird’s an der Tanke richtig bitter.",
+   "bewegung": "Zurück am Tisch wie am Anfang: dieselbe Ölsäule, nur höher, daneben eine kleine Zapfsäule ohne Marke. Ton und Bild enden gleichzeitig.",
+   "panda": "Wieder hinter dem Tisch, Hand am Kopf, bewegt sich bis zum letzten Bild.",
+   "ton": "Ein tieferer Ton, dann Schluss ohne Auslauf"
+  }
+ ],
+ "besser": [
+  "Alle Kurse hängen an derselben Linie, Öl ist immer dieselbe Säule mit Fass. So versteht man es auch ohne Ton.",
+  "Panda lächelt bei ernsten Sätzen nicht mehr.",
+  "Anfang und Ende gehören zusammen: dasselbe Fass auf demselben Tisch."
+ ],
+ "check": [
+  [
+   "Stimmt",
+   "Die USA und Israel haben in der Nacht zu Samstag, 2. Januar, den Iran angegriffen. Es gibt Tote, die Zahl ist noch nicht gesichert und steht deshalb nicht im Bild."
+  ],
+  [
+   "Stimmt",
+   "Durch die Straße von Hormus lief 2025 rund ein Fünftel des weltweit verbrauchten Öls."
+  ],
+  [
+   "Stimmt",
+   "DAX: 25.284 Punkte am 27. Februar 2026, 22.301 am 27. März. Das sind −11,8 Prozent in vier Wochen. Am 25. Mai stand er mit 25.389 wieder darüber."
+  ],
+  [
+   "Stimmt",
+   "Öl der Sorte Brent: 90,33 Dollar am 31. Dezember 2026, 72,48 Dollar am 27. Februar 2026."
+  ],
+  [
+   "Bitte beachten",
+   "Die 10 Prozent beim Öl stammen aus dem Wochenendhandel eines Brokers, erste Meldungen nannten 8. Deshalb steht „Wochenendhandel“ im Bild."
+  ],
+  [
+   "Bitte beachten",
+   "Nvidia −3 Prozent sehe ich nur in deinem Video, ohne zweite Quelle. Nasdaq und Bitcoin passen."
+  ],
+  [
+   "Bitte beachten",
+   "„Nach zwei Tagen vorbei“ gilt ab dem US-Angriff im Juni 2025. Der Krieg selbst dauerte zwölf Tage."
+  ],
+  [
+   "Bitte beachten",
+   "Die übrigen DAX-Balken sind aus deinem Chart abgelesen, also ungefähr."
+  ],
+  [
+   "Bitte beachten",
+   "„Börsenbeben am Montag“ und „100 Dollar“ sind Prognosen. Das Video sollte vor Montag, 4. Januar, online sein."
+  ]
+ ]
+}

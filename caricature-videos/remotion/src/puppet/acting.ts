@@ -165,7 +165,7 @@ export const simulate = (pr: Program, frames: number, fps: number, lev: number[]
     const L2f = pr.lift?.(T) ?? { up: 0, dangle: 0, sway: 0 };
     const bl = blinks.reduce((a, b) => Math.max(a, 0.55 * clamp(1 - Math.abs(T - b - 0.07) / 0.09)), 0);
     const dt0 = T - ((disc as any).t ?? 0), dd: Disc = dt0 < 0.1 && (disc as any).prev ? (disc as any).prev : disc;
-    let m = dd.mouth ?? mouth[f];
+    let m = dd.mouth ?? mouth[f]; if (m === "leid") m = mouth[f] === "zu" || mouth[f] === "klein" ? "traurig" : "oh";                                      // „leid“: spricht, ohne je zu lächeln
     if (!dd.mouth && dd.mood === "traurig") m = m === "zu" ? "traurig" : m === "gross" ? "mittel" : m; if (!dd.mouth && dd.mood === "ernst") m = m === "zu" ? "ernst" : m === "gross" ? "mittel" : m;
     const hang = L2f.dangle, nz = (pr.nah ?? []).find((q) => T >= q.a && T < q.b), nw = nz ? clamp((T - nz.a) / 0.14) * clamp((nz.b - T) / 0.2) * (nz.amp ?? 1) : 0, np = nz ? (Math.PI * nz.n * (T - nz.a)) / (nz.b - nz.a) : 0;
     const vz = -Math.cos(np) * nw, sl = Math.max(0, Math.sin(np)) * nw, sr = Math.max(0, -Math.sin(np)) * nw;              // vz: linker Fuß vorn (+) / hinten (−); vorn = tiefer und etwas größer

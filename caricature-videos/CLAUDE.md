@@ -822,3 +822,10 @@ Vorlagen waren drei fremde Videos: zehn Blender-Prompts für Realismus sowie New
 - **Näher heran nur bis zur Platte:** Kamera nie weiter hinten als die hinterste Platte; mehr Bild außen herum gibt es über `zoom` < 1, das kostet keine Kanten.
 - **Platz für den Titel:** Hauptmotive beginnen unterhalb von y = 540, sonst liegt der Titel darauf.
 - **Modelle:** nur mit `tools/real/modelldl.py` (Poly Haven, CC0, mit Prüfung), jede Quelle in `SOURCES.md`.
+
+## Börsenbeben (02.01.2027): Regeln für ernste Nachrichten in der großen Welt
+- `mouth: "leid"` in `neu/g/roh`: Panda spricht, ohne je zu lächeln. Bei Krieg, Toten und Verlusten immer setzen, die normalen Sprechmünder lächeln.
+- **Gleiche Sache, gleiche Form:** Öl ist im ganzen Film dieselbe Säule mit Fass obendrauf, Börse sind Balken an derselben Nulllinie (`gestell`). Verlust hängt nach unten.
+- Karte: `karte_()` in `film_boerse.py` (Natural Earth, zugeschnitten); Linien enden schematisch, „Karte schematisch“ dazuschreiben. Bei Toten: Titel ohne Farbe, kein Effekt, keine Zahl, solange sie nicht gesichert ist.
+- Prognosen heißen auch im Bild „Prognose“. Das echte Depot des Nutzers nie zeigen.
+- `film.sh NAME probe` leert den Bilderordner: fürs Storyboard alle Zeiten in EINEM Aufruf.
