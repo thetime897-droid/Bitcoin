@@ -41,7 +41,9 @@ def camera(plan, t, i=None):
     for a_, b_ in plan.get("fahrt") or []:                                                                      # weiche Fahrt: gleiche Wege, aber ruckfrei anfahren und auslaufen (Quintik, passt an beiden Enden in Ort und Tempo)
         if p is not None and a_ < t < b_:
             d_ = p.derivative(); T_ = b_ - a_; u = (t - a_) / T_; P0, P1, V0, V1 = p(a_), p(b_), d_(a_) * T_, d_(b_) * T_; D_ = P1 - P0
-            c = P0 + V0 * u + (10 * D_ - 6 * V0 - 4 * V1) * u ** 3 + (-15 * D_ + 8 * V0 + 7 * V1) * u ** 4 + (6 * D_ - 3 * V0 - 3 * V1) * u ** 5
+            q5 = lambda u: P0 + V0 * u + (10 * D_ - 6 * V0 - 4 * V1) * u ** 3 + (-15 * D_ + 8 * V0 + 7 * V1) * u ** 4 + (6 * D_ - 3 * V0 - 3 * V1) * u ** 5
+            G_ = np.array([q5(v) for v in np.linspace(0, 1, 21)]); weit = np.maximum(G_.max(0) - np.maximum(P0, P1), np.minimum(P0, P1) - G_.min(0)) > .03 + .05 * np.abs(D_)
+            c = np.where(weit, p(t), q5(u))                                                                      # schießt eine Richtung übers Ziel hinaus (Kamera sinkt noch, wenn die Fahrt beginnt), bleibt sie auf ihrem eigenen Weg – sonst taucht die Kamera unter den Boden
     b = t + plan.get("versatz", 0); c = np.array(c, float); m = s.get("mass", 1.0); c[0] += 0.05 * m * math.sin(b * 0.7); c[2] += 0.035 * m * math.sin(b * 0.9 + 1)          # lebt minimal
     R = plan.get("ruhig"); o_, i_, g = (0.60, 1.10, 0.66) if R else (OUT, IN, 1.0)                              # ruhig: längere Fahrten, kleinere Wege
     for t_, amp in plan.get("stoss") or []:                                                                     # Einschlag: kurzer, abklingender Ruck

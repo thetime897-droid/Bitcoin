@@ -67,7 +67,11 @@ def main():
             if meta[s["room"]].get("pult") is not None and sc.speed(plan, t) > 5:       # schnelle Kamera: Tiefe an der Tischkante ist verwischt → Kante als gerade Linie nehmen, sonst franst der Panda dort aus
                 K = [sc.project(c, (u, meta[s["room"]]["pult"], 0)) for u in (-.25, .25)]
                 if all(K): li = (K[0][1] + (K[1][1] - K[0][1]) * ((x + .5) * W / w - K[0][0]) / (K[1][0] - K[0][0])) * h / H; un = y + .5 - li; m = np.where(np.abs(un) < 11, un > -1, m)
-            m = cv2.GaussianBlur(cv2.medianBlur(m.astype("u1") * 255, 7).astype("f4") / 255, (0, 0), 1.0); al = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR); al = np.clip((al - .22) / .6, 0, 1)
+            if s.get("hubtisch"):                                                         # Tisch, der aus dem Boden hochfährt: [Wort, Versatz, Dauer, Weg, y, z, x links] → Hinterkante als gerade Linie, der Panda verschwindet sauber dahinter
+                w_0, v0, d0, weg, ky, kz, kx = s["hubtisch"]; z_ = kz - weg * (1 - sc.sm((t - plan["E"][w_0] - v0) / d0)); K = [sc.project(c, (u, ky, z_)) for u in (kx, kx + .5)]
+                if z_ > .01 and all(K):
+                    px = (x + .5) * W / w; un = (y + .5) * H / h - (K[0][1] + (K[1][1] - K[0][1]) * (px - K[0][0]) / (K[1][0] - K[0][0])); li = px > K[0][0]; m = np.where(li, (m & (un < -16)) | (un > 0), False)
+            m = cv2.GaussianBlur(cv2.medianBlur(m.astype("u1") * 255, 7).astype("f4") / 255, (0, 0), 1.0 + min(1.6, sc.speed(plan, t) / 25 if s.get("hubtisch") else 0)); al = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR); al = np.clip((al - .22) / .6, 0, 1)
             if zoom: al = cv2.warpAffine(al, M, (W, H))
             r = p[2]; x0, x1, y0, y1 = (int(np.clip(q, 0, g_)) for q, g_ in ((p[0] - 520 * r, W), (p[0] + 520 * r, W), (p[1] - 1000 * r, H), (p[1] + 90 * r, H))); e = np.zeros_like(al); e[y0:y1, x0:x1] = al[y0:y1, x0:x1]
             if e.max() > .05: cv2.imwrite(str(v), np.dstack([np.where(e[..., None] > 0, np.clip(im, 0, 255), 0), e * 255]).astype("u1"), [cv2.IMWRITE_PNG_COMPRESSION, 2])

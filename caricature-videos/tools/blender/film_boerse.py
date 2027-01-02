@@ -201,7 +201,7 @@ def b_start(F, e):
 
 def b_ende(F, e):
     """wie am Anfang: dieselbe Ölsäule, jetzt bei 100 $, daneben die Zapfsäule"""
-    x = X["ende"]; weg = lambda q: .62 * (1 - sm((q - e["dann2"] + .05) / .50)); t_ = lambda q: ((0, 0, -weg(q)), (0, 0, 0), (1, 1, 1)); F.teil(lambda: tisch(x, -.36), um=(x, 0, 0)).bewegt(t_)
+    x = X["ende"]; weg = lambda q: .62 * (1 - sm((q - e["dann2"] + .05) / .50)); t_ = lambda q: ((0, 0, -weg(q)), (0, 0, 0), (1, 1, 1)); F.teil(lambda: tisch(x, -.36, .62), um=(x, 0, 0)).bewegt(t_)
     S, T = saeule(F, x + SX, YT, TH, lambda q: .120 + .045 * aus3((q - e["tanke"]) / .6), .056, RO, None, "ÖL", .068); S.bewegt(t_); T.bewegt(t_)
     def pumpe():
         with r.gruppe() as g: rt.saeule(0, 0, "saeule"); kasten(-.55, .55, -.32, .32, 0, .15, klar("#1E2430"), .02)

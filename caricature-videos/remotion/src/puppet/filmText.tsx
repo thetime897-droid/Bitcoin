@@ -6,8 +6,8 @@ import { spring } from "./PandaPuppet";
 export const ROT = "#D3222F", BLAU = "#1F5FD0", GRUEN = "#15713A", GOLD = "#8A6414", KURSGRUEN = "#0C8A4C", TINTE = "#12151B";
 const F: React.CSSProperties = { fontFamily: "Inter", fontWeight: 800 };
 const zeit = (t: number, a: number, b = 1e9) => (t < a || t > b + 0.18 ? null : { o: cl((t - a) / 0.12) * (1 - cl((t - b) / 0.18)), k: spring(t - a, 3.0, 0.62), z: cl((t - b) / 0.18) });
-/** Farbfeld hinter dem Schlüsselwort zieht von links auf */
-export const W: React.FC<{ t: number; a: number; c?: string; children: React.ReactNode }> = ({ t, a, c = ROT, children }) => { const k = eo((t - a - 0.06) / 0.26); return <span style={{ position: "relative", color: k > 0.45 ? "#fff" : TINTE, padding: "0.11em 0.2em 0.13em" }}><span style={{ position: "absolute", inset: 0, background: c, borderRadius: "0.13em", transformOrigin: "0 50%", transform: `scaleX(${k})`, boxShadow: "0 6px 22px rgba(20,28,44,.20)" }} /><span style={{ position: "relative" }}>{children}</span></span>; };
+/** Farbfeld hinter dem Schlüsselwort zieht von links auf; die Schrift wird genau an der Kante weiß */
+export const W: React.FC<{ t: number; a: number; c?: string; children: React.ReactNode }> = ({ t, a, c = ROT, children }) => { const k = eo((t - a - 0.06) / 0.30), P = "0.11em 0.2em 0.13em"; return <span style={{ position: "relative", color: TINTE, padding: P }}><span style={{ position: "absolute", inset: 0, borderRadius: "0.13em", opacity: k ** 4, boxShadow: "0 6px 22px rgba(20,28,44,.20)" }} /><span>{children}</span>{k > 0 && <span style={{ position: "absolute", inset: 0, padding: P, background: c, color: "#fff", borderRadius: "0.13em", clipPath: `inset(0 ${(1 - k) * 100}% 0 0 round 0.13em)` }}>{children}</span>}</span>; };
 /** Schrift passt sich in den Sicherheitsrahmen ein (x 70 bis 1010) */
 const wort = (n: any): string => n == null || typeof n === "boolean" ? "" : Array.isArray(n) ? n.map(wort).join("") : typeof n === "object" ? wort(n.props?.children) : String(n);
 const teile = (n: any): number => Array.isArray(n) ? n.filter((x) => wort(x) !== "").length : 1;

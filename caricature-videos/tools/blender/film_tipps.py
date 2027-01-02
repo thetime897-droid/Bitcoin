@@ -31,7 +31,7 @@ def rauf(T, t, d=.5, h=.55): return T.an(t).bewegt(lambda q: ((0, 0, -h * (1 - a
 def runter(T, t, d=.4, h=.55): return T.aus(t + d).bewegt(lambda q: ((0, 0, -h * ein3((q - t) / d)), (0, 0, 0), (1, 1, 1)))
 
 
-def tisch(x, v=-.26): kasten(x - .42, x + .42, v + .02, .17, .0, TH - .022, klar("#F3F5F8"), .012); kasten(x - .44, x + .44, v, .185, TH - .022, TH, klar("#FAFBFC"), .006); kasten(x - .44, x + .44, v - .0005, .1855, TH - .026, TH - .021, klar("#232833"), .001); kasten(x - .44, x + .44, .176, .187, TH - .030, TH + .0045, klar("#232833"), .0015)
+def tisch(x, v=-.26, li=.44): kasten(x - li + .02, x + .42, v + .02, .17, .0, TH - .022, klar("#F3F5F8"), .012); kasten(x - li, x + .44, v, .185, TH - .022, TH, klar("#FAFBFC"), .006); kasten(x - li, x + .44, v - .0005, .1855, TH - .026, TH - .021, klar("#232833"), .001); kasten(x - li, x + .44, .176, .187, TH - .030, TH + .0045, klar("#232833"), .0015)
 TUERME = [(-.132, 9), (-.100, 15), (.050, 22), (.082, 29)]; SCHLUSS = [(-.060, 9), (-.024, 15), (.050, 22), (.082, 29)]; HOCH = (.118, 46); YT = -.055
 
 
