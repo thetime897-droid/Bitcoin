@@ -12,7 +12,7 @@
     39
    ],
    "text": "Am Montag droht das Börsenbeben.",
-   "bewegung": "Panda steht oben auf den grünen Kursen. Sofort bricht alles unter ihm weg und wird rot, in zwei Stößen. Beim Wort „Börsenbeben“ kippen vorne zwei riesige Balken auf den Zuschauer zu.",
+   "bewegung": "Panda steht oben auf dem DAX bei 26.585 Punkten, neben ihm Nasdaq, Nvidia und Bitcoin. Alles bricht in zwei Stößen weg, wird rot, und die Werte laufen auf den Balken mit: DAX −1,2, Nasdaq −2, Nvidia −3, Bitcoin −5 Prozent. Der Grund steht klein darüber: „Nach dem Angriff auf den Iran“.",
    "panda": "Jubelt im ersten Bild, eine Zehntelsekunde später stürzt er mit dem Balken ab, rudert mit den Armen und greift sich an den Kopf.",
    "ton": "Helle, fallende Töne, kein dumpfes Rumpeln"
   },
@@ -126,7 +126,7 @@
   }
  ],
  "besser": [
-  "Neuer Einstieg: Die Börse bricht unter Panda weg, dann schießt ihn das Öl nach oben.",
+  "Neuer Einstieg mit echten Börsenwerten: Die Kurse brechen unter Panda weg, dann schießt ihn das Öl nach oben.",
   "Alle Kurse hängen an derselben Linie, Öl ist immer dieselbe Säule mit Fass. So versteht man es auch ohne Ton.",
   "Panda lächelt bei ernsten Sätzen nicht mehr.",
   "Am Ende kommt das Ölfass vom Anfang zurück."
@@ -142,7 +142,7 @@
   ],
   [
    "Stimmt",
-   "DAX: 25.284 Punkte am 27. Februar 2026, 22.301 am 27. März. Das sind −11,8 Prozent in vier Wochen. Am 25. Mai stand er mit 25.389 wieder darüber."
+   "DAX 2026: 25.284 Punkte am 27. Februar, 22.301 am 27. März, also −11,8 Prozent. Am 25. Mai mit 25.389 wieder darüber. Jahresschluss: 26.585."
   ],
   [
    "Stimmt",
@@ -150,7 +150,7 @@
   ],
   [
    "Bitte beachten",
-   "Die 10 Prozent beim Öl stammen aus dem Wochenendhandel eines Brokers, erste Meldungen nannten 8. Deshalb steht „Wochenendhandel“ im Bild."
+   "Öl +10 und DAX −1,2 Prozent sind Kurse eines Brokers vom Wochenende, keine Börsenkurse. Das steht so im Bild."
   ],
   [
    "Bitte beachten",

@@ -58,7 +58,7 @@ const ruck = (t: number, a: number, h: number) => (t > a ? h * Math.exp(-6 * (t 
 const Grafik: React.FC<{ t: number; K: any }> = ({ t, K }) => {
   const b = (n: string) => ST[n].t1 - 0.3;
   return <>
-    <g transform={`translate(${ruck(t, 0.03, 16) + ruck(t, E.börsenbeben + 0.02, 24)},${ruck(t, 0.05, 11) + ruck(t, E.börsenbeben + 0.04, 15)})`}><Titel t={t} a={-0.4} b={E.hoch - 0.2} s={124}><W t={t} a={E.börsenbeben - 0.1}>Börsenbeben?</W></Titel></g>
+    <g transform={`translate(${ruck(t, 0.03, 16) + ruck(t, E.börsenbeben + 0.02, 24)},${ruck(t, 0.05, 11) + ruck(t, E.börsenbeben + 0.04, 15)})`}><Titel t={t} a={-0.4} b={E.hoch - 0.2} s={124}><W t={t} a={E.börsenbeben - 0.1}>Börsenbeben?</W></Titel></g>{t < E.hoch - 0.2 && <text x={540} y={246} textAnchor="middle" fontFamily="Inter" fontWeight={800} fontSize={32} fill="#12151B">Nach dem Angriff auf den Iran · Kurse vom Wochenende</text>}
     <An t={t} a={E.n10 - 0.1} b={E.hoch - 0.2} k={K.oel} dy={18}><Wort t="+10 %" s={58} u="Wochenende" /></An>
     <Titel t={t} a={E.usa} b={E.es - 0.2} s={104}>Angriff auf <W t={t} a={E.iran}>Iran</W></Titel><Quelle t={t} a={E.usa + 0.2} b={b("karte")}>Nacht zum Samstag, Karte schematisch</Quelle><An t={t} a={E.israel - 0.1} b={E.es - 0.1} k={K.isr}><Schild t="Israel" /></An><An t={t} a={E.usa} b={E.es - 0.1} k={K.usa}><Schild t="USA" /></An><Titel t={t} a={E.es} b={b("karte")} s={104}>Es gibt Tote</Titel>
     <Titel t={t} a={E.genau} b={E.ein - 0.2} s={92}>Straße von Hormus</Titel><Titel t={t} a={E.ein} b={b("hormus")} s={100}><W t={t} a={E.fünftel}>1/5</W> des Öls der Welt</Titel><Quelle t={t} a={E.floss} b={b("hormus")}>Transport vor dem Krieg</Quelle>

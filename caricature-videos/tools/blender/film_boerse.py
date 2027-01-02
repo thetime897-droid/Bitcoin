@@ -176,10 +176,24 @@ def b_start(F, e):
             if bis: U.aus(bis)
             if kipp: U.dreh(kipp)
     b2 = e["börsenbeben"]
-    for i, (x, h, h1, h2) in enumerate(((-.40, .18, .10, .045), (-.275, .25, .13, .03), (-.15, .31, .16, .055), (.15, .46, .22, .04), (.275, .57, .28, .06), (.40, .70, .33, .035))):
-        t = .03 + .035 * i; zi = lambda q, i=i, t=t: .006 * math.exp(-4 * q) * math.sin(70 * q + i) ; saeulen(x, .12, .112, .09, (lambda q, h=h, h1=h1, h2=h2, t=t, i=i, zi=zi: max(.004, h - (h - h1) * bb.faellt(q, t, .26) - (h1 - h2) * bb.faellt(q, b2 - .02 + .03 * i, .24) + zi(q)), t + .02))
+    def werte(x, y, top, name, W, g=1., bis=None):
+        """Name und Wert stehen auf dem Balken und fallen mit ihm; W = [(ab, Text), …] springt weiter wie eine Kurstafel"""
+        V = [F.teil([schrift(name, x, y - .0006, -.026 * g, .030 * g, klar("#FFFFFF"), (90, 0, 0), tief=.0006)], um=(x, y, 0))]
+        for k, (a, tx) in enumerate(W):
+            V.append(F.teil([schrift(tx, x, y - .0006, -.068 * g, .043 * g, klar("#FFFFFF"), (90, 0, 0), tief=.0006)], um=(x, y, 0)).an(a))
+            if k + 1 < len(W): V[-1].aus(W[k + 1][0])
+        for v in V:
+            v.bahn(lambda q: (0, 0, top(q)))
+            if bis: v.aus(bis)
+    zz = lambda z: f"−{z:.1f} %".replace(".", ",") if z % 1 else f"−{z:.0f} %"
+    lauf = lambda t, S: [(-1., "0 %"), *[(t + .07 + .085 * k, zz(z)) for k, z in enumerate(S[:3])], *[(b2 + .06 + .085 * k, zz(z)) for k, z in enumerate(S[3:])]]
+    for i, (x, b, h, h1, h2, n, S) in enumerate(((-.305, .135, .31, .17, .130, "NASDAQ", (.4, .8, 1.1, 1.6, 2)), (-.163, .135, .37, .19, .118, "NVIDIA", (.5, 1.1, 1.6, 2.4, 3)), (.185, .145, .52, .24, .107, "BITCOIN", (.9, 1.9, 2.9, 4.1, 5)), (.335, .135, .66, .29, .06, None, None))):
+        t = .01 + .045 * i; top = lambda q, h=h, h1=h1, h2=h2, t=t, i=i: max(.004, h - (h - h1) * bb.faellt(q, t, .26) - (h1 - h2) * bb.faellt(q, b2 - .02 + .03 * i, .24) + .005 * math.exp(-4 * q) * math.sin(70 * q + i))
+        saeulen(x, .12, b, .09, (top, t + .02))
+        if n: werte(x, .075, top, n, lauf(t, S))
     saeulen(0, -.01, .185, .11, (lambda q: max(.0016, bb.balken(q, e)), .05), bis=bb.t_oel(e) + .1)
-    for x, h, t, d in ((-.245, .30, b2 - .02, .46), (.245, .42, b2 + .10, .52)):                          # vorn kippen zwei Balken auf den Zuschauer zu
+    werte(0, -.065, lambda q: bb.balken(q, e), "DAX", [(-1., "26.585"), (.10, "−0,4 %"), (.19, "−0,6 %"), (.28, "−0,8 %"), (b2 + .06, "−1,0 %"), (b2 + .16, "−1,2 %")], 1.22, bis=bb.t_oel(e) + .08)
+    for x, h, t, d in ((.315, .46, b2 + .02, .52),):                          # vorn kippt ein Balken auf den Zuschauer zu
         saeulen(x, -.20, .105, .09, (lambda q, h=h: h + .004 * math.exp(-4 * q) * math.sin(70 * q), .16 if x < 0 else .24), kipp=lambda q, t=t, d=d: (90 * bb.faellt(q, t, d, .045), 0, 0), bis=e["n10"])
     S = F.teil([kasten(-.075, .075, -.085, .065, -1, 0, klar(RO), .0)], um=(0, 0, 0)); T = F.teil(lambda: fass(0, -.01, 0, bb.FASS, OEL, "ÖL", .42), um=(0, 0, 0))
     for q, o in ((S, bb.FASS), (T, bb.FASS)): q.an(bb.t_oel(e) - .03).aus(bb.t_ab(e) + .37).bewegt(lambda t, o=o: ((0, 0, bb.fass(t, e) - o), (0, 0, 0), (1, 1, 1)))

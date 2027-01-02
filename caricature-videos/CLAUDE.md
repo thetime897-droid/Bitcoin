@@ -829,3 +829,6 @@ Vorlagen waren drei fremde Videos: zehn Blender-Prompts für Realismus sowie New
 - Karte: `karte_()` in `film_boerse.py` (Natural Earth, zugeschnitten); Linien enden schematisch, „Karte schematisch“ dazuschreiben. Bei Toten: Titel ohne Farbe, kein Effekt, keine Zahl, solange sie nicht gesichert ist.
 - Prognosen heißen auch im Bild „Prognose“. Das echte Depot des Nutzers nie zeigen.
 - `film.sh NAME probe` leert den Bilderordner: fürs Storyboard alle Zeiten in EINEM Aufruf.
+- **Einstieg (Wunsch 02.01.2027):** Das Thema passiert dem Panda selbst (er steht auf dem Kurs, der wegbricht), und bei Börsenthemen stehen sofort echte Namen und Werte auf den Balken (`werte()` in `film_boerse.py`), die beim Fallen mitlaufen; darüber klein der Grund. Ein Gegenstand, der nur neben ihm hochgeht, ist zu langweilig.
+- Panda fährt auf einem bewegten Gegenstand mit: `traegt=dict(modul, weg)` + gemeinsame Bahn (`tools/blender/beben.py`); Kamera folgt dem Sturz träge, dem Aufstieg sofort. Beim Fallen Mund `oh`, nie `gross` (sieht nach Lachen aus).
+- Einstieg vorab als Clip zeigen: `tools/film.sh NAME clip ZIEL.mp4 BILDER`.
