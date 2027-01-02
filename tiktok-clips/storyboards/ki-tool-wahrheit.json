@@ -1,0 +1,197 @@
+{
+ "name": "ki-tool-wahrheit",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxAiScan",
+   "duration": 5.5,
+   "script": "0:00 · Mit diesem KI-Trick siehst du, was Politiker und Hedgefonds kaufen! In nur 30 Sekunden!",
+   "params": {
+    "tag": "KI-TRICK",
+    "tone": "green",
+    "right": "in 30 Sekunden",
+    "title": "Was kaufen die *Profis?*",
+    "size": 82,
+    "clock": 3.9
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxConnect",
+   "duration": 5.5,
+   "script": "0:05 · Claude öffnen. Börsen-Tool verbinden. Fertig! Und schon spuckt die KI deine Aktienliste aus!",
+   "params": {
+    "tag": "SO GEHT'S",
+    "tone": "blue",
+    "right": "3 Schritte",
+    "title": "Verbinden, fragen, *fertig*",
+    "size": 74,
+    "s": [
+     0.2,
+     0.9,
+     1.8
+    ],
+    "list": 3.0
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxAdStop",
+   "duration": 5.9,
+   "script": "0:11 · Klingt mega, oder? Stopp! Das war Werbung! Vom Anbieter selbst. Über 500.000 Aufrufe!",
+   "params": {
+    "tag": "MOMENT MAL",
+    "tone": "red",
+    "right": "die Wahrheit",
+    "title": "Zu *schön,* oder?",
+    "size": 96,
+    "stop": 1.6,
+    "ad": 2.3,
+    "views": 4.6,
+    "source": "Aufrufe des Werbevideos auf TikTok, Stand 02.01.2027"
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxPaywall",
+   "duration": 6.3,
+   "script": "0:16 · Und was das Video verschweigt: Ohne Abo läuft da gar nichts. Ab 30 Dollar im Monat!",
+   "params": {
+    "tag": "VERSCHWIEGEN",
+    "tone": "red",
+    "right": "Preisliste",
+    "title": "Ohne Abo: *nichts*",
+    "size": 92,
+    "lock": 2.0,
+    "price": 3.7,
+    "source": "Preisliste des Anbieters, Stand 02.01.2027"
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxPlanTable",
+   "duration": 7.7,
+   "script": "0:23 · Aber pass auf: Die Insider und Hedgefonds aus der Werbung sind da gar nicht drin! Die gibt's erst für 75!",
+   "params": {
+    "tag": "DER HAKEN",
+    "tone": "gold",
+    "right": "Dollar pro Monat",
+    "title": "Das Beste kostet *mehr*",
+    "size": 82,
+    "at": 0.3,
+    "no": 3.0,
+    "yes": 5.0,
+    "source": "Preisliste des Anbieters, Stand 02.01.2027"
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxCostClimb",
+   "duration": 7.1,
+   "script": "0:30 · Macht 900 Dollar im Jahr! Bei 5.000 Dollar Depot brauchst du 18 Prozent Plus. Nur um bei null zu landen!",
+   "params": {
+    "tag": "DIE RECHNUNG",
+    "tone": "red",
+    "right": "12 Monate",
+    "title": "*900 $* nur fürs Tool",
+    "size": 88,
+    "at": 0.2,
+    "dur": 1.5,
+    "pct": 3.5,
+    "zero": 5.0,
+    "source": "75 Dollar × 12 Monate. 900 von 5.000 Dollar = 18 %"
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxLateTrade",
+   "duration": 7.1,
+   "script": "0:38 · Und die Daten kommen oft viel zu spät! Politiker haben bis zu 45 Tage Zeit, ihre Käufe zu melden.",
+   "params": {
+    "tag": "ZU SPÄT",
+    "tone": "red",
+    "right": "Beispielgrafik",
+    "title": "*45 Tage* hinterher",
+    "size": 92,
+    "buy": 0.5,
+    "at": 1.0,
+    "dur": 3.4,
+    "see": 4.3,
+    "source": "Gezeichnetes Beispiel. Meldefrist laut US-Gesetz: bis zu 45 Tage"
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxTinyBar",
+   "duration": 5.5,
+   "script": "0:45 · Im Werbevideo kauft ein Politiker Caterpillar. Für wie viel? Ab tausend Dollar. Wow!",
+   "params": {
+    "tag": "ECHT JETZT?",
+    "tone": "gold",
+    "right": "Caterpillar",
+    "title": "Der *große* Kauf",
+    "size": 96,
+    "at": 0.2,
+    "zoom": 2.9,
+    "source": "Zahlen aus dem Werbevideo, gemeldete Käufe Nov. bis Dez. 2026"
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxSixBots",
+   "duration": 6.3,
+   "script": "0:50 · Und KI allein? Im Echtgeld-Test machten vier von sechs KIs Verlust! Die schlechteste: minus 63 Prozent!",
+   "params": {
+    "tag": "DER TEST",
+    "tone": "red",
+    "right": "Krypto-Test, Herbst 2025",
+    "title": "6 KIs, 4 *Verlierer*",
+    "size": 92,
+    "at": 0.4,
+    "dur": 2.2,
+    "worst": 4.6,
+    "source": "Alpha Arena: je 10.000 Dollar, gut zwei Wochen, mit Hebel"
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxFinePrint",
+   "duration": 5.5,
+   "script": "0:56 · Sogar der Anbieter schreibt: keine Anlageberatung! Und die Rohdaten? Die sind öffentlich. Kostenlos!",
+   "params": {
+    "tag": "KLEINGEDRUCKT",
+    "tone": "blue",
+    "right": "beim Anbieter",
+    "title": "Lies das *Kleingedruckte*",
+    "size": 76,
+    "zoom": 0.9,
+    "free": 3.9
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxPollCols",
+   "duration": 7.3,
+   "script": "1:02 · Zum Recherchieren? Okay. Zum blinden Nachkaufen? Niemals! Würdest du 900 Dollar dafür zahlen? Schreib's rein! Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "tone": "blue",
+    "right": "Kommentare",
+    "title": "*900 $* dafür zahlen?",
+    "size": 88,
+    "l": "JA",
+    "r": "NIEMALS",
+    "a": 0.3,
+    "b": 1.4,
+    "cta": 5.6,
+    "note": "Keine Anlageberatung, keine Kaufempfehlung · Stand: 02.01.2027"
+   }
+  }
+ ]
+}

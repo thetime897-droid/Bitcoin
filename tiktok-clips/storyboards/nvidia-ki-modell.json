@@ -1,0 +1,278 @@
+{
+ "name": "nvidia-ki-modell",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxChipAttack",
+   "duration": 5.5,
+   "script": "0:00 · Nvidia greift jetzt die eigenen Kunden an! Und schon nächste Woche soll es losgehen!",
+   "params": {
+    "tag": "ANGRIFF",
+    "tone": "red",
+    "right": "Nvidia",
+    "title": "Gegen die *eigenen* Kunden!",
+    "size": 72,
+    "late": 2.9,
+    "source": "Laut Medienberichten, von Nvidia nicht bestätigt"
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxModelRise",
+   "duration": 5.2,
+   "script": "0:05 · Der Chip-König will ein eigenes KI-Modell zeigen! Die Gegner: ChatGPT und Claude.",
+   "params": {
+    "tag": "DER PLAN",
+    "tone": "green",
+    "right": "Nemotron 4",
+    "title": "Nvidias eigene *KI*",
+    "size": 92,
+    "open": 0.9,
+    "vs": 3.5
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxTwoStakes",
+   "duration": 6.6,
+   "script": "0:10 · Jetzt wird's verrückt: Nvidia steckt selbst bei beiden drin! 30 Milliarden in OpenAI. 10 Milliarden in Anthropic.",
+   "params": {
+    "tag": "VERRÜCKT",
+    "tone": "gold",
+    "right": "Beteiligungen",
+    "title": "Nvidia steckt *mit drin*",
+    "size": 80,
+    "a": 3.6,
+    "b": 5.0,
+    "source": "In Dollar. OpenAI: 2026. Anthropic: laut Berichten zum Börsengang"
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxCashCircle",
+   "duration": 4.1,
+   "script": "0:17 · Und was kaufen die mit ihrem Geld? Richtig: Nvidia-Chips!",
+   "params": {
+    "tag": "DER KREISLAUF",
+    "tone": "blue",
+    "right": "vereinfacht",
+    "title": "Das Geld kommt *zurück*",
+    "size": 78,
+    "chips": 2.4
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxOwnChips",
+   "duration": 5.5,
+   "script": "0:21 · Warum greift man so gute Kunden an? Weil die längst an eigenen Chips arbeiten!",
+   "params": {
+    "tag": "DER GRUND",
+    "tone": "red",
+    "right": "Beispielgrafik",
+    "title": "Die Kunden wollen *weg*",
+    "size": 80,
+    "at": 2.7,
+    "dur": 1.9,
+    "source": "Gezeichnetes Beispiel, keine echten Marktanteile"
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxDownload",
+   "duration": 6.3,
+   "script": "0:26 · Also dreht Nvidia den Spieß um: Das Modell soll offen sein. Firmen können es selbst herunterladen!",
+   "params": {
+    "tag": "DER KONTER",
+    "tone": "green",
+    "right": "offenes Modell",
+    "title": "Einfach *herunterladen*",
+    "size": 80,
+    "click": 1.9
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxModelsToChips",
+   "duration": 6.1,
+   "script": "0:33 · Aber rate mal, worauf das am besten laufen soll? Auf Nvidia-Chips! Das ist der Trick!",
+   "params": {
+    "tag": "DER TRICK",
+    "tone": "gold",
+    "right": "Beispielgrafik",
+    "title": "Mehr KI = mehr *Chips*",
+    "size": 82,
+    "at": 0.3,
+    "step": 0.46,
+    "trick": 4.3,
+    "source": "Gezeichnetes Beispiel, keine echten Verkaufszahlen"
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxRumor",
+   "duration": 7.0,
+   "script": "0:39 · Aber Vorsicht! Bestätigt ist nur: Das Modell kommt Anfang 2027. Der Termin nächste Woche? Nur ein Gerücht!",
+   "params": {
+    "tag": "FAKTENCHECK",
+    "tone": "gold",
+    "right": "Stand 02.01.2027",
+    "title": "Fakt *oder* Gerücht?",
+    "size": 92,
+    "a": 1.9,
+    "b": 4.5,
+    "source": "Nvidia nennt Anfang 2027, den genauen Termin nennen nur Berichte"
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxFrontier",
+   "duration": 4.9,
+   "script": "0:46 · Und Nvidia-Chef Huang gibt selbst zu: Bei Sprache liegen sie noch hinten.",
+   "params": {
+    "tag": "DER HAKEN",
+    "tone": "red",
+    "right": "Beispielgrafik",
+    "title": "Noch nicht an der *Spitze*",
+    "size": 76,
+    "gap": 3.2,
+    "source": "Gezeichnetes Beispiel, keine Testergebnisse"
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxPro",
+   "duration": 9.3,
+   "script": "0:51 · Und die Aktie? Vom Rekord: minus 44 Prozent! Jetzt zählt laut Chart das Tief bei 119 Dollar. Hält das nicht, wird's ungemütlich!",
+   "params": {
+    "tag": "CHARTANALYSE",
+    "tone": "red",
+    "right": "Nvidia",
+    "title": "Hält die *119?*",
+    "size": 96,
+    "stock": "Nvidia",
+    "now": true,
+    "s50": 3.0,
+    "cam": [
+     {
+      "a": 130,
+      "b": 290,
+      "lo": 95,
+      "hi": 255
+     },
+     {
+      "a": 222,
+      "b": 288,
+      "lo": 95,
+      "hi": 200,
+      "at": 4.4,
+      "dur": 0.9
+     }
+    ],
+    "zones": [
+     {
+      "hi": 119.2,
+      "lo": 90,
+      "tone": "red",
+      "text": "UNTER 119: GEFAHR",
+      "at": 5.3,
+      "lx": 0.5,
+      "dy": 0,
+      "size": 44
+     }
+    ],
+    "marks": [
+     {
+      "i": 262,
+      "v": 228,
+      "text": "−44 %",
+      "at": 2.0,
+      "tone": "red",
+      "size": 72,
+      "until": 4.3
+     }
+    ],
+    "paths": [
+     {
+      "tone": "green",
+      "at": 7.2,
+      "pts": [
+       [
+        272,
+        134.9
+       ],
+       [
+        275,
+        131
+       ],
+       [
+        279,
+        143
+       ],
+       [
+        282,
+        140
+       ],
+       [
+        286,
+        156
+       ]
+      ]
+     },
+     {
+      "tone": "red",
+      "at": 7.9,
+      "pts": [
+       [
+        272,
+        134.9
+       ],
+       [
+        275,
+        138
+       ],
+       [
+        279,
+        124
+       ],
+       [
+        282,
+        127
+       ],
+       [
+        286,
+        108
+       ]
+      ]
+     }
+    ],
+    "source": "Echte Nasdaq-Tageskurse in Dollar bis 31.12.2026"
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxPollCols",
+   "duration": 6.2,
+   "script": "1:00 · Also: Genialer Schachzug? Oder verärgert Nvidia die falschen Leute? Schreib's rein! Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE MEINUNG",
+    "tone": "blue",
+    "right": "Kommentare",
+    "title": "Genial *oder* riskant?",
+    "size": 88,
+    "l": "GENIAL",
+    "r": "RISKANT",
+    "a": 0.6,
+    "b": 2.1,
+    "cta": 4.3,
+    "note": "Keine Anlageberatung, keine Kaufempfehlung · Stand: 02.01.2027"
+   }
+  }
+ ]
+}
