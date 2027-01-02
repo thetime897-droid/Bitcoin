@@ -68,9 +68,11 @@ def main():
                 K = [sc.project(c, (u, meta[s["room"]]["pult"], 0)) for u in (-.25, .25)]
                 if all(K): li = (K[0][1] + (K[1][1] - K[0][1]) * ((x + .5) * W / w - K[0][0]) / (K[1][0] - K[0][0])) * h / H; un = y + .5 - li; m = np.where(np.abs(un) < 11, un > -1, m)
             if s.get("hubtisch"):                                                         # Tisch, der aus dem Boden hochfährt: [Wort, Versatz, Dauer, Weg, y, z, x links] → Hinterkante als gerade Linie, der Panda verschwindet sauber dahinter
-                w_0, v0, d0, weg, ky, kz, kx = s["hubtisch"]; z_ = kz - weg * (1 - sc.sm((t - plan["E"][w_0] - v0) / d0)); K = [sc.project(c, (u, ky, z_)) for u in (kx, kx + .5)]
-                if z_ > .01 and all(K):
-                    px = (x + .5) * W / w; un = (y + .5) * H / h - (K[0][1] + (K[1][1] - K[0][1]) * (px - K[0][0]) / (K[1][0] - K[0][0])); li = px > K[0][0]; m = np.where(li, (m & (un < -16)) | (un > 0), False)
+                w_0, v0, d0, weg, ky, kz, kx = s["hubtisch"]; hz = lambda q: kz - weg * (1 - sc.sm((q - plan["E"][w_0] - v0) / d0)); K = [sc.project(c, (u, ky, hz(t))) for u in (kx, kx + .5)]; ta = next(q / 240 for q in range(int((plan["E"][w_0] + v0) * 240), 10 ** 6) if hz(q / 240) > .002)
+                if t >= ta and all(K):
+                    px, py = (x + .5) * W / w, (y + .5) * H / h; kt = K[0][1] + (K[1][1] - K[0][1]) * (px - K[0][0]) / (K[1][0] - K[0][0]); auf = 1 - sc.sm((t - ta + 1 / FPS) / .13)          # Füße zuerst: die Kante wandert in acht Bildern von den Schuhen zur Tischkante
+                    kt = kt + np.maximum(0, (p[1] - (M[1, 2] if zoom else 0)) / (k if zoom else 1) + 24 - kt) * auf; m = (px > K[0][0]) & ((m & (py < kt - 16) & (t > ta + .1)) | (py > kt))
+                else: m = np.zeros_like(m)                                              # vorher steht der Panda vor allem
             m = cv2.GaussianBlur(cv2.medianBlur(m.astype("u1") * 255, 7).astype("f4") / 255, (0, 0), 1.0 + min(1.6, sc.speed(plan, t) / 25 if s.get("hubtisch") else 0)); al = cv2.resize(m, (W, H), interpolation=cv2.INTER_LINEAR); al = np.clip((al - .22) / .6, 0, 1)
             if zoom: al = cv2.warpAffine(al, M, (W, H))
             r = p[2]; x0, x1, y0, y1 = (int(np.clip(q, 0, g_)) for q, g_ in ((p[0] - 520 * r, W), (p[0] + 520 * r, W), (p[1] - 1000 * r, H), (p[1] + 90 * r, H))); e = np.zeros_like(al); e[y0:y1, x0:x1] = al[y0:y1, x0:x1]
