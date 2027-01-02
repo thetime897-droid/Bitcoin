@@ -1,0 +1,337 @@
+{
+ "name": "hensoldt-renk",
+ "fps": 30,
+ "theme": "tr",
+ "layout": "full",
+ "exit": false,
+ "sfxGap": 0.5,
+ "sfxVolume": 0.3,
+ "scenes": [
+  {
+   "id": "01",
+   "type": "cxTwins",
+   "duration": 5.8,
+   "script": "0:00 · Zwei Rüstungsaktien. Ein Jahr. Die eine: plus 35 Prozent! Die andere: minus 25!",
+   "params": {
+    "tag": "RÜSTUNG",
+    "tone": "red",
+    "right": "echte Kurse 2026",
+    "title": "Gleiche Branche. *Was?!*",
+    "size": 80,
+    "at": 0.15,
+    "dur": 3.6,
+    "up": 2.1,
+    "down": 3.6,
+    "source": "Echte Xetra-Schlusskurse, 30.12.2025 bis 30.12.2026"
+   }
+  },
+  {
+   "id": "02",
+   "type": "cxTwoGates",
+   "duration": 5.2,
+   "script": "0:05 · Und jetzt stehen beide vor der Entscheidung. Schon am Montag könnte sie fallen!",
+   "params": {
+    "tag": "SHOWDOWN",
+    "right": "Chartmarken",
+    "title": "*Zwei* Marken entscheiden",
+    "size": 76,
+    "at": 0.6,
+    "day": 2.6
+   }
+  },
+  {
+   "id": "03",
+   "type": "cxRadarEye",
+   "duration": 5.8,
+   "script": "0:11 · Nummer eins: Hensoldt. Die bauen keine Panzer. Die bauen deren Augen: Radar und Sensoren!",
+   "params": {
+    "tag": "NUMMER 1",
+    "tone": "green",
+    "right": "Hensoldt",
+    "title": "Die *Augen* der Panzer",
+    "size": 84,
+    "name": "HENSOLDT",
+    "at": 1.6
+   }
+  },
+  {
+   "id": "04",
+   "type": "cxPro",
+   "duration": 5.8,
+   "script": "0:16 · Monatelang steckt die Aktie fest: zwischen 75 und 97 Euro. Kurz vor Silvester: Ausbruch!",
+   "params": {
+    "tag": "CHARTANALYSE",
+    "tone": "blue",
+    "right": "Hensoldt",
+    "title": "Ausbruch aus der *Falle*",
+    "size": 80,
+    "stock": "Hensoldt",
+    "now": true,
+    "s50": 0.5,
+    "cam": [
+     {
+      "a": 148,
+      "b": 328,
+      "lo": 58,
+      "hi": 108
+     },
+     {
+      "a": 272,
+      "b": 328,
+      "lo": 70,
+      "hi": 108,
+      "at": 3.7,
+      "dur": 0.9
+     }
+    ],
+    "zones": [
+     {
+      "hi": 97,
+      "lo": 75,
+      "tone": "gold",
+      "text": "GEFANGEN: 75 bis 97 €",
+      "at": 0.9,
+      "lx": 0.4,
+      "dy": -215,
+      "size": 42,
+      "until": 3.6
+     }
+    ],
+    "marks": [
+     {
+      "i": 300,
+      "v": 103.5,
+      "text": "AUSBRUCH!",
+      "at": 4.5,
+      "tone": "green",
+      "size": 54
+     }
+    ],
+    "source": "Echte Xetra-Tageskurse in Euro bis 30.12.2026"
+   }
+  },
+  {
+   "id": "05",
+   "type": "cxGlassRoof",
+   "duration": 7.8,
+   "script": "0:22 · Jetzt fehlt nur noch die 100! Fällt die, ist laut Chartanalyse das Rekordhoch drin: 117! Unter 90 wird's eng.",
+   "params": {
+    "tag": "SZENARIO",
+    "tone": "gold",
+    "right": "laut Chartanalyse",
+    "title": "Nur noch die *100!*",
+    "size": 96,
+    "break": 3.0,
+    "fall": 5.6
+   }
+  },
+  {
+   "id": "06",
+   "type": "cxTankGear",
+   "duration": 7.3,
+   "script": "0:30 · Nummer zwei: Renk. Deren Getriebe stecken im Panzer Leopard. Aber die Aktie? 55 Prozent unter Rekordhoch!",
+   "params": {
+    "tag": "NUMMER 2",
+    "tone": "red",
+    "right": "Renk",
+    "title": "Das *Getriebe* im Leopard",
+    "size": 74,
+    "name": "RENK",
+    "at": 1.4,
+    "drop": 4.6
+   }
+  },
+  {
+   "id": "07",
+   "type": "cxFirmRing",
+   "duration": 5.8,
+   "script": "0:37 · Dabei sind die Bücher voll: 7,6 Milliarden! Der Haken: Fest bestellt sind nur 2,9!",
+   "params": {
+    "tag": "DER HAKEN",
+    "tone": "gold",
+    "right": "Renk, Ende September",
+    "title": "Volle Bücher? *Moment!*",
+    "size": 80,
+    "at": 0.2,
+    "cut": 3.2,
+    "source": "Stand 30.09.2026. Rest: Rahmenverträge, Schätzungen"
+   }
+  },
+  {
+   "id": "08",
+   "type": "cxPro",
+   "duration": 9.5,
+   "script": "0:43 · Und trotzdem: plus 32 Prozent in sechs Wochen! Hält die 40, sind laut Chartanalyse 45 und 50 drin. Unter 38 kippt das Ganze.",
+   "params": {
+    "tag": "CHARTANALYSE",
+    "tone": "green",
+    "right": "Renk",
+    "title": "Kommt das *Comeback?*",
+    "size": 76,
+    "stock": "Renk",
+    "now": true,
+    "s200": 3.0,
+    "cam": [
+     {
+      "a": 0,
+      "b": 335,
+      "lo": 22,
+      "hi": 94
+     },
+     {
+      "a": 268,
+      "b": 345,
+      "lo": 27,
+      "hi": 54,
+      "at": 0.9,
+      "dur": 1.0
+     }
+    ],
+    "zones": [
+     {
+      "hi": 50,
+      "lo": 45,
+      "tone": "green",
+      "text": "ZIEL: 45 bis 50 €",
+      "at": 4.9,
+      "lx": 0.66,
+      "size": 42
+     },
+     {
+      "hi": 38,
+      "lo": 20,
+      "tone": "red",
+      "text": "UNTER 38: GEFAHR",
+      "at": 7.3,
+      "lx": 0.72,
+      "dy": 0,
+      "size": 42
+     }
+    ],
+    "marks": [
+     {
+      "i": 328,
+      "v": 35,
+      "text": "+32 %",
+      "at": 2.0,
+      "tone": "green",
+      "size": 60,
+      "until": 5.2
+     },
+     {
+      "i": 291,
+      "v": 51.3,
+      "text": "200-Tage-Linie",
+      "at": 3.4,
+      "tone": "blue",
+      "size": 34
+     }
+    ],
+    "paths": [
+     {
+      "tone": "green",
+      "at": 5.3,
+      "pts": [
+       [
+        315,
+        40.4
+       ],
+       [
+        321,
+        39.3
+       ],
+       [
+        328,
+        43.2
+       ],
+       [
+        332,
+        42
+       ],
+       [
+        340,
+        48.5
+       ]
+      ]
+     },
+     {
+      "tone": "red",
+      "at": 7.6,
+      "pts": [
+       [
+        315,
+        40.4
+       ],
+       [
+        321,
+        41.2
+       ],
+       [
+        328,
+        37.5
+       ],
+       [
+        332,
+        38
+       ],
+       [
+        340,
+        34
+       ]
+      ]
+     }
+    ],
+    "source": "Echte Xetra-Tageskurse in Euro bis 30.12.2026"
+   }
+  },
+  {
+   "id": "09",
+   "type": "cxYears",
+   "duration": 4.7,
+   "script": "0:53 · Und der Preis? Hensoldt kostet fast 40 Jahresgewinne. Renk nur 20!",
+   "params": {
+    "tag": "BEWERTUNG",
+    "tone": "gold",
+    "right": "KGV 2027, geschätzt",
+    "title": "Wer ist *teurer?*",
+    "size": 96,
+    "a": 1.3,
+    "b": 2.7,
+    "source": "Kurs geteilt durch erwarteten Gewinn 2027, Stand Ende Dezember"
+   }
+  },
+  {
+   "id": "10",
+   "type": "cxRsiHeat",
+   "duration": 5.2,
+   "script": "0:57 · Aber Achtung! Hensoldt ist heißgelaufen. Da kann es auch schnell runter gehen.",
+   "params": {
+    "tag": "WARNUNG",
+    "tone": "red",
+    "right": "RSI, 14 Tage",
+    "title": "Chart *überhitzt!*",
+    "size": 96,
+    "at": 0.3,
+    "dur": 1.5,
+    "source": "Aus echten Tageskursen berechnet, Stand 30.12.2026"
+   }
+  },
+  {
+   "id": "11",
+   "type": "cxSplitVote",
+   "duration": 7.0,
+   "script": "1:02 · Also: der Gewinner kurz vor der 100? Oder der Absteiger mit Comeback? Schreib's rein! Keine Anlageberatung.",
+   "params": {
+    "tag": "DEINE WAHL",
+    "tone": "blue",
+    "right": "Kommentare",
+    "title": "Hensoldt *oder* Renk?",
+    "size": 84,
+    "a": 0.6,
+    "b": 2.6,
+    "cta": 4.1,
+    "note": "Keine Anlageberatung, keine Kaufempfehlung · Stand: 02.01.2027"
+   }
+  }
+ ]
+}
